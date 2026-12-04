@@ -1,0 +1,51 @@
+{
+ "n": 6,
+ "right": 5,
+ "within_one": 5,
+ "chance_right": 1.2,
+ "chance_within_one": 3.1,
+ "rows": [
+  {
+   "id": "rescore-orchestra",
+   "his": "garbage",
+   "bet": "garbage",
+   "steps_off": 0,
+   "reason": "He has only ever rewarded restraint and sound owed to what is visibly happening; wall-to-wall orchestra with cut accents is music leading everything, the exact thing he punished. No measured facts means no seeing, so no precision to earn praise."
+  },
+  {
+   "id": "feel-v1",
+   "his": "genius",
+   "bet": "fine",
+   "steps_off": 2,
+   "reason": "It corrects the garbage try by tying sound to seen events and holding back, which he rewards, but 'music in 3 moments only' is a count, not a point of view, and with no measured facts there's nothing proving the sync he demands. Restraint alone has never earned more than 'better' from him."
+  },
+  {
+   "id": "feel-v2",
+   "his": "good",
+   "bet": "good",
+   "steps_off": 0,
+   "reason": "It descends from the genius pass and ties sound to visible jaw motion, which is the kind of owed-to-the-picture precision he rewards; but the genius take already flagged the eating bit as not covered properly, and layered simultaneous actions risk the same 'not hand in hand' timing complaint that capped the footfall try at good."
+  },
+  {
+   "id": "ladder",
+   "his": "weak",
+   "bet": "weak",
+   "steps_off": 0,
+   "reason": "A phrase per feeling is exactly the vague feeling-label approach he has punished, and the 1-2-3-5-8 build is variety without a point of view; nothing here is owed to what is seen. It descends from nothing he rewarded."
+  },
+  {
+   "id": "tune-v1",
+   "his": "good",
+   "bet": "good",
+   "steps_off": 0,
+   "reason": "It holds one idea with conviction and ties the loss to what is visibly happening, which he has rewarded; but a single flute and a fence tone risk reading as a stand-in voice, the amateurish sound design he flagged before."
+  },
+  {
+   "id": "tune-v2",
+   "his": "good",
+   "bet": "good",
+   "steps_off": 0,
+   "reason": "It keeps the one-conviction tune he loved and fixes the exact flaw he named (walking not hand in hand) by tying notes to seen footfalls, but 'none given' means the sync is unproven and he has punished claimed sync before."
+  }
+ ]
+}

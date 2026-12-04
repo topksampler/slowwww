@@ -1,0 +1,1 @@
+Last time you saw how tokenization shapes odd model behaviour, and how GPT-2 and GPT-4 chunk the same text differently. Today you build that chunking yourself. You count the most frequent byte pair, merge it into a new token, and repeat until the vocabulary reaches 276. Then you turn to decoding, the reverse step from tokens back to text.

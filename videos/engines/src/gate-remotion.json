@@ -1,0 +1,234 @@
+{
+ "engine": "remotion",
+ "checks": [
+  {
+   "check": "size 1920x1080",
+   "ok": true,
+   "info": "1920x1080"
+  },
+  {
+   "check": "30 fps",
+   "ok": true,
+   "info": "30/1"
+  },
+  {
+   "check": "duration 33.312 +-0.05",
+   "ok": true,
+   "info": 33.3
+  },
+  {
+   "check": "picture has no audio",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "no black or blank frames",
+   "ok": true,
+   "info": "min mean 216"
+  },
+  {
+   "check": "longest frozen span <= 6 s (explainer holds are fine, dead air is not)",
+   "ok": true,
+   "info": "2.5 s"
+  },
+  {
+   "check": "detector proof: a planted 1 s early shift is caught",
+   "ok": true,
+   "info": "12/12 flagged"
+  },
+  {
+   "check": "sync line",
+   "ok": true,
+   "info": "word 1.62  claimed 1.633  measured 1.6"
+  },
+  {
+   "check": "sync b_appears",
+   "ok": true,
+   "info": "word 3.42  claimed 3.433  measured 3.43  (other motion already running)"
+  },
+  {
+   "check": "sync move_hl",
+   "ok": true,
+   "info": "word 5.14  claimed 5.167  measured 5.17"
+  },
+  {
+   "check": "sync steal",
+   "ok": true,
+   "info": "word 7.90  claimed 7.9  measured 7.9"
+  },
+  {
+   "check": "sync term_b",
+   "ok": true,
+   "info": "word 9.86  claimed 9.867  measured 9.87"
+  },
+  {
+   "check": "sync same_addr",
+   "ok": true,
+   "info": "word 12.52  claimed 12.533  measured 12.6"
+  },
+  {
+   "check": "sync a_zero",
+   "ok": true,
+   "info": "word 16.10  claimed 16.1  measured 16.1"
+  },
+  {
+   "check": "sync theft",
+   "ok": true,
+   "info": "word 19.14  claimed 19.167  measured 19.17"
+  },
+  {
+   "check": "sync replay",
+   "ok": true,
+   "info": "word 20.80  claimed 20.833  measured 20.83"
+  },
+  {
+   "check": "sync valid",
+   "ok": true,
+   "info": "word 24.20  claimed 24.233  measured 24.27"
+  },
+  {
+   "check": "sync no_copy",
+   "ok": true,
+   "info": "word 26.18  claimed 26.2  measured 26.4"
+  },
+  {
+   "check": "sync handle",
+   "ok": true,
+   "info": "word 28.56  claimed 28.567  measured 28.57"
+  },
+  {
+   "check": "A/V lengths match (<= 0.05 s)",
+   "ok": true,
+   "info": "a 33.312 v 33.300"
+  },
+  {
+   "check": "audio starts with picture",
+   "ok": true,
+   "info": "0.000000 vs 0.000000"
+  },
+  {
+   "check": "loudness -16 +-1 LUFS",
+   "ok": true,
+   "info": -16.7
+  },
+  {
+   "check": "true peak <= -1 dBTP",
+   "ok": true,
+   "info": -2.8
+  },
+  {
+   "check": "Whisper hears the script in the mix (WER <= 5%)",
+   "ok": true,
+   "info": 0.012
+  },
+  {
+   "check": "voice sits where the timings say (first/last word within 0.2 s)",
+   "ok": true,
+   "info": "0.0 / -0.1"
+  }
+ ],
+ "whisper": {
+  "wer": 0.012,
+  "first_word_offset": 0.0,
+  "last_word_offset": -0.1,
+  "text": "The taking happens on the next line, a string named B, initialized with standard move of string A. Now the string's move constructor runs. Now B's data ends in 2B0, the same address, string A had, and string A now has size 0. So a move is a theft. String B takes the heat pointer out of string A, and leaves string A empty but still valid. No characters copied. Just the few slots of the handle, like the vector's 24 bytes from last time."
+ },
+ "sync": [
+  {
+   "id": "line",
+   "anchor": 1.62,
+   "claimed": 1.633,
+   "measured": 1.6,
+   "busy_before": false,
+   "ok": true
+  },
+  {
+   "id": "b_appears",
+   "anchor": 3.42,
+   "claimed": 3.433,
+   "measured": 3.433333333333333,
+   "busy_before": true,
+   "ok": true
+  },
+  {
+   "id": "move_hl",
+   "anchor": 5.14,
+   "claimed": 5.167,
+   "measured": 5.166666666666667,
+   "busy_before": false,
+   "ok": true
+  },
+  {
+   "id": "steal",
+   "anchor": 7.9,
+   "claimed": 7.9,
+   "measured": 7.9,
+   "busy_before": false,
+   "ok": true
+  },
+  {
+   "id": "term_b",
+   "anchor": 9.86,
+   "claimed": 9.867,
+   "measured": 9.866666666666667,
+   "busy_before": false,
+   "ok": true
+  },
+  {
+   "id": "same_addr",
+   "anchor": 12.52,
+   "claimed": 12.533,
+   "measured": 12.6,
+   "busy_before": false,
+   "ok": true
+  },
+  {
+   "id": "a_zero",
+   "anchor": 16.1,
+   "claimed": 16.1,
+   "measured": 16.1,
+   "busy_before": false,
+   "ok": true
+  },
+  {
+   "id": "theft",
+   "anchor": 19.14,
+   "claimed": 19.167,
+   "measured": 19.166666666666668,
+   "busy_before": false,
+   "ok": true
+  },
+  {
+   "id": "replay",
+   "anchor": 20.8,
+   "claimed": 20.833,
+   "measured": 20.833333333333332,
+   "busy_before": false,
+   "ok": true
+  },
+  {
+   "id": "valid",
+   "anchor": 24.2,
+   "claimed": 24.233,
+   "measured": 24.266666666666666,
+   "busy_before": false,
+   "ok": true
+  },
+  {
+   "id": "no_copy",
+   "anchor": 26.18,
+   "claimed": 26.2,
+   "measured": 26.4,
+   "busy_before": false,
+   "ok": true
+  },
+  {
+   "id": "handle",
+   "anchor": 28.56,
+   "claimed": 28.567,
+   "measured": 28.566666666666666,
+   "busy_before": false,
+   "ok": true
+  }
+ ]
+}

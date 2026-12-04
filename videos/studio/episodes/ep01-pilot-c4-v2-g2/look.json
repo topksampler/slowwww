@@ -1,0 +1,37 @@
+{
+ "name": "Notebook",
+ "background": "#F4F1EA",
+ "grid": {
+  "size": 24,
+  "color": "#ddd6c6",
+  "extent": [
+   -400,
+   -400,
+   5600,
+   4800
+  ]
+ },
+ "titleFont": "NewsreaderI",
+ "roles": {
+  "ink": "#1C1B19",
+  "quiet": "#857f73",
+  "key": "#2F4C9C",
+  "value": "#2E7D4F",
+  "beta": "#B5832A",
+  "error": "#C2412D",
+  "gate": "#7A4FA0",
+  "accent": "#2F4C9C",
+  "good": "#2E7D4F",
+  "warn": "#C2412D",
+  "note": "#2F4C9C",
+  "arrow": "#B5832A",
+  "edge": "#a39c8e",
+  "hlYellow": "#F6E27A",
+  "hlPink": "#F4B6C2",
+  "hlMint": "#BFE8D0",
+  "mark": "#A8326E"
+ },
+ "dim": 0.3,
+ "spotlight": [],
+ "notation": "each symbol keeps one colour in equations and pictures: k = key (blue pencil), v = value (green ink), beta = how much (ochre), error = red pencil, alpha/gate = violet, S and everything else = ink; mark = the teacher's pen (circles, underlines, pointers, margin notes, raspberry, 5.6:1); highlighters hlYellow/hlPink/hlMint are filled stripes behind key terms only, never a meaning of their own beyond 'look here' (yellow = predict / read, pink = compare / erase, mint = correct / write)"
+}

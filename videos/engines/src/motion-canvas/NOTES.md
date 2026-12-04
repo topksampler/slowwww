@@ -1,0 +1,11 @@
+# Motion Canvas 3.17.2 (MIT licence) - notes
+- Easy: the Code node did the code beats natively: `code.append` typed line 3, `selection` dimmed line 2 / focused `std::move(a)`, `getSelectionBBox` gave exact highlighter rects. Signals made the climax cheap: the arrow's points are a function of the flying ptr chip, so the tail is dragged a->b for free and the heap buffer never moves.
+- Easy: generator timing. A 3-line `at(t)` (waitFor(t - useTime())) lands every beat exactly on words.json; `all/sequence/delay/chain` read like the storyboard; events.json comes from `useTime()` logged at each beat.
+- Fought: no official headless render. render.mjs drives the editor UI (vite + Playwright): click "Video Settings" only if open-state allows (the tab button toggles the pane shut), set selects by label, click #render, poll the button label "Abort"->"Render". Works, but it depends on unversioned UI DOM (labels, #render id); an editor update could break it.
+- Robustness: 3 headless runs (2 with vite already up, 1 cold start) all succeeded first try with 1000 frames and identical events; first draft of the driver failed only on the pane-toggle quirk. Harmless page error: editor's update check fetch fails behind the proxy.
+- Fought: project.meta must be hand-written for 1920x1080/30fps/image-sequence (else render default is 60 fps); `range: [0, null]` = whole scene.
+- Install problem: unpinned `npm i @motion-canvas/{core,2d,ui,vite-plugin,ffmpeg}` hung npm 10.9 (peer-dep resolver loop, killed after ~4 min). Pinned 3.17.2 + `--legacy-peer-deps` installed in ~40 s. vite-plugin is CJS: needs `.default ?? module` in vite.config.ts.
+- Fonts: FontFace API + top-level await in project.ts before makeProject; driver asserts all 4 faces "loaded". JetBrains Mono comes from the system.
+- Code highlighting needs extra packages (@lezer/cpp, @lezer/highlight, @codemirror/language) and a hand-made cream HighlightStyle.
+- Render time: ~36-50 s for 1000 PNG frames in headless Chromium (SwiftShader, no GPU) + ~12-30 s ffmpeg encode; ~51-85 s total for `node render.mjs`.
+- Exporter: used image sequence + external ffmpeg (exact control of -t/pad/crf); the bundled @motion-canvas/ffmpeg exporter is installed but unused.

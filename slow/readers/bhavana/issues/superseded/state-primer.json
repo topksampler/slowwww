@@ -1,0 +1,179 @@
+{
+  "issues": [
+    {
+      "no": 1,
+      "date": "2026-10-17",
+      "minutes": 34,
+      "pages": 24,
+      "sheets": [
+        6
+      ],
+      "pdf": "readers/bhavana/issues/2026-10-17-no001.pdf",
+      "print_pdf": "readers/bhavana/issues/2026-10-17-no001-print.pdf",
+      "book": "books/air-free",
+      "title": "Working without air",
+      "part": 1,
+      "titles": [
+        "About this issue",
+        "Air is a reagent",
+        "Who learned to keep air out",
+        "The Schlenk line",
+        "Moving liquids and drying solvents",
+        "The glovebox",
+        "When it goes wrong"
+      ],
+      "whole": true
+    }
+  ],
+  "book": "books/air-free",
+  "plan": [
+    {
+      "blocks": [
+        [
+          "00-about.md",
+          0
+        ],
+        [
+          "01-why-air.md",
+          0
+        ],
+        [
+          "01-why-air.md",
+          1
+        ],
+        [
+          "01-why-air.md",
+          2
+        ],
+        [
+          "01-why-air.md",
+          3
+        ],
+        [
+          "01-why-air.md",
+          4
+        ],
+        [
+          "01-why-air.md",
+          5
+        ],
+        [
+          "02-history.md",
+          0
+        ],
+        [
+          "02-history.md",
+          1
+        ],
+        [
+          "02-history.md",
+          2
+        ],
+        [
+          "02-history.md",
+          3
+        ],
+        [
+          "02-history.md",
+          4
+        ],
+        [
+          "02-history.md",
+          5
+        ],
+        [
+          "03-schlenk-line.md",
+          0
+        ],
+        [
+          "03-schlenk-line.md",
+          1
+        ],
+        [
+          "03-schlenk-line.md",
+          2
+        ],
+        [
+          "03-schlenk-line.md",
+          3
+        ],
+        [
+          "03-schlenk-line.md",
+          4
+        ],
+        [
+          "04-liquids.md",
+          0
+        ],
+        [
+          "04-liquids.md",
+          1
+        ],
+        [
+          "04-liquids.md",
+          2
+        ],
+        [
+          "04-liquids.md",
+          3
+        ],
+        [
+          "04-liquids.md",
+          4
+        ],
+        [
+          "05-glovebox.md",
+          0
+        ],
+        [
+          "05-glovebox.md",
+          1
+        ],
+        [
+          "05-glovebox.md",
+          2
+        ],
+        [
+          "05-glovebox.md",
+          3
+        ],
+        [
+          "05-glovebox.md",
+          4
+        ],
+        [
+          "06-what-goes-wrong.md",
+          0
+        ],
+        [
+          "06-what-goes-wrong.md",
+          1
+        ],
+        [
+          "06-what-goes-wrong.md",
+          2
+        ],
+        [
+          "06-what-goes-wrong.md",
+          3
+        ],
+        [
+          "06-what-goes-wrong.md",
+          4
+        ]
+      ],
+      "minutes": 34,
+      "whole": true,
+      "titles": [
+        "About this issue",
+        "Air is a reagent",
+        "Who learned to keep air out",
+        "The Schlenk line",
+        "Moving liquids and drying solvents",
+        "The glovebox",
+        "When it goes wrong"
+      ]
+    }
+  ],
+  "next": 1
+}

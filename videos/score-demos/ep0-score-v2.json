@@ -1,0 +1,1334 @@
+{
+ "cues": [
+  {
+   "t": 12.69,
+   "sound": "land",
+   "beat": "i-cold-open-python",
+   "word": "three",
+   "why": "the answer lands: one, two, three",
+   "tension": 0.55,
+   "key": "i-cold-open-python|land|three",
+   "value": 1.243,
+   "price": 0.182
+  },
+  {
+   "t": 29.688,
+   "sound": "land",
+   "beat": "i-cold-open-cpp",
+   "word": "two",
+   "why": "C++ result lands: only two.",
+   "tension": 0.6,
+   "key": "i-cold-open-cpp|land|two",
+   "value": 1.08,
+   "price": 0.522
+  },
+  {
+   "t": 131.904,
+   "sound": "ask",
+   "beat": "c1-sizeof-predict",
+   "word": "one?",
+   "why": "asks viewer to predict byte counts",
+   "tension": 0.75,
+   "key": "c1-sizeof-predict|ask|one?",
+   "value": 1.428,
+   "price": 0.703
+  },
+  {
+   "t": 165.786,
+   "sound": "land",
+   "beat": "c1-neighbours",
+   "word": "eight",
+   "why": "byte counts land as one, four, eight",
+   "tension": 0.55,
+   "key": "c1-neighbours|land|eight",
+   "value": 1.774,
+   "price": 0.448
+  },
+  {
+   "t": 192.024,
+   "sound": "run",
+   "beat": "c1-copy-run",
+   "word": "terminal",
+   "why": "real terminal output appears",
+   "tension": 0.4,
+   "key": "c1-copy-run|run|terminal",
+   "value": 0.943,
+   "price": 0.564
+  },
+  {
+   "t": 208.802,
+   "sound": "ask",
+   "beat": "c1-reference-predict",
+   "word": "compile?",
+   "why": "asks whether the reference line compiles",
+   "tension": 0.8,
+   "key": "c1-reference-predict|ask|compile?",
+   "value": 0.949,
+   "price": 0.678
+  },
+  {
+   "t": 232.188,
+   "sound": "land",
+   "beat": "c1-reference-run",
+   "word": "compiles,",
+   "why": "the compile question is answered",
+   "tension": 0.7,
+   "key": "c1-reference-run|land|compiles,",
+   "value": 1.67,
+   "price": 0.419
+  },
+  {
+   "t": 266.708,
+   "sound": "ask",
+   "beat": "c1-pointer-predict",
+   "word": "itself?",
+   "why": "asks how many bytes the pointer itself is",
+   "tension": 0.75,
+   "key": "c1-pointer-predict|ask|itself?",
+   "value": 0.906,
+   "price": 0.43
+  },
+  {
+   "t": 294.946,
+   "sound": "land",
+   "beat": "c1-pointer-run",
+   "word": "8",
+   "why": "pointer size answer lands",
+   "tension": 0.7,
+   "key": "c1-pointer-run|land|8",
+   "value": 1.366,
+   "price": 0.49
+  },
+  {
+   "t": 330.896,
+   "sound": "land",
+   "beat": "c1-one-more-predict",
+   "word": "Six.",
+   "why": "the answer lands as six",
+   "tension": 0.7,
+   "key": "c1-one-more-predict|land|Six.",
+   "value": 1.17,
+   "price": 0.413
+  },
+  {
+   "t": 345.606,
+   "sound": "turn",
+   "beat": "c2-struct-predict",
+   "word": "Struck",
+   "why": "first beat of chapter two",
+   "tension": 0.8,
+   "key": "c2-struct-predict|turn|Struck",
+   "value": 1.112,
+   "price": 0.199
+  },
+  {
+   "t": 356.406,
+   "sound": "land",
+   "beat": "c2-struct-predict",
+   "word": "eight.",
+   "why": "the struct size answer lands",
+   "tension": 0.8,
+   "key": "c2-struct-predict|land|eight.",
+   "value": 1.503,
+   "price": 0.342
+  },
+  {
+   "t": 393.494,
+   "sound": "run",
+   "beat": "c2-struct-run",
+   "word": "terminal",
+   "why": "real terminal output appears",
+   "tension": 0.55,
+   "key": "c2-struct-run|run|terminal",
+   "value": 1.178,
+   "price": 0.289
+  },
+  {
+   "t": 419.69,
+   "sound": "ask",
+   "beat": "c2-T-predict",
+   "word": "is?",
+   "why": "asks viewer to predict sizeof T",
+   "tension": 0.75,
+   "key": "c2-T-predict|ask|is?",
+   "value": 1.484,
+   "price": 0.261
+  },
+  {
+   "t": 445.298,
+   "sound": "land",
+   "beat": "c2-reorder-run",
+   "word": "Sixteen.",
+   "why": "Key result lands: reordered struct is sixteen bytes.",
+   "tension": 0.75,
+   "key": "c2-reorder-run|land|Sixteen.",
+   "value": 1.124,
+   "price": 0.291
+  },
+  {
+   "t": 547.616,
+   "sound": "land",
+   "beat": "c2-pointer-arith",
+   "word": "int,",
+   "why": "Answer lands: at the next int.",
+   "tension": 0.65,
+   "key": "c2-pointer-arith|land|int,",
+   "value": 1.125,
+   "price": 0.61
+  },
+  {
+   "t": 563.204,
+   "sound": "ask",
+   "beat": "c2-sizeof-array",
+   "word": "bytes?",
+   "why": "asks the size of the array",
+   "tension": 0.6,
+   "key": "c2-sizeof-array|ask|bytes?",
+   "value": 1.099,
+   "price": 0.393
+  },
+  {
+   "t": 583.068,
+   "sound": "ask",
+   "beat": "c2-two-chars",
+   "word": "guess,",
+   "why": "prompts a guess for the char-char-int struct",
+   "tension": 0.65,
+   "key": "c2-two-chars|ask|guess,",
+   "value": 1.327,
+   "price": 0.494
+  },
+  {
+   "t": 588.748,
+   "sound": "land",
+   "beat": "c2-two-chars",
+   "word": "eight",
+   "why": "the struct size answer lands",
+   "tension": 0.65,
+   "key": "c2-two-chars|land|eight",
+   "value": 1.125,
+   "price": 0.387
+  },
+  {
+   "t": 594.386,
+   "sound": "turn",
+   "beat": "c3-two-regions",
+   "word": "Now",
+   "why": "first beat of chapter three",
+   "tension": 0.45,
+   "key": "c3-two-regions|turn|Now",
+   "value": 0.814,
+   "price": 0.274
+  },
+  {
+   "t": 643.016,
+   "sound": "ask",
+   "beat": "c3-bad-predict",
+   "word": "caller",
+   "why": "asks what comes back to the caller",
+   "tension": 0.8,
+   "key": "c3-bad-predict|ask|caller",
+   "value": 1.084,
+   "price": 0.797
+  },
+  {
+   "t": 646.336,
+   "sound": "land",
+   "beat": "c3-bad-predict",
+   "word": "reference",
+   "why": "the answer lands as a reference",
+   "tension": 0.8,
+   "key": "c3-bad-predict|land|reference",
+   "value": 1.26,
+   "price": 0.574
+  },
+  {
+   "t": 654.152,
+   "sound": "land",
+   "beat": "c3-bad-code",
+   "word": "reference",
+   "why": "Correct answer lands: reference to int.",
+   "tension": 0.4,
+   "key": "c3-bad-code|land|reference",
+   "value": 1.242,
+   "price": 0.586
+  },
+  {
+   "t": 674.336,
+   "sound": "fault",
+   "beat": "c3-gcc",
+   "word": "fault.",
+   "why": "real segmentation fault occurs",
+   "tension": 0.65,
+   "key": "c3-gcc|fault|fault.",
+   "value": 1.25,
+   "price": 0.392
+  },
+  {
+   "t": 685.282,
+   "sound": "run",
+   "beat": "c3-clang",
+   "word": "runs",
+   "why": "real program run follows the compiler warning",
+   "tension": 0.75,
+   "key": "c3-clang|run|runs",
+   "value": 1.104,
+   "price": 0.518
+  },
+  {
+   "t": 734.672,
+   "sound": "ask",
+   "beat": "c3-vector-predict",
+   "word": "itself?",
+   "why": "asks how big the vector object itself is",
+   "tension": 0.75,
+   "key": "c3-vector-predict|ask|itself?",
+   "value": 1.08,
+   "price": 0.665
+  },
+  {
+   "t": 755.494,
+   "sound": "land",
+   "beat": "c3-vector-run",
+   "word": "24",
+   "why": "Answer lands: v is twenty four bytes.",
+   "tension": 0.65,
+   "key": "c3-vector-run|land|24",
+   "value": 1.125,
+   "price": 0.437
+  },
+  {
+   "t": 791.726,
+   "sound": "land",
+   "beat": "c3-pushback",
+   "word": "24.",
+   "why": "answer lands: still twenty four",
+   "tension": 0.65,
+   "key": "c3-pushback|land|24.",
+   "value": 1.125,
+   "price": 0.248
+  },
+  {
+   "t": 813.202,
+   "sound": "land",
+   "beat": "c3-capacity-run",
+   "word": "doubles",
+   "why": "Key result lands: capacity doubles.",
+   "tension": 0.8,
+   "key": "c3-capacity-run|land|doubles",
+   "value": 1.105,
+   "price": 0.756
+  },
+  {
+   "t": 834.706,
+   "sound": "turn",
+   "beat": "p-four-questions",
+   "word": "So,",
+   "why": "first beat of the payoff section",
+   "tension": 0.5,
+   "key": "p-four-questions|turn|So,",
+   "value": 0.55,
+   "price": 0.169
+  },
+  {
+   "t": 883.138,
+   "sound": "land",
+   "beat": "p-replay-cpp",
+   "word": "buffers",
+   "why": "Payoff lands: two handles, two buffers.",
+   "tension": 0.75,
+   "key": "p-replay-cpp|land|buffers",
+   "value": 1.238,
+   "price": 0.434
+  },
+  {
+   "t": 890.896,
+   "sound": "land",
+   "beat": "p-answer",
+   "word": "answer",
+   "why": "the payoff answer lands",
+   "tension": 0.8,
+   "key": "p-answer|land|answer",
+   "value": 1.019,
+   "price": 0.647
+  }
+ ],
+ "genes": {
+  "lam": 1.216650674817466,
+  "music": 8.249749826145505,
+  "fx": 0.20341631603286303,
+  "bed": -1.2120158423191563,
+  "duck": -15.0,
+  "carve": -8.765750033350173,
+  "bedduck": -10.753698148585588,
+  "bias": {
+   "c3-clang|run|runs": 0.42896118053932253,
+   "c3-bad-code|land|reference": 0.34168123457912225,
+   "c2-sizeof-array|ask|bytes?": 0.1391079291874831,
+   "c3-pushback|ask|change?": -0.47724032264461524,
+   "i-cold-open-python|ask|now": -0.07226097008202644,
+   "c2-T-predict|ask|is?": 0.40392044014411094,
+   "c2-struct-predict|turn|Struck": 0.41235153590806234,
+   "c1-sizeof-predict|ask|one?": 0.34840235413276993,
+   "c3-capacity-run|land|doubles": -0.15470992801583106,
+   "c3-capacity-run|run|print": -0.303173587924576,
+   "c3-bad-predict|ask|caller": -0.03561910777435815,
+   "c3-two-regions|turn|Now": 0.289224426255812,
+   "c2-struct-predict|land|eight.": 0.24345804979823651,
+   "c1-variable-is-a-box|place|box": 0.08681584578406387,
+   "c1-recap-questions|recap|answered": -0.004201069730208565,
+   "p-replay-cpp|land|buffers": 0.022514479730721876,
+   "i-cold-open-python|land|three": 0.2080784327742194,
+   "c1-sizeof-show|run|terminal": -0.0675793089646057,
+   "c1-pointer-predict|ask|itself?": -0.1739360151254242,
+   "c2-struct-run|run|terminal": 0.6034237491470206,
+   "c1-neighbours|land|eight": 0.7392332936072616,
+   "c1-one-more-predict|ask|x?": 0.01963408244812656,
+   "c1-pointer-run|land|8": 0.1957132677841471,
+   "c2-pointer-arith|ask|point?": -0.2727545405513714,
+   "i-promise|place|row": -0.2373974903380414,
+   "c1-copy-run|run|terminal": 0.44340873524240093,
+   "i-map|place|questions": 0.08055290748176391,
+   "c2-sizeof-array|land|16": -0.08744211985883364,
+   "c2-two-chars|ask|guess,": 0.3265153855983127,
+   "p-four-questions|recap|questions,": -0.06604262971181533,
+   "p-answer|land|answer": -0.24115457126317646,
+   "c1-reference-predict|ask|compile?": -0.17075508310000861,
+   "c3-vector-run|run|terminal.": 0.13006235512269457,
+   "c2-reorder-run|land|Sixteen.": -0.09100228764636384,
+   "c1-reference-run|land|compiles,": 0.49982646980389883
+  },
+  "nudge": {}
+ },
+ "evolution": [
+  {
+   "gen": 0,
+   "best": 6.4296,
+   "median": 5.9311
+  },
+  {
+   "gen": 1,
+   "best": 6.4773,
+   "median": 6.3451
+  },
+  {
+   "gen": 2,
+   "best": 6.5542,
+   "median": 6.4044
+  },
+  {
+   "gen": 3,
+   "best": 6.6756,
+   "median": 6.4773
+  },
+  {
+   "gen": 4,
+   "best": 6.6756,
+   "median": 6.5012
+  },
+  {
+   "gen": 5,
+   "best": 6.7547,
+   "median": 6.6059
+  },
+  {
+   "gen": 6,
+   "best": 6.8103,
+   "median": 6.6716
+  },
+  {
+   "gen": 7,
+   "best": 6.8886,
+   "median": 6.7403
+  },
+  {
+   "gen": 8,
+   "best": 6.9378,
+   "median": 6.7905
+  },
+  {
+   "gen": 9,
+   "best": 7.0543,
+   "median": 6.8694
+  }
+ ],
+ "baseline": {
+  "cues": [
+   {
+    "t": 12.69,
+    "sound": "land",
+    "beat": "i-cold-open-python",
+    "word": "three",
+    "why": "the answer lands: one, two, three",
+    "tension": 0.55,
+    "key": "i-cold-open-python|land|three",
+    "value": 1.035,
+    "price": 0.182
+   },
+   {
+    "t": 29.688,
+    "sound": "land",
+    "beat": "i-cold-open-cpp",
+    "word": "two",
+    "why": "C++ result lands: only two.",
+    "tension": 0.6,
+    "key": "i-cold-open-cpp|land|two",
+    "value": 1.08,
+    "price": 0.522
+   },
+   {
+    "t": 131.904,
+    "sound": "ask",
+    "beat": "c1-sizeof-predict",
+    "word": "one?",
+    "why": "asks viewer to predict byte counts",
+    "tension": 0.75,
+    "key": "c1-sizeof-predict|ask|one?",
+    "value": 1.08,
+    "price": 0.703
+   },
+   {
+    "t": 165.786,
+    "sound": "land",
+    "beat": "c1-neighbours",
+    "word": "eight",
+    "why": "byte counts land as one, four, eight",
+    "tension": 0.55,
+    "key": "c1-neighbours|land|eight",
+    "value": 1.035,
+    "price": 0.448
+   },
+   {
+    "t": 208.802,
+    "sound": "ask",
+    "beat": "c1-reference-predict",
+    "word": "compile?",
+    "why": "asks whether the reference line compiles",
+    "tension": 0.8,
+    "key": "c1-reference-predict|ask|compile?",
+    "value": 1.12,
+    "price": 0.678
+   },
+   {
+    "t": 232.188,
+    "sound": "land",
+    "beat": "c1-reference-run",
+    "word": "compiles,",
+    "why": "the compile question is answered",
+    "tension": 0.7,
+    "key": "c1-reference-run|land|compiles,",
+    "value": 1.17,
+    "price": 0.419
+   },
+   {
+    "t": 266.708,
+    "sound": "ask",
+    "beat": "c1-pointer-predict",
+    "word": "itself?",
+    "why": "asks how many bytes the pointer itself is",
+    "tension": 0.75,
+    "key": "c1-pointer-predict|ask|itself?",
+    "value": 1.08,
+    "price": 0.43
+   },
+   {
+    "t": 294.946,
+    "sound": "land",
+    "beat": "c1-pointer-run",
+    "word": "8",
+    "why": "pointer size answer lands",
+    "tension": 0.7,
+    "key": "c1-pointer-run|land|8",
+    "value": 1.17,
+    "price": 0.49
+   },
+   {
+    "t": 330.896,
+    "sound": "land",
+    "beat": "c1-one-more-predict",
+    "word": "Six.",
+    "why": "the answer lands as six",
+    "tension": 0.7,
+    "key": "c1-one-more-predict|land|Six.",
+    "value": 1.17,
+    "price": 0.413
+   },
+   {
+    "t": 345.606,
+    "sound": "turn",
+    "beat": "c2-struct-predict",
+    "word": "Struck",
+    "why": "first beat of chapter two",
+    "tension": 0.8,
+    "key": "c2-struct-predict|turn|Struck",
+    "value": 0.7,
+    "price": 0.199
+   },
+   {
+    "t": 356.406,
+    "sound": "land",
+    "beat": "c2-struct-predict",
+    "word": "eight.",
+    "why": "the struct size answer lands",
+    "tension": 0.8,
+    "key": "c2-struct-predict|land|eight.",
+    "value": 1.26,
+    "price": 0.342
+   },
+   {
+    "t": 393.494,
+    "sound": "run",
+    "beat": "c2-struct-run",
+    "word": "terminal",
+    "why": "real terminal output appears",
+    "tension": 0.55,
+    "key": "c2-struct-run|run|terminal",
+    "value": 0.575,
+    "price": 0.289
+   },
+   {
+    "t": 419.69,
+    "sound": "ask",
+    "beat": "c2-T-predict",
+    "word": "is?",
+    "why": "asks viewer to predict sizeof T",
+    "tension": 0.75,
+    "key": "c2-T-predict|ask|is?",
+    "value": 1.08,
+    "price": 0.261
+   },
+   {
+    "t": 445.298,
+    "sound": "land",
+    "beat": "c2-reorder-run",
+    "word": "Sixteen.",
+    "why": "Key result lands: reordered struct is sixteen bytes.",
+    "tension": 0.75,
+    "key": "c2-reorder-run|land|Sixteen.",
+    "value": 1.215,
+    "price": 0.291
+   },
+   {
+    "t": 547.616,
+    "sound": "land",
+    "beat": "c2-pointer-arith",
+    "word": "int,",
+    "why": "Answer lands: at the next int.",
+    "tension": 0.65,
+    "key": "c2-pointer-arith|land|int,",
+    "value": 1.125,
+    "price": 0.61
+   },
+   {
+    "t": 563.624,
+    "sound": "land",
+    "beat": "c2-sizeof-array",
+    "word": "16",
+    "why": "the array size answer lands",
+    "tension": 0.6,
+    "key": "c2-sizeof-array|land|16",
+    "value": 1.08,
+    "price": 0.393
+   },
+   {
+    "t": 583.068,
+    "sound": "ask",
+    "beat": "c2-two-chars",
+    "word": "guess,",
+    "why": "prompts a guess for the char-char-int struct",
+    "tension": 0.65,
+    "key": "c2-two-chars|ask|guess,",
+    "value": 1.0,
+    "price": 0.597
+   },
+   {
+    "t": 588.748,
+    "sound": "land",
+    "beat": "c2-two-chars",
+    "word": "eight",
+    "why": "the struct size answer lands",
+    "tension": 0.65,
+    "key": "c2-two-chars|land|eight",
+    "value": 1.125,
+    "price": 0.284
+   },
+   {
+    "t": 594.386,
+    "sound": "turn",
+    "beat": "c3-two-regions",
+    "word": "Now",
+    "why": "first beat of chapter three",
+    "tension": 0.45,
+    "key": "c3-two-regions|turn|Now",
+    "value": 0.525,
+    "price": 0.274
+   },
+   {
+    "t": 643.016,
+    "sound": "ask",
+    "beat": "c3-bad-predict",
+    "word": "caller",
+    "why": "asks what comes back to the caller",
+    "tension": 0.8,
+    "key": "c3-bad-predict|ask|caller",
+    "value": 1.12,
+    "price": 0.797
+   },
+   {
+    "t": 646.336,
+    "sound": "land",
+    "beat": "c3-bad-predict",
+    "word": "reference",
+    "why": "the answer lands as a reference",
+    "tension": 0.8,
+    "key": "c3-bad-predict|land|reference",
+    "value": 1.26,
+    "price": 0.574
+   },
+   {
+    "t": 654.152,
+    "sound": "land",
+    "beat": "c3-bad-code",
+    "word": "reference",
+    "why": "Correct answer lands: reference to int.",
+    "tension": 0.4,
+    "key": "c3-bad-code|land|reference",
+    "value": 0.9,
+    "price": 0.586
+   },
+   {
+    "t": 674.336,
+    "sound": "fault",
+    "beat": "c3-gcc",
+    "word": "fault.",
+    "why": "real segmentation fault occurs",
+    "tension": 0.65,
+    "key": "c3-gcc|fault|fault.",
+    "value": 1.25,
+    "price": 0.392
+   },
+   {
+    "t": 685.282,
+    "sound": "run",
+    "beat": "c3-clang",
+    "word": "runs",
+    "why": "real program run follows the compiler warning",
+    "tension": 0.75,
+    "key": "c3-clang|run|runs",
+    "value": 0.675,
+    "price": 0.518
+   },
+   {
+    "t": 734.672,
+    "sound": "ask",
+    "beat": "c3-vector-predict",
+    "word": "itself?",
+    "why": "asks how big the vector object itself is",
+    "tension": 0.75,
+    "key": "c3-vector-predict|ask|itself?",
+    "value": 1.08,
+    "price": 0.665
+   },
+   {
+    "t": 755.494,
+    "sound": "land",
+    "beat": "c3-vector-run",
+    "word": "24",
+    "why": "Answer lands: v is twenty four bytes.",
+    "tension": 0.65,
+    "key": "c3-vector-run|land|24",
+    "value": 1.125,
+    "price": 0.437
+   },
+   {
+    "t": 790.086,
+    "sound": "ask",
+    "beat": "c3-pushback",
+    "word": "change?",
+    "why": "asks whether v's own size changes on push_back",
+    "tension": 0.65,
+    "key": "c3-pushback|ask|change?",
+    "value": 1.0,
+    "price": 0.891
+   },
+   {
+    "t": 791.726,
+    "sound": "land",
+    "beat": "c3-pushback",
+    "word": "24.",
+    "why": "answer lands: still twenty four",
+    "tension": 0.65,
+    "key": "c3-pushback|land|24.",
+    "value": 1.125,
+    "price": 0.248
+   },
+   {
+    "t": 813.202,
+    "sound": "land",
+    "beat": "c3-capacity-run",
+    "word": "doubles",
+    "why": "Key result lands: capacity doubles.",
+    "tension": 0.8,
+    "key": "c3-capacity-run|land|doubles",
+    "value": 1.26,
+    "price": 0.756
+   },
+   {
+    "t": 834.706,
+    "sound": "turn",
+    "beat": "p-four-questions",
+    "word": "So,",
+    "why": "first beat of the payoff section",
+    "tension": 0.5,
+    "key": "p-four-questions|turn|So,",
+    "value": 0.55,
+    "price": 0.169
+   },
+   {
+    "t": 883.138,
+    "sound": "land",
+    "beat": "p-replay-cpp",
+    "word": "buffers",
+    "why": "Payoff lands: two handles, two buffers.",
+    "tension": 0.75,
+    "key": "p-replay-cpp|land|buffers",
+    "value": 1.215,
+    "price": 0.479
+   },
+   {
+    "t": 890.896,
+    "sound": "land",
+    "beat": "p-answer",
+    "word": "answer",
+    "why": "the payoff answer lands",
+    "tension": 0.8,
+    "key": "p-answer|land|answer",
+    "value": 1.26,
+    "price": 0.602
+   }
+  ],
+  "clarity": 0.8352,
+  "masked_words": [
+   "in",
+   "make",
+   "a",
+   "I",
+   "equals",
+   "append",
+   "what's",
+   "inside",
+   "two",
+   "B",
+   "changed",
+   "vector",
+   "one",
+   "back",
+   "things",
+   "code",
+   "Where",
+   "do",
+   "That",
+   "question"
+  ],
+  "n_masked": 361,
+  "music_in_gaps_db": -20.7,
+  "music_under_speech_db": -26.8,
+  "presence": 0.497,
+  "wundt": 0.665,
+  "surplus": 0.298,
+  "unanswered_asks": 0,
+  "score": 6.227
+ },
+ "listener": {
+  "cues": [
+   {
+    "t": 12.69,
+    "sound": "land",
+    "beat": "i-cold-open-python",
+    "word": "three",
+    "why": "the answer lands: one, two, three",
+    "tension": 0.55,
+    "key": "i-cold-open-python|land|three",
+    "value": 1.243,
+    "price": 0.182
+   },
+   {
+    "t": 29.688,
+    "sound": "land",
+    "beat": "i-cold-open-cpp",
+    "word": "two",
+    "why": "C++ result lands: only two.",
+    "tension": 0.6,
+    "key": "i-cold-open-cpp|land|two",
+    "value": 1.08,
+    "price": 0.522
+   },
+   {
+    "t": 131.904,
+    "sound": "ask",
+    "beat": "c1-sizeof-predict",
+    "word": "one?",
+    "why": "asks viewer to predict byte counts",
+    "tension": 0.75,
+    "key": "c1-sizeof-predict|ask|one?",
+    "value": 1.428,
+    "price": 0.703
+   },
+   {
+    "t": 165.786,
+    "sound": "land",
+    "beat": "c1-neighbours",
+    "word": "eight",
+    "why": "byte counts land as one, four, eight",
+    "tension": 0.55,
+    "key": "c1-neighbours|land|eight",
+    "value": 1.774,
+    "price": 0.448
+   },
+   {
+    "t": 192.024,
+    "sound": "run",
+    "beat": "c1-copy-run",
+    "word": "terminal",
+    "why": "real terminal output appears",
+    "tension": 0.4,
+    "key": "c1-copy-run|run|terminal",
+    "value": 0.943,
+    "price": 0.564
+   },
+   {
+    "t": 208.802,
+    "sound": "ask",
+    "beat": "c1-reference-predict",
+    "word": "compile?",
+    "why": "asks whether the reference line compiles",
+    "tension": 0.8,
+    "key": "c1-reference-predict|ask|compile?",
+    "value": 0.949,
+    "price": 0.678
+   },
+   {
+    "t": 232.188,
+    "sound": "land",
+    "beat": "c1-reference-run",
+    "word": "compiles,",
+    "why": "the compile question is answered",
+    "tension": 0.7,
+    "key": "c1-reference-run|land|compiles,",
+    "value": 1.67,
+    "price": 0.419
+   },
+   {
+    "t": 266.708,
+    "sound": "ask",
+    "beat": "c1-pointer-predict",
+    "word": "itself?",
+    "why": "asks how many bytes the pointer itself is",
+    "tension": 0.75,
+    "key": "c1-pointer-predict|ask|itself?",
+    "value": 0.906,
+    "price": 0.43
+   },
+   {
+    "t": 294.946,
+    "sound": "land",
+    "beat": "c1-pointer-run",
+    "word": "8",
+    "why": "pointer size answer lands",
+    "tension": 0.7,
+    "key": "c1-pointer-run|land|8",
+    "value": 1.366,
+    "price": 0.49
+   },
+   {
+    "t": 330.896,
+    "sound": "land",
+    "beat": "c1-one-more-predict",
+    "word": "Six.",
+    "why": "the answer lands as six",
+    "tension": 0.7,
+    "key": "c1-one-more-predict|land|Six.",
+    "value": 1.17,
+    "price": 0.413
+   },
+   {
+    "t": 345.606,
+    "sound": "turn",
+    "beat": "c2-struct-predict",
+    "word": "Struck",
+    "why": "first beat of chapter two",
+    "tension": 0.8,
+    "key": "c2-struct-predict|turn|Struck",
+    "value": 1.112,
+    "price": 0.199
+   },
+   {
+    "t": 356.406,
+    "sound": "land",
+    "beat": "c2-struct-predict",
+    "word": "eight.",
+    "why": "the struct size answer lands",
+    "tension": 0.8,
+    "key": "c2-struct-predict|land|eight.",
+    "value": 1.503,
+    "price": 0.342
+   },
+   {
+    "t": 393.494,
+    "sound": "run",
+    "beat": "c2-struct-run",
+    "word": "terminal",
+    "why": "real terminal output appears",
+    "tension": 0.55,
+    "key": "c2-struct-run|run|terminal",
+    "value": 1.178,
+    "price": 0.289
+   },
+   {
+    "t": 419.69,
+    "sound": "ask",
+    "beat": "c2-T-predict",
+    "word": "is?",
+    "why": "asks viewer to predict sizeof T",
+    "tension": 0.75,
+    "key": "c2-T-predict|ask|is?",
+    "value": 1.484,
+    "price": 0.261
+   },
+   {
+    "t": 445.298,
+    "sound": "land",
+    "beat": "c2-reorder-run",
+    "word": "Sixteen.",
+    "why": "Key result lands: reordered struct is sixteen bytes.",
+    "tension": 0.75,
+    "key": "c2-reorder-run|land|Sixteen.",
+    "value": 1.124,
+    "price": 0.291
+   },
+   {
+    "t": 547.616,
+    "sound": "land",
+    "beat": "c2-pointer-arith",
+    "word": "int,",
+    "why": "Answer lands: at the next int.",
+    "tension": 0.65,
+    "key": "c2-pointer-arith|land|int,",
+    "value": 1.125,
+    "price": 0.61
+   },
+   {
+    "t": 563.204,
+    "sound": "ask",
+    "beat": "c2-sizeof-array",
+    "word": "bytes?",
+    "why": "asks the size of the array",
+    "tension": 0.6,
+    "key": "c2-sizeof-array|ask|bytes?",
+    "value": 1.099,
+    "price": 0.393
+   },
+   {
+    "t": 583.068,
+    "sound": "ask",
+    "beat": "c2-two-chars",
+    "word": "guess,",
+    "why": "prompts a guess for the char-char-int struct",
+    "tension": 0.65,
+    "key": "c2-two-chars|ask|guess,",
+    "value": 1.327,
+    "price": 0.494
+   },
+   {
+    "t": 588.748,
+    "sound": "land",
+    "beat": "c2-two-chars",
+    "word": "eight",
+    "why": "the struct size answer lands",
+    "tension": 0.65,
+    "key": "c2-two-chars|land|eight",
+    "value": 1.125,
+    "price": 0.387
+   },
+   {
+    "t": 594.386,
+    "sound": "turn",
+    "beat": "c3-two-regions",
+    "word": "Now",
+    "why": "first beat of chapter three",
+    "tension": 0.45,
+    "key": "c3-two-regions|turn|Now",
+    "value": 0.814,
+    "price": 0.274
+   },
+   {
+    "t": 643.016,
+    "sound": "ask",
+    "beat": "c3-bad-predict",
+    "word": "caller",
+    "why": "asks what comes back to the caller",
+    "tension": 0.8,
+    "key": "c3-bad-predict|ask|caller",
+    "value": 1.084,
+    "price": 0.797
+   },
+   {
+    "t": 646.336,
+    "sound": "land",
+    "beat": "c3-bad-predict",
+    "word": "reference",
+    "why": "the answer lands as a reference",
+    "tension": 0.8,
+    "key": "c3-bad-predict|land|reference",
+    "value": 1.26,
+    "price": 0.574
+   },
+   {
+    "t": 654.152,
+    "sound": "land",
+    "beat": "c3-bad-code",
+    "word": "reference",
+    "why": "Correct answer lands: reference to int.",
+    "tension": 0.4,
+    "key": "c3-bad-code|land|reference",
+    "value": 1.242,
+    "price": 0.586
+   },
+   {
+    "t": 674.336,
+    "sound": "fault",
+    "beat": "c3-gcc",
+    "word": "fault.",
+    "why": "real segmentation fault occurs",
+    "tension": 0.65,
+    "key": "c3-gcc|fault|fault.",
+    "value": 1.25,
+    "price": 0.392
+   },
+   {
+    "t": 685.282,
+    "sound": "run",
+    "beat": "c3-clang",
+    "word": "runs",
+    "why": "real program run follows the compiler warning",
+    "tension": 0.75,
+    "key": "c3-clang|run|runs",
+    "value": 1.104,
+    "price": 0.518
+   },
+   {
+    "t": 734.672,
+    "sound": "ask",
+    "beat": "c3-vector-predict",
+    "word": "itself?",
+    "why": "asks how big the vector object itself is",
+    "tension": 0.75,
+    "key": "c3-vector-predict|ask|itself?",
+    "value": 1.08,
+    "price": 0.665
+   },
+   {
+    "t": 755.494,
+    "sound": "land",
+    "beat": "c3-vector-run",
+    "word": "24",
+    "why": "Answer lands: v is twenty four bytes.",
+    "tension": 0.65,
+    "key": "c3-vector-run|land|24",
+    "value": 1.125,
+    "price": 0.437
+   },
+   {
+    "t": 791.726,
+    "sound": "land",
+    "beat": "c3-pushback",
+    "word": "24.",
+    "why": "answer lands: still twenty four",
+    "tension": 0.65,
+    "key": "c3-pushback|land|24.",
+    "value": 1.125,
+    "price": 0.248
+   },
+   {
+    "t": 813.202,
+    "sound": "land",
+    "beat": "c3-capacity-run",
+    "word": "doubles",
+    "why": "Key result lands: capacity doubles.",
+    "tension": 0.8,
+    "key": "c3-capacity-run|land|doubles",
+    "value": 1.105,
+    "price": 0.756
+   },
+   {
+    "t": 834.706,
+    "sound": "turn",
+    "beat": "p-four-questions",
+    "word": "So,",
+    "why": "first beat of the payoff section",
+    "tension": 0.5,
+    "key": "p-four-questions|turn|So,",
+    "value": 0.55,
+    "price": 0.169
+   },
+   {
+    "t": 883.138,
+    "sound": "land",
+    "beat": "p-replay-cpp",
+    "word": "buffers",
+    "why": "Payoff lands: two handles, two buffers.",
+    "tension": 0.75,
+    "key": "p-replay-cpp|land|buffers",
+    "value": 1.238,
+    "price": 0.434
+   },
+   {
+    "t": 890.896,
+    "sound": "land",
+    "beat": "p-answer",
+    "word": "answer",
+    "why": "the payoff answer lands",
+    "tension": 0.8,
+    "key": "p-answer|land|answer",
+    "value": 1.019,
+    "price": 0.647
+   }
+  ],
+  "clarity": 0.831,
+  "masked_words": [
+   "in",
+   "make",
+   "a",
+   "I",
+   "equals",
+   "append",
+   "what's",
+   "inside",
+   "two",
+   "changing",
+   "B",
+   "changed",
+   "vector",
+   "one",
+   "back",
+   "things",
+   "code",
+   "Where",
+   "do",
+   "That"
+  ],
+  "n_masked": 381,
+  "music_in_gaps_db": -12.7,
+  "music_under_speech_db": -27.7,
+  "presence": 0.988,
+  "wundt": 0.679,
+  "surplus": 0.371,
+  "unanswered_asks": 0,
+  "score": 7.0543
+ },
+ "whisper": [
+  {
+   "span": [
+    5.0,
+    45.0
+   ],
+   "same_words": 0.988,
+   "voice_words": 84
+  },
+  {
+   "span": [
+    177.72000000000003,
+    217.72000000000003
+   ],
+   "same_words": 1.0,
+   "voice_words": 76
+  },
+  {
+   "span": [
+    350.44000000000005,
+    390.44000000000005
+   ],
+   "same_words": 0.888,
+   "voice_words": 89
+  },
+  {
+   "span": [
+    523.1600000000001,
+    563.1600000000001
+   ],
+   "same_words": 1.0,
+   "voice_words": 78
+  },
+  {
+   "span": [
+    695.8800000000001,
+    735.8800000000001
+   ],
+   "same_words": 0.985,
+   "voice_words": 99
+  },
+  {
+   "span": [
+    868.6000000000001,
+    908.6000000000001
+   ],
+   "same_words": 0.985,
+   "voice_words": 103
+  }
+ ],
+ "director_notes": "The episode stays mostly clean: chapter turns and ask/land prediction pairs carry the structure, while run and fault cues are reserved for real terminal output and crashes. I removed duplicate cues on shared lines plus the extra wrong-guess beat that crowded the reference-return reveal.",
+ "music": {
+  "source": "musicgen-melody",
+  "windows": 42,
+  "dropped_by_critic": []
+ },
+ "lufs": -16.45,
+ "glitch": {
+  "ask": {
+   "meaning": 0.277,
+   "glitch": 0.211,
+   "flag": false
+  },
+  "land": {
+   "meaning": 0.28,
+   "glitch": 0.166,
+   "flag": false
+  },
+  "wrong": {
+   "meaning": 0.143,
+   "glitch": 0.182,
+   "flag": true
+  },
+  "recap": {
+   "meaning": 0.271,
+   "glitch": 0.136,
+   "flag": false
+  },
+  "run": {
+   "meaning": 0.367,
+   "glitch": 0.047,
+   "flag": false
+  },
+  "place": {
+   "meaning": 0.317,
+   "glitch": 0.034,
+   "flag": false
+  },
+  "turn": {
+   "meaning": 0.144,
+   "glitch": 0.07,
+   "flag": false
+  },
+  "fault": {
+   "meaning": 0.154,
+   "glitch": -0.005,
+   "flag": false
+  }
+ },
+ "foley": {
+  "run": "library/candidates/run-5.wav",
+  "place": "library/candidates/place-3.wav",
+  "turn": "library/candidates/turn-2.wav",
+  "fault": "library/candidates/fault-5.wav"
+ }
+}

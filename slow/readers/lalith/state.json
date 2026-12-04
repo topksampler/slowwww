@@ -1,0 +1,373 @@
+{
+  "issues": [
+    {
+      "no": 1,
+      "date": "2026-10-17",
+      "minutes": 140,
+      "pages": 68,
+      "sheets": [
+        6,
+        6,
+        5
+      ],
+      "pdf": "readers/lalith/issues/2026-10-17-no001.pdf",
+      "print_pdf": "readers/lalith/issues/2026-10-17-no001-print.pdf",
+      "book": "books/tokenizers",
+      "title": "Tokenizers",
+      "part": 1,
+      "titles": [
+        "About this edition",
+        "Why tokenization matters",
+        "Strings, Unicode and bytes",
+        "Where byte pair encoding came from",
+        "Byte Pair Encoding",
+        "Splitting text before merging",
+        "Special tokens",
+        "Build your own GPT-4 tokenizer",
+        "SentencePiece and Llama 2",
+        "WordPiece and Unigram",
+        "Choosing the vocabulary size",
+        "The quirks, explained",
+        "Final recommendations"
+      ],
+      "whole": true
+    }
+  ],
+  "book": "books/tokenizers",
+  "plan": [
+    {
+      "blocks": [
+        [
+          "00-about.md",
+          0
+        ],
+        [
+          "01-why-tokenization.md",
+          0
+        ],
+        [
+          "01-why-tokenization.md",
+          1
+        ],
+        [
+          "01-why-tokenization.md",
+          2
+        ],
+        [
+          "01-why-tokenization.md",
+          3
+        ],
+        [
+          "01-why-tokenization.md",
+          4
+        ],
+        [
+          "01-why-tokenization.md",
+          5
+        ],
+        [
+          "02-strings-unicode-bytes.md",
+          0
+        ],
+        [
+          "02-strings-unicode-bytes.md",
+          1
+        ],
+        [
+          "02-strings-unicode-bytes.md",
+          2
+        ],
+        [
+          "02-strings-unicode-bytes.md",
+          3
+        ],
+        [
+          "02-strings-unicode-bytes.md",
+          4
+        ],
+        [
+          "03-where-bpe-came-from.md",
+          0
+        ],
+        [
+          "03-where-bpe-came-from.md",
+          1
+        ],
+        [
+          "03-where-bpe-came-from.md",
+          2
+        ],
+        [
+          "03-where-bpe-came-from.md",
+          3
+        ],
+        [
+          "03-where-bpe-came-from.md",
+          4
+        ],
+        [
+          "03-where-bpe-came-from.md",
+          5
+        ],
+        [
+          "04-byte-pair-encoding.md",
+          0
+        ],
+        [
+          "04-byte-pair-encoding.md",
+          1
+        ],
+        [
+          "04-byte-pair-encoding.md",
+          2
+        ],
+        [
+          "04-byte-pair-encoding.md",
+          3
+        ],
+        [
+          "04-byte-pair-encoding.md",
+          4
+        ],
+        [
+          "04-byte-pair-encoding.md",
+          5
+        ],
+        [
+          "04-byte-pair-encoding.md",
+          6
+        ],
+        [
+          "04-byte-pair-encoding.md",
+          7
+        ],
+        [
+          "04-byte-pair-encoding.md",
+          8
+        ],
+        [
+          "04-byte-pair-encoding.md",
+          9
+        ],
+        [
+          "05-regex-and-gpt4.md",
+          0
+        ],
+        [
+          "05-regex-and-gpt4.md",
+          1
+        ],
+        [
+          "05-regex-and-gpt4.md",
+          2
+        ],
+        [
+          "05-regex-and-gpt4.md",
+          3
+        ],
+        [
+          "05-regex-and-gpt4.md",
+          4
+        ],
+        [
+          "05-regex-and-gpt4.md",
+          5
+        ],
+        [
+          "05-regex-and-gpt4.md",
+          6
+        ],
+        [
+          "05-regex-and-gpt4.md",
+          7
+        ],
+        [
+          "06-special-tokens.md",
+          0
+        ],
+        [
+          "06-special-tokens.md",
+          1
+        ],
+        [
+          "06-special-tokens.md",
+          2
+        ],
+        [
+          "06-special-tokens.md",
+          3
+        ],
+        [
+          "06-special-tokens.md",
+          4
+        ],
+        [
+          "07-build-your-own.md",
+          0
+        ],
+        [
+          "07-build-your-own.md",
+          1
+        ],
+        [
+          "07-build-your-own.md",
+          2
+        ],
+        [
+          "07-build-your-own.md",
+          3
+        ],
+        [
+          "07-build-your-own.md",
+          4
+        ],
+        [
+          "07-build-your-own.md",
+          5
+        ],
+        [
+          "07-build-your-own.md",
+          6
+        ],
+        [
+          "07-build-your-own.md",
+          7
+        ],
+        [
+          "07-build-your-own.md",
+          8
+        ],
+        [
+          "08-sentencepiece.md",
+          0
+        ],
+        [
+          "08-sentencepiece.md",
+          1
+        ],
+        [
+          "08-sentencepiece.md",
+          2
+        ],
+        [
+          "08-sentencepiece.md",
+          3
+        ],
+        [
+          "08-sentencepiece.md",
+          4
+        ],
+        [
+          "08-sentencepiece.md",
+          5
+        ],
+        [
+          "08-sentencepiece.md",
+          6
+        ],
+        [
+          "09-wordpiece-and-unigram.md",
+          0
+        ],
+        [
+          "09-wordpiece-and-unigram.md",
+          1
+        ],
+        [
+          "09-wordpiece-and-unigram.md",
+          2
+        ],
+        [
+          "09-wordpiece-and-unigram.md",
+          3
+        ],
+        [
+          "10-vocabulary-size.md",
+          0
+        ],
+        [
+          "10-vocabulary-size.md",
+          1
+        ],
+        [
+          "10-vocabulary-size.md",
+          2
+        ],
+        [
+          "10-vocabulary-size.md",
+          3
+        ],
+        [
+          "10-vocabulary-size.md",
+          4
+        ],
+        [
+          "10-vocabulary-size.md",
+          5
+        ],
+        [
+          "11-quirks-explained.md",
+          0
+        ],
+        [
+          "11-quirks-explained.md",
+          1
+        ],
+        [
+          "11-quirks-explained.md",
+          2
+        ],
+        [
+          "11-quirks-explained.md",
+          3
+        ],
+        [
+          "11-quirks-explained.md",
+          4
+        ],
+        [
+          "11-quirks-explained.md",
+          5
+        ],
+        [
+          "11-quirks-explained.md",
+          6
+        ],
+        [
+          "11-quirks-explained.md",
+          7
+        ],
+        [
+          "11-quirks-explained.md",
+          8
+        ],
+        [
+          "11-quirks-explained.md",
+          9
+        ],
+        [
+          "12-final-recommendations.md",
+          0
+        ]
+      ],
+      "minutes": 140,
+      "whole": true,
+      "titles": [
+        "About this edition",
+        "Why tokenization matters",
+        "Strings, Unicode and bytes",
+        "Where byte pair encoding came from",
+        "Byte Pair Encoding",
+        "Splitting text before merging",
+        "Special tokens",
+        "Build your own GPT-4 tokenizer",
+        "SentencePiece and Llama 2",
+        "WordPiece and Unigram",
+        "Choosing the vocabulary size",
+        "The quirks, explained",
+        "Final recommendations"
+      ]
+    }
+  ],
+  "next": 1
+}

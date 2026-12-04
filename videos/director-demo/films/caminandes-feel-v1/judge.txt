@@ -1,0 +1,47 @@
+JUDGE  feel v1 (stand-in effects)
+  effects bus: /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/feel/out/stems/effects.wav
+  music bus:   /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/feel/out/stems/music.wav
+  master:      /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/feel/out/master.wav
+
+1. DEBTS  18/18 owed hits paid within 80 ms  -> PASS
+    e09 t= 22.167 w1 small hop                              paid (-2 ms)
+    e10 t= 22.417 w1 hop landing                            paid (-2 ms)
+    e11 t= 26.000 w1 head shake, ears flap                  paid (+0 ms)
+    e14 t= 45.000 w1 head shake and stamp                   paid (+0 ms)
+    e17 t= 50.000 w3 FIRST SHOCK, big blue flash            paid (+0 ms)
+    e18 t= 50.208 w2 lands sitting in dust                  paid (+2 ms)
+    e19 t= 54.667 w2 spark snaps on nose                    paid (-2 ms)
+    e22 t= 62.167 w3 SECOND SHOCK, lightning arc            paid (-2 ms)
+    e23 t= 62.542 w2 thrown onto its back, thud             paid (-2 ms)
+    e24 t= 64.417 w3 THIRD SHOCK, arc lifts it              paid (-2 ms)
+    e25 t= 65.417 w2 drops, dust                            paid (-2 ms)
+    e27 t= 87.375 w3 ENORMOUS SHOCK, x-ray flash, white-out paid (+0 ms)
+    e29 t= 95.583 w3 LAUNCH blast puff                      paid (+2 ms)
+    e31 t= 97.500 w1 star twinkle ting                      paid (+0 ms)
+    e32 t=101.583 w3 CRASH into dirt, dust cloud            paid (+2 ms)
+    e33 t=103.292 w1 charred head lifts                     paid (-2 ms)
+    e36 t=110.542 w3 BUSH BURSTS INTO FLAME                 paid (-2 ms)
+    e38 t=116.000 w1 small spark                            paid (+0 ms)
+
+2. SYNC  corr(effects envelope, motion+flash) unshifted 0.277, audio shifted 0.5 s 0.194, 1.0 s 0.104  (pass: unshifted highest by 0.05)  -> PASS
+
+3. RESTRAINT  -> PASS
+    music audible (> -45 dBFS, 0.4 s) 13.9% of the film (pass < 35%)
+    moments carried by music (audible > half the moment): 3 (pass <= 3): 1.9-12.0, 33.8-36.7, 66.0-74.9
+    music-led moments in the intent: 3
+    loudest music in the windows -0.6..+1.5 s around the 7 weight-3 hits: -140.0 dBFS (pass: nil, < -60)
+    effects-led frames where music is audible and not 12 dB under effects: 0 of 682 (pass 0)
+
+4. SILENCE KEPT (level under -40 dBFS in silence-led moments, first 0.25 s grace for tails)  -> PASS
+       0.00-   1.90 silence                            max  -51.0 dBFS, min  -51.7,  -50.1 LUFS  ok
+      26.60-  33.75 close stare, eyes narrow           max  -50.2 dBFS, min  -58.6,  -49.8 LUFS  ok
+      58.00-  61.40 quiet anticipation                 max  -50.7 dBFS, min  -53.1,  -48.6 LUFS  ok
+      74.90-  76.90 silence                            max  -50.9 dBFS, min  -51.9,  -50.3 LUFS  ok
+      85.90-  87.38 tail fur rises, tension            max  -50.3 dBFS, min  -57.5,  -49.0 LUFS  ok
+      88.40-  92.20 space: the joke is the silence     max  -50.0 dBFS, min  -54.4,  -44.0 LUFS  ok
+      97.60- 101.48 dark sky, wait for it              max  -54.7 dBFS, min  -58.7,  -44.8 LUFS  ok
+     114.60- 116.00 dejected sit                       max  -50.2 dBFS, min  -52.4,  -47.1 LUFS  ok
+
+5. LOUDNESS  integrated -18.05 LUFS (target -18 +-1), true peak -1.30 dBTP (< -1), loudness range 19.6 LU (> 10), clipped samples 0  -> PASS
+
+VERDICT debts PASS, sync PASS, restraint PASS, silence PASS, loudness PASS

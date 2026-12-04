@@ -1,0 +1,96 @@
+[
+  {
+    "chapter": 3,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.000749,
+    "faithful": 3,
+    "complete": 2,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "The starting sequence \"aaabdaaabac\" is written out in full, but the transcript never states it; it only implies an 11-character sequence with a and b, c and d.",
+      "The final sequence \"XdXac\" is given explicitly; the transcript only says the result has five tokens and never spells it out.",
+      "The chapter says \"Since we cannot yet feed raw byte streams into a language model\", which is stronger than the speaker's hedged view that tokenization-free modeling has not been proven out by enough groups at sufficient scale."
+    ],
+    "worst_problem": "The chapter drops the speaker's discussion of the raw-byte paper, including the attention-cost problem that motivates compression and the caveat that tokenization-free modeling is not yet proven at scale, so the motivation is thinner and more certain than the transcript."
+  },
+  {
+    "chapter": 4,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.000946,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "\"which is fine for our purposes\" (the transcript only says it is one very long line)",
+      "The get_stats code block with counts.get(pair, 0) + 1 is a reconstruction; the transcript describes incrementing by one but shows no such code",
+      "\"I use zip on the list and the list shifted by one\" (the transcript says only 'a pythonic way to iterate consecutive elements')",
+      "The sorted(((count, pair) ...), reverse=True) code and print(top) are a reconstruction of the spoken description",
+      "\"print(chr(101), chr(32))\" is invented code",
+      "\"which means that many words in this paragraph end in 'e'\" overstates the transcript's 'a lot of these words seem to end with e'",
+      "\"The sample text shows this pattern clearly\" adds an assessment the speaker did not make",
+      "\"it is the pair that the algorithm will merge first\" is an inference beyond what was said"
+    ],
+    "worst_problem": "The chapter presents reconstructed code blocks (get_stats, the sorted listing, the chr call) as if they were the speaker's code, and overstates the 'end in e' observation as a definite fact about the paragraph."
+  },
+  {
+    "chapter": 5,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.001125,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "The toy example list [5, 6, 6, 7, 9, 1] and its output [5, 6, 99, 9, 1] replace the transcript's list 566 791 with pair 67 replaced by 99.",
+      "The claim that the 20th merge 'could only happen because the earlier tokens had already been created by previous merges' is an added inference not stated in the transcript.",
+      "The code calls get_stats(ids), which the chapter never defines or shows, though the transcript's cell includes it.",
+      "The closing claim that the vocabulary-size versus sequence-length trade-off is 'the central idea behind this training procedure' is editorial framing not in the transcript.",
+      "The chapter says the 20th merge combined 'two earlier tokens into 275' without the transcript's specific pair (25 and 259), which the transcript itself appears to garble."
+    ],
+    "worst_problem": "The toy example values were changed from the transcript's 566 791 / 67 / 99 to invented numbers, and get_stats is called in the training loop without being defined anywhere in the chapter."
+  },
+  {
+    "chapter": 6,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.001016,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "A byte that begins with a one must be followed by further bytes with specific prefixes, so a lone continuation-style byte like this cannot begin a valid character.",
+      "A token can be a fragment of a multi-byte character, and when we decode a sequence that splits such a character, the bytes are invalid on their own.",
+      "We can instead set it to `replace`, which substitutes a special replacement character for each invalid byte.",
+      "The full list is in the documentation.",
+      "The vocab initialization and decode function code blocks (e.g. b\"\".join(vocab[idx] for idx in ids)) are presented as the speaker's code, but the transcript only describes the approach in words and never shows these exact lines."
+    ],
+    "worst_problem": "The chapter turns the speaker's spoken walkthrough into code blocks and UTF-8 explanations the transcript does not state verbatim, such as the fragment-of-a-character cause and the per-byte replacement behavior, which adds claims the lecture never made."
+  },
+  {
+    "chapter": 7,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.001382,
+    "faithful": 3,
+    "complete": 3,
+    "paper": 3,
+    "voice": 2,
+    "density": 3,
+    "unsupported_claims": [
+      "The chapter says the encode function loops 'until none are left' and the code uses 'while len(tokens) >= 2' as the edge-case fix, but the transcript shows the speaker proposing the length check as a fix separately; the code block itself is a rewritten, cleaner version not shown in the transcript.",
+      "The chapter states the GPT-2 code is in 'openai/gpt-2 repository, in a file named encoder.py' and that the object 'does both encoding and decoding', which goes beyond the transcript's explicit references.",
+      "The chapter states the pattern 'is compiled with the regex package, imported as re' and that the package is 'installed with pip install regex'; the transcript mentions pip install r x but the chapter adds specifics.",
+      "The chapter claims 'the word before it stops matching' and that the apostrophe rule 'may not carry over to others' and 'is specific to certain languages'; the transcript only speculates these are language specific.",
+      "The chapter claims 'The authors say this is suboptimal according to their experiments' and 'the authors use byte pair encoding on the byte-level representation' as reported paper content, while the transcript only says the paper motivates it and mentions suboptimality.",
+      "The chapter states 'The tokenizer clearly prefers a space followed by letters or numbers' which is a stronger claim than the speaker's 'really likes to have a space letters or numbers'.",
+      "The chapter says 'the first alternative that matches is taken' and 'The first alternative that matters' as a general regex rule, an elaboration not stated in the transcript.",
+      "The chapter says the round trip 'holds ... I expect it holds in general' which the transcript states as 'probably the case', acceptable but elaborated; also the 'min' over stats is said to return 'the first pair it sees', an inference not made explicit in the transcript."
+    ],
+    "worst_problem": "Chapter inserts an invented code block (encode with a while loop and merge helper) and several added specifics about the GPT-2 repo and paper that the transcript does not state, and it loses the speaker's conversational order and the explanation of why get_stats keys and Min-over-iterator are used, while the prose reads as a rewritten summary rather than the lecture's voice."
+  }
+]

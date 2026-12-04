@@ -1,0 +1,7 @@
+yt-dlp
+markdownify
+markdown
+pygments
+pyyaml
+weasyprint
+anthropic

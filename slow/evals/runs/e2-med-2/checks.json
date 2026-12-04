@@ -1,0 +1,140 @@
+{
+  "run": "e2-med-2",
+  "book": "books/gpt-tokenizer",
+  "effort": "medium",
+  "start_section": 4,
+  "target_minutes": 30,
+  "minutes": 40.2,
+  "chapters": [
+    {
+      "chapter": 3,
+      "file": "03.md",
+      "source_sections": [
+        4,
+        5
+      ],
+      "usd": 0.001212,
+      "stop": "end_turn",
+      "minutes": 3.2,
+      "words": 479,
+      "compression": 0.61,
+      "h1": 1,
+      "figures": 0,
+      "broken_figures": 0,
+      "code_blocks": 0,
+      "fences_balanced": true,
+      "em_dashes": 0,
+      "emojis": 0,
+      "video_talk": 0,
+      "recap_lines": 0,
+      "paragraphs_3_to_6": 0.86,
+      "new_numbers": [],
+      "failed": []
+    },
+    {
+      "chapter": 4,
+      "file": "04.md",
+      "source_sections": [
+        6,
+        7
+      ],
+      "usd": 0.001326,
+      "stop": "end_turn",
+      "minutes": 5.0,
+      "words": 509,
+      "compression": 0.73,
+      "h1": 1,
+      "figures": 0,
+      "broken_figures": 0,
+      "code_blocks": 4,
+      "fences_balanced": true,
+      "em_dashes": 0,
+      "emojis": 0,
+      "video_talk": 0,
+      "recap_lines": 0,
+      "paragraphs_3_to_6": 0.89,
+      "new_numbers": [],
+      "failed": []
+    },
+    {
+      "chapter": 5,
+      "file": "05.md",
+      "source_sections": [
+        8,
+        9
+      ],
+      "usd": 0.002087,
+      "stop": "end_turn",
+      "minutes": 9.5,
+      "words": 935,
+      "compression": 0.57,
+      "h1": 1,
+      "figures": 0,
+      "broken_figures": 0,
+      "code_blocks": 3,
+      "fences_balanced": true,
+      "em_dashes": 0,
+      "emojis": 0,
+      "video_talk": 0,
+      "recap_lines": 0,
+      "paragraphs_3_to_6": 0.8,
+      "new_numbers": [],
+      "failed": []
+    },
+    {
+      "chapter": 6,
+      "file": "06.md",
+      "source_sections": [
+        10,
+        11
+      ],
+      "usd": 0.001737,
+      "stop": "end_turn",
+      "minutes": 7.7,
+      "words": 944,
+      "compression": 0.56,
+      "h1": 1,
+      "figures": 0,
+      "broken_figures": 0,
+      "code_blocks": 3,
+      "fences_balanced": true,
+      "em_dashes": 0,
+      "emojis": 0,
+      "video_talk": 0,
+      "recap_lines": 0,
+      "paragraphs_3_to_6": 1.0,
+      "new_numbers": [
+        "10000000",
+        "256"
+      ],
+      "failed": []
+    },
+    {
+      "chapter": 7,
+      "file": "07.md",
+      "source_sections": [
+        12,
+        13
+      ],
+      "usd": 0.003466,
+      "stop": "end_turn",
+      "minutes": 14.8,
+      "words": 2038,
+      "compression": 0.46,
+      "h1": 1,
+      "figures": 0,
+      "broken_figures": 0,
+      "code_blocks": 1,
+      "fences_balanced": true,
+      "em_dashes": 0,
+      "emojis": 0,
+      "video_talk": 0,
+      "recap_lines": 0,
+      "paragraphs_3_to_6": 0.92,
+      "new_numbers": [],
+      "failed": []
+    }
+  ],
+  "usd": 0.01133,
+  "dry": false
+}

@@ -1,0 +1,19 @@
+{
+ "step":   {"prompt": "slow footsteps of a small hoofed animal on dry gravel and sand, close microphone, clean isolated foley recording", "clap": "footsteps on gravel", "dur": 10, "n": 4},
+ "gallop": {"prompt": "a horse galloping fast across dry dirt, hooves pounding, isolated foley recording", "clap": "horse galloping", "dur": 6, "n": 3},
+ "scrabble": {"prompt": "an animal scrambling and scratching on sand and gravel, paws scraping, isolated foley", "clap": "scraping on gravel", "dur": 6, "n": 3},
+ "wind":   {"prompt": "gentle wind across a wide open dry grassland, dry grass rustling softly, calm stereo field recording, no music, no voices", "clap": "wind blowing through dry grass", "dur": 30, "n": 3},
+ "chew":   {"prompt": "an animal chewing and munching dry grass, very close microphone, crunchy wet chewing, isolated", "clap": "animal chewing", "dur": 10, "n": 4},
+ "tear":   {"prompt": "grass being torn and ripped out of the ground by hand, close microphone, isolated foley", "clap": "tearing grass", "dur": 4, "n": 3},
+ "zap":    {"prompt": "a single loud high voltage electric shock zap, sharp spark discharge, isolated sound effect", "clap": "electric zap", "dur": 3, "n": 4},
+ "arc":    {"prompt": "electricity arcing and crackling, buzzing high voltage sparks, isolated sound effect", "clap": "electric arcing and crackling", "dur": 5, "n": 3},
+ "hum":    {"prompt": "steady low electrical hum of a power transformer, isolated", "clap": "electrical hum", "dur": 10, "n": 2},
+ "thud":   {"prompt": "a heavy body falling onto dry dusty ground with a dull thud, isolated foley sound effect", "clap": "body fall thud", "dur": 3, "n": 4},
+ "whoosh": {"prompt": "a fast powerful whoosh of something launched into the sky, swoosh rising away, isolated sound effect", "clap": "whoosh", "dur": 4, "n": 4},
+ "crash":  {"prompt": "a heavy impact crash into dirt and rocks, then debris and pebbles falling, isolated sound effect", "clap": "crash impact with debris", "dur": 5, "n": 4},
+ "flame":  {"prompt": "a dry bush suddenly bursting into flame, fire ignition whoosh followed by crackling fire, isolated sound effect", "clap": "fire ignition whoosh", "dur": 6, "n": 4},
+ "drag":   {"prompt": "a heavy sack dragged slowly across sand and gravel, isolated foley recording", "clap": "dragging on gravel", "dur": 8, "n": 3},
+ "shake":  {"prompt": "a furry animal shaking its head and body, ears flapping, fur rustle, isolated foley", "clap": "animal shaking fur", "dur": 3, "n": 3},
+ "snort":  {"prompt": "a llama snorting and breathing out through its nose, close microphone, isolated", "clap": "animal snort", "dur": 3, "n": 3},
+ "dust":   {"prompt": "sand and dust and small pebbles settling on the ground after an impact, soft, isolated foley", "clap": "pebbles and sand falling", "dur": 4, "n": 3}
+}

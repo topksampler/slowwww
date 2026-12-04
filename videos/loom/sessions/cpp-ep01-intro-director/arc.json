@@ -1,0 +1,95 @@
+{
+ "logline": "The listener goes from the vertigo of a double free and the mystery of a compiler refusal, through the quiet click of a destructor and the revelation that move is theft, to the calm of knowing that every byte has exactly one name on it.",
+ "themes": [
+  {
+   "id": "the_two_arrows",
+   "stands_for": "the danger of two pointers to one box, the bug that runs",
+   "character": "uneasy, ticking, unresolved",
+   "contour": "circling",
+   "instrument": "solo cello, low and repeating",
+   "first_beat": "i-cold-open"
+  },
+  {
+   "id": "the_owner",
+   "stands_for": "the destructor, the one responsible object, cleanup that is guaranteed",
+   "character": "steady, warm, inevitable",
+   "contour": "falling",
+   "instrument": "solo piano, single low notes",
+   "first_beat": "c2-destructor"
+  },
+  {
+   "id": "the_handover",
+   "stands_for": "move as theft, ownership passed not copied, the cheap path",
+   "character": "quick, sly, exhilarating",
+   "contour": "rising",
+   "instrument": "solo violin, fast arpeggios",
+   "first_beat": "c3-move-code"
+  },
+  {
+   "id": "the_question",
+   "stands_for": "who owns the bytes, the fourth question, the answer that closes the film",
+   "character": "clear, resolving, earned",
+   "contour": "arch",
+   "instrument": "full orchestra with solo horn",
+   "first_beat": "i-name-it"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "intro",
+   "feeling": "curious unease, a door opening",
+   "energy": 0.35,
+   "key_relation": "home"
+  },
+  {
+   "id": "c1",
+   "feeling": "dread at three silent bugs",
+   "energy": 0.6,
+   "key_relation": "dark"
+  },
+  {
+   "id": "c2",
+   "feeling": "relief that something cleans up for you",
+   "energy": 0.45,
+   "key_relation": "bright"
+  },
+  {
+   "id": "c3",
+   "feeling": "delight that safety costs zero bytes",
+   "energy": 0.7,
+   "key_relation": "bright"
+  },
+  {
+   "id": "c4",
+   "feeling": "the thrill of a theft with no copying",
+   "energy": 0.85,
+   "key_relation": "far"
+  },
+  {
+   "id": "c5",
+   "feeling": "sober recognition of the trap, then the clean way out",
+   "energy": 0.6,
+   "key_relation": "return"
+  },
+  {
+   "id": "c6",
+   "feeling": "sneaky surprise that one word changes everything",
+   "energy": 0.7,
+   "key_relation": "far"
+  },
+  {
+   "id": "c7",
+   "feeling": "measured caution about shared cost",
+   "energy": 0.5,
+   "key_relation": "dark"
+  },
+  {
+   "id": "payoff",
+   "feeling": "calm mastery, every byte has one owner",
+   "energy": 0.9,
+   "key_relation": "return"
+  }
+ ],
+ "peak_beat": "c4-copy-vs-move-run",
+ "quietest_beat": "c2-predict"
+}

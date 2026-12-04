@@ -1,0 +1,228 @@
+{
+ "about": "The user's notes, kept as rules that feel/judge.py --taste runs on any film from eye.json (what the eye saw) and names.json (what the namer called it). No rule reads the hand events.json. Thresholds are the same for every film. v4: names carry 'confident'; a class 'none' is the namer's veto (no sound, no activity).",
+ "terms": {
+  "effects onset": "a 5 ms frame where the 10 ms energy is 8 dB or more over the mean of the 0.3 s before, and above -60 dBFS (judge.onsets); for a hit, measured on the hit's own layer (its class stem when the mix wrote one, else the effects bus band-passed to the class band), so a louder sound in another layer just before does not hide it",
+  "sounding class": "a namer class other than those in 'not sounding'",
+  "eating class": [
+   "chew",
+   "graze",
+   "lick"
+  ],
+  "big class": [
+   "shock",
+   "arcing",
+   "thud",
+   "launch",
+   "flame"
+  ],
+  "strong hit": "an eye hit of kind flash, or an impact/burst whose change is at least 8x the median of the second before (eye.json strong: true); a hit the namer called chew or steps is not a hit (folded into its span)",
+  "not sounding": [
+   "none",
+   "unnamed",
+   "unknown"
+  ],
+  "folded hit classes": [
+   "chew",
+   "steps"
+  ],
+  "not mouth activity": [
+   "steps",
+   "none"
+  ],
+  "class band hz": {
+   "shock": [
+    1500,
+    12000
+   ],
+   "arcing": [
+    1500,
+    12000
+   ],
+   "thud": [
+    40,
+    300
+   ],
+   "launch": [
+    60,
+    1200
+   ],
+   "flame": [
+    300,
+    4000
+   ],
+   "hum": [
+    60,
+    600
+   ],
+   "head_shake": [
+    800,
+    6000
+   ],
+   "drag": [
+    200,
+    3000
+   ],
+   "breath": [
+    400,
+    2200
+   ],
+   "sniff": [
+    1000,
+    6000
+   ],
+   "grumble": [
+    80,
+    800
+   ],
+   "steps": [
+    80,
+    2000
+   ],
+   "gallop": [
+    80,
+    2000
+   ],
+   "chew": [
+    800,
+    8000
+   ],
+   "lick": [
+    700,
+    4000
+   ],
+   "graze": [
+    500,
+    6000
+   ]
+  }
+ },
+ "rules": [
+  {
+   "id": "overpowering",
+   "date": "2026-11-11",
+   "words": "orchestra is too overpowering",
+   "check": "music audible (> -45 dBFS in 0.4 s frames) less than 35% of the film; at most 3 stretches carried by music (audible runs over 2 s, gaps under 1 s joined); music under -60 dBFS from 0.6 s before to 1.5 s after every strong eye hit of a big class that the namer named with confidence",
+   "params": {
+    "audible_db": -45,
+    "max_share": 0.35,
+    "max_carried": 3,
+    "carried_min_s": 2.0,
+    "hit_window": [
+     -0.6,
+     1.5
+    ],
+    "hit_music_max_db": -60
+   }
+  },
+  {
+   "id": "rocket",
+   "date": "2026-11-11",
+   "words": "there was a rocket ... and nothing happened",
+   "check": "every strong eye hit of a sounding class has an effects onset within 100 ms on its own layer",
+   "params": {
+    "tol_s": 0.1
+   }
+  },
+  {
+   "id": "eating",
+   "date": "2026-11-12",
+   "words": "the eating bit wasn't covered properly",
+   "check": "every cyclic mouth span named chew, graze or lick has an effects onset (on the mouth layer) within 80 ms of at least 80% of the eye's cycles; and the effects level during close-up eating spans is at least 6 dB over the level during wide eating spans of the same class (not judged when a class appears at one scale only). A mouth span named steps or none (walking head-bob) is not eating.",
+   "params": {
+    "tol_s": 0.08,
+    "min_frac": 0.8,
+    "close_over_wide_db": 6
+   }
+  },
+  {
+   "id": "multiple_actions",
+   "date": "2026-11-12",
+   "words": "wherever there are multiple actions, like walking and eating, it picked one",
+   "check": "where two activity spans of different parts and different sounding classes overlap for at least 0.4 s in one shot, each part has its own layer: at least half of that part's motion cycles (or onsets, if it has no cycles) inside the overlap have an onset within 80 ms on that part's layer. A mouth span named steps or none is not mouth activity.",
+   "params": {
+    "min_overlap_s": 0.4,
+    "tol_s": 0.08,
+    "min_frac": 0.5
+   }
+  },
+  {
+   "id": "nothing_dropped",
+   "date": "2026-11-12",
+   "words": "between 0:30-0:37 eating isn't covered",
+   "check": "an activity span seen by the eye and named with a sounding class is never dropped because of the moment's lead. Silence-led means no music and no large effects; the small sounds of what is visibly moving still play, quietly. Of all seconds of such activity, the seconds with no effects tied to them (0.5 s windows with neither an onset on the part's layer nor that layer 6 dB over the air bed) are under 5%",
+   "params": {
+    "win_s": 0.5,
+    "over_air_db": 6,
+    "max_uncovered_frac": 0.05
+   }
+  }
+ ],
+ "verdicts": [
+  {
+   "version": "old",
+   "rule": "overpowering",
+   "verdict": "FAIL",
+   "words": "orchestra is too overpowering"
+  },
+  {
+   "version": "old",
+   "rule": "rocket",
+   "verdict": "FAIL",
+   "words": "there was a rocket ... and nothing happened"
+  },
+  {
+   "version": "v1",
+   "rule": "overpowering",
+   "verdict": "PASS",
+   "words": "the music in v1 was on point"
+  },
+  {
+   "version": "v1",
+   "rule": "eating",
+   "verdict": "FAIL",
+   "words": "the eating bit wasn't covered properly"
+  },
+  {
+   "version": "v1",
+   "rule": "multiple_actions",
+   "verdict": "FAIL",
+   "words": "wherever there are multiple actions, like walking and eating, it picked one"
+  },
+  {
+   "version": "v2",
+   "rule": "overpowering",
+   "verdict": "PASS",
+   "words": "music unchanged from v1, accepted"
+  },
+  {
+   "version": "v2",
+   "rule": "eating",
+   "verdict": "PASS",
+   "window": [
+    12,
+    18
+   ],
+   "words": "accepted the per-cycle eating and the layers at 12-18"
+  },
+  {
+   "version": "v2",
+   "rule": "multiple_actions",
+   "verdict": "PASS",
+   "window": [
+    12,
+    18
+   ],
+   "words": "accepted the per-cycle eating and the layers at 12-18"
+  },
+  {
+   "version": "v2",
+   "rule": "nothing_dropped",
+   "verdict": "FAIL",
+   "window": [
+    30,
+    37
+   ],
+   "words": "between 0:30-0:37 eating isn't covered"
+  }
+ ]
+}

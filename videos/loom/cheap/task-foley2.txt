@@ -1,0 +1,24 @@
+You are a film sound designer who writes Python. Create feel/foley2.py and tests/test_foley2.py in this project (numpy, scipy, soundfile only). Sample rate SR = 48000. Every generator takes a numpy Generator `rng` first and returns a float32 array of shape (n, 2) (stereo), peak 1.0 or less, no NaN.
+
+The problem to solve: our current effects are single filtered noise bursts. Measured faults: 95% of the energy is below 3.7 kHz, left and right are identical, the sound is gone 150 ms after the hit (no tail, no space), and every repeat is the same. Professional effects are LAYERED: a transient (the contact, 1 to 10 ms, bright), a body (the mass, 50 to 300 ms, low-mid, often a few damped resonant modes), and a tail (debris, grains, air, 0.2 to 2 s, quiet, wide in stereo). Build each sound from those three layers with physically motivated parts: damped sinusoid modes for resonant bodies, many tiny random grains (each grain a 1 to 6 ms band-passed noise burst with its own time, level, pitch and pan) for gravel, sand, debris, fire crackle; filtered noise with slow random modulation for air and wind. Left and right must differ in the tail (grains panned individually, decorrelated noise) while the transient and body stay near the centre.
+
+Write these functions:
+  step(rng, weight=0.5, surface='gravel')   one hoof step, about 0.35 s. weight 0..1 = how heavy. surface 'gravel' | 'sand' | 'grass'. Gravel: sharp click + low thump + 15 to 40 crunch grains scattered over 20 to 180 ms. Sand: softer click, more hiss, fewer and duller grains. Grass: a swish, no click.
+  thud(rng, weight=0.7)                     a body hitting dry ground, about 1.2 s: thump with 2 or 3 modes between 45 and 140 Hz, a slap of noise, then a dust tail of fine grains thinning out.
+  zap(rng, dur=0.6, weight=0.8)             an electric shock: an instant crack (broadband, under 2 ms rise), a 50 or 100 Hz buzz with many harmonics and jittering amplitude for `dur`, crackle grains riding on it, and a short ringing tail above 4 kHz.
+  whoosh(rng, dur=1.5)                      something launched: band-passed noise whose centre sweeps up from 300 Hz to 4 kHz then away, level swelling to a peak at 35% of dur, moving from left to right.
+  fire(rng, dur=3.0)                        ignition: a low whoomp (first 0.3 s) then steady flame roar (low-passed noise with slow flutter) plus crackle grains at random times.
+  wind(rng, dur=10.0)                       an outdoor bed: two decorrelated channels of noise shaped like wind (slow gusts over 2 to 6 s, most energy 150 to 1500 Hz) PLUS a quiet layer of fine high grass hiss between 3 and 9 kHz that follows the gusts. It must loop-free, never click, and stay under 0.5 peak.
+
+Also write save_demo(outdir): renders three takes of each sound with rng seeds 1, 2, 3 to outdir/<name>-<seed>.wav (24-bit).
+
+Tests (tests/test_foley2.py, run with `python -m pytest -q tests/test_foley2.py`). For each generator: shape and dtype; finite; peak between 0.2 and 1.0. Then measured properties:
+  - bandwidth: for step(gravel), zap, thud, fire: at least 5% of the spectral energy (Welch on the mono sum) is above 6 kHz for step and zap, at least 1% for thud and fire.
+  - tail: step: RMS of 150 to 300 ms is no more than 30 dB below RMS of 0 to 50 ms. thud: RMS of 400 to 800 ms is above -45 dB relative to the first 100 ms.
+  - stereo: for every sound, correlation between left and right over the second half of the sound is below 0.8; over the first 5 ms of step, thud and zap it is above 0.8.
+  - variation: step with seeds 1 and 2 must differ: normalised cross-correlation at zero lag of the two mono signals is below 0.6. Same for thud and zap.
+  - weight: step(weight=0.9) has more energy below 200 Hz than step(weight=0.1).
+  - zap has a crack: the peak of the first 3 ms is at least 0.7 of the overall peak.
+  - whoosh: spectral centroid of the middle third is higher than that of the first sixth; the left channel is louder in the first third and the right in the last third.
+  - wind: no sample-to-sample jump above 0.2; RMS of consecutive 1 s blocks varies by at least 2 dB over the clip (gusts) .
+Run the tests, fix the code until all pass, then run `python -c "from feel.foley2 import save_demo; save_demo('demo')"`. Do not weaken a test to make it pass: change the sound. When you are done, print a table of the measured numbers for each sound.

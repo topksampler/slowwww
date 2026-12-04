@@ -1,0 +1,42 @@
+{
+ "run": {
+  "prompts": [
+   "three soft quiet keystrokes on a laptop keyboard, close microphone, dry, quiet room",
+   "a few gentle clicks of a mechanical keyboard, soft, dry, no background",
+   "quiet typing on a keyboard, short, close up"
+  ],
+  "clap": "soft keyboard typing",
+  "dur": 1.5,
+  "n": 6
+ },
+ "place": {
+  "prompts": [
+   "a single soft tap of a small wooden block placed on a wooden desk, dry, close microphone",
+   "one wooden game piece set down on a table, soft knock",
+   "a small wooden cube placed on wood, single soft click"
+  ],
+  "clap": "a wooden block placed on a desk",
+  "dur": 1.2,
+  "n": 6
+ },
+ "turn": {
+  "prompts": [
+   "one paper page turning in a book, soft, close microphone, quiet room",
+   "a single sheet of paper flipped over, crisp but soft",
+   "turning a page of a notebook, gentle"
+  ],
+  "clap": "a page turning",
+  "dur": 1.5,
+  "n": 6
+ },
+ "fault": {
+  "prompts": [
+   "one dry muted thump of a heavy book dropped flat on a table, short, no echo",
+   "a single dull wooden thud, short, dry",
+   "a soft heavy knock on a wooden door, one hit"
+  ],
+  "clap": "a dull thud",
+  "dur": 1.2,
+  "n": 6
+ }
+}

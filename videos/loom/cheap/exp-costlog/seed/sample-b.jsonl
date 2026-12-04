@@ -1,0 +1,7 @@
+{"t": "2026-11-05", "agent": "voice-higgs", "model": "modal-L40S", "usd": 0.1521, "note": "diction A/B, 20 takes"}
+{"t": "2026-11-05", "agent": "composer-musicgen", "model": "modal-A10G", "usd": 0.0216, "note": "4 test windows"}
+{"t": "2026-11-05", "agent": "composer-musicgen", "model": "modal-A10G", "usd": 0.14, "note": "ep0 42 windows"}
+{"t": "2026-11-05", "agent": "foley-tangoflux", "model": "modal-A10G", "usd": 0.0581, "note": "run 1 (identical seeds, discarded)"}
+{"t": "2026-11-05", "agent": "foley-tangoflux", "model": "modal-A10G", "usd": 0.0532, "note": "run 2, 24 candidates"}
+{"t": "2026-11-05", "agent": "analyst+spotter", "model": "deepseek-flash", "usd": 0.0319, "note": "ep0"}
+{"t": "2026-11-05", "agent": "diction", "model": "deepseek-flash", "usd": 0.0042, "note": "A/B lines"}

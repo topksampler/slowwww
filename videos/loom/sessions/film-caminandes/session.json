@@ -1,0 +1,2774 @@
+{
+ "version": 1,
+ "episode": "cam",
+ "sr": 48000,
+ "duration": 118.75,
+ "sound_only": true,
+ "no_voice": true,
+ "targets": {
+  "master_lufs": -16.0,
+  "true_peak_db": -1.0,
+  "voice_lufs": -18.5,
+  "music_under_voice": 13.0,
+  "music_in_gaps": 7.5,
+  "music_even_ratio": 1.5,
+  "speech_band_clear": 22.0,
+  "note_under_voice": 16.0,
+  "pen_under_voice": 34.0,
+  "room_under_voice": 26.0
+ },
+ "music": {
+  "key": "D",
+  "mode": "major",
+  "bars": [],
+  "texture": "pencil",
+  "timbre": "felt",
+  "quiet": [
+   [
+    1.667,
+    5.787967741935484,
+    "hush"
+   ],
+   [
+    92.25,
+    95.783,
+    "drop"
+   ],
+   [
+    95.583,
+    99.9007966101695,
+    "hush"
+   ],
+   [
+    114.417,
+    118.3593076923077,
+    "hush"
+   ]
+  ]
+ },
+ "beats": [
+  {
+   "id": "b00",
+   "start": 0.0,
+   "dur": 14.5,
+   "chapter": "c1",
+   "music": "full"
+  },
+  {
+   "id": "b01",
+   "start": 14.5,
+   "dur": 3.917,
+   "chapter": "c2",
+   "music": "full"
+  },
+  {
+   "id": "b02",
+   "start": 18.417,
+   "dur": 9.583,
+   "chapter": "c2",
+   "music": "full"
+  },
+  {
+   "id": "b03",
+   "start": 28.0,
+   "dur": 5.75,
+   "chapter": "c2",
+   "music": "full"
+  },
+  {
+   "id": "b04",
+   "start": 33.75,
+   "dur": 8.75,
+   "chapter": "c3",
+   "music": "full"
+  },
+  {
+   "id": "b05",
+   "start": 42.5,
+   "dur": 4.833,
+   "chapter": "c3",
+   "music": "full"
+  },
+  {
+   "id": "b06",
+   "start": 47.333,
+   "dur": 7.417,
+   "chapter": "c4",
+   "music": "full"
+  },
+  {
+   "id": "b07",
+   "start": 54.75,
+   "dur": 3.833,
+   "chapter": "c4",
+   "music": "full"
+  },
+  {
+   "id": "b08",
+   "start": 58.583,
+   "dur": 16.334,
+   "chapter": "c4",
+   "music": "full"
+  },
+  {
+   "id": "b09",
+   "start": 74.917,
+   "dur": 13.5,
+   "chapter": "c4",
+   "music": "full"
+  },
+  {
+   "id": "b10",
+   "start": 88.417,
+   "dur": 3.833,
+   "chapter": "c5",
+   "music": "full"
+  },
+  {
+   "id": "b11",
+   "start": 92.25,
+   "dur": 3.583,
+   "chapter": "c5",
+   "music": "full"
+  },
+  {
+   "id": "b12",
+   "start": 95.833,
+   "dur": 6.417,
+   "chapter": "c5",
+   "music": "full"
+  },
+  {
+   "id": "b13",
+   "start": 102.25,
+   "dur": 12.417,
+   "chapter": "c6",
+   "music": "full"
+  },
+  {
+   "id": "b14",
+   "start": 114.667,
+   "dur": 4.083,
+   "chapter": "c6",
+   "music": "full"
+  }
+ ],
+ "words": [],
+ "spots": [],
+ "buses": {
+  "dialogue": {},
+  "music": {},
+  "fx": {
+   "hp": 200,
+   "lp": 7000
+  },
+  "bed": {
+   "hp": 350,
+   "lp": 4200
+  },
+  "room": {},
+  "hall": {
+   "size": 0.82,
+   "damping": 0.5,
+   "width": 1.0,
+   "hp": 180,
+   "lp": 7000,
+   "predelay_ms": 24,
+   "gain_db": -4.0
+  },
+  "master": {
+   "fade_out": 0.8,
+   "trim_db": 12.3664,
+   "ceiling_db": -1.5
+  }
+ },
+ "clips": {
+  "mx-violins1": {
+   "bus": "music",
+   "src": "music/violins1.wav",
+   "at": 0.0,
+   "desk": "violins1",
+   "instrument": "violins1",
+   "weight": 1.0,
+   "seat": {
+    "pan": -0.55,
+    "depth": 0.25,
+    "family": "strings",
+    "low": false
+   },
+   "reason": "orchestra, violins1: 11 notes",
+   "pan": -0.55,
+   "gain_db": 0.0,
+   "hall_db": -12.5,
+   "send_db": -99.0,
+   "lp": 13250,
+   "hp": 90
+  },
+  "mx-violins2": {
+   "bus": "music",
+   "src": "music/violins2.wav",
+   "at": 0.0,
+   "desk": "violins2",
+   "instrument": "violins2",
+   "weight": 1.0,
+   "seat": {
+    "pan": -0.25,
+    "depth": 0.3,
+    "family": "strings",
+    "low": false
+   },
+   "reason": "orchestra, violins2: 11 notes",
+   "pan": -0.25,
+   "gain_db": 0.0,
+   "hall_db": -12.0,
+   "send_db": -99.0,
+   "lp": 12900,
+   "hp": 90
+  },
+  "mx-violas": {
+   "bus": "music",
+   "src": "music/violas.wav",
+   "at": 0.0,
+   "desk": "violas",
+   "instrument": "violas",
+   "weight": 1.0,
+   "seat": {
+    "pan": 0.2,
+    "depth": 0.3,
+    "family": "strings",
+    "low": false
+   },
+   "reason": "orchestra, violas: 26 notes",
+   "pan": 0.2,
+   "gain_db": 0.0,
+   "hall_db": -12.0,
+   "send_db": -99.0,
+   "lp": 12900,
+   "hp": 90
+  },
+  "mx-cellos": {
+   "bus": "music",
+   "src": "music/cellos.wav",
+   "at": 0.0,
+   "desk": "cellos",
+   "instrument": "cellos",
+   "weight": 1.0,
+   "seat": {
+    "pan": 0.45,
+    "depth": 0.3,
+    "family": "strings",
+    "low": true
+   },
+   "reason": "orchestra, cellos: 25 notes",
+   "pan": 0.45,
+   "gain_db": 0.0,
+   "hall_db": -12.0,
+   "send_db": -99.0,
+   "lp": 12900,
+   "hp": 35
+  },
+  "mx-basses": {
+   "bus": "music",
+   "src": "music/basses.wav",
+   "at": 0.0,
+   "desk": "basses",
+   "instrument": "basses",
+   "weight": 1.0,
+   "seat": {
+    "pan": 0.6,
+    "depth": 0.4,
+    "family": "strings",
+    "low": true
+   },
+   "reason": "orchestra, basses: 26 notes",
+   "pan": 0.6,
+   "gain_db": 0.0,
+   "hall_db": -11.0,
+   "send_db": -99.0,
+   "lp": 12200,
+   "hp": 35
+  },
+  "mx-harp": {
+   "bus": "music",
+   "src": "music/harp.wav",
+   "at": 0.0,
+   "desk": "harp",
+   "instrument": "harp",
+   "weight": 1.0,
+   "seat": {
+    "pan": -0.7,
+    "depth": 0.45,
+    "family": "keys",
+    "low": false
+   },
+   "reason": "orchestra, harp: 92 notes",
+   "pan": -0.7,
+   "gain_db": 1.0,
+   "hall_db": -10.5,
+   "send_db": -99.0,
+   "lp": 11850,
+   "hp": 90
+  },
+  "mx-basses_pizz": {
+   "bus": "music",
+   "src": "music/basses_pizz.wav",
+   "at": 0.0,
+   "desk": "basses_pizz",
+   "instrument": "basses_pizz",
+   "weight": 1.0,
+   "seat": {
+    "pan": 0.6,
+    "depth": 0.4,
+    "family": "strings",
+    "low": true
+   },
+   "reason": "orchestra, basses pizz: 39 notes",
+   "pan": 0.6,
+   "gain_db": 0.0,
+   "hall_db": -11.0,
+   "send_db": -99.0,
+   "lp": 12200,
+   "hp": 35
+  },
+  "mx-cellos_pizz": {
+   "bus": "music",
+   "src": "music/cellos_pizz.wav",
+   "at": 0.0,
+   "desk": "cellos_pizz",
+   "instrument": "cellos_pizz",
+   "weight": 1.0,
+   "seat": {
+    "pan": 0.45,
+    "depth": 0.3,
+    "family": "strings",
+    "low": true
+   },
+   "reason": "orchestra, cellos pizz: 29 notes",
+   "pan": 0.45,
+   "gain_db": 0.0,
+   "hall_db": -12.0,
+   "send_db": -99.0,
+   "lp": 12900,
+   "hp": 35
+  },
+  "mx-flute": {
+   "bus": "music",
+   "src": "music/flute.wav",
+   "at": 0.0,
+   "desk": "flute",
+   "instrument": "flute",
+   "weight": 1.0,
+   "seat": {
+    "pan": -0.12,
+    "depth": 0.55,
+    "family": "winds",
+    "low": false
+   },
+   "reason": "orchestra, flute: 4 notes",
+   "pan": -0.12,
+   "gain_db": -1.0,
+   "hall_db": -9.5,
+   "send_db": -99.0,
+   "lp": 11150,
+   "hp": 90
+  },
+  "mx-oboe": {
+   "bus": "music",
+   "src": "music/oboe.wav",
+   "at": 0.0,
+   "desk": "oboe",
+   "instrument": "oboe",
+   "weight": 1.0,
+   "seat": {
+    "pan": 0.12,
+    "depth": 0.55,
+    "family": "winds",
+    "low": false
+   },
+   "reason": "orchestra, oboe: 4 notes",
+   "pan": 0.12,
+   "gain_db": -1.0,
+   "hall_db": -9.5,
+   "send_db": -99.0,
+   "lp": 11150,
+   "hp": 90
+  },
+  "mx-clarinet": {
+   "bus": "music",
+   "src": "music/clarinet.wav",
+   "at": 0.0,
+   "desk": "clarinet",
+   "instrument": "clarinet",
+   "weight": 1.0,
+   "seat": {
+    "pan": -0.2,
+    "depth": 0.6,
+    "family": "winds",
+    "low": false
+   },
+   "reason": "orchestra, clarinet: 4 notes",
+   "pan": -0.2,
+   "gain_db": -1.0,
+   "hall_db": -9.0,
+   "send_db": -99.0,
+   "lp": 10800,
+   "hp": 90
+  },
+  "mx-bassoon": {
+   "bus": "music",
+   "src": "music/bassoon.wav",
+   "at": 0.0,
+   "desk": "bassoon",
+   "instrument": "bassoon",
+   "weight": 1.0,
+   "seat": {
+    "pan": 0.2,
+    "depth": 0.6,
+    "family": "winds",
+    "low": true
+   },
+   "reason": "orchestra, bassoon: 4 notes",
+   "pan": 0.2,
+   "gain_db": -1.0,
+   "hall_db": -9.0,
+   "send_db": -99.0,
+   "lp": 10800,
+   "hp": 35
+  },
+  "mx-horns": {
+   "bus": "music",
+   "src": "music/horns.wav",
+   "at": 0.0,
+   "desk": "horns",
+   "instrument": "horns",
+   "weight": 1.0,
+   "seat": {
+    "pan": -0.35,
+    "depth": 0.8,
+    "family": "brass",
+    "low": true
+   },
+   "reason": "orchestra, horns: 2 notes",
+   "pan": -0.35,
+   "gain_db": -3.0,
+   "hall_db": -7.0,
+   "send_db": -99.0,
+   "lp": 9400,
+   "hp": 35
+  },
+  "mx-trombones": {
+   "bus": "music",
+   "src": "music/trombones.wav",
+   "at": 0.0,
+   "desk": "trombones",
+   "instrument": "trombones",
+   "weight": 1.0,
+   "seat": {
+    "pan": 0.4,
+    "depth": 0.85,
+    "family": "brass",
+    "low": true
+   },
+   "reason": "orchestra, trombones: 2 notes",
+   "pan": 0.4,
+   "gain_db": -3.0,
+   "hall_db": -6.5,
+   "send_db": -99.0,
+   "lp": 9050,
+   "hp": 35
+  },
+  "mx-trumpets": {
+   "bus": "music",
+   "src": "music/trumpets.wav",
+   "at": 0.0,
+   "desk": "trumpets",
+   "instrument": "trumpets",
+   "weight": 1.0,
+   "seat": {
+    "pan": 0.25,
+    "depth": 0.85,
+    "family": "brass",
+    "low": false
+   },
+   "reason": "orchestra, trumpets: 2 notes",
+   "pan": 0.25,
+   "gain_db": -3.0,
+   "hall_db": -6.5,
+   "send_db": -99.0,
+   "lp": 9050,
+   "hp": 90
+  },
+  "mx-violas_pizz": {
+   "bus": "music",
+   "src": "music/violas_pizz.wav",
+   "at": 0.0,
+   "desk": "violas_pizz",
+   "instrument": "violas_pizz",
+   "weight": 1.0,
+   "seat": {
+    "pan": 0.2,
+    "depth": 0.3,
+    "family": "strings",
+    "low": false
+   },
+   "reason": "orchestra, violas pizz: 11 notes",
+   "pan": 0.2,
+   "gain_db": 0.0,
+   "hall_db": -12.0,
+   "send_db": -99.0,
+   "lp": 12900,
+   "hp": 90
+  },
+  "mx-violins2_pizz": {
+   "bus": "music",
+   "src": "music/violins2_pizz.wav",
+   "at": 0.0,
+   "desk": "violins2_pizz",
+   "instrument": "violins2_pizz",
+   "weight": 1.0,
+   "seat": {
+    "pan": -0.25,
+    "depth": 0.3,
+    "family": "strings",
+    "low": false
+   },
+   "reason": "orchestra, violins2 pizz: 6 notes",
+   "pan": -0.25,
+   "gain_db": 0.0,
+   "hall_db": -12.0,
+   "send_db": -99.0,
+   "lp": 12900,
+   "hp": 90
+  },
+  "mx-timpani": {
+   "bus": "music",
+   "src": "music/timpani.wav",
+   "at": 0.0,
+   "desk": "timpani",
+   "instrument": "timpani",
+   "weight": 1.0,
+   "seat": {
+    "pan": 0.0,
+    "depth": 0.9,
+    "family": "perc",
+    "low": true
+   },
+   "reason": "orchestra, timpani: 4 notes",
+   "pan": 0.0,
+   "gain_db": -2.0,
+   "hall_db": -6.0,
+   "send_db": -99.0,
+   "lp": 8700,
+   "hp": 35
+  },
+  "mx-theme_clarinet": {
+   "bus": "music",
+   "src": "music/theme_clarinet.wav",
+   "at": 0.0,
+   "desk": "clarinet",
+   "instrument": "clarinet",
+   "weight": 1.0,
+   "seat": {
+    "pan": -0.2,
+    "depth": 0.6,
+    "family": "winds",
+    "low": false
+   },
+   "reason": "orchestra, clarinet: 48 notes",
+   "pan": -0.2,
+   "gain_db": -1.0,
+   "hall_db": -9.0,
+   "send_db": -99.0,
+   "lp": 10800,
+   "hp": 90
+  },
+  "mx-theme_solo_violin": {
+   "bus": "music",
+   "src": "music/theme_solo_violin.wav",
+   "at": 0.0,
+   "desk": "solo_violin",
+   "instrument": "solo_violin",
+   "weight": 1.0,
+   "seat": {
+    "pan": -0.15,
+    "depth": 0.1,
+    "family": "solo",
+    "low": false
+   },
+   "reason": "orchestra, solo violin: 5 notes",
+   "pan": -0.15,
+   "gain_db": 3.0,
+   "hall_db": -14.0,
+   "send_db": -99.0,
+   "lp": 14300,
+   "hp": 90
+  },
+  "mx-theme_harp": {
+   "bus": "music",
+   "src": "music/theme_harp.wav",
+   "at": 0.0,
+   "desk": "harp",
+   "instrument": "harp",
+   "weight": 1.0,
+   "seat": {
+    "pan": -0.7,
+    "depth": 0.45,
+    "family": "keys",
+    "low": false
+   },
+   "reason": "orchestra, harp: 32 notes",
+   "pan": -0.7,
+   "gain_db": 1.0,
+   "hall_db": -10.5,
+   "send_db": -99.0,
+   "lp": 11850,
+   "hp": 90
+  },
+  "mx-theme_piano": {
+   "bus": "music",
+   "src": "music/theme_piano.wav",
+   "at": 0.0,
+   "desk": "piano",
+   "instrument": "piano",
+   "weight": 1.0,
+   "seat": {
+    "pan": -0.4,
+    "depth": 0.2,
+    "family": "keys",
+    "low": true
+   },
+   "reason": "orchestra, piano: 3 notes",
+   "pan": -0.4,
+   "gain_db": 1.0,
+   "hall_db": -13.0,
+   "send_db": -99.0,
+   "lp": 13600,
+   "hp": 35
+  },
+  "mx-theme_horn": {
+   "bus": "music",
+   "src": "music/theme_horn.wav",
+   "at": 0.0,
+   "desk": "horn",
+   "instrument": "horn",
+   "weight": 1.0,
+   "seat": {
+    "pan": -0.35,
+    "depth": 0.75,
+    "family": "brass",
+    "low": true
+   },
+   "reason": "orchestra, horn: 4 notes",
+   "pan": -0.35,
+   "gain_db": -3.0,
+   "hall_db": -7.5,
+   "send_db": -99.0,
+   "lp": 9750,
+   "hp": 35
+  },
+  "mx-piano": {
+   "bus": "music",
+   "src": "music/piano.wav",
+   "at": 0.0,
+   "desk": "piano",
+   "instrument": "piano",
+   "weight": 1.0,
+   "seat": {
+    "pan": -0.4,
+    "depth": 0.2,
+    "family": "keys",
+    "low": true
+   },
+   "reason": "orchestra, piano: 7 notes",
+   "pan": -0.4,
+   "gain_db": 1.0,
+   "hall_db": -13.0,
+   "send_db": -99.0,
+   "lp": 13600,
+   "hp": 35
+  },
+  "mx-violins1_pizz": {
+   "bus": "music",
+   "src": "music/violins1_pizz.wav",
+   "at": 0.0,
+   "desk": "violins1_pizz",
+   "instrument": "violins1_pizz",
+   "weight": 1.0,
+   "seat": {
+    "pan": -0.55,
+    "depth": 0.25,
+    "family": "strings",
+    "low": false
+   },
+   "reason": "orchestra, violins1 pizz: 1 notes",
+   "pan": -0.55,
+   "gain_db": 0.0,
+   "hall_db": -12.5,
+   "send_db": -99.0,
+   "lp": 13250,
+   "hp": 90
+  },
+  "mx-timpani_roll": {
+   "bus": "music",
+   "src": "music/timpani_roll.wav",
+   "at": 0.0,
+   "desk": "timpani",
+   "instrument": "timpani",
+   "weight": 1.0,
+   "seat": {
+    "pan": 0.0,
+    "depth": 0.9,
+    "family": "perc",
+    "low": true
+   },
+   "reason": "orchestra, timpani: 1 notes",
+   "pan": 0.0,
+   "gain_db": -2.0,
+   "hall_db": -6.0,
+   "send_db": -99.0,
+   "lp": 8700,
+   "hp": 35
+  },
+  "mx-bass_drum": {
+   "bus": "music",
+   "src": "music/bass_drum.wav",
+   "at": 0.0,
+   "desk": "bass_drum",
+   "instrument": "bass_drum",
+   "weight": 1.0,
+   "seat": {
+    "pan": 0.1,
+    "depth": 0.95,
+    "family": "perc",
+    "low": true
+   },
+   "reason": "orchestra, bass drum: 1 notes",
+   "pan": 0.1,
+   "gain_db": -2.0,
+   "hall_db": -5.5,
+   "send_db": -99.0,
+   "lp": 8350,
+   "hp": 35
+  }
+ },
+ "lanes": {
+  "music.even": [
+   [
+    1.5,
+    9.0
+   ],
+   [
+    5.5,
+    9.5
+   ],
+   [
+    6.0,
+    9.0
+   ],
+   [
+    7.0,
+    8.5
+   ],
+   [
+    7.5,
+    8.0
+   ],
+   [
+    8.0,
+    7.5
+   ],
+   [
+    8.5,
+    7.0
+   ],
+   [
+    9.0,
+    6.5
+   ],
+   [
+    10.0,
+    6.0
+   ],
+   [
+    11.0,
+    5.5
+   ],
+   [
+    12.5,
+    5.0
+   ],
+   [
+    13.0,
+    3.0
+   ],
+   [
+    13.5,
+    0.5
+   ],
+   [
+    14.0,
+    -1.5
+   ],
+   [
+    14.5,
+    -2.0
+   ],
+   [
+    15.0,
+    -2.5
+   ],
+   [
+    16.0,
+    -2.0
+   ],
+   [
+    16.5,
+    -1.5
+   ],
+   [
+    17.0,
+    -1.0
+   ],
+   [
+    17.5,
+    -0.5
+   ],
+   [
+    18.0,
+    0.0
+   ],
+   [
+    21.0,
+    -0.5
+   ],
+   [
+    22.0,
+    0.0
+   ],
+   [
+    23.5,
+    0.5
+   ],
+   [
+    25.5,
+    0.0
+   ],
+   [
+    26.5,
+    -0.5
+   ],
+   [
+    27.5,
+    -1.0
+   ],
+   [
+    29.5,
+    -0.5
+   ],
+   [
+    30.5,
+    0.0
+   ],
+   [
+    31.0,
+    0.5
+   ],
+   [
+    31.5,
+    1.0
+   ],
+   [
+    32.5,
+    1.5
+   ],
+   [
+    33.5,
+    2.0
+   ],
+   [
+    34.0,
+    1.5
+   ],
+   [
+    35.0,
+    0.5
+   ],
+   [
+    35.5,
+    -0.5
+   ],
+   [
+    36.0,
+    -1.0
+   ],
+   [
+    36.5,
+    -1.5
+   ],
+   [
+    38.0,
+    -1.0
+   ],
+   [
+    38.5,
+    -0.5
+   ],
+   [
+    39.0,
+    0.5
+   ],
+   [
+    39.5,
+    1.0
+   ],
+   [
+    40.5,
+    1.5
+   ],
+   [
+    42.0,
+    1.0
+   ],
+   [
+    42.5,
+    0.5
+   ],
+   [
+    44.5,
+    1.0
+   ],
+   [
+    45.0,
+    1.5
+   ],
+   [
+    45.5,
+    1.0
+   ],
+   [
+    46.0,
+    0.5
+   ],
+   [
+    46.5,
+    -0.5
+   ],
+   [
+    47.5,
+    -1.0
+   ],
+   [
+    50.5,
+    -0.5
+   ],
+   [
+    51.5,
+    0.0
+   ],
+   [
+    53.0,
+    -0.5
+   ],
+   [
+    54.0,
+    -1.0
+   ],
+   [
+    55.0,
+    -1.5
+   ],
+   [
+    56.0,
+    -1.0
+   ],
+   [
+    57.5,
+    -0.5
+   ],
+   [
+    59.0,
+    0.0
+   ],
+   [
+    59.5,
+    0.5
+   ],
+   [
+    60.0,
+    1.0
+   ],
+   [
+    61.0,
+    2.0
+   ],
+   [
+    61.5,
+    2.5
+   ],
+   [
+    62.0,
+    3.0
+   ],
+   [
+    64.0,
+    3.5
+   ],
+   [
+    65.5,
+    3.0
+   ],
+   [
+    68.5,
+    3.5
+   ],
+   [
+    70.0,
+    4.0
+   ],
+   [
+    70.5,
+    3.5
+   ],
+   [
+    72.0,
+    3.0
+   ],
+   [
+    73.0,
+    2.0
+   ],
+   [
+    73.5,
+    1.0
+   ],
+   [
+    74.0,
+    0.0
+   ],
+   [
+    74.5,
+    -0.5
+   ],
+   [
+    75.0,
+    -1.0
+   ],
+   [
+    77.5,
+    -0.5
+   ],
+   [
+    78.0,
+    0.0
+   ],
+   [
+    78.5,
+    0.5
+   ],
+   [
+    79.0,
+    1.0
+   ],
+   [
+    79.5,
+    1.5
+   ],
+   [
+    80.0,
+    2.0
+   ],
+   [
+    81.5,
+    1.5
+   ],
+   [
+    83.0,
+    1.0
+   ],
+   [
+    83.5,
+    0.5
+   ],
+   [
+    84.0,
+    0.0
+   ],
+   [
+    84.5,
+    -0.5
+   ],
+   [
+    85.0,
+    -1.0
+   ],
+   [
+    87.0,
+    -2.0
+   ],
+   [
+    87.5,
+    -3.0
+   ],
+   [
+    88.0,
+    -4.0
+   ],
+   [
+    88.5,
+    -4.5
+   ],
+   [
+    89.0,
+    -5.0
+   ],
+   [
+    90.5,
+    -4.5
+   ],
+   [
+    91.0,
+    -4.0
+   ],
+   [
+    92.0,
+    -3.5
+   ],
+   [
+    92.5,
+    -3.0
+   ],
+   [
+    93.5,
+    -1.5
+   ],
+   [
+    94.0,
+    0.5
+   ],
+   [
+    94.5,
+    3.0
+   ],
+   [
+    95.0,
+    4.5
+   ],
+   [
+    95.5,
+    5.5
+   ],
+   [
+    101.0,
+    5.0
+   ],
+   [
+    101.5,
+    4.5
+   ],
+   [
+    102.0,
+    3.5
+   ],
+   [
+    102.5,
+    3.0
+   ],
+   [
+    103.5,
+    2.5
+   ],
+   [
+    104.5,
+    2.0
+   ],
+   [
+    106.0,
+    2.5
+   ],
+   [
+    107.0,
+    3.0
+   ],
+   [
+    109.0,
+    2.5
+   ],
+   [
+    109.5,
+    1.5
+   ],
+   [
+    110.0,
+    0.5
+   ],
+   [
+    112.0,
+    1.0
+   ],
+   [
+    112.5,
+    1.5
+   ],
+   [
+    113.0,
+    2.5
+   ],
+   [
+    113.5,
+    3.0
+   ],
+   [
+    114.0,
+    3.5
+   ],
+   [
+    114.5,
+    4.0
+   ],
+   [
+    115.0,
+    5.0
+   ],
+   [
+    115.5,
+    5.5
+   ],
+   [
+    116.0,
+    6.0
+   ]
+  ],
+  "music.form": [
+   [
+    0.0,
+    -40.0
+   ],
+   [
+    1.2,
+    0.0
+   ],
+   [
+    114.75,
+    0.0
+   ],
+   [
+    118.45,
+    -40.0
+   ]
+  ]
+ },
+ "pins": {},
+ "journal": [
+  {
+   "round": 0,
+   "agent": "word_sync",
+   "path": "picture/retime",
+   "old": null,
+   "new": "(0 items)",
+   "why": "0 drawings were late against their spoken words and were moved onto them; 0 more are off but only reported"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "buses/hall/size",
+   "old": null,
+   "new": 0.82,
+   "why": "a concert hall, about two seconds"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "buses/hall/damping",
+   "old": null,
+   "new": 0.5,
+   "why": "warm tail"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "buses/hall/width",
+   "old": null,
+   "new": 1.0,
+   "why": "full width"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "buses/hall/hp",
+   "old": null,
+   "new": 180,
+   "why": "no low mud in the tail"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "buses/hall/lp",
+   "old": null,
+   "new": 7000,
+   "why": "no bright splash behind the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "buses/hall/predelay_ms",
+   "old": null,
+   "new": 24,
+   "why": "the hall answers a moment after the player"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "buses/hall/gain_db",
+   "old": null,
+   "new": -4.0,
+   "why": "hall under the players"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violins1/pan",
+   "old": null,
+   "new": -0.55,
+   "why": "violins1 sits left on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violins1/gain_db",
+   "old": null,
+   "new": 0.0,
+   "why": "strings: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violins1/hall_db",
+   "old": null,
+   "new": -12.5,
+   "why": "depth 0.25 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violins1/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violins1/lp",
+   "old": null,
+   "new": 13250,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violins1/hp",
+   "old": null,
+   "new": 90,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violins2/pan",
+   "old": null,
+   "new": -0.25,
+   "why": "violins2 sits left on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violins2/gain_db",
+   "old": null,
+   "new": 0.0,
+   "why": "strings: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violins2/hall_db",
+   "old": null,
+   "new": -12.0,
+   "why": "depth 0.30 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violins2/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violins2/lp",
+   "old": null,
+   "new": 12900,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violins2/hp",
+   "old": null,
+   "new": 90,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violas/pan",
+   "old": null,
+   "new": 0.2,
+   "why": "violas sits right on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violas/gain_db",
+   "old": null,
+   "new": 0.0,
+   "why": "strings: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violas/hall_db",
+   "old": null,
+   "new": -12.0,
+   "why": "depth 0.30 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violas/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violas/lp",
+   "old": null,
+   "new": 12900,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violas/hp",
+   "old": null,
+   "new": 90,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-cellos/pan",
+   "old": null,
+   "new": 0.45,
+   "why": "cellos sits right on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-cellos/gain_db",
+   "old": null,
+   "new": 0.0,
+   "why": "strings: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-cellos/hall_db",
+   "old": null,
+   "new": -12.0,
+   "why": "depth 0.30 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-cellos/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-cellos/lp",
+   "old": null,
+   "new": 12900,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-cellos/hp",
+   "old": null,
+   "new": 35,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-basses/pan",
+   "old": null,
+   "new": 0.6,
+   "why": "basses sits right on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-basses/gain_db",
+   "old": null,
+   "new": 0.0,
+   "why": "strings: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-basses/hall_db",
+   "old": null,
+   "new": -11.0,
+   "why": "depth 0.40 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-basses/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-basses/lp",
+   "old": null,
+   "new": 12200,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-basses/hp",
+   "old": null,
+   "new": 35,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-harp/pan",
+   "old": null,
+   "new": -0.7,
+   "why": "harp sits left on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-harp/gain_db",
+   "old": null,
+   "new": 1.0,
+   "why": "keys: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-harp/hall_db",
+   "old": null,
+   "new": -10.5,
+   "why": "depth 0.45 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-harp/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-harp/lp",
+   "old": null,
+   "new": 11850,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-harp/hp",
+   "old": null,
+   "new": 90,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-basses_pizz/pan",
+   "old": null,
+   "new": 0.6,
+   "why": "basses_pizz sits right on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-basses_pizz/gain_db",
+   "old": null,
+   "new": 0.0,
+   "why": "strings: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-basses_pizz/hall_db",
+   "old": null,
+   "new": -11.0,
+   "why": "depth 0.40 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-basses_pizz/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-basses_pizz/lp",
+   "old": null,
+   "new": 12200,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-basses_pizz/hp",
+   "old": null,
+   "new": 35,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-cellos_pizz/pan",
+   "old": null,
+   "new": 0.45,
+   "why": "cellos_pizz sits right on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-cellos_pizz/gain_db",
+   "old": null,
+   "new": 0.0,
+   "why": "strings: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-cellos_pizz/hall_db",
+   "old": null,
+   "new": -12.0,
+   "why": "depth 0.30 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-cellos_pizz/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-cellos_pizz/lp",
+   "old": null,
+   "new": 12900,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-cellos_pizz/hp",
+   "old": null,
+   "new": 35,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-flute/pan",
+   "old": null,
+   "new": -0.12,
+   "why": "flute sits left on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-flute/gain_db",
+   "old": null,
+   "new": -1.0,
+   "why": "winds: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-flute/hall_db",
+   "old": null,
+   "new": -9.5,
+   "why": "depth 0.55 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-flute/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-flute/lp",
+   "old": null,
+   "new": 11150,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-flute/hp",
+   "old": null,
+   "new": 90,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-oboe/pan",
+   "old": null,
+   "new": 0.12,
+   "why": "oboe sits right on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-oboe/gain_db",
+   "old": null,
+   "new": -1.0,
+   "why": "winds: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-oboe/hall_db",
+   "old": null,
+   "new": -9.5,
+   "why": "depth 0.55 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-oboe/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-oboe/lp",
+   "old": null,
+   "new": 11150,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-oboe/hp",
+   "old": null,
+   "new": 90,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-clarinet/pan",
+   "old": null,
+   "new": -0.2,
+   "why": "clarinet sits left on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-clarinet/gain_db",
+   "old": null,
+   "new": -1.0,
+   "why": "winds: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-clarinet/hall_db",
+   "old": null,
+   "new": -9.0,
+   "why": "depth 0.60 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-clarinet/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-clarinet/lp",
+   "old": null,
+   "new": 10800,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-clarinet/hp",
+   "old": null,
+   "new": 90,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-bassoon/pan",
+   "old": null,
+   "new": 0.2,
+   "why": "bassoon sits right on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-bassoon/gain_db",
+   "old": null,
+   "new": -1.0,
+   "why": "winds: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-bassoon/hall_db",
+   "old": null,
+   "new": -9.0,
+   "why": "depth 0.60 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-bassoon/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-bassoon/lp",
+   "old": null,
+   "new": 10800,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-bassoon/hp",
+   "old": null,
+   "new": 35,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-horns/pan",
+   "old": null,
+   "new": -0.35,
+   "why": "horns sits left on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-horns/gain_db",
+   "old": null,
+   "new": -3.0,
+   "why": "brass: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-horns/hall_db",
+   "old": null,
+   "new": -7.0,
+   "why": "depth 0.80 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-horns/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-horns/lp",
+   "old": null,
+   "new": 9400,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-horns/hp",
+   "old": null,
+   "new": 35,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-trombones/pan",
+   "old": null,
+   "new": 0.4,
+   "why": "trombones sits right on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-trombones/gain_db",
+   "old": null,
+   "new": -3.0,
+   "why": "brass: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-trombones/hall_db",
+   "old": null,
+   "new": -6.5,
+   "why": "depth 0.85 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-trombones/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-trombones/lp",
+   "old": null,
+   "new": 9050,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-trombones/hp",
+   "old": null,
+   "new": 35,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-trumpets/pan",
+   "old": null,
+   "new": 0.25,
+   "why": "trumpets sits right on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-trumpets/gain_db",
+   "old": null,
+   "new": -3.0,
+   "why": "brass: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-trumpets/hall_db",
+   "old": null,
+   "new": -6.5,
+   "why": "depth 0.85 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-trumpets/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-trumpets/lp",
+   "old": null,
+   "new": 9050,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-trumpets/hp",
+   "old": null,
+   "new": 90,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violas_pizz/pan",
+   "old": null,
+   "new": 0.2,
+   "why": "violas_pizz sits right on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violas_pizz/gain_db",
+   "old": null,
+   "new": 0.0,
+   "why": "strings: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violas_pizz/hall_db",
+   "old": null,
+   "new": -12.0,
+   "why": "depth 0.30 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violas_pizz/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violas_pizz/lp",
+   "old": null,
+   "new": 12900,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violas_pizz/hp",
+   "old": null,
+   "new": 90,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violins2_pizz/pan",
+   "old": null,
+   "new": -0.25,
+   "why": "violins2_pizz sits left on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violins2_pizz/gain_db",
+   "old": null,
+   "new": 0.0,
+   "why": "strings: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violins2_pizz/hall_db",
+   "old": null,
+   "new": -12.0,
+   "why": "depth 0.30 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violins2_pizz/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violins2_pizz/lp",
+   "old": null,
+   "new": 12900,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violins2_pizz/hp",
+   "old": null,
+   "new": 90,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-timpani/pan",
+   "old": null,
+   "new": 0.0,
+   "why": "timpani sits centre on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-timpani/gain_db",
+   "old": null,
+   "new": -2.0,
+   "why": "perc: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-timpani/hall_db",
+   "old": null,
+   "new": -6.0,
+   "why": "depth 0.90 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-timpani/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-timpani/lp",
+   "old": null,
+   "new": 8700,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-timpani/hp",
+   "old": null,
+   "new": 35,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_clarinet/pan",
+   "old": null,
+   "new": -0.2,
+   "why": "clarinet sits left on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_clarinet/gain_db",
+   "old": null,
+   "new": -1.0,
+   "why": "winds: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_clarinet/hall_db",
+   "old": null,
+   "new": -9.0,
+   "why": "depth 0.60 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_clarinet/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_clarinet/lp",
+   "old": null,
+   "new": 10800,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_clarinet/hp",
+   "old": null,
+   "new": 90,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_solo_violin/pan",
+   "old": null,
+   "new": -0.15,
+   "why": "solo_violin sits left on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_solo_violin/gain_db",
+   "old": null,
+   "new": 3.0,
+   "why": "solo: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_solo_violin/hall_db",
+   "old": null,
+   "new": -14.0,
+   "why": "depth 0.10 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_solo_violin/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_solo_violin/lp",
+   "old": null,
+   "new": 14300,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_solo_violin/hp",
+   "old": null,
+   "new": 90,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_harp/pan",
+   "old": null,
+   "new": -0.7,
+   "why": "harp sits left on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_harp/gain_db",
+   "old": null,
+   "new": 1.0,
+   "why": "keys: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_harp/hall_db",
+   "old": null,
+   "new": -10.5,
+   "why": "depth 0.45 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_harp/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_harp/lp",
+   "old": null,
+   "new": 11850,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_harp/hp",
+   "old": null,
+   "new": 90,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_piano/pan",
+   "old": null,
+   "new": -0.4,
+   "why": "piano sits left on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_piano/gain_db",
+   "old": null,
+   "new": 1.0,
+   "why": "keys: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_piano/hall_db",
+   "old": null,
+   "new": -13.0,
+   "why": "depth 0.20 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_piano/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_piano/lp",
+   "old": null,
+   "new": 13600,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_piano/hp",
+   "old": null,
+   "new": 35,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_horn/pan",
+   "old": null,
+   "new": -0.35,
+   "why": "horn sits left on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_horn/gain_db",
+   "old": null,
+   "new": -3.0,
+   "why": "brass: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_horn/hall_db",
+   "old": null,
+   "new": -7.5,
+   "why": "depth 0.75 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_horn/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_horn/lp",
+   "old": null,
+   "new": 9750,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-theme_horn/hp",
+   "old": null,
+   "new": 35,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-piano/pan",
+   "old": null,
+   "new": -0.4,
+   "why": "piano sits left on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-piano/gain_db",
+   "old": null,
+   "new": 1.0,
+   "why": "keys: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-piano/hall_db",
+   "old": null,
+   "new": -13.0,
+   "why": "depth 0.20 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-piano/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-piano/lp",
+   "old": null,
+   "new": 13600,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-piano/hp",
+   "old": null,
+   "new": 35,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violins1_pizz/pan",
+   "old": null,
+   "new": -0.55,
+   "why": "violins1_pizz sits left on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violins1_pizz/gain_db",
+   "old": null,
+   "new": 0.0,
+   "why": "strings: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violins1_pizz/hall_db",
+   "old": null,
+   "new": -12.5,
+   "why": "depth 0.25 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violins1_pizz/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violins1_pizz/lp",
+   "old": null,
+   "new": 13250,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-violins1_pizz/hp",
+   "old": null,
+   "new": 90,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-timpani_roll/pan",
+   "old": null,
+   "new": 0.0,
+   "why": "timpani sits centre on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-timpani_roll/gain_db",
+   "old": null,
+   "new": -2.0,
+   "why": "perc: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-timpani_roll/hall_db",
+   "old": null,
+   "new": -6.0,
+   "why": "depth 0.90 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-timpani_roll/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-timpani_roll/lp",
+   "old": null,
+   "new": 8700,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-timpani_roll/hp",
+   "old": null,
+   "new": 35,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-bass_drum/pan",
+   "old": null,
+   "new": 0.1,
+   "why": "bass_drum sits right on the stage"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-bass_drum/gain_db",
+   "old": null,
+   "new": -2.0,
+   "why": "perc: a fixed trim; loud and soft come from the playing"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-bass_drum/hall_db",
+   "old": null,
+   "new": -5.5,
+   "why": "depth 0.95 on stage: further back, more hall"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-bass_drum/send_db",
+   "old": null,
+   "new": -99.0,
+   "why": "the orchestra is in the hall, not in the small room with the voice"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-bass_drum/lp",
+   "old": null,
+   "new": 8350,
+   "why": "air takes the top off a far desk"
+  },
+  {
+   "round": 0,
+   "agent": "orch_seat",
+   "path": "clips/mx-bass_drum/hp",
+   "old": null,
+   "new": 35,
+   "why": "only the low desks carry the bottom"
+  },
+  {
+   "round": 0,
+   "agent": "music_even",
+   "path": "lanes/music.even",
+   "old": null,
+   "new": "(121 items)",
+   "why": "slow level of the orchestra swings 43 LU; narrowed by 1.5 to 1 around -30 LUFS"
+  },
+  {
+   "round": 0,
+   "agent": "music_form",
+   "path": "lanes/music.form",
+   "old": null,
+   "new": "(4 items)",
+   "why": "music level follows each beat's role (full / pad / out)"
+  },
+  {
+   "round": 1,
+   "agent": "pen_bus",
+   "path": "buses/bed/hp",
+   "old": null,
+   "new": 350,
+   "why": "a pen has no low end"
+  },
+  {
+   "round": 1,
+   "agent": "pen_bus",
+   "path": "buses/bed/lp",
+   "old": null,
+   "new": 4200,
+   "why": "no hiss band: Lalith heard static before"
+  },
+  {
+   "round": 1,
+   "agent": "fx_bus",
+   "path": "buses/fx/hp",
+   "old": null,
+   "new": 200,
+   "why": "no sub or bass in effects"
+  },
+  {
+   "round": 1,
+   "agent": "fx_bus",
+   "path": "buses/fx/lp",
+   "old": null,
+   "new": 7000,
+   "why": "no hiss band in effects"
+  },
+  {
+   "round": 1,
+   "agent": "master",
+   "path": "buses/master/fade_out",
+   "old": null,
+   "new": 0.8,
+   "why": "clean end"
+  },
+  {
+   "round": 1,
+   "agent": "master",
+   "path": "buses/master/trim_db",
+   "old": null,
+   "new": 10.5609,
+   "why": "mix measured -26.56 LUFS, target -16.0"
+  },
+  {
+   "round": 1,
+   "agent": "master",
+   "path": "buses/master/ceiling_db",
+   "old": null,
+   "new": -1.5,
+   "why": "true peak inside the limit"
+  },
+  {
+   "round": 2,
+   "agent": "master",
+   "path": "buses/master/trim_db",
+   "old": 10.5609,
+   "new": 11.8928,
+   "why": "mix measured -17.33 LUFS, target -16.0"
+  },
+  {
+   "round": 3,
+   "agent": "master",
+   "path": "buses/master/trim_db",
+   "old": 11.8928,
+   "new": 12.2631,
+   "why": "mix measured -16.37 LUFS, target -16.0"
+  },
+  {
+   "round": 4,
+   "agent": "master",
+   "path": "buses/master/trim_db",
+   "old": 12.2631,
+   "new": 12.3664,
+   "why": "mix measured -16.10 LUFS, target -16.0"
+  }
+ ],
+ "picture": {
+  "file": "picture.json",
+  "retime": {},
+  "retime_notes": []
+ },
+ "settle": {
+  "rounds": [
+   {
+    "round": 1,
+    "changed": {
+     "pen_bus": 2,
+     "fx_bus": 2,
+     "master": 3
+    },
+    "lufs": -26.56,
+    "sec": 14.3
+   },
+   {
+    "round": 2,
+    "changed": {
+     "master": 1
+    },
+    "lufs": -17.33,
+    "sec": 14.1
+   },
+   {
+    "round": 3,
+    "changed": {
+     "master": 1
+    },
+    "lufs": -16.37,
+    "sec": 14.0
+   },
+   {
+    "round": 4,
+    "changed": {
+     "master": 1
+    },
+    "lufs": -16.1,
+    "sec": 13.6
+   },
+   {
+    "round": 5,
+    "changed": {},
+    "lufs": -16.03,
+    "sec": 13.7
+   }
+  ],
+  "settled": true,
+  "window": [
+   0.0,
+   118.75
+  ]
+ },
+ "refused": []
+}

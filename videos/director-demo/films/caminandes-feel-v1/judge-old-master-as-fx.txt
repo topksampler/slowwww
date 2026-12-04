@@ -1,0 +1,47 @@
+JUDGE  OLD rescore, full master used as the effects bus (strict test of the judge)
+  effects bus: /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/session/out/master.wav
+  music bus:   /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/session/out/music.wav
+  master:      /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/session/out/master.wav
+
+1. DEBTS  0/18 owed hits paid within 80 ms  -> FAIL
+    e09 t= 22.167 w1 small hop                              MISSING
+    e10 t= 22.417 w1 hop landing                            late by 798 ms
+    e11 t= 26.000 w1 head shake, ears flap                  MISSING
+    e14 t= 45.000 w1 head shake and stamp                   MISSING
+    e17 t= 50.000 w3 FIRST SHOCK, big blue flash            early by 265 ms
+    e18 t= 50.208 w2 lands sitting in dust                  early by 473 ms
+    e19 t= 54.667 w2 spark snaps on nose                    MISSING
+    e22 t= 62.167 w3 SECOND SHOCK, lightning arc            MISSING
+    e23 t= 62.542 w2 thrown onto its back, thud             MISSING
+    e24 t= 64.417 w3 THIRD SHOCK, arc lifts it              MISSING
+    e25 t= 65.417 w2 drops, dust                            MISSING
+    e27 t= 87.375 w3 ENORMOUS SHOCK, x-ray flash, white-out early by 905 ms
+    e29 t= 95.583 w3 LAUNCH blast puff                      MISSING
+    e31 t= 97.500 w1 star twinkle ting                      MISSING
+    e32 t=101.583 w3 CRASH into dirt, dust cloud            late by 612 ms
+    e33 t=103.292 w1 charred head lifts                     early by 987 ms
+    e36 t=110.542 w3 BUSH BURSTS INTO FLAME                 late by 128 ms
+    e38 t=116.000 w1 small spark                            MISSING
+
+2. SYNC  corr(effects envelope, motion+flash) unshifted 0.112, audio shifted 0.5 s 0.098, 1.0 s 0.085  (pass: unshifted highest by 0.05)  -> FAIL
+
+3. RESTRAINT  -> FAIL
+    music audible (> -45 dBFS, 0.4 s) 76.7% of the film (pass < 35%)
+    moments carried by music (audible > half the moment): 32 (pass <= 3): 14.4-18.4, 18.4-21.5, 21.5-26.0, 26.0-26.6, 26.6-33.8, 33.8-36.7, 36.7-41.0, 41.0-45.0, 45.0-46.0, 46.0-47.3, 47.3-50.2, 50.2-54.7 ...
+    music-led moments in the intent: 3
+    loudest music in the windows -0.6..+1.5 s around the 7 weight-3 hits: -28.9 dBFS (pass: nil, < -60)
+    effects-led frames where music is audible and not 12 dB under effects: 9 of 682 (pass 0)
+
+4. SILENCE KEPT (level under -40 dBFS in silence-led moments, first 0.25 s grace for tails)  -> FAIL
+       0.00-   1.90 silence                            max  -44.3 dBFS, min  -54.5,  -44.2 LUFS  ok
+      26.60-  33.75 close stare, eyes narrow           max  -15.0 dBFS, min  -27.9,  -15.4 LUFS  TOO LOUD
+      58.00-  61.40 quiet anticipation                 max  -16.7 dBFS, min  -25.6,  -17.6 LUFS  TOO LOUD
+      74.90-  76.90 silence                            max  -15.2 dBFS, min  -17.9,  -13.8 LUFS  TOO LOUD
+      85.90-  87.38 tail fur rises, tension            max  -12.8 dBFS, min  -18.8,  -12.7 LUFS  TOO LOUD
+      88.40-  92.20 space: the joke is the silence     max  -11.7 dBFS, min  -14.4,   -9.8 LUFS  TOO LOUD
+      97.60- 101.48 dark sky, wait for it              max  -95.6 dBFS, min  -96.5,  -92.9 LUFS  ok
+     114.60- 116.00 dejected sit                       max  -42.9 dBFS, min  -63.6,  -39.0 LUFS  ok
+
+5. LOUDNESS  integrated -16.03 LUFS (target -18 +-1), true peak -1.65 dBTP (< -1), loudness range 11.7 LU (> 10), clipped samples 0  -> FAIL
+
+VERDICT debts FAIL, sync FAIL, restraint FAIL, silence FAIL, loudness FAIL

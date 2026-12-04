@@ -1,0 +1,95 @@
+[
+  {
+    "chapter": 3,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.0009,
+    "faithful": 3,
+    "complete": 3,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "The example sequence \"aaabdaaabac\" is written out in full, but the transcript only says the sequence has 11 characters over a vocabulary of four and never spells it out.",
+      "\"we would like to shorten it without losing anything\" adds a lossless claim the transcript does not make.",
+      "\"we can keep doing this for as many rounds as we like\" is not stated in the transcript.",
+      "\"Each round therefore does two things at once\" and the closing remark about trading a larger vocabulary for compression are the chapter's own framing, not the speaker's.",
+      "The table of rounds, including the intermediate sequences \"ZabdZabac\", \"ZYdZYac\" and \"XdXac\", is not in the transcript; it is derived from the chapter's invented starting sequence.",
+      "\"we have not yet found a way around that\" overstates the transcript, where the speaker says only that tokenization-free modeling is not yet proven out by enough groups at sufficient scale."
+    ],
+    "worst_problem": "The chapter invents a concrete starting sequence (\"aaabdaaabac\") and a full round-by-round table built on it, presenting unsupported specifics as if they came from the lecture, and it drops the tokenization-free motivation (attention cost, hierarchical paper) that opens the transcript slice."
+  },
+  {
+    "chapter": 4,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.00075,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "Here the byte-level view reflects the statistics of the English language itself.",
+      "I use the Pythonic idiom of zipping the list with itself shifted by one position.",
+      "def get_stats(ids): counts = {} for pair in zip(ids, ids[1:]): counts[pair] = counts.get(pair, 0) + 1 return counts",
+      "sorted_stats = sorted(((v, k) for k, v in stats.items()), reverse=True)"
+    ],
+    "worst_problem": "The closing claim that the byte-level view reflects English language statistics is the speaker's interpretation, not something said in the transcript, and the code blocks (get_stats body, sorted_stats line, tokens variable) are reconstructed rather than transcribed, presented as if they were the lecture's code."
+  },
+  {
+    "chapter": 5,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.000745,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "The chapter states the merge function uses 'ids[i + 1]' bounds check and presents the code as 'as I wrote it' though the transcript shows a different loop-based version with a for-loop style condition; the code block is a reconstruction not shown in transcript.",
+      "The toy example list [5, 6, 6, 7, 9, 1] with output [5, 6, 99, 9, 1] is invented; transcript used 566 791 and 67 replaced with 99.",
+      "The claim that the new token 256 appears many times and that (101, 32) no longer appears was stated in transcript, but the chapter's code block for the training loop (vocab_size, num_merges, merges dict, print format) is a reconstruction not shown verbatim.",
+      "The phrase 'Since the first 256 tokens are the raw bytes' and 'Repeating this a fixed number of times gives us both a vocabulary and a set of merge rules' are editorial additions not in the transcript.",
+      "The statement that the original text had 'about 24,000 bytes' and 'about 19,000 tokens' is supported, but 'noticeably shorter' and 'Adding more vocabulary elements would raise this ratio further' is extrapolated.",
+      "The claim that the ranking function returns each key's value so max gives highest count is explained; however 'By default max returns the largest key' is an added explanatory claim.",
+      "Statement that 'The result is closer to a forest of small trees' and 'which is why the structure keeps growing upward' are paraphrases beyond the transcript."
+    ],
+    "worst_problem": "The chapter replaces the speaker's own code and toy example with invented versions (merge function body, the toy list, the training loop) and presents them as the author's code, so the code is not faithful to the transcript and the voice is rewritten rather than kept."
+  },
+  {
+    "chapter": 6,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.000658,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 2,
+    "density": 4,
+    "unsupported_claims": [
+      "The chapter adds code blocks (vocab construction, decode function, print outputs) that were written out in the chapter but the speaker only pasted/described in the transcript; the printed output '# a' and '# \ufffd' are not spoken in the transcript as shown.",
+      "Claim that the vocabulary 'would have been built incorrectly' before Python 3.7 goes beyond the transcript, which says the iteration 'may have been out of order' and 'this may not have worked'.",
+      "Claim that OpenAI's released code uses errors=\"replace\" is stated in the transcript as 'what you will also find in the openai um code', so it is supported, but the chapter's phrasing 'this is also what OpenAI's released code does' is a slight elaboration.",
+      "Claim that 'Some characters take several bytes, and those bytes must follow a particular envelope' is a paraphrase; the transcript says multi-byte objects have a special envelope, which is roughly supported.",
+      "The chapter states that Python 'raises an exception' with a specific message wording; the transcript paraphrases the error message, which is roughly consistent."
+    ],
+    "worst_problem": "The chapter converts a spoken, step-by-step walkthrough into a polished article with invented code listings and printed outputs not shown in the transcript, and it drops the speaker's conversational voice and the explanation of how the error is reproduced in the demo."
+  },
+  {
+    "chapter": 7,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.001297,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 2,
+    "density": 4,
+    "unsupported_claims": [
+      "The chapter states the round trip 'I believe it holds in general' \u2014 the transcript says 'I think in general this is probably the case', which is hedged; acceptable but the chapter presents it as tested.",
+      "The chapter says the `encode` code block with `while len(tokens) >= 2` and `merge(tokens, pair, idx)` helper, and the `float(\"inf\")` lambda form, is the presented code; the transcript did not show this exact code (it described a Min over an iterator with a key), so the code block is a reconstruction not in the transcript.",
+      "The chapter says the `regex` package is 'an extension of re and is a bit more powerful' - transcript says this, fine; but says the code 'imports regex as re' and the file is 'encoder.py' - transcript says 'encoder dopy' (likely encoder.py) and does not name the file explicitly in this way.",
+      "The chapter lists specific contractions ''s, 't, 're, 've, 'm, 'll, 'd' which the transcript never enumerates.",
+      "The chapter states the GPT-2 paper's motivation says the experiments show suboptimality; the transcript says 'according to some of the experiments', consistent.",
+      "The chapter says 'Tiktokenizer web app' with token ID 220 for spaces; transcript says token 220, consistent."
+    ],
+    "worst_problem": "Voice and register are lost: the chapter rewrites the lecture into a tidy essay, dropping the speaker's own asides and phrasing, and it invents a code block (a lambda-based encode function with a helper merge) that the speaker never wrote, while the transcript's min-over-keys approach is described only in prose."
+  }
+]

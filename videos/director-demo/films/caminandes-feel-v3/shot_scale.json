@@ -1,0 +1,98 @@
+{
+ "0": {
+  "answer": "no",
+  "scale": "close"
+ },
+ "1": {
+  "answer": "yes",
+  "scale": "wide"
+ },
+ "2": {
+  "answer": "none",
+  "scale": "none"
+ },
+ "3": {
+  "answer": "yes",
+  "scale": "wide"
+ },
+ "4": {
+  "answer": "no",
+  "scale": "close"
+ },
+ "5": {
+  "answer": "none",
+  "scale": "none"
+ },
+ "6": {
+  "answer": "no",
+  "scale": "close"
+ },
+ "7": {
+  "answer": "none",
+  "scale": "none"
+ },
+ "8": {
+  "answer": "none",
+  "scale": "none"
+ },
+ "9": {
+  "answer": "yes",
+  "scale": "wide"
+ },
+ "10": {
+  "answer": "yes",
+  "scale": "wide"
+ },
+ "11": {
+  "answer": "no",
+  "scale": "close"
+ },
+ "12": {
+  "answer": "no",
+  "scale": "close"
+ },
+ "13": {
+  "answer": "no",
+  "scale": "close"
+ },
+ "14": {
+  "answer": "no",
+  "scale": "close"
+ },
+ "15": {
+  "answer": "yes",
+  "scale": "wide"
+ },
+ "16": {
+  "answer": "none",
+  "scale": "none"
+ },
+ "17": {
+  "answer": "none",
+  "scale": "none"
+ },
+ "18": {
+  "answer": "none",
+  "scale": "none"
+ },
+ "19": {
+  "answer": "yes",
+  "scale": "wide"
+ },
+ "20": {
+  "answer": "none",
+  "scale": "none"
+ },
+ "21": {
+  "answer": "none",
+  "scale": "none"
+ },
+ "22": {
+  "answer": "yes",
+  "scale": "wide"
+ },
+ "23": {
+  "answer": "yes",
+  "scale": "wide"
+ }
+}

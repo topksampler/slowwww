@@ -1,0 +1,9 @@
+$ clang++ -std=c++20 -O0 01_unique_copy.cpp -o 01_unique_copy && ./01_unique_copy
+01_unique_copy.cpp:4:26: error: call to deleted constructor of 'std::unique_ptr<int>'
+    4 |     std::unique_ptr<int> q = p;   // try to copy the owner
+      |                          ^   ~
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/unique_ptr.h:522:7: note: 'unique_ptr' has been explicitly marked deleted here
+  522 |       unique_ptr(const unique_ptr&) = delete;
+      |       ^
+1 error generated.
+[exit 1]

@@ -1,0 +1,185 @@
+{
+ "note": "one key per layout, framing its frame edge to edge (frame sizes: close 1280x720 z1.0, page 1600x900 z0.8, wide 1760x990 z0.727, dense 2000x1125 z0.64); outro pulls back to the whole map.",
+ "keys": [
+  {
+   "beat": "L01-hero",
+   "frac": 0,
+   "x": 1200.0,
+   "y": 700.0,
+   "z": 1.0,
+   "move": 0,
+   "shot": "L01 close"
+  },
+  {
+   "beat": "L02-banner",
+   "frac": 0,
+   "x": 3600.0,
+   "y": 700.0,
+   "z": 0.64,
+   "move": 1.3,
+   "shot": "L02 dense"
+  },
+  {
+   "beat": "L03-compare",
+   "frac": 0,
+   "x": 6000.0,
+   "y": 700.0,
+   "z": 0.8,
+   "move": 1.3,
+   "shot": "L03 page"
+  },
+  {
+   "beat": "L04-before",
+   "frac": 0,
+   "x": 8400.0,
+   "y": 700.0,
+   "z": 0.8,
+   "move": 1.3,
+   "shot": "L04 page"
+  },
+  {
+   "beat": "L05-timeline",
+   "frac": 0,
+   "x": 1200.0,
+   "y": 2100.0,
+   "z": 0.7273,
+   "move": 1.3,
+   "shot": "L05 wide"
+  },
+  {
+   "beat": "L06-cascade",
+   "frac": 0,
+   "x": 3600.0,
+   "y": 2100.0,
+   "z": 0.8,
+   "move": 1.3,
+   "shot": "L06 page"
+  },
+  {
+   "beat": "L07-inset",
+   "frac": 0,
+   "x": 6000.0,
+   "y": 2100.0,
+   "z": 0.8,
+   "move": 1.3,
+   "shot": "L07 page"
+  },
+  {
+   "beat": "L08-radial",
+   "frac": 0,
+   "x": 8400.0,
+   "y": 2100.0,
+   "z": 0.8,
+   "move": 1.3,
+   "shot": "L08 page"
+  },
+  {
+   "beat": "L09-multiples",
+   "frac": 0,
+   "x": 1200.0,
+   "y": 3500.0,
+   "z": 0.64,
+   "move": 1.3,
+   "shot": "L09 dense"
+  },
+  {
+   "beat": "L10-callouts",
+   "frac": 0,
+   "x": 3600.0,
+   "y": 3500.0,
+   "z": 0.7273,
+   "move": 1.3,
+   "shot": "L10 wide"
+  },
+  {
+   "beat": "L11-sticky",
+   "frac": 0,
+   "x": 6000.0,
+   "y": 3500.0,
+   "z": 0.8,
+   "move": 1.3,
+   "shot": "L11 page"
+  },
+  {
+   "beat": "L12-question",
+   "frac": 0,
+   "x": 8400.0,
+   "y": 3500.0,
+   "z": 1.0,
+   "move": 1.3,
+   "shot": "L12 close"
+  },
+  {
+   "beat": "L13-split",
+   "frac": 0,
+   "x": 1200.0,
+   "y": 4900.0,
+   "z": 0.8,
+   "move": 1.3,
+   "shot": "L13 page"
+  },
+  {
+   "beat": "L14-map",
+   "frac": 0,
+   "x": 3600.0,
+   "y": 4900.0,
+   "z": 0.64,
+   "move": 1.3,
+   "shot": "L14 dense"
+  },
+  {
+   "beat": "L15-diagonal",
+   "frac": 0,
+   "x": 6000.0,
+   "y": 4900.0,
+   "z": 0.8,
+   "move": 1.3,
+   "shot": "L15 page"
+  },
+  {
+   "beat": "L16-lshape",
+   "frac": 0,
+   "x": 8400.0,
+   "y": 4900.0,
+   "z": 0.8,
+   "move": 1.3,
+   "shot": "L16 page"
+  },
+  {
+   "beat": "L17-thirds",
+   "frac": 0,
+   "x": 1200.0,
+   "y": 6300.0,
+   "z": 1.0,
+   "move": 1.3,
+   "shot": "L17 close"
+  },
+  {
+   "beat": "L18-margin",
+   "frac": 0,
+   "x": 3600.0,
+   "y": 6300.0,
+   "z": 0.7273,
+   "move": 1.3,
+   "shot": "L18 wide"
+  },
+  {
+   "beat": "L19-space",
+   "frac": 0,
+   "x": 6000.0,
+   "y": 6300.0,
+   "z": 1.0,
+   "move": 1.3,
+   "shot": "L19 close"
+  },
+  {
+   "beat": "outro",
+   "frac": 0.1,
+   "x": 4800,
+   "y": 3500,
+   "z": 0.1,
+   "move": 1.8,
+   "shot": "whole catalogue"
+  }
+ ]
+}

@@ -1,0 +1,955 @@
+{
+ "b00": {
+  "id": "b00",
+  "emotion": "unease",
+  "toward": "curiosity",
+  "valence": -0.2,
+  "arousal": 0.2,
+  "tension": 0.35,
+  "function": "hook",
+  "feel": "Firelight and a warning about a blade's dark past make the viewer lean in, wary but drawn to the warmth.",
+  "hits": [
+   {
+    "anchor": "cut",
+    "kind": "hush",
+    "strength": 0.4,
+    "why": "open on held breath",
+    "t": 0.0,
+    "quote": "cut at 0.0s"
+   }
+  ],
+  "music": {
+   "theme": "sintel",
+   "use": "hint",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "still",
+   "harmony": "clouded",
+   "note": "Low solo cello fragment under the firelight, sparse and questioning."
+  },
+  "text": "This blade has a dark past it",
+  "chapter": "c1",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a group of people is gathered around a small fire, engaged in conversation or some form of interaction. The second frame shows the same scene but with more visible details of the individuals' faces and expressions. Nothing. The mood is intimate and warm, conveyed by the dim lighting and the close proximity of the people to the fire."
+ },
+ "b01": {
+  "id": "b01",
+  "emotion": "tension",
+  "toward": "unease",
+  "valence": -0.35,
+  "arousal": 0.25,
+  "tension": 0.5,
+  "function": "setup",
+  "feel": "The shaman's scolding about innocent blood and unprepared travel keeps the viewer guarded and watchful.",
+  "hits": [
+   {
+    "anchor": "word:unprepared",
+    "kind": "sting",
+    "strength": 0.35,
+    "why": "the warning lands",
+    "t": 15.62,
+    "quote": "word:unprepared at 15.6s"
+   }
+  ],
+  "music": {
+   "theme": "sintel",
+   "use": "develop",
+   "texture": "chamber",
+   "dynamic": "mp",
+   "motion": "pulse",
+   "harmony": "clouded",
+   "note": "Cello with a thin bass pulse, tense and low, never loud under the dialogue."
+  },
+  "text": "has shed much Innocent blood you're a fool for traveling alone, so completely unprepared",
+  "chapter": "c1",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a man with a beard and headband is holding a long, ornate staff, standing inside a tent-like structure adorned with hanging decorations. In the second frame, a woman with red hair is lying on the ground, looking up at something off-screen, with a large, intricately designed shield in the foreground. The difference between the two frames is that the man has been replaced by the woman, and she is now lying down instead of standing. The mood of the shot is mysterious and tense, suggested by the dim lighting, the serious expressions on their faces, and the overall stillness of the scene. / The character in the video appears to be in a dimly lit environment, possibly a room with a dark background. The character's expression seems to shift slightly between the two frames. In the second frame, the character's head is turned slightly more to the side compared to the first frame. The mood conveyed by the lighting, facial expressions, and subtle movements suggests a tense or contemplative atmosphere."
+ },
+ "b02": {
+  "id": "b02",
+  "emotion": "unease",
+  "toward": "warmth",
+  "valence": 0.0,
+  "arousal": 0.2,
+  "tension": 0.3,
+  "function": "build",
+  "feel": "The offered spoon and quiet thanks soften the wariness into a fragile exchange of trust.",
+  "hits": [],
+  "music": {
+   "theme": "sintel",
+   "use": "hint",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "flowing",
+   "harmony": "open",
+   "note": "Cello line warms a half-step, leaving room for the spoken thanks."
+  },
+  "text": "You're lucky your blood still flowing Thank you,",
+  "chapter": "c1",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a character with clawed hands is holding a spoon over a pot, while another person sits nearby. In the second frame, the same character extends their hand towards the seated person, who now holds a small object. The difference between the two frames is that the character's hand moves closer to the seated person in the second frame. The mood of the shot is tense and mysterious, conveyed by the dim lighting, the focused expressions, and the subtle movements."
+ },
+ "b03": {
+  "id": "b03",
+  "emotion": "calm",
+  "toward": "curiosity",
+  "valence": 0.15,
+  "arousal": 0.15,
+  "tension": 0.2,
+  "function": "question",
+  "feel": "Sitting by the fire, the question about the gatekeepers feels like a gentle opening of a door.",
+  "hits": [],
+  "music": {
+   "theme": "sintel",
+   "use": "hint",
+   "texture": "chamber",
+   "dynamic": "p",
+   "motion": "still",
+   "harmony": "open",
+   "note": "Sparse chamber pad, firelight warmth, almost no motion."
+  },
+  "text": "so what brings you to the land of the gatekeepers",
+  "chapter": "c1",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a person is sitting on the left side, holding an object, while another person stands on the right, leaning forward towards a fire. In the second frame, the standing person has moved closer to the fire and is now sitting down. The difference between the two frames is that the standing person has sat down next to the fire. The mood of the shot is warm and intimate, with soft lighting creating a cozy atmosphere. The faces and movements suggest a moment of quiet interaction or conversation."
+ },
+ "b04": {
+  "id": "b04",
+  "emotion": "unease",
+  "toward": "dread",
+  "valence": -0.3,
+  "arousal": 0.1,
+  "tension": 0.45,
+  "function": "reflect",
+  "feel": "In the silence her narrowed eyes hint at something painful she will not say.",
+  "hits": [],
+  "music": {
+   "theme": "sintel",
+   "use": "absent",
+   "texture": "silence",
+   "dynamic": "pp",
+   "motion": "still",
+   "harmony": "suspended",
+   "note": "Let the silence hold; only a breath of low string at the very edge."
+  },
+  "text": "",
+  "chapter": "c1",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: The character in the video appears to be in a dimly lit environment, possibly experiencing an emotional moment. In the second frame, the character's expression seems more intense, with their eyes slightly narrowed. The mood conveyed by the lighting, facial expressions, and subtle changes suggests a tense or dramatic atmosphere."
+ },
+ "b05": {
+  "id": "b05",
+  "emotion": "curiosity",
+  "toward": "warmth",
+  "valence": 0.1,
+  "arousal": 0.2,
+  "tension": 0.3,
+  "function": "question",
+  "feel": "The glowing bowl and the words 'someone very dear' draw the viewer toward a tender mystery.",
+  "hits": [
+   {
+    "anchor": "word:spirit",
+    "kind": "lift",
+    "strength": 0.4,
+    "why": "kindred spirit blooms",
+    "t": 36.26,
+    "quote": "word:spirit at 36.3s"
+   }
+  ],
+  "music": {
+   "theme": "scales",
+   "use": "hint",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "flowing",
+   "harmony": "open",
+   "note": "First faint piano note as she names a kindred spirit, glowing like the bowl."
+  },
+  "text": "I'm searching for someone someone very dear a Kindred Spirit?",
+  "chapter": "c1",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a person is holding a bowl with a glowing object inside, partially obscured by the bowl's rim. In the second frame, the same person continues to hold the bowl, but the glowing object appears slightly more illuminated. The difference between the two frames is that the glowing object in the second frame seems brighter and more visible than in the first. The mood of the shot is mysterious and ethereal, enhanced by the soft lighting and the glowing object within the bowl. / The character in the video appears to be speaking or reacting to something off-screen. In the second frame, the character's mouth is slightly more open than in the first frame. The mood of the shot is somber and intense, with dim lighting that emphasizes the character's facial expressions and the serious tone of the scene."
+ },
+ "b06": {
+  "id": "b06",
+  "emotion": "dread",
+  "toward": "resolve",
+  "valence": -0.4,
+  "arousal": 0.3,
+  "tension": 0.5,
+  "function": "turn",
+  "feel": "The desolate cityscape and her confession of lifelong loneliness settle a bleak weight that hardens into resolve.",
+  "hits": [
+   {
+    "anchor": "move2",
+    "kind": "drop",
+    "strength": 0.5,
+    "why": "world opens, floor falls",
+    "t": 46.67,
+    "quote": "move2 at 46.7s"
+   }
+  ],
+  "music": {
+   "theme": "sintel",
+   "use": "develop",
+   "texture": "strings",
+   "dynamic": "mp",
+   "motion": "pulse",
+   "harmony": "clouded",
+   "note": "As the camera pulls wide, thin strings open into a cold, hollow space."
+  },
+  "text": "A dragon? A dangerous quest for a lone hunter. I've been alone for as long as I can remember.",
+  "chapter": "c2",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a character with red hair is shown in close-up, looking downward with a serious expression. In the second frame, the camera pans out to reveal a vast, desolate cityscape under a gloomy sky. The second frame shows a wide view of the city, emphasizing its scale and the bleak atmosphere. The mood is somber and melancholic, conveyed through the dim lighting, the character's serious expression, and the expansive, desolate setting."
+ },
+ "b07": {
+  "id": "b07",
+  "emotion": "tension",
+  "toward": "focus",
+  "valence": -0.2,
+  "arousal": 0.25,
+  "tension": 0.45,
+  "function": "build",
+  "feel": "Her cautious walk up the narrow alley keeps the viewer alert, watching every shadow.",
+  "hits": [],
+  "music": {
+   "theme": "sintel",
+   "use": "hint",
+   "texture": "chamber",
+   "dynamic": "p",
+   "motion": "pulse",
+   "harmony": "clouded",
+   "note": "Quiet pulsing strings track her steps, no melody yet."
+  },
+  "text": "",
+  "chapter": "c2",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a character stands at the bottom of a narrow alleyway, looking up towards the end of the street. In the second frame, the same character is now closer to the camera, having moved forward. The difference between the two frames is that the character has moved closer to the camera. The mood of the shot is somber and tense, conveyed by the dim lighting and the character's cautious posture."
+ },
+ "b08": {
+  "id": "b08",
+  "emotion": "focus",
+  "toward": "curiosity",
+  "valence": -0.1,
+  "arousal": 0.3,
+  "tension": 0.4,
+  "function": "build",
+  "feel": "Handling the dark object in the gloom, she and the viewer both search for what it means.",
+  "hits": [],
+  "music": {
+   "theme": "sintel",
+   "use": "develop",
+   "texture": "chamber",
+   "dynamic": "mp",
+   "motion": "pulse",
+   "harmony": "suspended",
+   "note": "Low pizzicato pulse under held strings, patient and searching."
+  },
+  "text": "",
+  "chapter": "c2",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a person is holding a large, dark object, partially obscuring their face. In the second frame, the same person is now visible, holding a smaller, textured object. The difference between the two frames is that the person's face is now visible in the second frame. The mood of the shot is tense and mysterious, with dim lighting and a focus on the objects being held, creating an air of suspense."
+ },
+ "b09": {
+  "id": "b09",
+  "emotion": "anticipation",
+  "toward": "curiosity",
+  "valence": 0.0,
+  "arousal": 0.45,
+  "tension": 0.4,
+  "function": "build",
+  "feel": "The run through alleys and up to the rooftop quickens the pulse with a sense of pursuit.",
+  "hits": [],
+  "music": {
+   "theme": "sintel",
+   "use": "develop",
+   "texture": "strings",
+   "dynamic": "mf",
+   "motion": "driving",
+   "harmony": "open",
+   "note": "Driving low strings gather momentum as she climbs."
+  },
+  "text": "",
+  "chapter": "c2",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a character is seen running through an alleyway, appearing to be in motion. In the second frame, the same character is now standing on a rooftop, looking down. The character's position changes from running to standing on the rooftop. The mood of the shot is tense and adventurous, conveyed by the character's dynamic movement and the dim, shadowy lighting that adds a sense of mystery and urgency."
+ },
+ "b10": {
+  "id": "b10",
+  "emotion": "curiosity",
+  "toward": "warmth",
+  "valence": 0.1,
+  "arousal": 0.3,
+  "tension": 0.3,
+  "function": "reveal",
+  "feel": "The small creature by the bag and the red-haired woman meeting it opens a tender question.",
+  "hits": [
+   {
+    "anchor": "cut",
+    "kind": "lift",
+    "strength": 0.45,
+    "why": "first sight of Scales",
+    "t": 78.0,
+    "quote": "cut at 78.0s"
+   }
+  ],
+  "music": {
+   "theme": "scales",
+   "use": "state",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "flowing",
+   "harmony": "bright",
+   "note": "Piano theme enters softly, curious and fragile, as the creature appears."
+  },
+  "text": "",
+  "chapter": "c3",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a small creature is seen near a bag on a cobblestone street, appearing to interact with it. In the second frame, a person with red hair stands nearby, looking towards the camera. The second frame shows the person with red hair standing and facing forward, while the first frame does not show this individual. The mood of the shot feels somber and tense, suggested by the dim lighting and the focused expressions of the characters."
+ },
+ "b11": {
+  "id": "b11",
+  "emotion": "unease",
+  "toward": "dread",
+  "valence": -0.4,
+  "arousal": 0.35,
+  "tension": 0.55,
+  "function": "turn",
+  "feel": "The wounded, bleeding wings and her reaching hand make the viewer fear for the little creature.",
+  "hits": [
+   {
+    "anchor": "cut1",
+    "kind": "sting",
+    "strength": 0.5,
+    "why": "blood on wings",
+    "t": 85.833,
+    "quote": "cut1 at 85.8s"
+   }
+  ],
+  "music": {
+   "theme": "scales",
+   "use": "twist",
+   "texture": "chamber",
+   "dynamic": "mp",
+   "motion": "pulse",
+   "harmony": "clouded",
+   "note": "Piano theme darkens with a dissonant minor turn as the wound is seen."
+  },
+  "text": "",
+  "chapter": "c3",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: A creature with a reptilian head and wings is shown in distress, with its mouth open and blood visible on its wings. The second frame shows the creature's wings spread wider, with more blood pooling on the ground. The mood is tense and unsettling, with dim lighting and the creature's distressed expression contributing to a sense of horror. / The character with red hair is looking directly at the camera in both frames. In the second frame, there appears to be a slight change in the character's expression, showing more emotion. The mood of the shot is tense and dramatic, emphasized by the lighting and the character's focused gaze. / In the first frame, a character is kneeling beside another figure lying on the ground, appearing to check on them. In the second frame, the character's hand is raised as if reaching out or gesturing. The difference between the two frames is that the character's hand is now raised in the second frame. The mood of the shot is tense and somber, with dim lighting and a serious expression on the character's face, suggesting concern or urgency. / In the first frame, a hand reaches out towards a creature with a surprised expression. In the second frame, the creature's mouth is open wider, showing more of its teeth. The second frame shows the creature's mouth opening wider, revealing more of its teeth. The mood is tense and dramatic, with the lighting casting shadows that enhance the sense of unease and the close proximity of the hand to the creature creating a feeling of impending interaction. / The character in the video appears to be looking directly at the camera with a neutral expression. In the second frame, the character's eyes appear slightly more open, suggesting a subtle shift in their gaze or focus. The mood of the shot feels calm and introspective, with soft lighting that highlights the character's features without creating harsh shadows."
+ },
+ "b12": {
+  "id": "b12",
+  "emotion": "warmth",
+  "toward": "relief",
+  "valence": 0.35,
+  "arousal": 0.2,
+  "tension": 0.25,
+  "function": "release",
+  "feel": "Her hand nears the creature's face and her smile softens the fear into trust.",
+  "hits": [
+   {
+    "anchor": "cut1",
+    "kind": "land",
+    "strength": 0.4,
+    "why": "smile settles",
+    "t": 99.167,
+    "quote": "cut1 at 99.2s"
+   }
+  ],
+  "music": {
+   "theme": "scales",
+   "use": "develop",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "flowing",
+   "harmony": "resolving",
+   "note": "Piano resolves gently into a warm major as she smiles."
+  },
+  "text": "",
+  "chapter": "c3",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a hand reaches out towards a small, scaly creature with horns, while in the second frame, the hand is closer to the creature's face. The difference between the two frames is that the hand is positioned slightly closer to the creature in the second frame. The mood of the shot feels tense and curious, with the lighting casting dramatic shadows that enhance the sense of interaction between the hand and the creature. / The character in the video appears to be looking directly at the camera with a neutral expression in the first frame and a slight smile in the second frame. In the second frame, the character's expression has changed to a gentle smile. The mood of the shot feels calm and slightly introspective, with soft lighting that highlights the character's features gently."
+ },
+ "b13": {
+  "id": "b13",
+  "emotion": "warmth",
+  "toward": "playfulness",
+  "valence": 0.4,
+  "arousal": 0.3,
+  "tension": 0.2,
+  "function": "setup",
+  "feel": "Her shushing and 'sit still' over the bandaged creature feel like the first tender care of a new bond.",
+  "hits": [],
+  "music": {
+   "theme": "scales",
+   "use": "develop",
+   "texture": "chamber",
+   "dynamic": "mp",
+   "motion": "flowing",
+   "harmony": "bright",
+   "note": "Light chamber texture, piano with soft winds, warm and playful under her fussing."
+  },
+  "text": "Shh! Shh! We're almost done. Hey, sit still!",
+  "chapter": "c3",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a large, scaly creature with an open mouth is shown, likely in a forest setting. In the second frame, a person is sitting on the ground, reading a book, while another figure lies nearby, seemingly injured or unconscious. The second frame shows the person sitting upright and focused on the book, whereas in the first frame, the creature dominates the scene. The mood is tense and mysterious, with dim lighting casting shadows that add to the sense of unease and anticipation."
+ },
+ "b14": {
+  "id": "b14",
+  "emotion": "warmth",
+  "toward": "warmth",
+  "valence": 0.5,
+  "arousal": 0.25,
+  "tension": 0.2,
+  "function": "reflect",
+  "feel": "The viewer feels a quiet tenderness as Sintel's face softens over the wounded little creature in her hands.",
+  "hits": [
+   {
+    "anchor": "move2",
+    "kind": "lift",
+    "strength": 0.4,
+    "why": "affection blooms",
+    "t": 110.83,
+    "quote": "move2 at 110.8s"
+   }
+  ],
+  "music": {
+   "theme": "scales",
+   "use": "hint",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "flowing",
+   "harmony": "open",
+   "note": "Solo piano, sparse and gentle, a single warm phrase as her expression softens."
+  },
+  "text": "",
+  "chapter": "c3",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a person is holding a small creature with a visible wound on their back. In the second frame, the same person is holding the creature more gently, with a softer expression. The difference between the two frames is that the person's expression appears calmer and more affectionate in the second frame. The mood of the shot is tender and somber, conveyed by the dim lighting, the close-up interaction, and the visible wound, suggesting care and concern."
+ },
+ "b15": {
+  "id": "b15",
+  "emotion": "focus",
+  "toward": "curiosity",
+  "valence": 0.1,
+  "arousal": 0.2,
+  "tension": 0.25,
+  "function": "setup",
+  "feel": "The viewer watches closely, hushed, as a hand sinks into the dark bowl of mud.",
+  "hits": [],
+  "music": {
+   "theme": "scales",
+   "use": "hint",
+   "texture": "chamber",
+   "dynamic": "pp",
+   "motion": "still",
+   "harmony": "suspended",
+   "note": "Low muted strings hold a soft drone; no melody, just texture under the hand."
+  },
+  "text": "",
+  "chapter": "c3",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: A hand reaches into a bowl filled with a dark substance, likely soil or mud. The hand is now fully submerged in the bowl, and the bowl appears to be lifted slightly off the ground. The mood is somber and mysterious, enhanced by the dim lighting and the close-up focus on the hand and the bowl."
+ },
+ "b16": {
+  "id": "b16",
+  "emotion": "calm",
+  "toward": "warmth",
+  "valence": 0.35,
+  "arousal": 0.15,
+  "tension": 0.2,
+  "function": "reflect",
+  "feel": "A gentle goodnight to Scales settles the viewer into a quiet, protective stillness.",
+  "hits": [
+   {
+    "anchor": "word:scales",
+    "kind": "hush",
+    "strength": 0.35,
+    "why": "tender goodnight",
+    "t": 124.48,
+    "quote": "word:scales at 124.5s"
+   }
+  ],
+  "music": {
+   "theme": "scales",
+   "use": "state",
+   "texture": "solo",
+   "dynamic": "pp",
+   "motion": "flowing",
+   "harmony": "stable",
+   "note": "Piano returns softly on the name, then thins to near silence as the room darkens."
+  },
+  "text": "Goodnight, Scales.",
+  "chapter": "c3",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a figure is lying on a bed in a dimly lit room, surrounded by shadows and objects that suggest a somber or mysterious atmosphere. In the second frame, the same figure is still lying on the bed, but the lighting has shifted to reveal more details of the surroundings, including a hand reaching towards the figure. The mood of the shot is dark and eerie, with the low lighting and shadows creating a sense of unease and tension."
+ },
+ "b17": {
+  "id": "b17",
+  "emotion": "playfulness",
+  "toward": "delight",
+  "valence": 0.6,
+  "arousal": 0.8,
+  "tension": 0.2,
+  "function": "hook",
+  "feel": "The chase bursts alive and the viewer grins at the scrappy little creature darting through the alley.",
+  "hits": [
+   {
+    "anchor": "word:scales",
+    "kind": "sting",
+    "strength": 0.6,
+    "why": "chase kicks off",
+    "t": 147.06,
+    "quote": "word:scales at 147.1s"
+   }
+  ],
+  "music": {
+   "theme": "flight",
+   "use": "hint",
+   "texture": "winds",
+   "dynamic": "mf",
+   "motion": "driving",
+   "harmony": "bright",
+   "note": "Flute and pizzicato strings scamper in a quick playful figure as the pursuit begins."
+  },
+  "text": "Get him, Scales! Come on!",
+  "chapter": "c4",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a chicken is running through a dimly lit alleyway with scaffolding and wooden structures around it. In the second frame, a character wearing a hat and another person in a green outfit stand in a similar alleyway, with the character holding an object and the other person gesturing. Nothing changes between the two frames; both scenes take place in the same alleyway setting. The mood is tense and mysterious, suggested by the dim lighting, the characters' focused expressions, and the overall atmosphere of the alleyway."
+ },
+ "b18": {
+  "id": "b18",
+  "emotion": "calm",
+  "toward": "anticipation",
+  "valence": 0.3,
+  "arousal": 0.2,
+  "tension": 0.15,
+  "function": "release",
+  "feel": "The running stops and the viewer breathes, watching Sintel stand still in the soft light.",
+  "hits": [],
+  "music": {
+   "theme": "flight",
+   "use": "hint",
+   "texture": "strings",
+   "dynamic": "p",
+   "motion": "flowing",
+   "harmony": "open",
+   "note": "The scamper settles into a slow, warm string line, catching breath."
+  },
+  "text": "",
+  "chapter": "c4",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a character with red hair is seen walking away from the camera, carrying a bag. In the second frame, the same character is now standing still, facing forward. CHANGE: The character's position has changed from walking to standing still. MOOD: The scene conveys a sense of calm and quiet, with soft lighting and minimal movement."
+ },
+ "b19": {
+  "id": "b19",
+  "emotion": "warmth",
+  "toward": "curiosity",
+  "valence": 0.45,
+  "arousal": 0.3,
+  "tension": 0.15,
+  "function": "reflect",
+  "feel": "By the campfire with Scales nearby, the viewer feels a soft domestic warmth and a small wondering call.",
+  "hits": [
+   {
+    "anchor": "word:scales",
+    "kind": "lift",
+    "strength": 0.4,
+    "why": "fond call",
+    "t": 160.63,
+    "quote": "word:scales at 160.6s"
+   }
+  ],
+  "music": {
+   "theme": "scales",
+   "use": "develop",
+   "texture": "chamber",
+   "dynamic": "mp",
+   "motion": "flowing",
+   "harmony": "stable",
+   "note": "Piano theme grows a little fuller with soft strings underneath, warm and content."
+  },
+  "text": "Scales?",
+  "chapter": "c4",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, we see a group of people sitting and standing in a dimly lit alleyway, with shadows cast by the setting sun. The second frame focuses on a single character with red hair, wearing a sleeveless top, standing in the same alleyway. The second frame shows the character more prominently in focus compared to the first frame. The mood is somber and contemplative, with the low lighting and shadows creating a sense of mystery and introspection. / In both frames, a person is sitting near a campfire inside a tent, with a dog lying close by. The person appears to be looking around. The difference between the two frames is that the person's expression changes slightly, becoming more contemplative in the second frame. The mood conveyed by the shot is warm and serene, with soft lighting creating a calm and reflective atmosphere. / A dog is perched on a wooden structure, looking around curiously. In the second frame, the dog's head is tilted slightly higher, as if it has noticed something above. The mood is calm and curious, with soft lighting that enhances the natural setting."
+ },
+ "b20": {
+  "id": "b20",
+  "emotion": "curiosity",
+  "toward": "anticipation",
+  "valence": 0.2,
+  "arousal": 0.35,
+  "tension": 0.3,
+  "function": "question",
+  "feel": "Sintel's surprised face makes the viewer lean in, wondering what she has just noticed.",
+  "hits": [],
+  "music": {
+   "theme": "scales",
+   "use": "hint",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "still",
+   "harmony": "open",
+   "note": "A single held piano note with a questioning upward turn, leaving space."
+  },
+  "text": "",
+  "chapter": "c4",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a character with red hair appears surprised, looking directly at the camera. In the second frame, the same character looks more composed. The second frame shows the character's expression becoming calmer. The mood of the shot feels tense and dramatic, highlighted by the dim lighting and the character's changing expressions."
+ },
+ "b21": {
+  "id": "b21",
+  "emotion": "wonder",
+  "toward": "wonder",
+  "valence": 0.5,
+  "arousal": 0.25,
+  "tension": 0.1,
+  "function": "setup",
+  "feel": "The little creature gazes up at the birds and the viewer feels a quiet, lifted awe.",
+  "hits": [
+   {
+    "anchor": "move1",
+    "kind": "lift",
+    "strength": 0.45,
+    "why": "gaze to sky",
+    "t": 175.25,
+    "quote": "move1 at 175.2s"
+   }
+  ],
+  "music": {
+   "theme": "flight",
+   "use": "hint",
+   "texture": "winds",
+   "dynamic": "p",
+   "motion": "flowing",
+   "harmony": "bright",
+   "note": "A soft flute line rises as the creature looks up, hinting at wings to come."
+  },
+  "text": "",
+  "chapter": "c5",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a creature with a textured head is perched on a wooden beam, looking down. In the second frame, the same creature is now looking up at a flock of birds flying in formation. Nothing. The mood is contemplative and serene, highlighted by the soft lighting and the creature's calm demeanor as it observes the sky."
+ },
+ "b22": {
+  "id": "b22",
+  "emotion": "anticipation",
+  "toward": "triumph",
+  "valence": 0.4,
+  "arousal": 0.6,
+  "tension": 0.3,
+  "function": "build",
+  "feel": "Sintel sprints across the rooftops and the viewer's pulse quickens with her.",
+  "hits": [],
+  "music": {
+   "theme": "flight",
+   "use": "develop",
+   "texture": "strings",
+   "dynamic": "mf",
+   "motion": "driving",
+   "harmony": "open",
+   "note": "Pulsing strings push forward, building momentum under the run."
+  },
+  "text": "",
+  "chapter": "c5",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: A character is seen running across a rooftop in a desolate, post-apocalyptic setting. In the second frame, the character's posture changes slightly as they continue their run. The mood is tense and urgent, emphasized by the dim, orange-tinted lighting and the character's focused expression."
+ },
+ "b23": {
+  "id": "b23",
+  "emotion": "focus",
+  "toward": "wonder",
+  "valence": 0.3,
+  "arousal": 0.4,
+  "tension": 0.25,
+  "function": "build",
+  "feel": "On the rooftop at sunset the viewer feels the world open up, tense but expectant.",
+  "hits": [],
+  "music": {
+   "theme": "flight",
+   "use": "develop",
+   "texture": "full",
+   "dynamic": "mf",
+   "motion": "flowing",
+   "harmony": "open",
+   "note": "Strings and winds swell gently toward the wide sunset, still restrained."
+  },
+  "text": "",
+  "chapter": "c5",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a character with red hair is seen in close-up, appearing to speak or react with a concerned expression. In the second frame, the same character is seen from a wider angle, standing on a rooftop at sunset, with another figure nearby. The second frame shows the character from a distance, with the sun setting behind them, casting long shadows and creating a serene atmosphere. The mood of the shot is tense and contemplative, with the lighting emphasizing the gravity of the situation and the vastness of the environment."
+ },
+ "b24": {
+  "id": "b24",
+  "emotion": "wonder",
+  "toward": "anticipation",
+  "valence": 0.5,
+  "arousal": 0.35,
+  "tension": 0.2,
+  "function": "reflect",
+  "feel": "Hand to her mouth, Sintel looks out over the golden city and the viewer feels a hushed awe.",
+  "hits": [],
+  "music": {
+   "theme": "flight",
+   "use": "hint",
+   "texture": "strings",
+   "dynamic": "p",
+   "motion": "flowing",
+   "harmony": "bright",
+   "note": "Warm sustained strings hold a glowing chord, breath held."
+  },
+  "text": "",
+  "chapter": "c5",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a character with red hair stands on a rooftop, looking out over a cityscape at sunset. In the second frame, the same character is now holding their hand to their mouth, appearing contemplative or surprised. The difference between the two frames is that the character's expression has changed, and they have moved slightly. The mood of the shot is serene yet contemplative, with warm, golden lighting enhancing the sense of reflection and quiet observation."
+ },
+ "b25": {
+  "id": "b25",
+  "emotion": "delight",
+  "toward": "triumph",
+  "valence": 0.7,
+  "arousal": 0.65,
+  "tension": 0.15,
+  "function": "payoff",
+  "feel": "The creature takes flight against the sunset and the viewer's heart lifts with it.",
+  "hits": [
+   {
+    "anchor": "word:yeah",
+    "kind": "lift",
+    "strength": 0.7,
+    "why": "first flight",
+    "t": 200.56,
+    "quote": "word:yeah at 200.6s"
+   }
+  ],
+  "music": {
+   "theme": "flight",
+   "use": "state",
+   "texture": "full",
+   "dynamic": "f",
+   "motion": "flowing",
+   "harmony": "bright",
+   "note": "Flute theme soars over full warm strings, a joyful swell as it lifts off."
+  },
+  "text": "Yeah! Come",
+  "chapter": "c5",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, two characters stand side by side, facing away from the camera, with a warm, golden sunset behind them. In the second frame, the scene shifts to show a bird flying against the same sunset backdrop, with a tall structure partially obscuring the view. The second frame shows the bird in flight, which was not present in the first frame. The mood is serene and contemplative, evoked by the soft, warm lighting and the stillness of the characters and the bird."
+ },
+ "b26": {
+  "id": "b26",
+  "emotion": "triumph",
+  "toward": "wonder",
+  "valence": 0.75,
+  "arousal": 0.7,
+  "tension": 0.15,
+  "function": "payoff",
+  "feel": "Two creatures wheeling through the open sky make the viewer feel free and elated.",
+  "hits": [],
+  "music": {
+   "theme": "flight",
+   "use": "develop",
+   "texture": "full",
+   "dynamic": "f",
+   "motion": "flowing",
+   "harmony": "bright",
+   "note": "Theme climbs higher, brass and winds joining, buoyant and expansive."
+  },
+  "text": "on!",
+  "chapter": "c5",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a character with pink hair stands in a desert-like environment, holding an object close to their chest. In the second frame, the same character is no longer visible, and instead, two flying creatures are seen soaring through the sky. The mood of the shot is serene and contemplative, with warm, soft lighting that enhances the sense of calm and vastness."
+ },
+ "b27": {
+  "id": "b27",
+  "emotion": "wonder",
+  "toward": "unease",
+  "valence": 0.4,
+  "arousal": 0.6,
+  "tension": 0.4,
+  "function": "turn",
+  "feel": "A vast golden dragon rolls through the hazy sky and the viewer's awe curdles into a chill.",
+  "hits": [
+   {
+    "anchor": "move1",
+    "kind": "sting",
+    "strength": 0.7,
+    "why": "shadow appears",
+    "t": 212.0,
+    "quote": "move1 at 212.0s"
+   }
+  ],
+  "music": {
+   "theme": "loss",
+   "use": "hint",
+   "texture": "full",
+   "dynamic": "f",
+   "motion": "driving",
+   "harmony": "clouded",
+   "note": "Bright flight theme darkens as low horns intrude beneath it, a shadow crossing the sun."
+  },
+  "text": "",
+  "chapter": "c5",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a large, golden dragon soars through a hazy sky, accompanied by smaller birds. In the second frame, the dragon is upside down, still in flight. The dragon's position changes from upright to inverted. The mood is ethereal and mysterious, with a soft, warm light that enhances the fantastical atmosphere."
+ },
+ "b28": {
+  "id": "b28",
+  "emotion": "wonder",
+  "toward": "anticipation",
+  "valence": 0.6,
+  "arousal": 0.45,
+  "tension": 0.25,
+  "function": "build",
+  "feel": "The viewer watches Scales wheel through the pastel sky and Sintel reach for him, sensing a fragile happiness about to be tested.",
+  "hits": [
+   {
+    "anchor": "cut2",
+    "kind": "sting",
+    "strength": 0.5,
+    "why": "her shock lands",
+    "t": 226.417,
+    "quote": "cut2 at 226.4s"
+   }
+  ],
+  "music": {
+   "theme": "flight",
+   "use": "develop",
+   "texture": "strings",
+   "dynamic": "mp",
+   "motion": "flowing",
+   "harmony": "open",
+   "note": "Let the flute theme soar over warm strings, then darken a shade on the cut to her startled face."
+  },
+  "text": "",
+  "chapter": "c5",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a creature with wings is seen flying against a soft, pastel sky. In the second frame, a person with red hair reaches out towards the creature. Nothing changes between the two frames. The mood is serene and magical, evoking a sense of wonder and tranquility. / In the first frame, a dragon is seen flying through the air with its wings spread wide. In the second frame, the dragon's wings are slightly more extended. The dragon's mouth is open wider in the second frame. The mood of the shot is dynamic and adventurous, with warm lighting that enhances the sense of motion and excitement. / In the first frame, a character with short reddish hair appears surprised or shocked, with wide eyes and an open mouth. In the second frame, the same character is now looking to the side, still appearing surprised but with a slightly more composed expression. The difference between the two frames is that the character's gaze has shifted to the right. The mood of the shot is tense and dramatic, conveyed by the warm, golden lighting and the characters' expressions of surprise and concern."
+ },
+ "b29": {
+  "id": "b29",
+  "emotion": "dread",
+  "toward": "shock",
+  "valence": -0.7,
+  "arousal": 0.85,
+  "tension": 0.9,
+  "function": "turn",
+  "feel": "Sintel's cry of 'Scales!' rings out across the vast sky as the great dragon carries him away, and the ground drops from under the viewer.",
+  "hits": [
+   {
+    "anchor": "word:scales",
+    "kind": "drop",
+    "strength": 0.95,
+    "why": "the floor falls away",
+    "t": 234.66,
+    "quote": "word:scales at 234.7s"
+   }
+  ],
+  "music": {
+   "theme": "loss",
+   "use": "state",
+   "texture": "full",
+   "dynamic": "ff",
+   "motion": "driving",
+   "harmony": "clouded",
+   "note": "Cut the whole orchestra dead on her scream, then let low horns and timpani surge in under the empty sky."
+  },
+  "text": "Scales!",
+  "chapter": "c6",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a figure stands alone on a pedestal, gazing into the distance under a dramatic sky. The second frame shows a more expansive view of the same setting, revealing a larger structure with multiple figures and intricate details. The second frame includes additional architectural elements and figures, suggesting a shift to a broader perspective of the scene. The mood is somber and contemplative, evoked by the muted colors and the solitary figures against the vast, open sky."
+ },
+ "b30": {
+  "id": "b30",
+  "emotion": "tension",
+  "toward": "resolve",
+  "valence": -0.3,
+  "arousal": 0.2,
+  "tension": 0.55,
+  "function": "reflect",
+  "feel": "Alone on the rooftop in the sunset glow, Sintel's hand twitches as she stares after the vanished shape, and the viewer feels her grief hardening into purpose.",
+  "hits": [],
+  "music": {
+   "theme": "sintel",
+   "use": "hint",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "still",
+   "harmony": "suspended",
+   "note": "A lone cello holds a bare, wavering line in the silence after the storm."
+  },
+  "text": "",
+  "chapter": "c6",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In both frames, a character stands on a rooftop overlooking a vast landscape with a prominent tower in the distance. The sun sets in the background, casting a warm glow over the scene. The second frame shows the character's hand moving slightly, suggesting a subtle change in their posture or gesture. The mood is contemplative and serene, evoking a sense of peace and reflection as the character gazes into the distance under the tranquil sunset."
+ },
+ "b31": {
+  "id": "b31",
+  "emotion": "resolve",
+  "toward": "anticipation",
+  "valence": -0.2,
+  "arousal": 0.6,
+  "tension": 0.6,
+  "function": "build",
+  "feel": "Her face tightens and she breaks into a run across the sand, and the viewer feels the chase begin with grim, driving momentum.",
+  "hits": [
+   {
+    "anchor": "cut1",
+    "kind": "lift",
+    "strength": 0.6,
+    "why": "pursuit ignites",
+    "t": 245.75,
+    "quote": "cut1 at 245.8s"
+   }
+  ],
+  "music": {
+   "theme": "loss",
+   "use": "develop",
+   "texture": "strings",
+   "dynamic": "f",
+   "motion": "driving",
+   "harmony": "clouded",
+   "note": "Low strings pulse in relentless ostinato as horns take up the loss theme, pushing forward into the chase."
+  },
+  "text": "",
+  "chapter": "c6",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a character with short red hair stands in front of a large, industrial structure under a warm, golden sky. In the second frame, the same character is shown in a close-up, with a more intense expression. The second frame shows a closer view of the character's face, highlighting their eyes and expression more prominently. The mood of the shot is tense and dramatic, conveyed by the warm lighting, the character's serious expression, and the imposing background. / A person is running across a sandy surface, their legs and feet moving quickly. The second frame shows the person's legs closer to the ground, indicating they are still running but at a slightly different stage of their stride. The mood is intense and dynamic, conveyed by the blurred motion and the dim lighting, suggesting urgency or action."
+ }
+}

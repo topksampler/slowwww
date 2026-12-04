@@ -1,0 +1,11 @@
+{"keys":[
+ {"beat":"pile","region":"pile","shot":"medium","move":0},
+ {"beat":"bytes","region":"bytes","shot":"medium"},
+ {"beat":"pairs","region":"pairs","shot":"medium"},
+ {"beat":"newtoken","x":2700,"y":580,"z":0.92},
+ {"beat":"repeat","x":2620,"y":660,"z":0.88},
+ {"beat":"tokenizer","region":"top","shot":"wide","move":1.6},
+ {"beat":"network","region":"input","shot":"medium","move":1.6,"maxZoom":0.8},
+ {"beat":"network","frac":0.5,"region":"net","shot":"medium","move":1.8,"maxZoom":0.8},
+ {"beat":"punchline","region":"all","shot":"wide","move":1.8}
+]}

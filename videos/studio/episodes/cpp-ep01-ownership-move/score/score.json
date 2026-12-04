@@ -1,0 +1,552 @@
+{
+ "cues": [
+  {
+   "t": 193.298,
+   "sound": "recap",
+   "beat": "c1-the-question",
+   "word": "own.",
+   "why": "three bugs join under ownership idea",
+   "tension": 0.6,
+   "key": "c1-the-question|recap|own.",
+   "value": 1.666,
+   "price": 0.527
+  },
+  {
+   "t": 235.496,
+   "sound": "land",
+   "beat": "c2-run",
+   "word": "three",
+   "why": "answer lands: three dies first",
+   "tension": 0.55,
+   "key": "c2-run|land|three",
+   "value": 0.698,
+   "price": 0.591
+  },
+  {
+   "t": 310.312,
+   "sound": "land",
+   "beat": "c3-sizeof-run",
+   "word": "8.",
+   "why": "answer lands: eight bytes",
+   "tension": 0.7,
+   "key": "c3-sizeof-run|land|8.",
+   "value": 1.102,
+   "price": 0.07
+  },
+  {
+   "t": 408.328,
+   "sound": "land",
+   "beat": "c4-what-move",
+   "word": "nothing",
+   "why": "answer lands: it does nothing",
+   "tension": 0.8,
+   "key": "c4-what-move|land|nothing",
+   "value": 0.737,
+   "price": 0.685
+  },
+  {
+   "t": 540.234,
+   "sound": "recap",
+   "beat": "c4-return",
+   "word": "cheap,",
+   "why": "return-by-value payoff clicks",
+   "tension": 0.7,
+   "key": "c4-return|recap|cheap,",
+   "value": 1.781,
+   "price": 0.728
+  },
+  {
+   "t": 571.56,
+   "sound": "land",
+   "beat": "c5-run",
+   "word": "copies",
+   "why": "answer lands: compiler copies members",
+   "tension": 0.75,
+   "key": "c5-run|land|copies",
+   "value": 1.536,
+   "price": 0.857
+  },
+  {
+   "t": 622.104,
+   "sound": "recap",
+   "beat": "c5-takeaway",
+   "word": "habit",
+   "why": "recap of ownership habit",
+   "tension": 0.6,
+   "key": "c5-takeaway|recap|habit",
+   "value": 0.616,
+   "price": 0.434
+  },
+  {
+   "t": 682.626,
+   "sound": "recap",
+   "beat": "c6-why",
+   "word": "promise",
+   "why": "noexcept reason clicks",
+   "tension": 0.55,
+   "key": "c6-why|recap|promise",
+   "value": 1.42,
+   "price": 0.84
+  },
+  {
+   "t": 733.868,
+   "sound": "recap",
+   "beat": "p-four",
+   "word": "owns",
+   "why": "fourth question recap",
+   "tension": 0.6,
+   "key": "p-four|recap|owns",
+   "value": 1.474,
+   "price": 0.409
+  },
+  {
+   "t": 777.744,
+   "sound": "recap",
+   "beat": "p-answer",
+   "word": "four",
+   "why": "all four questions settle",
+   "tension": 0.6,
+   "key": "p-answer|recap|four",
+   "value": 1.251,
+   "price": 0.406
+  }
+ ],
+ "genes": {
+  "lam": 1.647497789297339,
+  "music": 3.1217202493309832,
+  "fx": -7.635396125762176,
+  "bed": -5.472635378163552,
+  "duck": -15.0,
+  "carve": -8.12610235176099,
+  "bedduck": -11.674028733388429,
+  "bias": {
+   "c4-what-move|land|nothing": -0.5225506156919214,
+   "p-four|recap|owns": 0.6343832759353109,
+   "c5-rule-zero|recap|zero,": -0.7432538712026457,
+   "c4-return|recap|cheap,": 0.8707225785344829,
+   "c5-run|land|copies": 0.32125444200989206,
+   "c2-raii|recap|object.": -0.33567614157664916,
+   "c2-run|land|three": -0.3373713174424504,
+   "c3-sizeof-run|land|8.": -0.06838303805731574,
+   "c1-the-question|recap|own.": 0.826415293499019,
+   "c6-why|recap|promise": 0.6152681469467971,
+   "c3-who-deletes|recap|Q": -0.6680353856640493,
+   "c5-takeaway|recap|habit": -0.22372302554131251,
+   "p-replay|recap|destructor": -0.28247719869481813,
+   "p-checklist|recap|checks": 0.2076719810044969,
+   "c6-run|land|move,": 0.22103861935130326,
+   "p-answer|recap|four": 0.4107614594903239
+  },
+  "nudge": {}
+ },
+ "evolution": [
+  {
+   "gen": 0,
+   "best": 6.3221,
+   "median": 5.6094
+  },
+  {
+   "gen": 1,
+   "best": 6.3221,
+   "median": 5.965
+  },
+  {
+   "gen": 2,
+   "best": 6.4115,
+   "median": 6.1088
+  },
+  {
+   "gen": 3,
+   "best": 6.5134,
+   "median": 6.3144
+  },
+  {
+   "gen": 4,
+   "best": 6.5134,
+   "median": 6.3877
+  },
+  {
+   "gen": 5,
+   "best": 6.6238,
+   "median": 6.4405
+  },
+  {
+   "gen": 6,
+   "best": 6.6256,
+   "median": 6.5179
+  },
+  {
+   "gen": 7,
+   "best": 6.6507,
+   "median": 6.5743
+  },
+  {
+   "gen": 8,
+   "best": 6.6776,
+   "median": 6.6238
+  },
+  {
+   "gen": 9,
+   "best": 6.6909,
+   "median": 6.6506
+  }
+ ],
+ "baseline": {
+  "cues": [
+   {
+    "t": 193.298,
+    "sound": "recap",
+    "beat": "c1-the-question",
+    "word": "own.",
+    "why": "three bugs join under ownership idea",
+    "tension": 0.6,
+    "key": "c1-the-question|recap|own.",
+    "value": 0.84,
+    "price": 0.527
+   },
+   {
+    "t": 235.496,
+    "sound": "land",
+    "beat": "c2-run",
+    "word": "three",
+    "why": "answer lands: three dies first",
+    "tension": 0.55,
+    "key": "c2-run|land|three",
+    "value": 1.035,
+    "price": 0.591
+   },
+   {
+    "t": 274.886,
+    "sound": "recap",
+    "beat": "c2-raii",
+    "word": "object.",
+    "why": "RAII idea clicks together",
+    "tension": 0.65,
+    "key": "c2-raii|recap|object.",
+    "value": 0.875,
+    "price": 0.666
+   },
+   {
+    "t": 310.312,
+    "sound": "land",
+    "beat": "c3-sizeof-run",
+    "word": "8.",
+    "why": "answer lands: eight bytes",
+    "tension": 0.7,
+    "key": "c3-sizeof-run|land|8.",
+    "value": 1.17,
+    "price": 0.07
+   },
+   {
+    "t": 408.328,
+    "sound": "land",
+    "beat": "c4-what-move",
+    "word": "nothing",
+    "why": "answer lands: it does nothing",
+    "tension": 0.8,
+    "key": "c4-what-move|land|nothing",
+    "value": 1.26,
+    "price": 0.685
+   },
+   {
+    "t": 540.234,
+    "sound": "recap",
+    "beat": "c4-return",
+    "word": "cheap,",
+    "why": "return-by-value payoff clicks",
+    "tension": 0.7,
+    "key": "c4-return|recap|cheap,",
+    "value": 0.91,
+    "price": 0.728
+   },
+   {
+    "t": 571.56,
+    "sound": "land",
+    "beat": "c5-run",
+    "word": "copies",
+    "why": "answer lands: compiler copies members",
+    "tension": 0.75,
+    "key": "c5-run|land|copies",
+    "value": 1.215,
+    "price": 0.857
+   },
+   {
+    "t": 608.49,
+    "sound": "recap",
+    "beat": "c5-rule-zero",
+    "word": "zero,",
+    "why": "rule-of-zero payoff clicks",
+    "tension": 0.7,
+    "key": "c5-rule-zero|recap|zero,",
+    "value": 0.91,
+    "price": 0.546
+   },
+   {
+    "t": 667.508,
+    "sound": "land",
+    "beat": "c6-run",
+    "word": "move,",
+    "why": "answer lands: Fast moves",
+    "tension": 0.7,
+    "key": "c6-run|land|move,",
+    "value": 1.17,
+    "price": 0.63
+   },
+   {
+    "t": 755.092,
+    "sound": "recap",
+    "beat": "p-replay",
+    "word": "destructor",
+    "why": "cold-open payoff clicks",
+    "tension": 0.7,
+    "key": "p-replay|recap|destructor",
+    "value": 0.91,
+    "price": 0.783
+   }
+  ],
+  "clarity": 0.8259,
+  "masked_words": [
+   "I",
+   "make",
+   "a",
+   "holding",
+   "5,",
+   "a",
+   "second",
+   "And",
+   "Q",
+   "pointers",
+   "hold",
+   "back.",
+   "dies.",
+   "with",
+   "I",
+   "try",
+   "to",
+   "time",
+   "it",
+   "doesn't"
+  ],
+  "n_masked": 372,
+  "music_in_gaps_db": -18.1,
+  "music_under_speech_db": -24.5,
+  "presence": 0.414,
+  "wundt": 0.705,
+  "surplus": 0.078,
+  "unanswered_asks": 0,
+  "score": 5.6382
+ },
+ "listener": {
+  "cues": [
+   {
+    "t": 193.298,
+    "sound": "recap",
+    "beat": "c1-the-question",
+    "word": "own.",
+    "why": "three bugs join under ownership idea",
+    "tension": 0.6,
+    "key": "c1-the-question|recap|own.",
+    "value": 1.666,
+    "price": 0.527
+   },
+   {
+    "t": 235.496,
+    "sound": "land",
+    "beat": "c2-run",
+    "word": "three",
+    "why": "answer lands: three dies first",
+    "tension": 0.55,
+    "key": "c2-run|land|three",
+    "value": 0.698,
+    "price": 0.591
+   },
+   {
+    "t": 310.312,
+    "sound": "land",
+    "beat": "c3-sizeof-run",
+    "word": "8.",
+    "why": "answer lands: eight bytes",
+    "tension": 0.7,
+    "key": "c3-sizeof-run|land|8.",
+    "value": 1.102,
+    "price": 0.07
+   },
+   {
+    "t": 408.328,
+    "sound": "land",
+    "beat": "c4-what-move",
+    "word": "nothing",
+    "why": "answer lands: it does nothing",
+    "tension": 0.8,
+    "key": "c4-what-move|land|nothing",
+    "value": 0.737,
+    "price": 0.685
+   },
+   {
+    "t": 540.234,
+    "sound": "recap",
+    "beat": "c4-return",
+    "word": "cheap,",
+    "why": "return-by-value payoff clicks",
+    "tension": 0.7,
+    "key": "c4-return|recap|cheap,",
+    "value": 1.781,
+    "price": 0.728
+   },
+   {
+    "t": 571.56,
+    "sound": "land",
+    "beat": "c5-run",
+    "word": "copies",
+    "why": "answer lands: compiler copies members",
+    "tension": 0.75,
+    "key": "c5-run|land|copies",
+    "value": 1.536,
+    "price": 0.857
+   },
+   {
+    "t": 622.104,
+    "sound": "recap",
+    "beat": "c5-takeaway",
+    "word": "habit",
+    "why": "recap of ownership habit",
+    "tension": 0.6,
+    "key": "c5-takeaway|recap|habit",
+    "value": 0.616,
+    "price": 0.434
+   },
+   {
+    "t": 682.626,
+    "sound": "recap",
+    "beat": "c6-why",
+    "word": "promise",
+    "why": "noexcept reason clicks",
+    "tension": 0.55,
+    "key": "c6-why|recap|promise",
+    "value": 1.42,
+    "price": 0.84
+   },
+   {
+    "t": 733.868,
+    "sound": "recap",
+    "beat": "p-four",
+    "word": "owns",
+    "why": "fourth question recap",
+    "tension": 0.6,
+    "key": "p-four|recap|owns",
+    "value": 1.474,
+    "price": 0.409
+   },
+   {
+    "t": 777.744,
+    "sound": "recap",
+    "beat": "p-answer",
+    "word": "four",
+    "why": "all four questions settle",
+    "tension": 0.6,
+    "key": "p-answer|recap|four",
+    "value": 1.251,
+    "price": 0.406
+   }
+  ],
+  "clarity": 0.8435,
+  "masked_words": [
+   "I",
+   "make",
+   "a",
+   "5,",
+   "a",
+   "second",
+   "And",
+   "Q",
+   "pointers",
+   "hold",
+   "back.",
+   "dies.",
+   "with",
+   "I",
+   "try",
+   "to",
+   "time",
+   "it",
+   "doesn't",
+   "being"
+  ],
+  "n_masked": 350,
+  "music_in_gaps_db": -15.3,
+  "music_under_speech_db": -29.6,
+  "presence": 0.771,
+  "wundt": 0.758,
+  "surplus": 0.125,
+  "unanswered_asks": 0,
+  "score": 6.4726
+ },
+ "whisper": [
+  {
+   "span": [
+    5.0,
+    45.0
+   ],
+   "same_words": 0.995,
+   "voice_words": 96
+  },
+  {
+   "span": [
+    153.7408,
+    193.7408
+   ],
+   "same_words": 0.968,
+   "voice_words": 93
+  },
+  {
+   "span": [
+    302.4816,
+    342.4816
+   ],
+   "same_words": 1.0,
+   "voice_words": 88
+  },
+  {
+   "span": [
+    451.2224,
+    491.2224
+   ],
+   "same_words": 0.98,
+   "voice_words": 98
+  },
+  {
+   "span": [
+    599.9632,
+    639.9632
+   ],
+   "same_words": 1.0,
+   "voice_words": 100
+  },
+  {
+   "span": [
+    748.7040000000001,
+    788.7040000000001
+   ],
+   "same_words": 0.984,
+   "voice_words": 95
+  }
+ ],
+ "director_notes": "After removing duplicate cues and the turns that crowded the std::move and recap lines, the episode keeps a clean rhythm: prediction asks are rewarded by lands, fault is reserved for real aborts/compiler errors/UB, and run marks actual output. The leak report is left unsounded rather than mislabeled as a fault.",
+ "music": {
+  "source": "synth"
+ },
+ "lufs": -16.23,
+ "glitch": {
+  "land": {
+   "meaning": 0.321,
+   "glitch": 0.141,
+   "flag": false
+  },
+  "recap": {
+   "meaning": 0.27,
+   "glitch": 0.133,
+   "flag": false
+  }
+ },
+ "foley": {}
+}

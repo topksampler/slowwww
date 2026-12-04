@@ -1,0 +1,245 @@
+{
+ "i-cold-open": {
+  "spoken": "Four lines. I make a pointer p to a new int on the heap, holding five. Then a second pointer q, and I set q equal to p. Now two pointers hold the same address. Then I delete p. The int goes back. Then I delete q. [pause 0.6] And the program dies.",
+  "renamed": {
+   "arrow": "holding"
+  }
+ },
+ "i-cold-open-unique": {
+  "spoken": "Now the same idea, with a unique pointer. I try to copy it into a second unique pointer q. [pause 0.4] This time it doesn't even compile. The compiler refuses to let two owners exist. That's not C++ being difficult. That's C++ saving you.",
+  "renamed": {
+   "equals": "copy"
+  }
+ },
+ "i-name-it": {
+  "spoken": "Last time we answered three questions about bytes. Where are they, how many, and how long do they live. Today is the fourth one. [pause 0.3] Who owns them.",
+  "renamed": {}
+ },
+ "i-promise": {
+  "spoken": "By the end, you'll look at any line of C++ and point at the one object responsible for giving those bytes back. And you'll know why moving is cheap, and copying isn't.",
+  "renamed": {}
+ },
+ "i-map": {
+  "spoken": "Here's the road. Raw new and delete, and the three bugs they cause. Then destructors, which clean up for you. Then unique pointer, then move, then the rule of zero, and a sneaky one about vector that interviewers love.",
+  "renamed": {}
+ },
+ "c1-owner": {
+  "spoken": "First, what owning means. When you write a new int holding five, four bytes appear on the heap. Somebody must give them back with delete. Exactly once. That somebody is the owner. Not twice. Not zero times. Once.",
+  "renamed": {}
+ },
+ "c1-three-bugs": {
+  "spoken": "So there are exactly three ways to get this wrong. Delete it zero times. Delete it twice. Or use it after you deleted it. Let's watch all three, on real runs.",
+  "renamed": {}
+ },
+ "c1-leak-code": {
+  "spoken": "Zero times first. A function called make returns a new int holding forty two. In main, I make a pointer a and set it to what make returns. We print it. Then I call make again and overwrite a. Now a points at the second int.",
+  "renamed": {}
+ },
+ "c1-leak-run": {
+  "spoken": "The program prints got forty two, twice, and exits happily. Nothing crashes. But run it with the address sanitizer, and it says: detected memory leaks. Four bytes, in one allocation. Nothing points at the first int anymore. Nobody can ever give it back.",
+  "renamed": {
+   "arrow": "anymore"
+  }
+ },
+ "c1-uaf-code": {
+  "spoken": "Use after free. I make a pointer p to a new int holding seven. Then I delete p. Then we print what p points at. We read memory we already gave back.",
+  "renamed": {}
+ },
+ "c1-uaf-run": {
+  "spoken": "G plus plus prints a big random number. Clang prints a different one. Neither crashes. The sanitizer says: heap use after free, at line five. Remember last episode? The scariest bug is the one that runs.",
+  "renamed": {}
+ },
+ "c1-double-free": {
+  "spoken": "And twice is our cold open. Two pointers, one int, two deletes. The C library catches it: free, double free detected. Aborted.",
+  "renamed": {
+   "arrows": "pointers"
+  }
+ },
+ "c1-the-question": {
+  "spoken": "Notice all three are the same mistake. Nobody wrote down who owns the memory. A raw pointer doesn't say. The pointer is just a number. So C++ gives us objects whose whole job is to own.",
+  "renamed": {}
+ },
+ "c2-destructor": {
+  "spoken": "The trick is the destructor. Any type can have a function with a tilde in front of its name. C++ calls it automatically, the moment the object's life ends. You never call it yourself.",
+  "renamed": {}
+ },
+ "c2-widget-code": {
+  "spoken": "A struct called Widget, with an id. The constructor prints born. The destructor prints dies. In main, Widget one. Then a block, with Widget two and Widget three inside. Then end of main.",
+  "renamed": {}
+ },
+ "c2-predict": {
+  "spoken": "Before I run it. When the inner block closes, which one dies first? Two, or three? [pause 0.6]",
+  "renamed": {}
+ },
+ "c2-run": {
+  "spoken": "Here's the terminal. One born, two born, three born, end of inner block. Then three dies. Then two dies. Reverse order. Last in, first out. Then end of main, and one dies last.",
+  "renamed": {}
+ },
+ "c2-frame": {
+  "spoken": "That's the stack frame from episode zero, doing the cleaning. When a block's frame goes away, every object in it gets its destructor called, newest first. Guaranteed. Even if an exception flies through.",
+  "renamed": {}
+ },
+ "c2-raii": {
+  "spoken": "So here's the big idea, and it has an ugly name. R A I I. Resource acquisition is initialization. Said simply: tie every resource to an object. When the object dies, the resource goes back. Memory, files, locks, all of it.",
+  "renamed": {}
+ },
+ "c3-unique-intro": {
+  "spoken": "A unique pointer is R A I I for one heap allocation. It holds the pointer, and its destructor calls delete. So when the unique pointer dies, the memory goes back. Exactly once. Automatically.",
+  "renamed": {
+   "arrow": "pointer"
+  }
+ },
+ "c3-sizeof-predict": {
+  "spoken": "Quick guess. A unique pointer to an int. How many bytes is it, sitting on the stack? [pause 0.6]",
+  "renamed": {}
+ },
+ "c3-sizeof-run": {
+  "spoken": "Eight. Exactly the same as a raw pointer. The run prints: unique pointer, eight bytes. Raw pointer, eight bytes. All that safety costs zero bytes. It's the same pointer, with a rule attached.",
+  "renamed": {}
+ },
+ "c3-no-copy": {
+  "spoken": "The rule is: one owner. So a copy is forbidden. Back to the cold open. We try to build unique pointer q from pointer p. And G plus plus says: use of deleted function, and then the name of unique pointer's copy constructor. It was deleted on purpose.",
+  "renamed": {
+   "equals": "from"
+  }
+ },
+ "c3-read-error": {
+  "spoken": "That error looks scary, but read it slowly. Use of deleted function, then a copy constructor. Whenever you see that in your interview, think: I tried to copy something that's only allowed to move.",
+  "renamed": {}
+ },
+ "c3-move-code": {
+  "spoken": "So how do you hand ownership to someone else? I write auto q, and I initialize it with standard move of p. Then we print where p and q point, and whether p is null.",
+  "renamed": {
+   "equals": "initialize"
+  }
+ },
+ "c3-move-run": {
+  "spoken": "Pointer p holds an address ending in two b zero. Then pointer q holds, ending in two b zero. The same int. And p is now null. The pointer was handed over, not copied. Still one owner. Still one delete.",
+  "renamed": {}
+ },
+ "c3-who-deletes": {
+  "spoken": "So who owns the int now? Pointer q does. When q's frame ends, q's destructor deletes it. And p is empty, so its destructor does nothing. The double free from the cold open is now impossible to write.",
+  "renamed": {}
+ },
+ "c4-what-move": {
+  "spoken": "Now the confusing part. What does standard move actually do? [pause 0.5] Nothing. Really. It moves nothing.",
+  "renamed": {}
+ },
+ "c4-cast-code": {
+  "spoken": "Watch. A string called a, holding a hundred x characters, so its bytes live on the heap. We print where they are. Then a string reference called r, set to standard move of a. Then we print a's size.",
+  "renamed": {
+   "equals": "set"
+  }
+ },
+ "c4-cast-run": {
+  "spoken": "After standard move, a's size is still one hundred. Nothing happened. Because standard move is a cast. It just stamps a label on a that says: I'm done with this. You may take its guts.",
+  "renamed": {}
+ },
+ "c4-steal": {
+  "spoken": "The taking happens on the next line. A string named b, initialized with standard move of a. Now the string's move constructor runs. Now b's data ends in two b zero. The same address a had. And a's size is zero.",
+  "renamed": {
+   "equals": "initialized"
+  }
+ },
+ "c4-steal-why": {
+  "spoken": "So a move is a theft. String b takes a's pointer to the heap bytes, and leaves a empty, but still valid. No characters copied. Just the few slots of the handle, like the vector's twenty four bytes from last time.",
+  "renamed": {}
+ },
+ "c4-copy-vs-move-code": {
+  "spoken": "Same idea with a vector of a million ints. Vector c is a copy of a. Vector m is a move of a. We print all three buffer addresses.",
+  "renamed": {}
+ },
+ "c4-copy-vs-move-run": {
+  "spoken": "Vector a's buffer ends in zero one zero. The copy, vector c, got a brand new buffer, somewhere else on the heap. Four megabytes copied. The move, vector m, has a's exact buffer. Zero bytes copied. And a's size is now zero.",
+  "renamed": {}
+ },
+ "c4-moved-from": {
+  "spoken": "One warning. After you move from a, a is valid but unspecified. You can assign to it, or just let it die. Don't read from it and expect your old data. In an interview bug hunt, a read after a move is a classic.",
+  "renamed": {}
+ },
+ "c4-return": {
+  "spoken": "And here's a gift. Returning a big vector by value. Inside make, the buffer ends in zero one zero. In main, it ends in zero one zero. Same buffer. No copy. Returning by value is cheap, so stop returning pointers just to avoid copies.",
+  "renamed": {}
+ },
+ "c5-buffer-code": {
+  "spoken": "Now here's a bug interviewers love. A struct called Buffer, holding a raw char pointer. The constructor calls new. The destructor calls delete. Looks responsible, right? Then, Buffer b, set equal to a.",
+  "renamed": {
+   "equals": "equal"
+  }
+ },
+ "c5-predict": {
+  "spoken": "So what does that copy do? We never wrote a copy constructor. [pause 0.6]",
+  "renamed": {}
+ },
+ "c5-run": {
+  "spoken": "The compiler wrote one for us. It copies each member. And the member is a raw pointer, so it copies the pointer. Now a's data ends in two b zero, and b's data ends in two b zero. Two owners, one buffer. Then main ends, both destructors run. Double free. Aborted.",
+  "renamed": {
+   "arrow": "raw"
+  }
+ },
+ "c5-rule-three": {
+  "spoken": "That's the rule of three. If your class needs a destructor, it almost surely needs a copy constructor, and a copy assignment too. Add the two move operations, and now it's the rule of five.",
+  "renamed": {}
+ },
+ "c5-rule-zero": {
+  "spoken": "But the best answer writes none of them. The rule of zero. Make the member a standard string. The string owns its bytes, and knows how to copy and move itself. Our run: a and b have different data addresses, and it exits clean.",
+  "renamed": {}
+ },
+ "c5-takeaway": {
+  "spoken": "So the habit is: never own with a raw pointer. Own with a member that already knows how. A vector, a string, a unique pointer. Then your class gets correct copies, moves, and cleanup for free.",
+  "renamed": {}
+ },
+ "c6-setup": {
+  "spoken": "Last one, and it's sneaky. Remember vector doubling its buffer last episode? When it moves to the bigger buffer, it has to bring the old elements along. Does it copy them, or move them?",
+  "renamed": {}
+ },
+ "c6-code": {
+  "spoken": "Two types, Slow and Fast. Both print copy or move. The only difference: Fast's move constructor is marked no except. Slow's isn't. We fill each vector to two, then add a third, which forces a grow.",
+  "renamed": {}
+ },
+ "c6-run": {
+  "spoken": "Slow: copy, copy. Fast: move, move. Same code. One word changed what vector did.",
+  "renamed": {}
+ },
+ "c6-why": {
+  "spoken": "Here's why. If a move threw halfway through a grow, vector would be left with broken elements in both buffers. A copy can be undone. So vector only moves when you promise the move can't throw. Mark your move constructors no except.",
+  "renamed": {}
+ },
+ "c7-shared": {
+  "spoken": "Sometimes you genuinely need many owners. That's shared pointer. It keeps a count. Make shared, count one. Copy it inside a block, count two. The block ends, count one.",
+  "renamed": {}
+ },
+ "c7-run": {
+  "spoken": "Then we reset a. The count hits zero, and Widget dies prints, before end of main. The last owner turns off the lights. And a shared pointer is sixteen bytes. One pointer to the object, one pointer to the count.",
+  "renamed": {}
+ },
+ "c7-default": {
+  "spoken": "So the default is the unique pointer. Reach for a shared pointer only when ownership really is shared. That count isn't free. It costs extra bytes, and every single copy updates it.",
+  "renamed": {}
+ },
+ "p-four": {
+  "spoken": "So, the fourth question. Who owns these bytes? Point at any line. If the answer is a raw pointer, that's your bug. If it's an object, its destructor is your cleanup.",
+  "renamed": {}
+ },
+ "p-replay": {
+  "spoken": "Back to the cold open. Two raw pointers to one int, two deletes. With a unique pointer, the copy doesn't compile. With move, the pointer is handed over, and exactly one destructor gives the int back.",
+  "renamed": {
+   "arrows": "pointers",
+   "box": "int"
+  }
+ },
+ "p-checklist": {
+  "spoken": "For your interview, four checks on any code. Who owns each heap object? Is anything read after a move? Does a class with a destructor also handle copies? And are the move constructors marked no except?",
+  "renamed": {
+   "box": "object"
+  }
+ },
+ "p-answer": {
+  "spoken": "Where, how many, how long, and who owns. All four questions. That's the whole machine model, and every bug today was an answer to one of them.",
+  "renamed": {}
+ },
+ "p-teaser": {
+  "spoken": "Next time, we make it fast. Why can the order you walk an array change the speed by ten times? See you there.",
+  "renamed": {}
+ }
+}

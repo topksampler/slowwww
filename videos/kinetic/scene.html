@@ -1,0 +1,181 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Oswald;font-weight:200 700;src:url(fonts/Oswald-700.woff2)}
+@font-face{font-family:Newsreader;font-weight:200 800;src:url(fonts/Newsreader-400.woff2)}
+@font-face{font-family:Kalam;font-weight:400;src:url(fonts/Kalam-400.woff2)}
+:root{--paper:#F4F1EA;--sheet:#FDFCF9;--ink:#1C1B19;--blue:#2F4C9C;--mute:#8b867c}
+html,body{margin:0;background:var(--paper);overflow:hidden}
+#stage{position:relative;width:1280px;height:720px;background:var(--paper);overflow:hidden}
+.scene{position:absolute;inset:0;display:none}
+.abs{position:absolute;will-change:transform}
+.big{font-family:Oswald;font-weight:700;color:var(--ink);line-height:1;letter-spacing:-0.5px}
+.w{display:inline-block;margin-right:.22em;transform-origin:50% 80%}
+.blue{color:var(--blue)}
+.hand{font-family:Kalam;color:var(--blue)}
+.page{position:absolute;background:var(--sheet);box-shadow:0 18px 40px rgba(28,27,25,.18),0 2px 6px rgba(28,27,25,.12);transform-origin:50% 50%}
+.page img{display:block;width:100%;height:100%;object-fit:cover}
+.label{font-family:Oswald;font-weight:500;letter-spacing:3px;font-size:20px;color:var(--mute);text-transform:uppercase}
+</style></head><body>
+<div id="stage"></div>
+<script>
+// ---------- easing and helpers ----------
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog=(t,t0,d)=>clamp((t-t0)/d);
+const outCubic=p=>1-Math.pow(1-p,3);
+const outBack=p=>{const c=1.9;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2);};
+const spring=p=>p>=1?1:1-Math.exp(-7*p)*Math.cos(14*p);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const S=document.getElementById('stage');
+function el(parent,tag,cls,html,style){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;if(style)Object.assign(e.style,style);parent.appendChild(e);return e;}
+const tf=(e,x,y,s=1,r=0,o=1)=>{e.style.transform=`translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;e.style.opacity=o;};
+
+let T, scenes=[], starts=[];
+// words of beat i: [text,start,dur]
+const wt=(i,k)=>T[i].words[k][1];
+
+// sentence made of word spans; returns spans
+function sentence(parent,text,style,blueFrom=-1,blueTo=-1){
+  for(const k in style)if(typeof style[k]==='number')style[k]+='px';
+  const box=el(parent,'div','abs big',null,style);
+  const spans=text.split(' ').map((w,k)=>el(box,'span','w'+(k>=blueFrom&&k<=blueTo?' blue':''),w));
+  return {box,spans};}
+// standard word pop: rise and fade in at its spoken time
+function popWords(spans,times,lt,skip=[]){spans.forEach((s,k)=>{if(skip.includes(k))return;
+  const p=prog(lt,times[k]-0.05,0.22);tf(s,0,lerp(26,0,outBack(p)),1,0,clamp(p*2));});}
+
+// simple icons (inline svg)
+const ICON={
+ tab:'<svg width="70" height="56" viewBox="0 0 70 56"><path d="M4 52 L12 8 Q13 4 17 4 H53 Q57 4 58 8 L66 52 Z" fill="#FDFCF9" stroke="#1C1B19" stroke-width="3"/></svg>',
+ play:'<svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#1C1B19"/><path d="M26 20 L46 32 L26 44 Z" fill="#F4F1EA"/></svg>',
+ doc:'<svg width="54" height="66" viewBox="0 0 54 66"><path d="M4 4 H36 L50 18 V62 H4 Z" fill="#FDFCF9" stroke="#1C1B19" stroke-width="3"/><path d="M12 28 H42 M12 38 H42 M12 48 H32" stroke="#1C1B19" stroke-width="3"/></svg>',
+ mark:'<svg width="44" height="62" viewBox="0 0 44 62"><path d="M4 4 H40 V58 L22 44 L4 58 Z" fill="#2F4C9C"/></svg>',
+ link:'<svg width="66" height="40" viewBox="0 0 66 40"><rect x="3" y="8" width="34" height="24" rx="12" fill="none" stroke="#1C1B19" stroke-width="4"/><rect x="29" y="8" width="34" height="24" rx="12" fill="none" stroke="#1C1B19" stroke-width="4"/></svg>'};
+
+// ---------- scene 0: the list ----------
+scenes.push(()=>{const sc=el(S,'div','scene');
+  const s=sentence(sc,'You have a list of things you meant to read.',{left:0,right:0,top:310,textAlign:'center',fontSize:'66px'},7,9);
+  const ic=[['tab',170,140,-12],['play',1040,120,8],['doc',140,500,10],['mark',1090,480,-6],['link',640,560,0]].map(([k,x,y,r],i)=>({e:el(sc,'div','abs',ICON[k],{left:x+'px',top:y+'px'}),r,i}));
+  return {sc,update(lt){popWords(s.spans,T[0].words.map(w=>w[1]),lt,[7,8,9]);
+    const h=wt(0,7);[7,8,9].forEach((k,j)=>{const p=prog(lt,h+j*0.08,0.5);
+      const bob=lt>h+0.6?Math.sin((lt-h)*6+j)*3:0;
+      tf(s.spans[k],0,lerp(-60,0,spring(p))+bob,lerp(1.8,1,outCubic(p)),lerp(-10,-3,p),clamp(p*3));});
+    ic.forEach(({e,r,i})=>{const p=prog(lt,0.1+i*0.12,0.4);tf(e,Math.sin(lt*1.3+i)*6,Math.cos(lt*1.1+i)*8+lerp(30,0,outBack(p)),outBack(p),r+Math.sin(lt+i)*4,clamp(p*2));});}};});
+
+// ---------- scene 1: tabs, lecture, articles ----------
+scenes.push(()=>{const sc=el(S,'div','scene');
+  // a) tab strip with counter
+  const A=el(sc,'div','abs',null,{left:'70px',top:'150px',width:'340px',height:'260px'});
+  const strip=el(A,'div','abs',null,{left:0,top:'40px',width:'340px',height:'60px',overflow:'hidden'});
+  const tabs=[...Array(40)].map((_,i)=>el(strip,'div','abs',null,{top:'14px',height:'46px',background:'#FDFCF9',border:'3px solid #1C1B19',borderBottom:'none',borderRadius:'10px 10px 0 0',boxSizing:'border-box'}));
+  const cnt=el(A,'div','abs big',null,{left:0,top:'120px',fontSize:'110px'});el(A,'div','abs label','open tabs',{left:'4px',top:'240px'});
+  // b) lecture player
+  const B=el(sc,'div','abs',null,{left:'470px',top:'150px',width:'340px',height:'260px'});
+  const scr=el(B,'div','abs',null,{left:0,top:0,width:'340px',height:'192px',background:'#1C1B19',borderRadius:'14px'});
+  el(scr,'div','abs',ICON.play.replace('#1C1B19','#F4F1EA').replace('#F4F1EA"/>','#1C1B19"/>'),{left:'138px',top:'50px'});
+  const bar=el(scr,'div','abs',null,{left:'20px',top:'160px',width:'300px',height:'6px',background:'#555'});
+  const barf=el(bar,'div','abs',null,{left:0,top:0,height:'6px',width:'0px',background:'#F4F1EA'});
+  const clk=el(B,'div','abs big',null,{left:0,top:'200px',fontSize:'44px'});el(B,'div','abs label','lecture',{left:'4px',top:'240px'});
+  // c) article stack
+  const C=el(sc,'div','abs',null,{left:'880px',top:'150px',width:'330px',height:'260px'});
+  const cards=[0,1,2].map(i=>{const c=el(C,'div','abs',null,{left:'30px',top:'10px',width:'250px',height:'190px',background:'#FDFCF9',border:'3px solid #1C1B19',borderRadius:'6px',boxSizing:'border-box',padding:'18px'});
+    c.innerHTML='<div style="height:16px;width:70%;background:#1C1B19;margin-bottom:16px"></div>'+[90,80,95,60,85].map(w=>`<div style="height:8px;width:${w}%;background:#b9b3a6;margin-bottom:10px"></div>`).join('');return c;});
+  el(C,'div','abs label','long reads',{left:'34px',top:'240px'});
+  const cap=sentence(sc,'Forty open tabs. A two hour lecture. Three long articles.',{left:0,right:0,top:520,textAlign:'center',fontSize:'56px'});
+  [0,4,5,7].forEach(k=>cap.spans[k].classList.add('blue'));
+  return {sc,update(lt){const w=T[1].words.map(x=>x[1]);
+    popWords(cap.spans,w,lt,[0,4,7]);
+    [0,4,7].forEach(k=>{const p=prog(lt,w[k]-0.03,0.45);tf(cap.spans[k],0,lerp(-40,0,spring(p)),lerp(1.7,1,outCubic(p)),0,clamp(p*3));});
+    // a
+    const pa=prog(lt,w[0],0.3);tf(A,0,lerp(40,0,outBack(pa)),1,0,clamp(pa*2));
+    const n=Math.round(40*outCubic(prog(lt,w[0],1.1)));cnt.textContent=n;
+    const tw=Math.max(14,340/Math.max(n,1)*1.6);
+    tabs.forEach((t,i)=>{t.style.display=i<n?'block':'none';t.style.width=Math.min(120,tw)+'px';t.style.left=(i*Math.min(110,340/Math.max(n,3)))+'px';});
+    // b
+    const pb=prog(lt,w[3],0.3);tf(B,0,lerp(40,0,outBack(pb)),1,0,clamp(pb*2));
+    const pc=outCubic(prog(lt,w[4],1.2));barf.style.width=(300*pc*0.04)+'px';
+    clk.textContent='0:00 / '+(pc<1?Math.floor(pc*2)+':'+String(Math.floor(pc*59)).padStart(2,'0')+':00':'2:00:00');
+    // c
+    cards.forEach((c,i)=>{const p=prog(lt,w[7]+i*0.15,0.35);tf(c,(i-1)*14,lerp(-260,i*-10,outCubic(p)),1,lerp(-20,(i-1)*5,spring(p)),clamp(p*3));});}};});
+
+// ---------- scene 2: never ----------
+scenes.push(()=>{const sc=el(S,'div','scene');
+  const a=el(sc,'div','abs big','You are',{left:0,right:0,top:'150px',textAlign:'center',fontSize:'64px'});
+  const nv=el(sc,'div','abs big','NEVER',{left:0,right:0,top:'230px',textAlign:'center',fontSize:'240px',transformOrigin:'50% 60%'});
+  const b=el(sc,'div','abs big','getting to them.',{left:0,right:0,top:'500px',textAlign:'center',fontSize:'64px'});
+  const ul=el(sc,'div','abs',`<svg width="560" height="40" viewBox="0 0 560 40"><path id="u" d="M10 26 C 120 8, 260 34, 380 18 S 520 14, 550 22" fill="none" stroke="#2F4C9C" stroke-width="9" stroke-linecap="round"/></svg>`,{left:'360px',top:'470px'});
+  const up=ul.querySelector('path');let L=0;
+  return {sc,update(lt){if(!L){L=up.getTotalLength();up.style.strokeDasharray=L;}
+    const w=T[2].words.map(x=>x[1]);
+    const pa=prog(lt,w[0]-0.05,0.25);tf(a,0,lerp(20,0,outCubic(pa)),1,0,pa);
+    const pn=prog(lt,w[2]-0.08,0.35);const shake=pn>=1?Math.exp(-(lt-w[2]-0.27)*6)*Math.sin(lt*70)*8:0;
+    tf(nv,shake,0,lerp(3.2,1,outCubic(pn)),lerp(-14,-4,pn),clamp(pn*4));
+    up.style.strokeDashoffset=L*(1-outCubic(prog(lt,w[2]+0.3,0.4)));
+    const pb=prog(lt,w[3]-0.05,0.3);tf(b,0,lerp(20,0,outCubic(pb)),1,0,pb);}};});
+
+// ---------- scene 3: a magazine. yours. ----------
+scenes.push(()=>{const sc=el(S,'div','scene');
+  const s=sentence(sc,'So we turn them into a magazine.',{left:'80px',top:'210px',width:'560px',fontSize:'80px'},6,6);
+  const pg=el(sc,'div','page',`<img src="assets/l1.png">`,{left:'720px',top:'70px',width:'410px',height:'580px'});
+  const st=el(sc,'div','abs hand','Yours.',{left:'560px',top:'470px',fontSize:'110px',transformOrigin:'50% 50%'});
+  return {sc,update(lt){const w=T[3].words.map(x=>x[1]);popWords(s.spans,w,lt,[6]);
+    const pm=prog(lt,w[6]-0.03,0.45);tf(s.spans[6],0,lerp(-50,0,spring(pm)),lerp(1.6,1,outCubic(pm)),lerp(-8,0,pm),clamp(pm*3));
+    const pp=prog(lt,w[6]-0.15,0.6);tf(pg,0,lerp(700,0,outCubic(pp))+Math.sin(lt*1.5)*3,lerp(0.9,1,pp),lerp(12,3,outCubic(pp)),1);
+    const py=prog(lt,w[7]-0.05,0.3);tf(st,0,0,lerp(2.4,1,outBack(py)),-10,clamp(py*4));}};});
+
+// ---------- scene 4: every diagram kept ----------
+scenes.push(()=>{const sc=el(S,'div','scene');
+  const s=sentence(sc,'Written for you, with every diagram kept.',{left:0,right:0,top:'40px',textAlign:'center',fontSize:'62px'},5,5);
+  const srcs=['l4','l9','l17','l24'];
+  const pages=srcs.map((n,i)=>el(sc,'div','page',`<img src="assets/${n}.png">`,{left:(110+i*270)+'px',top:'170px',width:'300px',height:'424px'}));
+  const ring=el(sc,'div','abs',`<svg width="300" height="120" viewBox="0 0 300 120"><path d="M150 8 C 260 6, 296 40, 288 66 C 276 104, 120 116, 40 98 C -6 86, 6 30, 60 16 C 90 8, 130 6, 170 10" fill="none" stroke="#2F4C9C" stroke-width="6" stroke-linecap="round"/></svg>`,{left:'640px',top:'12px'});
+  const rp=ring.querySelector('path');let L=0;
+  const placeRing=()=>{const r=s.spans[5].getBoundingClientRect();ring.style.left=(r.left+r.width/2-130)+'px';ring.style.top=(r.top+r.height/2-62)+'px';};
+  return {sc,update(lt){if(!L){L=rp.getTotalLength();rp.style.strokeDasharray=L;tf(s.spans[5],0,0,1,0,1);placeRing();}
+    const w=T[4].words.map(x=>x[1]);popWords(s.spans,w,lt);
+    const pd=prog(lt,w[5]-0.03,0.4);tf(s.spans[5],0,lerp(-30,0,spring(pd)),lerp(1.5,1,outCubic(pd)),0,clamp(pd*3));
+    rp.style.strokeDashoffset=L*(1-outCubic(prog(lt,w[5]+0.1,0.5)));
+    pages.forEach((p,i)=>{const pp=prog(lt,0.15+i*0.28,0.55);tf(p,lerp(i%2?300:-300,0,outCubic(pp)),lerp(500,0,outCubic(pp))+Math.sin(lt*1.4+i)*4,1,lerp(i%2?20:-20,(i-1.5)*3.5,spring(pp)),clamp(pp*3));});}};});
+
+// ---------- scene 5: tablet or paper ----------
+scenes.push(()=>{const sc=el(S,'div','scene');
+  const tab=el(sc,'div','abs',null,{left:'150px',top:'90px',width:'380px',height:'500px',background:'#1C1B19',borderRadius:'34px',padding:'22px',boxSizing:'border-box',boxShadow:'0 20px 44px rgba(28,27,25,.25)'});
+  el(tab,'div',null,`<img src="assets/l9.png" style="width:100%;height:100%;object-fit:cover;border-radius:10px;display:block">`,{width:'100%',height:'100%'});
+  const stack=el(sc,'div','abs',null,{left:'750px',top:'90px',width:'360px',height:'500px'});
+  [[-14,10,-5],[10,6,4]].forEach(([x,y,r])=>el(stack,'div','page',null,{left:x+'px',top:y+'px',width:'350px',height:'490px',transform:`rotate(${r}deg)`}));
+  const top=el(stack,'div','page',`<img src="assets/b1.png">`,{left:0,top:0,width:'350px',height:'490px'});
+  const l1=el(sc,'div','abs big','tablet',{left:'150px',width:'380px',textAlign:'center',top:'610px',fontSize:'54px'});
+  const l2=el(sc,'div','abs big blue','paper, at your door',{left:'700px',width:'460px',textAlign:'center',top:'610px',fontSize:'54px'});
+  const or=el(sc,'div','abs hand','or',{left:'600px',top:'300px',fontSize:'80px'});
+  return {sc,update(lt){const w=T[5].words.map(x=>x[1]);
+    const pt=prog(lt,w[0],0.5);tf(tab,lerp(-500,0,outCubic(pt)),Math.sin(lt*1.5)*3,1,lerp(-14,-2,spring(pt)),1);
+    const pl=prog(lt,w[4]-0.03,0.4);tf(l1,0,lerp(-40,0,spring(pl)),lerp(1.6,1,outCubic(pl)),0,clamp(pl*3));
+    const po=prog(lt,w[5]-0.05,0.3);tf(or,0,0,outBack(po),-8,po);
+    const ps=prog(lt,w[6]-0.1,0.55);tf(stack,lerp(500,0,outCubic(ps)),Math.sin(lt*1.5+1)*3,1,lerp(14,2,spring(ps)),1);
+    const pp=prog(lt,w[7]-0.03,0.4);tf(l2,0,lerp(-40,0,spring(pp)),lerp(1.6,1,outCubic(pp)),0,clamp(pp*3));
+    tf(top,0,0,1,0,1);}};});
+
+// ---------- scene 6: wordmark ----------
+scenes.push(()=>{const sc=el(S,'div','scene');
+  const wm=el(sc,'div','abs',null,{left:0,right:0,top:'220px',textAlign:'center',fontFamily:'Newsreader',fontSize:'170px',color:'#1C1B19',whiteSpace:'nowrap'});
+  const letters='slowwww'.split('').map(c=>el(wm,'span',null,c,{display:'inline-block'}));
+  const s=sentence(sc,'Made from what you meant to read.',{left:0,right:0,top:'480px',textAlign:'center',fontSize:'52px'},4,6);
+  return {sc,update(lt){const w=T[6].words.map(x=>x[1]);
+    letters.forEach((e,i)=>{const p=prog(lt,0.05+i*0.05,0.4);const d=i>=3?outCubic(prog(lt,0.5,1.4)):0;const k=i-3;
+      e.style.fontWeight=i>=3?Math.round(lerp(600,lerp(600,200,k/3),d)):600;
+      e.style.marginLeft=(i>=4?lerp(0,6+k*16,d):0)+'px';
+      tf(e,0,lerp(40,0,outBack(p)),1,0,i>=3?lerp(1,1-k*0.18,d)*clamp(p*2):clamp(p*2));});
+    popWords(s.spans,w.slice(1),lt);}};});
+
+// ---------- timeline ----------
+let built=[];
+function build(timing){T=timing;T.forEach(b=>b.dur+=0.25);let acc=0;starts=T.map(b=>{const s=acc;acc+=b.dur;return s;});
+  built=scenes.map(f=>f());return acc+0.8;}
+function setTime(t){let i=starts.length-1;while(i>0&&t<starts[i])i--;
+  built.forEach((b,j)=>b.sc.style.display=j===i?'block':'none');
+  const lt=t-starts[i];const p=prog(lt,0,0.18);
+  built[i].sc.style.transform=`scale(${lerp(1.04,1,outCubic(p))})`;
+  built[i].update(lt);}
+window.build=build;window.setTime=setTime;
+window.ready=Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));
+</script></body></html>

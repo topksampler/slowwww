@@ -1,0 +1,20 @@
+# Bhavana's reader file. Claude updates this from feedback (the card on the back page of each issue).
+# Started 2026-10-17 as a test run. All we know so far: she is interested in air-free chemistry.
+name: "Bhavana"
+city: "Bangalore"  # assumed from her employer; confirm
+minutes:          # one issue = one sitting
+  min: 20
+  target: 35
+  max: 45
+book_format: one-shot  # first issue is one short book; read the cards' FORMAT row to decide what comes next
+short_minutes: 8
+wpm: 150          # prose words per minute, read slowly with a pen (calibrate from the cards)
+code_lines_per_min: 8
+send_to: "Claude in the slowwww project"
+delivery: "No fixed days: an issue prints only when there is enough for a sitting. Printed A5 booklet, PDF in the slowwww project."
+card_lines: ["Working on"]  # extra write-in row on the back-page card
+likes: ["air-free chemistry"]
+dislikes: []
+notes:
+  - "MSc in chemistry; works in the propulsion team at Bellatrix Aerospace (told by Lalith, 2026-10-22). Practitioner: skip textbook basics (O2 spin, pKa, what a Schlenk line is). Pitch at expert level, dense, with numbers and primary sources."
+  - "Angle that fits her: where air-free chemistry meets propulsion (pyrophoric igniters, hydrazine and green monopropellants, catalyst beds, propellant purity, vacuum and outgassing)."

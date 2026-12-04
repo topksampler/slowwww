@@ -1,0 +1,1093 @@
+{
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "classes": [
+  "chew",
+  "lick",
+  "sniff",
+  "graze",
+  "steps",
+  "gallop",
+  "drag",
+  "breath",
+  "grumble",
+  "head_shake",
+  "shock",
+  "arcing",
+  "thud",
+  "launch",
+  "flame",
+  "hum",
+  "none"
+ ],
+ "meta": {
+  "gpu": "NVIDIA A10",
+  "load_s": 18.1,
+  "infer_s": 447.4,
+  "n": 142,
+  "wall_s": 477.8
+ },
+ "items": {
+  "s000": {
+   "kind": "span",
+   "answer": "The mouth and head is moving, likely licking or sniffing, making a soft \"lick\" or \"sniff\" sound.\n\nCLASS: lick",
+   "class": "lick",
+   "t0": 1.917,
+   "t1": 4.583,
+   "part": "mouth"
+  },
+  "s001": {
+   "kind": "span",
+   "answer": "The animal's mouth is opening and closing, likely making a \"click\" or \"chew\" sound.  \nCLASS: chew",
+   "class": "chew",
+   "t0": 6.667,
+   "t1": 7.458,
+   "part": "mouth"
+  },
+  "s002": {
+   "kind": "span",
+   "answer": "The llama's mouth opens and closes as it chews, making a chewing sound.\n\nCLASS: chew",
+   "class": "chew",
+   "t0": 8.125,
+   "t1": 8.917,
+   "part": "mouth"
+  },
+  "s003": {
+   "kind": "span",
+   "answer": "The mouth is open, and the head is slightly tilted to the side, indicating the animal might be making a \"grumble\" sound.\n\nCLASS: grumble",
+   "class": "grumble",
+   "t0": 9.333,
+   "t1": 10.042,
+   "part": "mouth"
+  },
+  "s004": {
+   "kind": "span",
+   "answer": "The animal's mouth is slightly open, revealing its teeth, and it appears to be making a \"grumble\" sound.  \nCLASS: grumble",
+   "class": "grumble",
+   "t0": 10.75,
+   "t1": 12.208,
+   "part": "mouth"
+  },
+  "s005": {
+   "kind": "span",
+   "answer": "The legs and feet are moving, likely walking or running, making a light thud or step sound.\n\nCLASS: steps",
+   "class": "steps",
+   "t0": 1.917,
+   "t1": 4.042,
+   "part": "feet"
+  },
+  "s006": {
+   "kind": "span",
+   "answer": "The legs and feet appear to be moving, likely walking or running, as they shift positions slightly between frames.\n\nCLASS: steps",
+   "class": "steps",
+   "t0": 4.417,
+   "t1": 5.25,
+   "part": "feet"
+  },
+  "s007": {
+   "kind": "span",
+   "answer": "The legs and feet are moving, likely walking or running, making a light thud or soft step sound.\n\nCLASS: steps",
+   "class": "steps",
+   "t0": 6.667,
+   "t1": 7.375,
+   "part": "feet"
+  },
+  "s008": {
+   "kind": "span",
+   "answer": "The legs and feet are moving, likely walking or running, making a soft thud sound.\n\nCLASS: steps",
+   "class": "steps",
+   "t0": 8.125,
+   "t1": 9.125,
+   "part": "feet"
+  },
+  "s009": {
+   "kind": "span",
+   "answer": "The legs and feet are moving, likely taking small steps or shuffling, which might make a soft, rhythmic thud or shuffle sound.\n\nCLASS: steps",
+   "class": "steps",
+   "t0": 9.958,
+   "t1": 12.875,
+   "part": "feet"
+  },
+  "s010": {
+   "kind": "span",
+   "answer": "The body is moving, likely walking or running, and the sound it makes could be footsteps or hooves hitting the ground.\n\nCLASS: steps",
+   "class": "steps",
+   "t0": 2.917,
+   "t1": 3.667,
+   "part": "body"
+  },
+  "s011": {
+   "kind": "span",
+   "answer": "The llama is standing still, looking around.  \nCLASS: none",
+   "class": "none",
+   "t0": 7.292,
+   "t1": 9.958,
+   "part": "body"
+  },
+  "s012": {
+   "kind": "span",
+   "answer": "The animal is walking and making a \"thud\" sound as it steps.\n\nCLASS: steps",
+   "class": "steps",
+   "t0": 11.417,
+   "t1": 13.042,
+   "part": "body"
+  },
+  "s013": {
+   "kind": "span",
+   "answer": "The animal is sniffing the ground, making a \"sniff\" sound.\n\nCLASS: sniff",
+   "class": "sniff",
+   "t0": 13.458,
+   "t1": 14.5,
+   "part": "body"
+  },
+  "s014": {
+   "kind": "span",
+   "answer": "The mouth is opening and closing, and the head is moving slightly. This could be interpreted as the animal making a \"clicking\" or \"chewing\" sound.\n\nCLASS: chew",
+   "class": "chew",
+   "t0": 14.667,
+   "t1": 17.333,
+   "part": "mouth"
+  },
+  "s015": {
+   "kind": "span",
+   "answer": "The mouth is opening and closing, likely making a \"click\" or \"chew\" sound.\n\nCLASS: chew",
+   "class": "chew",
+   "t0": 17.875,
+   "t1": 18.417,
+   "part": "mouth"
+  },
+  "s016": {
+   "kind": "span",
+   "answer": "The animal's mouth is open, possibly making a \"ooh\" or \"ah\" sound.  \nCLASS: none",
+   "class": "none",
+   "t0": 18.417,
+   "t1": 20.625,
+   "part": "mouth"
+  },
+  "s017": {
+   "kind": "span",
+   "answer": "The animal's mouth is open, possibly making a \"ooh\" or \"ah\" sound.  \nCLASS: none",
+   "class": "none",
+   "t0": 22.292,
+   "t1": 23.167,
+   "part": "mouth"
+  },
+  "s018": {
+   "kind": "span",
+   "answer": "The animal's mouth is open, revealing its teeth, and it appears to be making a \"grumble\" sound.\n\nCLASS: grumble",
+   "class": "grumble",
+   "t0": 23.833,
+   "t1": 24.833,
+   "part": "mouth"
+  },
+  "s019": {
+   "kind": "span",
+   "answer": "The llama's mouth is slightly open, revealing its teeth, and it appears to be making a \"grumble\" sound.  \nCLASS: grumble",
+   "class": "grumble",
+   "t0": 25.708,
+   "t1": 28.0,
+   "part": "mouth"
+  },
+  "s020": {
+   "kind": "span",
+   "answer": "The llama's legs and feet are moving forward, making a light thud as they step on the ground.\n\nCLASS: steps",
+   "class": "steps",
+   "t0": 19.5,
+   "t1": 21.75,
+   "part": "feet"
+  },
+  "s021": {
+   "kind": "span",
+   "answer": "The legs and feet are moving, likely taking steps or galloping, which would make a sound like hooves hitting the ground.\n\nCLASS: gallop",
+   "class": "gallop",
+   "t0": 22.208,
+   "t1": 23.792,
+   "part": "feet"
+  },
+  "s022": {
+   "kind": "span",
+   "answer": "The llama's legs and feet are moving, likely taking small steps or shuffling. This movement could be accompanied by a soft thud or shuffle sound.\n\nCLASS: steps",
+   "class": "steps",
+   "t0": 24.208,
+   "t1": 24.917,
+   "part": "feet"
+  },
+  "s023": {
+   "kind": "span",
+   "answer": "The legs and feet are moving, likely walking or running, making a thud sound as they hit the ground.\n\nCLASS: steps",
+   "class": "steps",
+   "t0": 25.792,
+   "t1": 26.292,
+   "part": "feet"
+  },
+  "s024": {
+   "kind": "span",
+   "answer": "The llama's legs and feet are moving, likely taking small steps or shuffling, which might make a soft \"thud\" sound.\n\nCLASS: steps",
+   "class": "steps",
+   "t0": 26.917,
+   "t1": 27.417,
+   "part": "feet"
+  },
+  "s025": {
+   "kind": "span",
+   "answer": "The llama is running and its hooves make a thud sound.\n\nCLASS: gallop",
+   "class": "gallop",
+   "t0": 18.708,
+   "t1": 19.625,
+   "part": "body"
+  },
+  "s026": {
+   "kind": "span",
+   "answer": "The llama jumps over the fence, making a \"thud\" sound.\n\nCLASS: launch",
+   "class": "launch",
+   "t0": 20.208,
+   "t1": 24.292,
+   "part": "body"
+  },
+  "s027": {
+   "kind": "span",
+   "answer": "The llama's head is moving slightly, possibly indicating it's looking around or reacting to something.  \nCLASS: none",
+   "class": "none",
+   "t0": 24.833,
+   "t1": 25.292,
+   "part": "body"
+  },
+  "s028": {
+   "kind": "span",
+   "answer": "The mouth and head are moving slightly, possibly indicating a subtle movement or adjustment. There doesn't appear to be any sound associated with these movements.\n\nCLASS: none",
+   "class": "none",
+   "t0": 28.0,
+   "t1": 29.583,
+   "part": "mouth"
+  },
+  "s029": {
+   "kind": "span",
+   "answer": "The mouth and head are moving, likely licking or chewing, making a soft \"licking\" or \"chewing\" sound.\n\nCLASS: lick",
+   "class": "lick",
+   "t0": 30.375,
+   "t1": 32.125,
+   "part": "mouth"
+  },
+  "s030": {
+   "kind": "span",
+   "answer": "The giraffe's mouth is slightly open, and its tongue is visible, suggesting it might be licking or tasting something. It could also be making a soft \"lick\" sound.\n\nCLASS: lick",
+   "class": "lick",
+   "t0": 32.875,
+   "t1": 33.417,
+   "part": "mouth"
+  },
+  "s031": {
+   "kind": "span",
+   "answer": "The mouth and head is moving, likely licking or chewing, making a soft \"click\" or \"crunch\" sound.\n\nCLASS: chew",
+   "class": "chew",
+   "t0": 36.25,
+   "t1": 36.75,
+   "part": "mouth"
+  },
+  "s032": {
+   "kind": "span",
+   "answer": "The legs and feet are moving, making a thud sound.\n\nCLASS: none",
+   "class": "none",
+   "t0": 33.75,
+   "t1": 35.708,
+   "part": "feet"
+  },
+  "s033": {
+   "kind": "span",
+   "answer": "The legs and feet are moving, making a thud sound.\n\nCLASS: none",
+   "class": "none",
+   "t0": 36.25,
+   "t1": 36.75,
+   "part": "feet"
+  },
+  "s034": {
+   "kind": "span",
+   "answer": "The mouth and head appear to be moving slightly, possibly indicating a subtle movement or adjustment. There doesn't seem to be any distinct sound associated with these movements.\n\nCLASS: none",
+   "class": "none",
+   "t0": 37.542,
+   "t1": 39.667,
+   "part": "mouth"
+  },
+  "s035": {
+   "kind": "span",
+   "answer": "The mouth and head is moving, likely indicating the animal is eating or drinking. It makes a chewing sound.\n\nCLASS: chew",
+   "class": "chew",
+   "t0": 40.583,
+   "t1": 41.0,
+   "part": "mouth"
+  },
+  "s036": {
+   "kind": "span",
+   "answer": "The mouth and head are moving slightly, possibly indicating a subtle expression change or slight movement.  \nCLASS: none",
+   "class": "none",
+   "t0": 42.5,
+   "t1": 43.25,
+   "part": "mouth"
+  },
+  "s037": {
+   "kind": "span",
+   "answer": "The mouth is open, and the head is shaking. The sound made is a \"thud.\"\n\nCLASS: head_shake",
+   "class": "head_shake",
+   "t0": 43.875,
+   "t1": 47.333,
+   "part": "mouth"
+  },
+  "s038": {
+   "kind": "span",
+   "answer": "The legs and feet are moving, likely walking or running, making a thud sound as they hit the ground.\n\nCLASS: none",
+   "class": "none",
+   "t0": 45.0,
+   "t1": 47.333,
+   "part": "feet"
+  },
+  "s039": {
+   "kind": "span",
+   "answer": "The llama is galloping, making a loud \"gallop\" sound.\n\nCLASS: gallop",
+   "class": "gallop",
+   "t0": 45.542,
+   "t1": 47.333,
+   "part": "body"
+  },
+  "s040": {
+   "kind": "span",
+   "answer": "The mouth is open, revealing teeth, and the head is slightly tilted to the side. The sound made could be a \"grumble\" or \"whine.\"\n\nCLASS: grumble",
+   "class": "grumble",
+   "t0": 47.958,
+   "t1": 48.583,
+   "part": "mouth"
+  },
+  "s041": {
+   "kind": "span",
+   "answer": "The animal's mouth is open, possibly making a \"ooh\" or \"ah\" sound.  \nCLASS: none",
+   "class": "none",
+   "t0": 49.125,
+   "t1": 51.583,
+   "part": "mouth"
+  },
+  "s042": {
+   "kind": "span",
+   "answer": "The animal's mouth is open wide, possibly making a loud \"Oooh\" or \"Ahh\" sound.\n\nCLASS: none",
+   "class": "none",
+   "t0": 52.083,
+   "t1": 53.625,
+   "part": "mouth"
+  },
+  "s043": {
+   "kind": "span",
+   "answer": "The legs and feet are jumping, making a \"thud\" sound.\n\nCLASS: launch",
+   "class": "launch",
+   "t0": 48.125,
+   "t1": 50.417,
+   "part": "feet"
+  },
+  "s044": {
+   "kind": "span",
+   "answer": "The animal's legs and feet are moving, likely taking small steps or shuffling, which might make a soft, rhythmic \"thud\" sound.\n\nCLASS: none",
+   "class": "none",
+   "t0": 51.167,
+   "t1": 51.583,
+   "part": "feet"
+  },
+  "s045": {
+   "kind": "span",
+   "answer": "The legs and feet are moving, likely taking small steps or shuffling, which could make a soft \"thud\" sound.\n\nCLASS: steps",
+   "class": "steps",
+   "t0": 52.208,
+   "t1": 53.458,
+   "part": "feet"
+  },
+  "s046": {
+   "kind": "span",
+   "answer": "The llama is running and jumping, making a \"whoosh\" sound as it leaps.\n\nCLASS: launch",
+   "class": "launch",
+   "t0": 47.917,
+   "t1": 50.5,
+   "part": "body"
+  },
+  "s047": {
+   "kind": "span",
+   "answer": "The animal is running and its hooves make a thud sound.\n\nCLASS: gallop",
+   "class": "gallop",
+   "t0": 52.458,
+   "t1": 53.667,
+   "part": "body"
+  },
+  "s048": {
+   "kind": "span",
+   "answer": "The animal's mouth is opening and closing, likely making a chewing or licking sound.\n\nCLASS: chew",
+   "class": "chew",
+   "t0": 54.083,
+   "t1": 54.75,
+   "part": "mouth"
+  },
+  "s049": {
+   "kind": "span",
+   "answer": "The mouth is opening and closing, making a \"click\" sound as it bites down on something.  \nCLASS: none",
+   "class": "none",
+   "t0": 54.75,
+   "t1": 56.792,
+   "part": "mouth"
+  },
+  "s050": {
+   "kind": "span",
+   "answer": "The llama's mouth is open, and it appears to be making a \"hmm\" sound.  \nCLASS: none",
+   "class": "none",
+   "t0": 57.5,
+   "t1": 58.583,
+   "part": "mouth"
+  },
+  "s051": {
+   "kind": "span",
+   "answer": "The mouth is open, and the head is slightly tilted back, possibly indicating a yawn or a stretch. The sound made could be a soft \"ah\" or a gentle exhale.\n\nCLASS: none",
+   "class": "none",
+   "t0": 58.667,
+   "t1": 60.208,
+   "part": "mouth"
+  },
+  "s052": {
+   "kind": "span",
+   "answer": "The mouth and head is moving quickly, likely indicating the animal is speaking or reacting to something. It could be making a variety of sounds such as barking, growling, or whining.\n\nCLASS: none",
+   "class": "none",
+   "t0": 61.333,
+   "t1": 62.625,
+   "part": "mouth"
+  },
+  "s053": {
+   "kind": "span",
+   "answer": "The mouth and head is opening and closing rapidly, likely making a \"clicking\" or \"chewing\" sound.\n\nCLASS: chew",
+   "class": "chew",
+   "t0": 64.208,
+   "t1": 64.708,
+   "part": "mouth"
+  },
+  "s054": {
+   "kind": "span",
+   "answer": "The mouth and head is moving, likely opening and closing as the animal chews or licks.  \nCLASS: chew",
+   "class": "chew",
+   "t0": 65.458,
+   "t1": 65.917,
+   "part": "mouth"
+  },
+  "s055": {
+   "kind": "span",
+   "answer": "The mouth is open, revealing teeth, and the head is slightly tilted to the side. The animal appears to be making a \"grumble\" sound.\n\nCLASS: grumble",
+   "class": "grumble",
+   "t0": 73.5,
+   "t1": 74.208,
+   "part": "mouth"
+  },
+  "s056": {
+   "kind": "span",
+   "answer": "The legs and feet are moving forward, making a light thud sound as they step on the ground.\n\nCLASS: steps",
+   "class": "steps",
+   "t0": 58.583,
+   "t1": 60.042,
+   "part": "feet"
+  },
+  "s057": {
+   "kind": "span",
+   "answer": "The legs and feet are moving, likely due to the animal rolling or shifting its position. This movement could make a soft rustling sound as they touch the ground.\n\nCLASS: none",
+   "class": "none",
+   "t0": 62.5,
+   "t1": 64.208,
+   "part": "feet"
+  },
+  "s058": {
+   "kind": "span",
+   "answer": "The legs and feet are moving, likely walking or running, which would make a thud or thumping sound.\n\nCLASS: none",
+   "class": "none",
+   "t0": 65.25,
+   "t1": 66.042,
+   "part": "feet"
+  },
+  "s059": {
+   "kind": "span",
+   "answer": "The animal's legs and feet are moving, likely walking or running, which would make a sound like \"thud\" or \"gallop.\"\n\nCLASS: gallop",
+   "class": "gallop",
+   "t0": 67.083,
+   "t1": 69.5,
+   "part": "feet"
+  },
+  "s060": {
+   "kind": "span",
+   "answer": "The animal's legs and feet are moving, likely walking or running, which would make a sound like \"thud\" or \"gallop\".  \nCLASS: gallop",
+   "class": "gallop",
+   "t0": 71.667,
+   "t1": 73.917,
+   "part": "feet"
+  },
+  "s061": {
+   "kind": "span",
+   "answer": "The llama is walking, making a light \"thud\" sound with each step.\n\nCLASS: steps",
+   "class": "steps",
+   "t0": 58.625,
+   "t1": 60.042,
+   "part": "body"
+  },
+  "s062": {
+   "kind": "span",
+   "answer": "The llama jumps over the fence and lands on the ground. It makes a thud sound.\n\nCLASS: launch",
+   "class": "launch",
+   "t0": 61.417,
+   "t1": 62.958,
+   "part": "body"
+  },
+  "s063": {
+   "kind": "span",
+   "answer": "The horse is jumping and landing, creating a thud sound.\n\nCLASS: launch",
+   "class": "launch",
+   "t0": 64.333,
+   "t1": 65.542,
+   "part": "body"
+  },
+  "s064": {
+   "kind": "span",
+   "answer": "The animal's body is rolling over on the ground, making a \"thud\" sound.\n\nCLASS: none",
+   "class": "none",
+   "t0": 67.125,
+   "t1": 68.625,
+   "part": "body"
+  },
+  "s065": {
+   "kind": "span",
+   "answer": "The animal's body is moving slightly, possibly shifting its position or adjusting its posture. It makes a soft rustling sound as it moves.\n\nCLASS: none",
+   "class": "none",
+   "t0": 69.0,
+   "t1": 69.625,
+   "part": "body"
+  },
+  "s066": {
+   "kind": "span",
+   "answer": "The animal's body is moving and making a thud sound.\n\nCLASS: thud",
+   "class": "thud",
+   "t0": 72.708,
+   "t1": 73.208,
+   "part": "body"
+  },
+  "s067": {
+   "kind": "span",
+   "answer": "The animal is rolling over, making a \"thud\" sound.\n\nCLASS: none",
+   "class": "none",
+   "t0": 73.583,
+   "t1": 74.042,
+   "part": "body"
+  },
+  "s068": {
+   "kind": "span",
+   "answer": "The mouth and head is moving, likely licking or chewing, which would make a soft, repetitive sound.\n\nCLASS: lick",
+   "class": "lick",
+   "t0": 80.083,
+   "t1": 80.625,
+   "part": "mouth"
+  },
+  "s069": {
+   "kind": "span",
+   "answer": "The mouth and head are moving, likely indicating the animal is speaking or reacting to something.  \nCLASS: none",
+   "class": "none",
+   "t0": 84.125,
+   "t1": 85.917,
+   "part": "mouth"
+  },
+  "s070": {
+   "kind": "span",
+   "answer": "The legs and feet are moving, likely walking or running, and make a soft thud sound.\n\nCLASS: none",
+   "class": "none",
+   "t0": 78.25,
+   "t1": 79.208,
+   "part": "feet"
+  },
+  "s071": {
+   "kind": "span",
+   "answer": "The legs and feet are dragging through the sand, creating a dragging sound.\n\nCLASS: drag",
+   "class": "drag",
+   "t0": 80.208,
+   "t1": 80.75,
+   "part": "feet"
+  },
+  "s072": {
+   "kind": "span",
+   "answer": "The legs and feet are moving, likely walking or running, making a sound like footsteps.\n\nCLASS: steps",
+   "class": "steps",
+   "t0": 81.542,
+   "t1": 83.208,
+   "part": "feet"
+  },
+  "s073": {
+   "kind": "span",
+   "answer": "The dog's front legs are moving as it sniffs the ground, making a soft rustling sound.\n\nCLASS: sniff",
+   "class": "sniff",
+   "t0": 83.625,
+   "t1": 84.375,
+   "part": "feet"
+  },
+  "s074": {
+   "kind": "span",
+   "answer": "The legs and feet are moving, likely walking or running, making a thud sound as they hit the ground.\n\nCLASS: steps",
+   "class": "steps",
+   "t0": 85.5,
+   "t1": 85.917,
+   "part": "feet"
+  },
+  "s075": {
+   "kind": "span",
+   "answer": "The animal's tail is moving, creating a swishing sound.\n\nCLASS: none",
+   "class": "none",
+   "t0": 80.25,
+   "t1": 80.708,
+   "part": "body"
+  },
+  "s076": {
+   "kind": "span",
+   "answer": "The dog's head is moving back and forth, possibly licking its lips or sniffing the ground.  \nCLASS: lick",
+   "class": "lick",
+   "t0": 81.625,
+   "t1": 82.125,
+   "part": "body"
+  },
+  "s077": {
+   "kind": "span",
+   "answer": "The animal's body is arcing upwards, likely due to a sudden movement or reaction.  \nCLASS: arcing",
+   "class": "arcing",
+   "t0": 82.5,
+   "t1": 85.917,
+   "part": "body"
+  },
+  "s078": {
+   "kind": "span",
+   "answer": "The mouth and head is moving slightly, possibly indicating the animal is breathing or making a subtle sound.  \nCLASS: breath",
+   "class": "breath",
+   "t0": 86.75,
+   "t1": 87.333,
+   "part": "mouth"
+  },
+  "s079": {
+   "kind": "span",
+   "answer": "The animal's leg is moving, making a thud sound.\n\nCLASS: none",
+   "class": "none",
+   "t0": 85.917,
+   "t1": 86.667,
+   "part": "feet"
+  },
+  "s080": {
+   "kind": "span",
+   "answer": "The mouth and head is moving slightly, possibly indicating the animal is breathing or making a subtle sound.  \nCLASS: breath",
+   "class": "breath",
+   "t0": 87.875,
+   "t1": 88.417,
+   "part": "mouth"
+  },
+  "s081": {
+   "kind": "span",
+   "answer": "The animal's body is moving, possibly walking or running, and it makes a sound like \"thud\" as its feet hit the ground.\n\nCLASS: steps",
+   "class": "steps",
+   "t0": 87.917,
+   "t1": 88.417,
+   "part": "body"
+  },
+  "s082": {
+   "kind": "span",
+   "answer": "The mouth and head is opening and closing, making a \"click\" sound.\n\nCLASS: none",
+   "class": "none",
+   "t0": 88.417,
+   "t1": 89.042,
+   "part": "mouth"
+  },
+  "s083": {
+   "kind": "span",
+   "answer": "The mouth and head is opening and closing, making a \"click\" sound.\n\nCLASS: none",
+   "class": "none",
+   "t0": 90.875,
+   "t1": 91.667,
+   "part": "mouth"
+  },
+  "s084": {
+   "kind": "span",
+   "answer": "The mouth and head is opening and closing rapidly, likely making a clicking or snapping sound.  \nCLASS: shock",
+   "class": "shock",
+   "t0": 92.25,
+   "t1": 93.167,
+   "part": "mouth"
+  },
+  "s085": {
+   "kind": "span",
+   "answer": "The mouth and head is opening and closing rapidly, likely making a clicking or snapping sound.\n\nCLASS: shock",
+   "class": "shock",
+   "t0": 94.417,
+   "t1": 95.833,
+   "part": "mouth"
+  },
+  "s086": {
+   "kind": "span",
+   "answer": "The legs and feet are moving rapidly, creating a blur effect. This movement sounds like a rhythmic thud or drumming.\n\nCLASS: gallop",
+   "class": "gallop",
+   "t0": 92.75,
+   "t1": 94.75,
+   "part": "feet"
+  },
+  "s087": {
+   "kind": "span",
+   "answer": "The mouth and head is moving, likely licking or sniffing, making a soft \"lick\" or \"sniff\" sound.\n\nCLASS: lick",
+   "class": "lick",
+   "t0": 95.833,
+   "t1": 97.958,
+   "part": "mouth"
+  },
+  "s088": {
+   "kind": "span",
+   "answer": "The animal's legs and feet are dragging through the dirt, making a dragging sound.\n\nCLASS: drag",
+   "class": "drag",
+   "t0": 101.708,
+   "t1": 102.25,
+   "part": "feet"
+  },
+  "s089": {
+   "kind": "span",
+   "answer": "The animal's body is dragging through the dirt, making a dragging sound.  \nCLASS: drag",
+   "class": "drag",
+   "t0": 101.5,
+   "t1": 102.25,
+   "part": "body"
+  },
+  "s090": {
+   "kind": "span",
+   "answer": "The animal's mouth is open, and it appears to be making a \"whoosh\" sound as it breathes out air.\n\nCLASS: breath",
+   "class": "breath",
+   "t0": 103.0,
+   "t1": 107.625,
+   "part": "mouth"
+  },
+  "s091": {
+   "kind": "span",
+   "answer": "The animal's mouth is opening and closing, possibly making a \"chew\" or \"lick\" sound.\n\nCLASS: chew",
+   "class": "chew",
+   "t0": 110.125,
+   "t1": 112.0,
+   "part": "mouth"
+  },
+  "s092": {
+   "kind": "span",
+   "answer": "The animal's mouth is open, revealing its teeth, and it appears to be making a \"grumble\" sound.\n\nCLASS: grumble",
+   "class": "grumble",
+   "t0": 113.458,
+   "t1": 113.958,
+   "part": "mouth"
+  },
+  "s093": {
+   "kind": "span",
+   "answer": "The legs and feet are moving, likely walking or running, which would make a thud or thumping sound.\n\nCLASS: none",
+   "class": "none",
+   "t0": 102.292,
+   "t1": 103.625,
+   "part": "feet"
+  },
+  "s094": {
+   "kind": "span",
+   "answer": "The animal's legs and feet are moving, likely taking small steps or shuffling. This movement could make a soft, rhythmic \"thud\" sound.\n\nCLASS: steps",
+   "class": "steps",
+   "t0": 105.083,
+   "t1": 105.667,
+   "part": "feet"
+  },
+  "s095": {
+   "kind": "span",
+   "answer": "The legs and feet are moving, likely as part of a jump or leap, and make a thud sound upon landing.\n\nCLASS: launch",
+   "class": "launch",
+   "t0": 106.25,
+   "t1": 107.167,
+   "part": "feet"
+  },
+  "s096": {
+   "kind": "span",
+   "answer": "The animal's legs and feet are moving, likely taking steps or galloping, which would make a sound like hooves hitting the ground.\n\nCLASS: gallop",
+   "class": "gallop",
+   "t0": 107.875,
+   "t1": 110.833,
+   "part": "feet"
+  },
+  "s097": {
+   "kind": "span",
+   "answer": "The legs and feet are moving slightly, possibly shifting or adjusting their position. This movement might make a soft rustling sound.\n\nCLASS: none",
+   "class": "none",
+   "t0": 113.458,
+   "t1": 113.875,
+   "part": "feet"
+  },
+  "s098": {
+   "kind": "span",
+   "answer": "The llama is shaking its head.  \nCLASS: head_shake",
+   "class": "head_shake",
+   "t0": 104.708,
+   "t1": 105.292,
+   "part": "body"
+  },
+  "s099": {
+   "kind": "span",
+   "answer": "The goat is standing still, looking around.  \nCLASS: none",
+   "class": "none",
+   "t0": 105.667,
+   "t1": 109.875,
+   "part": "body"
+  },
+  "s100": {
+   "kind": "span",
+   "answer": "The animal is jumping and landing on its back, making a thud sound.  \nCLASS: thud",
+   "class": "thud",
+   "t0": 110.458,
+   "t1": 111.25,
+   "part": "body"
+  },
+  "s101": {
+   "kind": "span",
+   "answer": "The body is dragging itself along the ground.  \nCLASS: drag",
+   "class": "drag",
+   "t0": 111.875,
+   "t1": 112.417,
+   "part": "body"
+  },
+  "s102": {
+   "kind": "span",
+   "answer": "The kangaroo's mouth is open, revealing its teeth, and it appears to be making a \"grumble\" sound.\n\nCLASS: grumble",
+   "class": "grumble",
+   "t0": 114.75,
+   "t1": 115.917,
+   "part": "mouth"
+  },
+  "s103": {
+   "kind": "span",
+   "answer": "The kangaroo's mouth is open, revealing its teeth, and it appears to be making a \"grumble\" sound.\n\nCLASS: grumble",
+   "class": "grumble",
+   "t0": 116.458,
+   "t1": 117.458,
+   "part": "mouth"
+  },
+  "s104": {
+   "kind": "span",
+   "answer": "The animal's body is moving slightly, possibly shifting its weight or adjusting its position. It makes a soft, rumbling sound.\n\nCLASS: grumble",
+   "class": "grumble",
+   "t0": 115.458,
+   "t1": 116.917,
+   "part": "body"
+  },
+  "h00": {
+   "kind": "hit",
+   "answer": "The llama's mouth opens wide as if it's about to speak or yawn. None",
+   "class": "none",
+   "t": 16.292
+  },
+  "h01": {
+   "kind": "hit",
+   "answer": "The llama's head shakes back and forth. shock",
+   "class": "shock",
+   "t": 18.167
+  },
+  "h02": {
+   "kind": "hit",
+   "answer": "The llama's head shakes.  shock",
+   "class": "shock",
+   "t": 19.292
+  },
+  "h03": {
+   "kind": "hit",
+   "answer": "A llama appears behind the fence.  thud",
+   "class": "thud",
+   "t": 20.5
+  },
+  "h04": {
+   "kind": "hit",
+   "answer": "The giraffe's eyes widen dramatically as it hears a loud, unexpected noise.  \nCLASS: shock",
+   "class": "shock",
+   "t": 30.208
+  },
+  "h05": {
+   "kind": "hit",
+   "answer": "The horse's head shakes violently, causing its ears to flail. The sound is a sharp \"thud\" as its head hits the ground.\n\nCLASS: head_shake",
+   "class": "head_shake",
+   "t": 30.542
+  },
+  "h06": {
+   "kind": "hit",
+   "answer": "The camel's head shakes violently, causing its eyes to bulge out. The sound is a sharp \"thud\" as the head hits the ground.\n\nCLASS: shock",
+   "class": "shock",
+   "t": 33.125
+  },
+  "h07": {
+   "kind": "hit",
+   "answer": "The scene suddenly brightens as the sun breaks through the clouds, illuminating the landscape. The sound is a soft crackling noise as the sun's rays pierce through the dense cloud cover.\n\nCLASS: none",
+   "class": "none",
+   "t": 36.708
+  },
+  "h08": {
+   "kind": "hit",
+   "answer": "The image suddenly gets brighter. hum",
+   "class": "hum",
+   "t": 40.917
+  },
+  "h09": {
+   "kind": "hit",
+   "answer": "The llama's mouth opens wide and its tongue sticks out. The llama makes a loud \"Oooh!\" sound.  \nCLASS: none",
+   "class": "none",
+   "t": 45.125
+  },
+  "h10": {
+   "kind": "hit",
+   "answer": "The llama's tail slams into the ground. thud",
+   "class": "thud",
+   "t": 45.625
+  },
+  "h11": {
+   "kind": "hit",
+   "answer": "The llama jumps up and down.  thud",
+   "class": "thud",
+   "t": 48.083
+  },
+  "h12": {
+   "kind": "hit",
+   "answer": "The dog jumps off the fence and lands on the ground. The dog's body slams into the ground with a loud thud.  \nthud",
+   "class": "thud",
+   "t": 50.042
+  },
+  "h13": {
+   "kind": "hit",
+   "answer": "The llama's head shakes back and forth.  shock",
+   "class": "shock",
+   "t": 52.625
+  },
+  "h14": {
+   "kind": "hit",
+   "answer": "The llama's eyes flash with electricity. The llama's eyes flash with electricity. The llama's eyes flash with electricity. The llama's eyes flash with electricity. The llama's eyes flash with electricity. The llama's eyes flash with electricity. The llama's eyes flash with electricity. The llama's eyes flash with electricity. The llama's eyes flash with",
+   "class": "unknown",
+   "t": 54.667
+  },
+  "h15": {
+   "kind": "hit",
+   "answer": "The llama's eyes widen and its mouth opens in shock.  thud",
+   "class": "thud",
+   "t": 56.375
+  },
+  "h16": {
+   "kind": "hit",
+   "answer": "The llama's eyes widen and his mouth opens. He lets out a loud \"Ow!\" shock",
+   "class": "shock",
+   "t": 57.708
+  },
+  "h17": {
+   "kind": "hit",
+   "answer": "The llama's mouth opens wide and its eyes widen in surprise. The sound is a sharp \"Oooh!\" followed by a low \"Oh!\" CLASS: shock",
+   "class": "shock",
+   "t": 58.0
+  },
+  "h18": {
+   "kind": "hit",
+   "answer": "The fox jumps over the fence.  arcing",
+   "class": "arcing",
+   "t": 61.667
+  },
+  "h19": {
+   "kind": "hit",
+   "answer": "The llama jumps over the fence and flies through the air. The sound is a whooshing noise. CLASS: launch",
+   "class": "launch",
+   "t": 62.167
+  },
+  "h20": {
+   "kind": "hit",
+   "answer": "The cow is shocked by the lightning bolt and jumps up.  shock",
+   "class": "shock",
+   "t": 64.292
+  },
+  "h21": {
+   "kind": "hit",
+   "answer": "The creature's body is suddenly illuminated by a bright blue light, causing it to emit a loud, sharp \"Eek!\" sound.  \nCLASS: shock",
+   "class": "shock",
+   "t": 64.75
+  },
+  "h22": {
+   "kind": "hit",
+   "answer": "The image suddenly brightens, creating a flash of light. The sound is a sharp crackling noise.  \nCLASS: none",
+   "class": "none",
+   "t": 76.875
+  },
+  "h23": {
+   "kind": "hit",
+   "answer": "The dog suddenly lifts its head and looks up, startled by something off-screen. The sound is a sharp \"Woof!\" followed by a surprised \"Ow!\"\n\nCLASS: shock",
+   "class": "shock",
+   "t": 81.958
+  },
+  "h24": {
+   "kind": "hit",
+   "answer": "The image suddenly brightens.  CLASS: none",
+   "class": "none",
+   "t": 87.375
+  },
+  "h25": {
+   "kind": "hit",
+   "answer": "The screen flashes bright and the giraffe's eyes widen.  shock",
+   "class": "shock",
+   "t": 88.125
+  },
+  "h26": {
+   "kind": "hit",
+   "answer": "The sun suddenly changes shape and size.  thud",
+   "class": "thud",
+   "t": 90.958
+  },
+  "h27": {
+   "kind": "hit",
+   "answer": "The sun suddenly disappears and is replaced by the moon.  thud",
+   "class": "thud",
+   "t": 91.375
+  },
+  "h28": {
+   "kind": "hit",
+   "answer": "The image becomes much brighter and the horse's body is surrounded by blue light. The sound is a loud crackling noise.  \nCLASS: arcing",
+   "class": "arcing",
+   "t": 92.208
+  },
+  "h29": {
+   "kind": "hit",
+   "answer": "A large object impacts the ground with a loud thud.  \nthud",
+   "class": "thud",
+   "t": 101.625
+  },
+  "h30": {
+   "kind": "hit",
+   "answer": "The bear is dragged across the ground.  thud",
+   "class": "thud",
+   "t": 102.125
+  },
+  "h31": {
+   "kind": "hit",
+   "answer": "The camel stands up and lifts its head. thud",
+   "class": "thud",
+   "t": 103.292
+  },
+  "h32": {
+   "kind": "hit",
+   "answer": "The dog shakes its head.  shock",
+   "class": "shock",
+   "t": 104.958
+  },
+  "h33": {
+   "kind": "hit",
+   "answer": "The goat's mouth opens wide and emits a bright blue light. The goat's mouth opens wide and emits a bright blue light. The goat's mouth opens wide and emits a bright blue light. The goat's mouth opens wide and emits a bright blue light. The goat's mouth opens wide and emits a bright blue light. The goat's mouth opens",
+   "class": "unknown",
+   "t": 110.542
+  },
+  "h34": {
+   "kind": "hit",
+   "answer": "The llama falls to the ground with a thud.  thud",
+   "class": "thud",
+   "t": 111.0
+  },
+  "h35": {
+   "kind": "hit",
+   "answer": "The llama's mouth opens wide and its tongue licks its lips.  lick",
+   "class": "lick",
+   "t": 114.542
+  },
+  "h36": {
+   "kind": "hit",
+   "answer": "A bright blue flash appears near the goat, likely indicating a sudden impact or explosion. The sound is a loud \"BOOM!\"\n\nCLASS: flame",
+   "class": "flame",
+   "t": 115.792
+  }
+ }
+}

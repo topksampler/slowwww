@@ -1,0 +1,54 @@
+{
+ "hits_found": [
+  "e14 45.00 head shake and stamp <- impact 45.125 named none",
+  "e17 50.00 FIRST SHOCK, big blue flash <- flash 50.042 named thud",
+  "e18 50.21 lands sitting in dust <- flash 50.042 named thud",
+  "e19 54.67 spark snaps on nose <- flash 54.667 named unknown",
+  "e22 62.17 SECOND SHOCK, lightning arc <- flash 62.167 named launch",
+  "e24 64.42 THIRD SHOCK, arc lifts it <- burst 64.292 named shock",
+  "e27 87.38 ENORMOUS SHOCK, x-ray flash, <- flash 87.375 named none",
+  "e32 101.58 CRASH into dirt, dust cloud <- impact 101.625 named thud",
+  "e33 103.29 charred head lifts <- impact 103.292 named thud",
+  "e36 110.54 BUSH BURSTS INTO FLAME <- flash 110.542 named unknown",
+  "e38 116.00 small spark <- impact 115.792 named flame"
+ ],
+ "hits_missed": [
+  "e09 22.17 small hop",
+  "e10 22.42 hop landing",
+  "e11 26.00 head shake, ears flap",
+  "e23 62.54 thrown onto its back, thud",
+  "e25 65.42 drops, dust",
+  "e29 95.58 LAUNCH blast puff",
+  "e31 97.50 star twinkle ting"
+ ],
+ "runs_found": [
+  "e05 6.0-12.0 small hoof steps on sand 89%",
+  "e06 12.0-14.4 grazes: grass rustle on each t 83%",
+  "e39 12.1-14.4 small foot shuffles: settling  82%",
+  "e07 14.5-18.4 chewing close up, one crunch p 82%",
+  "e08 18.5-21.5 hoof steps along the wire fenc 100%",
+  "e40 22.75-25.25 steps along the fence after th 100%",
+  "e12 37.0-38.5 lip smack 64%",
+  "e41 45.1-45.5 determined snort with the head 98%",
+  "e15 46.0-47.3 gallops off right 99%",
+  "e16 47.6-49.8 gallops in toward the fence 85%",
+  "e42 52.3-53.6 gets up from the dust and walk 99%",
+  "e20 55.0-58.0 annoyed grumble 76%",
+  "e21 61.4-62.0 runs in fast from left 98%",
+  "e26 77.0-85.9 body dragging on sand, crawlin 67%",
+  "e43 81.6-85.55 paws scrabble and push in the  100%",
+  "e44 83.8-85.85 strained breath, then panting 100%",
+  "e28 92.2-95.5 continuous huge arcing 98%",
+  "e30 95.8-97.4 smoke trail rising and recedin 99%",
+  "e46 104.75-105.3 dazed head wobble, ears flap 98%",
+  "e34 106.0-107.4 scrambles to its feet 99%",
+  "e35 107.5-110.0 wobbles to the bush 100%",
+  "e47 109.4-110.35 eager open mouth, quick breath 99%",
+  "e37 111.0-112.5 burnt bush crumbles, ash 93%",
+  "e48 111.1-111.4 sits down hard, thump 97%",
+  "e49 111.95-112.7 small sigh as it slumps 61%"
+ ],
+ "runs_missed": [
+  "e13 41.0-42.4 electric hum and ticking 0%"
+ ]
+}

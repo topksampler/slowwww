@@ -1,0 +1,89 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Kalam;font-weight:400;src:url(fonts/Kalam-400.woff2)}
+@font-face{font-family:Kalam;font-weight:700;src:url(fonts/Kalam-700.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(fonts/Inter-800.woff2)}
+html,body{margin:0;background:#000;overflow:hidden}
+svg{display:block}
+</style>
+<script src="lib/rough.js"></script>
+</head><body>
+<svg id="s" width="1280" height="720" viewBox="0 0 1280 720"></svg>
+<script>
+const W='#f4f4f0', G='#7be08a', S='#f47c7c', Y='#f2d64b', B='#8f8cf2', D='#8a8a8a';
+const svg=document.getElementById('s'), rc=rough.svg(svg);
+const NS='http://www.w3.org/2000/svg';
+let durs=[], starts=[], els=[];
+// ---- scene description: [beat, fraction into beat, draw seconds, builder]
+const scene=[];
+function at(b,f,d,fn){scene.push({b,f,d,fn});}
+const txt=(x,y,s,o={})=>()=>{const t=document.createElementNS(NS,'text');
+  t.setAttribute('x',x);t.setAttribute('y',y);t.textContent=s;
+  t.setAttribute('fill',o.c||W);t.setAttribute('font-family',o.font||'Kalam');
+  t.setAttribute('font-weight',o.w||400);t.setAttribute('font-size',o.size||32);
+  t.setAttribute('text-anchor',o.a||'start');return {node:t,kind:'text'};};
+const rect=(x,y,w,h,c,sw=2.2)=>()=>({node:rc.rectangle(x,y,w,h,{stroke:c,strokeWidth:sw,roughness:1.3,bowing:1.2}),kind:'path'});
+const ell=(cx,cy,w,h,c)=>()=>({node:rc.ellipse(cx,cy,w,h,{stroke:c,strokeWidth:2.6,roughness:1.6}),kind:'path'});
+const arrow=(x1,y1,x2,y2,c)=>()=>{const g=document.createElementNS(NS,'g');
+  g.appendChild(rc.line(x1,y1,x2,y2,{stroke:c,strokeWidth:2.4,roughness:1.1}));
+  const a=Math.atan2(y2-y1,x2-x1),L=14;
+  for(const s of[-1,1]){g.appendChild(rc.line(x2,y2,x2-L*Math.cos(a+s*0.5),y2-L*Math.sin(a+s*0.5),{stroke:c,strokeWidth:2.4,roughness:0.8}));}
+  return {node:g,kind:'path'};};
+
+// Beat 0: the question
+at(0,0.02,0.9,txt(640,125,'strawberry',{font:'Inter',w:800,size:104,a:'middle'}));
+at(0,0.45,1.0,txt(640,195,"how many r's?",{c:S,size:58,a:'middle'}));
+// Beat 1: letters vs tokens
+const letters='strawberry'.split(''), LX=360, LY=250, LS=58;
+at(1,0.0,0.6,txt(LX-30,LY+40,'letters',{c:B,size:30,a:'end'}));
+letters.forEach((ch,i)=>{at(1,0.03+i*0.035,0.35,rect(LX+i*LS,LY,50,52,W,1.6));
+  at(1,0.06+i*0.035,0.25,txt(LX+i*LS+25,LY+38,ch,{size:34,a:'middle'}));});
+at(1,0.55,0.6,arrow(640,322,640,398,Y));
+at(1,0.62,0.6,txt(660,370,'tokenizer',{c:Y,size:30}));
+const toks=[['str',400,140],['aw',560,110],['berry',690,190]], TY=412;
+toks.forEach(([s,x,w],i)=>{at(1,0.72+i*0.08,0.45,rect(x,TY,w,62,G,2.6));
+  at(1,0.76+i*0.08,0.35,txt(x+w/2,TY+44,s,{c:G,size:40,w:700,a:'middle'}));});
+at(1,0.8,0.5,txt(370,TY+42,'tokens',{c:B,size:30,a:'end'}));
+// Beat 2: numbers
+const ids=['496','675','15717'];
+toks.forEach(([s,x,w],i)=>{at(2,0.3+i*0.12,0.35,arrow(x+w/2,TY+70,x+w/2,TY+108,W));
+  at(2,0.36+i*0.12,0.45,txt(x+w/2,TY+146,ids[i],{size:38,a:'middle'}));});
+at(2,0.82,0.5,txt(615,TY+180,'(IDs illustrative)',{c:D,size:20,a:'middle'}));
+// Beat 3: BPE merges, bottom strip
+const MY=618;
+at(3,0.02,0.6,txt(70,MY-40,'byte pair encoding',{c:B,size:30}));
+'berry'.split('').forEach((ch,i)=>{at(3,0.08+i*0.03,0.3,rect(70+i*40,MY,34,40,W,1.4));
+  at(3,0.1+i*0.03,0.2,txt(87+i*40,MY+29,ch,{size:26,a:'middle'}));});
+at(3,0.32,0.4,arrow(285,MY+20,345,MY+20,Y));
+at(3,0.34,0.5,txt(315,MY-8,'merge',{c:Y,size:22,a:'middle'}));
+[['be',70],['rr',58],['y',40]].reduce((x,[s,w],i)=>{at(3,0.42+i*0.05,0.3,rect(x,MY,w-6,40,W,1.4));
+  at(3,0.44+i*0.05,0.2,txt(x+(w-6)/2,MY+29,s,{size:26,a:'middle'}));return x+w;},360);
+at(3,0.62,0.4,arrow(540,MY+20,600,MY+20,Y));
+at(3,0.64,0.5,txt(570,MY-8,'repeat',{c:Y,size:22,a:'middle'}));
+at(3,0.72,0.4,rect(615,MY,110,40,G,2));
+at(3,0.75,0.3,txt(670,MY+29,'berry',{c:G,size:26,w:700,a:'middle'}));
+at(3,0.84,0.6,txt(760,MY+28,'most frequent pair wins',{c:B,size:24}));
+// Beat 4: the punchline
+at(4,0.25,0.7,ell(470,TY+31,190,100,S));
+at(4,0.35,0.7,ell(785,TY+31,250,100,S));
+at(4,0.5,0.6,arrow(1000,330,905,TY+10,S));
+at(4,0.55,0.8,txt(940,320,"the r's are in here",{c:S,size:32}));
+at(4,0.7,0.8,txt(870,TY+146,'= just 3 numbers',{c:S,size:32}));
+
+function build(d){durs=d;let acc=0;starts=durs.map(x=>{const s=acc;acc+=x;return s;});
+  for(const it of scene){const e=it.fn();svg.appendChild(e.node);
+    e.t0=starts[it.b]+it.f*durs[it.b];e.d=it.d;
+    if(e.kind==='path'){e.paths=[...e.node.querySelectorAll('path')].map(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L+' '+L;return [p,L];});}
+    else{const bb=e.node.getBBox();const id='c'+els.length;
+      const cp=document.createElementNS(NS,'clipPath');cp.id=id;const r=document.createElementNS(NS,'rect');
+      r.setAttribute('x',bb.x-4);r.setAttribute('y',bb.y-10);r.setAttribute('height',bb.height+20);r.setAttribute('width',0);
+      cp.appendChild(r);svg.appendChild(cp);e.node.setAttribute('clip-path',`url(#${id})`);e.clip=r;e.w=bb.width+8;}
+    els.push(e);}
+  return acc;}
+function setTime(t){for(const e of els){const p=Math.max(0,Math.min(1,(t-e.t0)/e.d));
+  const q=p<1?1-Math.pow(1-p,2):1;
+  if(e.paths)for(const[pa,L]of e.paths)pa.style.strokeDashoffset=L*(1-q);
+  else e.clip.setAttribute('width',e.w*q);}}
+window.build=build;window.setTime=setTime;
+</script></body></html>

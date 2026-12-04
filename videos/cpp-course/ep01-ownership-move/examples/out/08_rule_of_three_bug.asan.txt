@@ -1,0 +1,32 @@
+$ g++ -fsanitize=address -g 08_rule_of_three_bug.cpp && ./a.out
+a.data 0x502000000010
+b.data 0x502000000010
+=================================================================
+==2314==ERROR: AddressSanitizer: attempting double-free on 0x502000000010 in thread T0:
+    #0 0x7f13436ff1f8 in operator delete[](void*) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:155
+    #1 0x55c00e5c0697 in Buffer::~Buffer() /mnt/project-files/videos/cpp-course/ep01-ownership-move/examples/08_rule_of_three_bug.cpp:6
+    #2 0x55c00e5c04dd in main /mnt/project-files/videos/cpp-course/ep01-ownership-move/examples/08_rule_of_three_bug.cpp:14
+    #3 0x7f1342e2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x7f1342e2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x55c00e5c0264 in _start (/tmp/ex_08_rule_of_three_bug_asan+0x1264) (BuildId: 58018f2d16a678a75c40da2a1cd72477a85c6fb1)
+
+0x502000000010 is located 0 bytes inside of 6-byte region [0x502000000010,0x502000000016)
+freed by thread T0 here:
+    #0 0x7f13436ff1f8 in operator delete[](void*) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:155
+    #1 0x55c00e5c0697 in Buffer::~Buffer() /mnt/project-files/videos/cpp-course/ep01-ownership-move/examples/08_rule_of_three_bug.cpp:6
+    #2 0x55c00e5c04d1 in main /mnt/project-files/videos/cpp-course/ep01-ownership-move/examples/08_rule_of_three_bug.cpp:14
+    #3 0x7f1342e2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x7f1342e2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x55c00e5c0264 in _start (/tmp/ex_08_rule_of_three_bug_asan+0x1264) (BuildId: 58018f2d16a678a75c40da2a1cd72477a85c6fb1)
+
+previously allocated by thread T0 here:
+    #0 0x7f13436fe6c8 in operator new[](unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:98
+    #1 0x55c00e5c0607 in Buffer::Buffer(char const*) /mnt/project-files/videos/cpp-course/ep01-ownership-move/examples/08_rule_of_three_bug.cpp:5
+    #2 0x55c00e5c041a in main /mnt/project-files/videos/cpp-course/ep01-ownership-move/examples/08_rule_of_three_bug.cpp:11
+    #3 0x7f1342e2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x7f1342e2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x55c00e5c0264 in _start (/tmp/ex_08_rule_of_three_bug_asan+0x1264) (BuildId: 58018f2d16a678a75c40da2a1cd72477a85c6fb1)
+
+SUMMARY: AddressSanitizer: double-free ../../../../src/libsanitizer/asan/asan_new_delete.cpp:155 in operator delete[](void*)
+==2314==ABORTING
+[exit 1]

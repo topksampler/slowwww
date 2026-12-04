@@ -1,0 +1,157 @@
+{
+ "title": "Layout catalogue",
+ "question": "How many ways can we place information on one notebook page?",
+ "payoff": "Nineteen named layouts, one map.",
+ "voice": {
+  "name": "en-US-AndrewNeural",
+  "rate": "+0%"
+ },
+ "chapters": [
+  {
+   "id": "catalogue",
+   "title": "Layout catalogue"
+  }
+ ],
+ "beats": [
+  {
+   "id": "L01-hero",
+   "chapter": "catalogue",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "Layout one: the hero symbol. One giant glyph, pushed off centre, and a short tag beside it."
+  },
+  {
+   "id": "L02-banner",
+   "chapter": "catalogue",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "Layout two: the equation banner. The rule across the top, a worked example below, notes in the margin."
+  },
+  {
+   "id": "L03-compare",
+   "chapter": "catalogue",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "Layout three: two columns. Two ideas side by side, and a verdict underneath."
+  },
+  {
+   "id": "L04-before",
+   "chapter": "catalogue",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "Layout four: before, arrow, after. What changed, and the one thing that changed it."
+  },
+  {
+   "id": "L05-timeline",
+   "chapter": "catalogue",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "Layout five: the timeline. A strip of tokens, read left to right, with the moment that matters marked."
+  },
+  {
+   "id": "L06-cascade",
+   "chapter": "catalogue",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "Layout six: the cascade. A derivation stepping down the page, one move per line."
+  },
+  {
+   "id": "L07-inset",
+   "chapter": "catalogue",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "Layout seven: the detail inset. The whole picture on the left, a magnified piece on the right."
+  },
+  {
+   "id": "L08-radial",
+   "chapter": "catalogue",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "Layout eight: the ring. One central object, and everything that touches it around the edge."
+  },
+  {
+   "id": "L09-multiples",
+   "chapter": "catalogue",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "Layout nine: small multiples. The same little picture, six times, so the change jumps out."
+  },
+  {
+   "id": "L10-callouts",
+   "chapter": "catalogue",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "Layout ten: the annotated diagram. One object in the middle, callouts all around it."
+  },
+  {
+   "id": "L11-sticky",
+   "chapter": "catalogue",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "Layout eleven: sticky notes. Loose ideas, scattered, a little crooked, before we put them in order."
+  },
+  {
+   "id": "L12-question",
+   "chapter": "catalogue",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "Layout twelve: the question card. A question, and a big empty space for your answer."
+  },
+  {
+   "id": "L13-split",
+   "chapter": "catalogue",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "Layout thirteen: split screen. The picture on one side, the numbers on the other."
+  },
+  {
+   "id": "L14-map",
+   "chapter": "catalogue",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "Layout fourteen: the map. The whole lesson as islands, and a pin that says you are here."
+  },
+  {
+   "id": "L15-diagonal",
+   "chapter": "catalogue",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "Layout fifteen: the diagonal. A flow that falls from top left to bottom right."
+  },
+  {
+   "id": "L16-lshape",
+   "chapter": "catalogue",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "Layout sixteen: the L shape. A tall list down the side, a row along the bottom, air in the corner."
+  },
+  {
+   "id": "L17-thirds",
+   "chapter": "catalogue",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "Layout seventeen: rule of thirds. The subject sits on a power point, the support on the opposite third."
+  },
+  {
+   "id": "L18-margin",
+   "chapter": "catalogue",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "Layout eighteen: the margin conversation. The lesson on the page, the teacher talking back in the margin."
+  },
+  {
+   "id": "L19-space",
+   "chapter": "catalogue",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "Layout nineteen: negative space. One small thing, and a lot of nothing, waiting for the reveal."
+  },
+  {
+   "id": "outro",
+   "chapter": "catalogue",
+   "tone": "warm",
+   "pause": 1.2,
+   "text": "That's the catalogue. Nineteen ways to fill the page, all on one map."
+  }
+ ]
+}

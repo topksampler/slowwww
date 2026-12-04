@@ -1,0 +1,798 @@
+{
+ "title": "C++ episode 0: The machine model",
+ "question": "Why does the same-looking code give opposite answers in Python and C++, and what picture of the machine makes every line of C++ predictable?",
+ "payoff": "Every C++ line is an answer to four questions about some bytes: where, how many, how long, who owns. Today: where, how many, how long.",
+ "persona": "the excited explainer (departments/00b-persona.md): friend at a whiteboard, reads code slowly like an equation, delighted when the board proves a guess wrong",
+ "handles": {
+  "the row": "memory as one long row of numbered bytes",
+  "a box": "a variable: N bytes at an address, with a name",
+  "a name tag": "a reference",
+  "an arrow": "a pointer (a box holding an address)",
+  "hatched bytes": "padding",
+  "the frame": "a function's stack frame",
+  "the handle": "vector's 24-byte stack part"
+ },
+ "chapters": [
+  {
+   "id": "intro",
+   "title": "Same code, opposite answer"
+  },
+  {
+   "id": "c1",
+   "title": "Boxes on the row"
+  },
+  {
+   "id": "c2",
+   "title": "Layout"
+  },
+  {
+   "id": "c3",
+   "title": "How long bytes live"
+  },
+  {
+   "id": "payoff",
+   "title": "Four questions"
+  }
+ ],
+ "voice": {
+  "engine": "higgs",
+  "name": "en_man",
+  "ref_audio": "/mnt/project-files/videos/studio/voices/en_man.wav",
+  "ref_text": "Maintaining your ability to learn translates into increased marketability, improved career options and higher salaries.",
+  "scene": "A warm, curious teacher talking to one student at a whiteboard in a quiet room. Clear and expressive: brisk on the easy parts, slower and quieter on the hard parts, and openly delighted when an idea lands."
+ },
+ "beats": [
+  {
+   "id": "i-cold-open-python",
+   "chapter": "intro",
+   "tone": "playful",
+   "pause": 0.6,
+   "text": "Watch this. In Python, I make a list called a, holding one and two. Then I say, b equals a. Then I append three to b. [pause 0.5] So what's inside a now? One, two, three. Changing b changed a.",
+   "show": "Code card top left, Python, line by line as spoken. Terminal card right shows a -> [1, 2, 3].",
+   "new_idea": "Python's assignment made a second name, not a second list.",
+   "emphasis": [
+    "changed"
+   ],
+   "surprise": null
+  },
+  {
+   "id": "i-cold-open-cpp",
+   "chapter": "intro",
+   "tone": "curious",
+   "pause": 0.6,
+   "text": "Now the same shape in C++. A vector of ints called a, holding one and two. Then, b equals a. Then I push back three onto b. [pause 0.5] And a still has two things. Only two. Same looking code. Opposite answer.",
+   "show": "Second code card under the first, C++. Terminal card (real run): 'a has 2 elements, b has 3'. The two terminals side by side with a big question mark.",
+   "new_idea": "C++ copied; the original never moved.",
+   "emphasis": [
+    "opposite"
+   ]
+  },
+  {
+   "id": "i-name-it",
+   "chapter": "intro",
+   "tone": "excited",
+   "pause": 0.5,
+   "text": "Why? Because both languages are answering a question that's not on the screen. Where do these bytes live. [pause 0.3] That question is the whole episode.",
+   "show": "Question mark grows, then fades into a long horizontal row of small squares running across the board.",
+   "new_idea": "The answer is in memory, not in the syntax.",
+   "emphasis": [
+    "Where"
+   ]
+  },
+  {
+   "id": "i-promise",
+   "chapter": "intro",
+   "tone": "warm",
+   "pause": 0.5,
+   "text": "I'm going to give you one picture, then we solve problems on it together. One long row of bytes. Numbered. And by the end, every line of C++ you look at turns into boxes sitting on that row.",
+   "show": "The byte row fills the board, tick marks every eight squares, addresses pencilled in lightly.",
+   "new_idea": "One picture, then problems on the picture.",
+   "emphasis": [
+    "boxes"
+   ]
+  },
+  {
+   "id": "i-map",
+   "chapter": "intro",
+   "tone": "excited",
+   "pause": 0.5,
+   "text": "Because every C++ idea is an answer to four questions about some bytes. Where are they. How many are there. How long do they live. Who owns them. Today, the first three. Who owns is episode one, and you're going to want it.",
+   "show": "Four question cards appear in a row: WHERE, HOW MANY, HOW LONG, WHO OWNS. The last one is greyed out with a small unlock icon.",
+   "new_idea": "Four questions cover all of C++.",
+   "emphasis": [
+    "four"
+   ]
+  },
+  {
+   "id": "c1-the-row",
+   "chapter": "c1",
+   "tone": "curious",
+   "pause": 0.5,
+   "text": "Here's the row. Bytes, left to right, each with an address, like houses on one very long street. Each box holds a number from zero to two fifty five. That's it. That's the machine.",
+   "show": "Byte row close up, three squares labelled 0..255 in tiny text, address numbers under every square.",
+   "new_idea": "Memory is one numbered street of single bytes.",
+   "emphasis": [
+    "street"
+   ]
+  },
+  {
+   "id": "c1-reading-addresses",
+   "chapter": "c1",
+   "tone": "careful",
+   "pause": 0.4,
+   "text": "Real addresses are long. Something like, zero x, seven f f d, and then a lot more digits. I'll only ever say the last three. This one ends in three, five, b.",
+   "show": "Full hex address written once, then the tail three five b circled in red, the rest greyed out.",
+   "new_idea": "Addresses are just big numbers; the tail is enough to talk about them.",
+   "emphasis": [
+    "tail"
+   ]
+  },
+  {
+   "id": "c1-variable-is-a-box",
+   "chapter": "c1",
+   "tone": "excited",
+   "pause": 0.5,
+   "text": "A variable is a named box of N bytes at one address. That's the definition. Not a value floating around. A box, on the row, at an address, with a name stuck on it.",
+   "show": "A single hatched-out rectangle on the row gets a name tag 'c' pinned on top.",
+   "new_idea": "A variable is a named box, not an abstract value.",
+   "emphasis": [
+    "box"
+   ]
+  },
+  {
+   "id": "c1-sizeof-predict",
+   "chapter": "c1",
+   "tone": "curious",
+   "pause": 0.7,
+   "text": "So. A char called c, holding the letter A. An int called i, holding forty two. A double called d, holding three point five. How many bytes is each one? Say it out loud. [pause 0.5]",
+   "show": "Code card with the three declarations. Three empty boxes drawn on the row, sizes left blank with question marks.",
+   "new_idea": "Every type has a fixed byte width.",
+   "emphasis": [
+    "How many"
+   ],
+   "surprise": "prediction"
+  },
+  {
+   "id": "c1-sizeof-show",
+   "chapter": "c1",
+   "tone": "excited",
+   "pause": 0.5,
+   "text": "Here's the terminal from that exact run. char c, one byte, ends in three five b. int i, four bytes, ends in three five c. double d, eight bytes, ends in three six zero.",
+   "show": "Terminal card with the three printf lines and their real output. Arrow from each line back to the matching box on the row.",
+   "new_idea": "sizeof tells you how many bytes the box is.",
+   "emphasis": [
+    "four"
+   ]
+  },
+  {
+   "id": "c1-neighbours",
+   "chapter": "c1",
+   "tone": "proud",
+   "pause": 0.5,
+   "text": "Look at that. The char ends in b, the int starts at c. They're touching. Three variables, three boxes, side by side on the row. One byte, four bytes, eight bytes.",
+   "show": "Byte row zoomed: square 35b blue labelled c, next four squares orange labelled i, next eight squares green labelled d, all adjacent.",
+   "new_idea": "Locals sit next to each other on the row.",
+   "emphasis": [
+    "touching"
+   ]
+  },
+  {
+   "id": "c1-copy-code",
+   "chapter": "c1",
+   "tone": "careful",
+   "pause": 0.4,
+   "text": "Now copies. int, x, equals, five. int, y, equals, x. [pause 0.3] When you write y equals x, you don't get a second name. You get a second box, and the five is copied into it.",
+   "show": "Code card, two lines read token by token. On the row: box x holds 5, then a brand new box y appears next to it with 5 copied across via a little arrow.",
+   "new_idea": "Assignment copies the bytes by default.",
+   "emphasis": [
+    "second"
+   ]
+  },
+  {
+   "id": "c1-copy-run",
+   "chapter": "c1",
+   "tone": "playful",
+   "pause": 0.5,
+   "text": "So y equals seven changes y's box and nothing else. Terminal says x equals five, y equals seven. Two boxes. Two addresses. Nothing shared.",
+   "show": "Terminal card: copy: x=5 y=7. The y box flips to 7, the x box stays 5, small shield icon on x.",
+   "new_idea": "Two boxes means two independent values.",
+   "emphasis": [
+    "nothing"
+   ]
+  },
+  {
+   "id": "c1-reference-predict",
+   "chapter": "c1",
+   "tone": "curious",
+   "pause": 0.8,
+   "text": "Now, the one you told me about. int, ampersand, r, equals x. Does that even compile? You said no. [pause 0.5] Let's see who's right.",
+   "show": "Code card with the single line, cursor blinking after the semicolon. A small sticky note from Lalith pinned beside it: 'does not compile'.",
+   "new_idea": "Test your beliefs against the compiler, not memory.",
+   "emphasis": [
+    "compile"
+   ],
+   "surprise": "prediction"
+  },
+  {
+   "id": "c1-reference-code",
+   "chapter": "c1",
+   "tone": "careful",
+   "pause": 0.4,
+   "text": "int, ampersand, r, equals, x. That ampersand in a declaration means reference. Read it out loud: r is another name for x. Not a copy of x, another name for x.",
+   "show": "Token by token under the code. The ampersand is circled and labelled 'reference'. A dotted line connects the name r to the existing box x.",
+   "new_idea": "A reference is a second name for an existing box.",
+   "emphasis": [
+    "another"
+   ]
+  },
+  {
+   "id": "c1-reference-run",
+   "chapter": "c1",
+   "tone": "excited",
+   "pause": 0.5,
+   "text": "It compiles. Then r equals seven, and we print x, r, and whether their addresses match. x equals seven. r equals seven. Same address: yes.",
+   "show": "Terminal card: reference: x=7 r=7 same address? yes. The address check drawn as one box with two name tags, both pointing at the same square.",
+   "new_idea": "A reference shares the address, so it shares the value.",
+   "emphasis": [
+    "yes"
+   ]
+  },
+  {
+   "id": "c1-reference-summary",
+   "chapter": "c1",
+   "tone": "warm",
+   "pause": 0.5,
+   "text": "No new box was created. r and x are two names painted on the same box. Change through either name, both names see it. That's the whole trick.",
+   "show": "One box on the row with two tags dangling off it, x and r, both tied with string to the same square.",
+   "new_idea": "Two names, one box, one address.",
+   "emphasis": [
+    "same"
+   ]
+  },
+  {
+   "id": "c1-pointer-predict",
+   "chapter": "c1",
+   "tone": "curious",
+   "pause": 0.6,
+   "text": "Pointers next. int star p equals ampersand x. So p holds the address of x. Quick one before I show you. How many bytes is p itself? Guess.",
+   "show": "Code card. Box p drawn on the row with a question mark for its size.",
+   "new_idea": "A pointer is a thing that has a size.",
+   "emphasis": [
+    "itself"
+   ]
+  },
+  {
+   "id": "c1-pointer-code",
+   "chapter": "c1",
+   "tone": "careful",
+   "pause": 0.4,
+   "text": "int, star, p, equals, ampersand, x. The star belongs to the type. p is a pointer to int. The ampersand here means take x's address.",
+   "show": "Two ampersands on the board for comparison: one labelled 'reference declaration', one labelled 'take the address'. Colour coded differently.",
+   "new_idea": "The same symbol does two jobs; context decides.",
+   "emphasis": [
+    "star"
+   ]
+  },
+  {
+   "id": "c1-pointer-run",
+   "chapter": "c1",
+   "tone": "excited",
+   "pause": 0.5,
+   "text": "x lives at, ends in six five c. p holds, ends in six five c. Same number. And p itself is eight bytes, sitting at, ends in six six zero.",
+   "show": "Terminal card with the three lines. On the row: box p (eight squares) contains the digits '65c' written inside it; an arrow leaves p and lands on box x.",
+   "new_idea": "A pointer's value is an address; the pointer has its own address too.",
+   "emphasis": [
+    "eight"
+   ]
+  },
+  {
+   "id": "c1-pointer-write",
+   "chapter": "c1",
+   "tone": "playful",
+   "pause": 0.5,
+   "text": "That's the mind bender. The pointer has its own box. Eight bytes holding a number that happens to be an address. Then star p equals nine walks to that address and writes an int. x is now nine.",
+   "show": "Arrow from p to x; a pencil travels along the arrow and rewrites the x box from 5 to 9. Terminal line: x is now 9.",
+   "new_idea": "Star p follows the arrow and edits the far box.",
+   "emphasis": [
+    "arrow"
+   ]
+  },
+  {
+   "id": "c1-one-more-predict",
+   "chapter": "c1",
+   "tone": "curious",
+   "pause": 0.5,
+   "text": "One more, tiny. int x equals five. int ampersand r equals x. r equals r plus one. What is x? [pause 0.4] Six. r never had its own value to change.",
+   "show": "Code card, then the x box ticking 5 to 6 while the name tag r stays attached.",
+   "new_idea": "Writing through a reference writes the original.",
+   "emphasis": [
+    "Six"
+   ]
+  },
+  {
+   "id": "c1-recap-questions",
+   "chapter": "c1",
+   "tone": "proud",
+   "pause": 0.5,
+   "text": "So on the row we now have value boxes, reference names, and pointer numbers. Where, and how many. Two of the four questions already answered just by looking.",
+   "show": "The WHERE and HOW MANY cards light up green on the question row.",
+   "new_idea": "Looking at the picture answers two questions.",
+   "emphasis": [
+    "looking"
+   ]
+  },
+  {
+   "id": "c2-struct-predict",
+   "chapter": "c2",
+   "tone": "curious",
+   "pause": 0.8,
+   "text": "struct S. char c. int i. How big is S? You told me five. One plus four. [pause 0.5] It's eight. Let me show you where the other three bytes went.",
+   "show": "Code card for struct S. Beside it, a five square box drawn confidently on the board with a tick, then a red X through it.",
+   "new_idea": "Struct size is not the sum of field sizes.",
+   "emphasis": [
+    "eight"
+   ],
+   "surprise": "prediction"
+  },
+  {
+   "id": "c2-padding-draw",
+   "chapter": "c2",
+   "tone": "excited",
+   "pause": 0.5,
+   "text": "Here's why. The int must start at an address that's a multiple of four. If the char sits at offset zero, the int can't start at one. So the compiler slides it to four, and three empty bytes sit in between. Padding. I'll hatch them.",
+   "show": "Eight squares: first blue 'c', squares 2 to 4 hatched diagonal lines labelled 'padding', squares 5 to 8 orange 'i'.",
+   "new_idea": "Padding is invisible filler that keeps fields aligned.",
+   "emphasis": [
+    "Padding"
+   ]
+  },
+  {
+   "id": "c2-struct-code",
+   "chapter": "c2",
+   "tone": "careful",
+   "pause": 0.4,
+   "text": "Struct S. Open brace. A char called c. An int called i. Close brace. Then we print the size of S, and the offset of i inside S.",
+   "show": "Code card, tokens highlighted as read. offsetof circled with the note 'which byte does i start at'.",
+   "new_idea": "offsetof tells you where a field sits inside the struct.",
+   "emphasis": [
+    "offsetof"
+   ]
+  },
+  {
+   "id": "c2-struct-run",
+   "chapter": "c2",
+   "tone": "playful",
+   "pause": 0.5,
+   "text": "Terminal. S: eight bytes, i at offset four. So, one byte of char, three hatched bytes of nothing, four bytes of int. The three extra bytes hold no information. They just keep the int legal.",
+   "show": "Terminal card beside the drawn layout, an equals sign connecting '8 bytes' to the eight squares.",
+   "new_idea": "Padding costs space and buys alignment.",
+   "emphasis": [
+    "legal"
+   ]
+  },
+  {
+   "id": "c2-T-predict",
+   "chapter": "c2",
+   "tone": "curious",
+   "pause": 0.6,
+   "text": "Bigger one. struct T. char a. double d. char b. Ten bytes of actual data. How big do you think T is?",
+   "show": "Code card for T, three field boxes drawn small underneath, ten squares total.",
+   "new_idea": "Doubles have the strictest alignment.",
+   "emphasis": [
+    "Ten"
+   ]
+  },
+  {
+   "id": "c2-T-run",
+   "chapter": "c2",
+   "tone": "excited",
+   "pause": 0.5,
+   "text": "Twenty four. One byte, then seven hatched to reach a multiple of eight, then eight bytes of double, then one, then seven more hatched at the end so that an array of T stays aligned.",
+   "show": "Twenty four squares drawn in one line: 1 blue, 7 hatched, 8 green, 1 blue, 7 hatched. Total bracketed as 24.",
+   "new_idea": "Tail padding exists so arrays of the struct stay aligned.",
+   "emphasis": [
+    "Twenty four"
+   ]
+  },
+  {
+   "id": "c2-reorder-setup",
+   "chapter": "c2",
+   "tone": "playful",
+   "pause": 0.5,
+   "text": "Now watch this. Same three fields. double d, char a, char b. Just reordered. Same information, and I promise you the size changes.",
+   "show": "The T layout card is lifted, and the same three boxes are shuffled on the board like cards.",
+   "new_idea": "Field order is a real, physical decision.",
+   "emphasis": [
+    "reordered"
+   ]
+  },
+  {
+   "id": "c2-reorder-run",
+   "chapter": "c2",
+   "tone": "excited",
+   "pause": 0.6,
+   "text": "Sixteen. A third smaller, for free. Eight bytes of double, one char, one char, six hatched at the end. Order your fields big to small and you stop paying for hatched bytes in the middle.",
+   "show": "Sixteen squares: 8 green, 1 blue, 1 blue, 6 hatched, bracketed as 16. Side by side with the 24 square T, a third of the width shaded red as 'saved'.",
+   "new_idea": "Reordering fields can shrink a struct by a third.",
+   "emphasis": [
+    "Sixteen"
+   ],
+   "surprise": "scale"
+  },
+  {
+   "id": "c2-reorder-code",
+   "chapter": "c2",
+   "tone": "careful",
+   "pause": 0.4,
+   "text": "struct T2, open brace, double d, char a, char b, close brace. And the terminal prints T2, sixteen bytes, same fields reordered.",
+   "show": "Code card for T2 with terminal card beneath: T2: 16 bytes (same fields, reordered).",
+   "new_idea": "Same data, smaller footprint.",
+   "emphasis": [
+    "sixteen"
+   ]
+  },
+  {
+   "id": "c2-alignment-rule",
+   "chapter": "c2",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "The rule to carry into your interview: every field starts at a multiple of its alignment, and for the basic types that's just its size. char anywhere. int at four, eight, twelve. double at eight, sixteen. Padding is the compiler paying to keep that promise.",
+   "show": "A ruler laid along the byte row with tick marks at 4, 8, 12, 16; int and double tags snap only onto legal ticks.",
+   "new_idea": "Alignment: a field's offset is a multiple of its size.",
+   "emphasis": [
+    "multiple"
+   ]
+  },
+  {
+   "id": "c2-array",
+   "chapter": "c2",
+   "tone": "curious",
+   "pause": 0.5,
+   "text": "Arrays are just boxes side by side. An int array called a, with four elements: ten, twenty, thirty, forty. Sixteen bytes, all in a row, and one address for the whole thing.",
+   "show": "Sixteen squares in orange split into four labelled groups: a[0] a[1] a[2] a[3].",
+   "new_idea": "An array is one contiguous run of element sized boxes.",
+   "emphasis": [
+    "side by side"
+   ]
+  },
+  {
+   "id": "c2-array-code",
+   "chapter": "c2",
+   "tone": "careful",
+   "pause": 0.4,
+   "text": "An int array, a, of four: ten, twenty, thirty, forty. Then a pointer p, set to a, which means a's address. Then, for k from zero to three, we print what's at p plus k, and the address p plus k.",
+   "show": "Code card, the loop body read slowly, p plus k underlined.",
+   "new_idea": "An array name decays to the address of its first element.",
+   "emphasis": [
+    "p plus k"
+   ]
+  },
+  {
+   "id": "c2-array-run",
+   "chapter": "c2",
+   "tone": "proud",
+   "pause": 0.5,
+   "text": "Look at the addresses. The first ends in f, four, zero. Then f, four, four. Then f, four, eight. Then f, four, c. Gaps of four bytes, because every int is four bytes.",
+   "show": "Terminal card with the four lines; each address aligned under its drawn box on the row, small 'plus 4' arrows between them.",
+   "new_idea": "Elements sit exactly sizeof(element) apart.",
+   "emphasis": [
+    "four bytes"
+   ]
+  },
+  {
+   "id": "c2-pointer-arith",
+   "chapter": "c2",
+   "tone": "excited",
+   "pause": 0.5,
+   "text": "So when p points at element zero, where does p plus one point? At the next int. Not the next byte. Four bytes down the row. That's pointer arithmetic. It moves in elements, not in bytes.",
+   "show": "Arrow from p to a[0]; a second arrow labelled p+1 landing four squares later on a[1], with a crossed-out arrow one square along.",
+   "new_idea": "Pointer arithmetic scales by the size of the pointed-to type.",
+   "emphasis": [
+    "elements"
+   ]
+  },
+  {
+   "id": "c2-sizeof-array",
+   "chapter": "c2",
+   "tone": "curious",
+   "pause": 0.5,
+   "text": "Quick one. The size of a, that whole array. How many bytes? [pause 0.3] Sixteen. And that's why the addresses from f, four, zero to f, four, c cover exactly this array, and not one byte more.",
+   "show": "The sixteen square array bracketed end to end, f40 on the left edge and f4c on the last box, total badge '16 bytes'.",
+   "new_idea": "sizeof array is element count times element size.",
+   "emphasis": [
+    "Sixteen"
+   ]
+  },
+  {
+   "id": "c2-two-chars",
+   "chapter": "c2",
+   "tone": "playful",
+   "pause": 0.5,
+   "text": "One more for the road. A struct with char, char, int. Guess. [pause 0.4] One, one, two hatched bytes to reach four, then four. Eight bytes. The two chars share the first four byte slot.",
+   "show": "Code card struct U {char a; char b; int i;}. Eight squares: 1 blue, 1 blue, 2 hatched, 4 orange. Terminal card: 'U: 8 bytes'. Beside it the earlier S layout, both 8.",
+   "new_idea": "Small fields can share a padding slot.",
+   "emphasis": [
+    "shared"
+   ]
+  },
+  {
+   "id": "c3-two-regions",
+   "chapter": "c3",
+   "tone": "curious",
+   "pause": 0.5,
+   "text": "Now the third question. How long do they live. Our row splits into two neighbourhoods, and you already met both without naming them.",
+   "show": "The byte row splits into two regions with a divider line: left labelled STACK, right labelled HEAP.",
+   "new_idea": "Lifetime depends on which region the bytes are in.",
+   "emphasis": [
+    "How long"
+   ]
+  },
+  {
+   "id": "c3-frame",
+   "chapter": "c3",
+   "tone": "careful",
+   "pause": 0.4,
+   "text": "The stack. Every function call gets a frame, a stretch of the row, and its locals live inside it. Here's main's frame. Then main calls f, and f's frame lands on top, holding a.",
+   "show": "Two stacked rectangles on the stack side: main's frame at the bottom, f's frame on top containing a single box 'a'.",
+   "new_idea": "Each call gets its own frame on the stack.",
+   "emphasis": [
+    "frame"
+   ]
+  },
+  {
+   "id": "c3-frame-vanish",
+   "chapter": "c3",
+   "tone": "dry",
+   "pause": 0.5,
+   "text": "Then f returns. The frame is gone. Not zeroed, not wiped. Just no longer yours. The next call will happily reuse those exact bytes.",
+   "show": "f's frame is erased from the board, leaving a dotted outline with the note 'reusable'.",
+   "new_idea": "Returning pops the frame; the bytes themselves stay put.",
+   "emphasis": [
+    "gone"
+   ]
+  },
+  {
+   "id": "c3-bad-predict",
+   "chapter": "c3",
+   "tone": "curious",
+   "pause": 0.8,
+   "text": "So here. int, ampersand, bad, open paren, close paren. Inside: int a equals one. return a. What comes back to the caller? You said a copy. [pause 0.5] No. It's a reference to a box that's about to be reused.",
+   "show": "Code card for bad(). Sticky note 'gives you a copy' pinned, then a red circle around the returned box as the frame outline goes dotted.",
+   "new_idea": "Returning a reference to a local returns a name for dead bytes.",
+   "emphasis": [
+    "copy"
+   ],
+   "surprise": "wrong-turn"
+  },
+  {
+   "id": "c3-bad-code",
+   "chapter": "c3",
+   "tone": "careful",
+   "pause": 0.4,
+   "text": "int, ampersand, bad. The return type is reference to int. Then int, a, equals, one. Then return, a. We are handing back a name for a box that is already dead.",
+   "show": "Signature highlighted; an arrow from 'return a' out of the frame, and the frame outline turning dotted at the moment of return.",
+   "new_idea": "The reference type in the signature is the whole bug.",
+   "emphasis": [
+    "reference"
+   ]
+  },
+  {
+   "id": "c3-gcc",
+   "chapter": "c3",
+   "tone": "dry",
+   "pause": 0.6,
+   "text": "g plus plus compiles it, but it does not stay quiet. Warning: reference to local variable a returned. Then we run it. Segmentation fault.",
+   "show": "Terminal card: g++ warning line in amber, then 'Segmentation fault' in red.",
+   "new_idea": "The compiler already knows; the program still built.",
+   "emphasis": [
+    "Segmentation fault"
+   ]
+  },
+  {
+   "id": "c3-clang",
+   "chapter": "c3",
+   "tone": "excited",
+   "pause": 0.7,
+   "text": "Same file. clang plus plus. Warning: reference to stack memory associated with local variable a returned. Then it runs. And it prints, r equals one.",
+   "show": "Second terminal card under the first: clang++ warning in amber, then clean output 'r = 1' in green.",
+   "new_idea": "Same undefined behaviour, two different outcomes.",
+   "emphasis": [
+    "one"
+   ],
+   "surprise": "twist"
+  },
+  {
+   "id": "c3-scariest",
+   "chapter": "c3",
+   "tone": "dry",
+   "pause": 0.6,
+   "text": "It works. [pause 0.5] The scariest bug in C++ is the one that prints the right answer. Those bytes were still sitting there. Nobody had overwritten them yet.",
+   "show": "The dotted f frame with '1' still faintly inside it, a hand hovering over it, ready to write something else.",
+   "new_idea": "Correct output today does not mean correct code.",
+   "emphasis": [
+    "right answer"
+   ]
+  },
+  {
+   "id": "c3-read-warning",
+   "chapter": "c3",
+   "tone": "warm",
+   "pause": 0.5,
+   "text": "Both compilers told you. Not a hint. A warning, in plain English, naming the variable. Read the warning. It is the cheapest debugging you will ever do in that round.",
+   "show": "Both warning lines pulled out of their terminals and pinned to the top of the board, enlarged.",
+   "new_idea": "Warnings are free bug reports.",
+   "emphasis": [
+    "Read"
+   ]
+  },
+  {
+   "id": "c3-heap",
+   "chapter": "c3",
+   "tone": "excited",
+   "pause": 0.5,
+   "text": "Other neighbourhood: the heap. You ask for bytes while the program runs. They appear somewhere far away on the row, and they stay until you hand them back. No frame owns them.",
+   "show": "Right half of the row lights up; a new run of boxes appears there with a long arrow coming from the stack side.",
+   "new_idea": "Heap bytes outlive the call that requested them.",
+   "emphasis": [
+    "hand"
+   ]
+  },
+  {
+   "id": "c3-vector-predict",
+   "chapter": "c3",
+   "tone": "curious",
+   "pause": 0.6,
+   "text": "Now your vector. vector of int, v, one thousand elements. How big is v itself? Not the thousand ints. v. Guess.",
+   "show": "Code card one line. A box labelled v drawn on the stack with a question mark for its size.",
+   "new_idea": "The vector object and its elements are different things.",
+   "emphasis": [
+    "v"
+   ]
+  },
+  {
+   "id": "c3-vector-code",
+   "chapter": "c3",
+   "tone": "careful",
+   "pause": 0.4,
+   "text": "An int called local, set to zero. A vector of a thousand ints, called v. Then we print the size of v, the address of v, the address of local, and v dot data.",
+   "show": "Code card, four printf lines each read token by token.",
+   "new_idea": "v.data() gives you the address of the first element on the heap.",
+   "emphasis": [
+    "v dot data"
+   ]
+  },
+  {
+   "id": "c3-vector-run",
+   "chapter": "c3",
+   "tone": "excited",
+   "pause": 0.6,
+   "text": "Here's the terminal. The size of v is twenty four bytes. The handle v ends in e, c, zero. And local ends in e, b, four. Twelve bytes apart. Neighbours, on the stack.",
+   "show": "Terminal card; on the stack side two boxes drawn side by side, local then v, with a brace marked '12 bytes'.",
+   "new_idea": "The handle is a small object living beside your locals.",
+   "emphasis": [
+    "twenty four"
+   ]
+  },
+  {
+   "id": "c3-vector-handle",
+   "chapter": "c3",
+   "tone": "proud",
+   "pause": 0.5,
+   "text": "Twenty four bytes is three slots of eight. Where the buffer starts, where the elements end, and where the room runs out. And v dot data, the thousand ints, ends in two b zero. A totally different neighbourhood. That's the heap.",
+   "show": "The 24 byte handle drawn as three 8 byte slots labelled begin, end, room-ends. A long arrow shoots from the begin slot across to the far right of the row where a long run of 1000 boxes sits, labelled 'heap: 4000 bytes'.",
+   "new_idea": "A vector is a three word handle pointing at a heap buffer.",
+   "emphasis": [
+    "heap"
+   ]
+  },
+  {
+   "id": "c3-pushback",
+   "chapter": "c3",
+   "tone": "playful",
+   "pause": 0.5,
+   "text": "Quick check. You push back onto v. Does the size of v itself change? [pause 0.4] No. Still twenty four. The handle never grows. The buffer does. And when it runs out of room, it moves.",
+   "show": "push_back arrow adding a box on the heap; the handle box stays exactly 24 squares; the arrow inside the handle is redrawn to a new buffer address.",
+   "new_idea": "Growing means reallocating on the heap, not resizing the handle.",
+   "emphasis": [
+    "moves"
+   ]
+  },
+  {
+   "id": "c3-capacity-run",
+   "chapter": "c3",
+   "tone": "excited",
+   "pause": 0.6,
+   "surprise": "scale",
+   "text": "Watch it happen. Push twenty ints, one at a time, and print only when the buffer moves. The capacity goes: one. [pause 0.3] Two. [pause 0.3] Four. [pause 0.3] Eight. [pause 0.3] Sixteen. [pause 0.3] Thirty two. [pause 0.4] It doubles every time. Twenty pushes, and the whole thing moved only six times. And the size of v? Twenty four, on every single line.",
+   "show": "Terminal card (real run of 08_push_back_moves): six lines, capacity 1, 2, 4, 8, 16, 32, sizeof(v) 24 on every line. On the heap side, a buffer drawn at each size, each one twice as long as the last, the old one crossed out as the arrow from the handle jumps to the new one.",
+   "new_idea": "Vector grows by doubling and relocates; the handle stays 24 bytes.",
+   "emphasis": [
+    "doubles"
+   ]
+  },
+  {
+   "id": "c3-capacity-why",
+   "chapter": "c3",
+   "tone": "warm",
+   "pause": 0.5,
+   "text": "And that's a debugging clue for later. If you hold a pointer into a vector, and then push back, that pointer can be aiming at the old, abandoned buffer.",
+   "show": "A small pointer p aimed at element 0 of the old buffer; the buffer is crossed out after the move; p is still pointing at the crossed-out box, outlined in red.",
+   "new_idea": "Pointers into a vector can dangle after it grows.",
+   "emphasis": [
+    "old"
+   ]
+  },
+  {
+   "id": "p-four-questions",
+   "chapter": "payoff",
+   "tone": "warm",
+   "pause": 0.5,
+   "text": "So, four questions. Where are the bytes. How many. How long do they live. Who owns them. Point at any line of C++, answer those four, and you have the machine model. Most bugs you'll be asked to find are a wrong answer to one of them.",
+   "show": "The four question cards, three now green, the fourth still grey with the lock.",
+   "new_idea": "The model is four questions, every time.",
+   "emphasis": [
+    "four"
+   ]
+  },
+  {
+   "id": "p-replay-setup",
+   "chapter": "payoff",
+   "tone": "excited",
+   "pause": 0.5,
+   "text": "Back to the cold open. The same two lines, except now we can see them.",
+   "show": "Both code cards return, side by side, the Python one and the C++ one.",
+   "new_idea": "Re-read the mystery with the model in hand.",
+   "emphasis": [
+    "see"
+   ]
+  },
+  {
+   "id": "p-replay-python",
+   "chapter": "payoff",
+   "tone": "playful",
+   "pause": 0.5,
+   "text": "Python: b equals a made a second name for one list. So append through b, and you see it through a. One box, two names. Exactly the reference picture from earlier.",
+   "show": "One heap list of three boxes with two tags, a and b, tied to the same object.",
+   "new_idea": "Python assignment is reference assignment.",
+   "emphasis": [
+    "two names"
+   ]
+  },
+  {
+   "id": "p-replay-cpp",
+   "chapter": "payoff",
+   "tone": "excited",
+   "pause": 0.6,
+   "text": "C++: b equals a made a whole new vector. New handle, and a brand new heap buffer with the one and the two copied in. Two handles, two buffers, at two different addresses. So push back on b touches only b's buffer.",
+   "show": "Two 24 byte handles on the stack, each with its own arrow to a separate heap buffer (real addresses ending 2b0 and 2f0); b's buffer gets a third element, a's stays at two.",
+   "new_idea": "Copying a vector copies the heap buffer too.",
+   "emphasis": [
+    "new buffer"
+   ]
+  },
+  {
+   "id": "p-answer",
+   "chapter": "payoff",
+   "tone": "proud",
+   "pause": 0.5,
+   "text": "So the answer was never about syntax. It was about where the bytes were, how many there were, and how long they lived. You just watched all three.",
+   "show": "Three of the four cards glow and settle into a horizontal banner across the board.",
+   "new_idea": "Behaviour follows placement and lifetime.",
+   "emphasis": [
+    "where"
+   ]
+  },
+  {
+   "id": "p-teaser",
+   "chapter": "payoff",
+   "tone": "curious",
+   "pause": 0.8,
+   "text": "Which leaves the question that bites hardest. Who owns those heap bytes, and what happens when you hand them over to somebody else? That's episode one. See you there.",
+   "show": "The fourth card unlocks, WHO OWNS, and the whole byte row slides left as the next board comes in.",
+   "new_idea": "Ownership is the next move.",
+   "emphasis": [
+    "owns"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "mode": "stream copy",
+ "parts": [
+  {
+   "part": "p01",
+   "dir": "parts/p01-pilot-v1",
+   "title": "Gated DeltaNet, chapter 4 (pilot): Erase, then write",
+   "start": 0.0,
+   "duration": 235.726
+  },
+  {
+   "part": "p02",
+   "dir": "parts/p02-pilot-v2",
+   "title": "Gated DeltaNet, chapter 4 (pilot v2): Erase, then write",
+   "start": 235.726,
+   "duration": 260.084
+  }
+ ],
+ "total": 495.81,
+ "final_duration": 495.833,
+ "captions": 165,
+ "chapters": [
+  {
+   "start": 0.0,
+   "end": 235.726,
+   "title": "Erase, then write"
+  },
+  {
+   "start": 235.726,
+   "end": 278.966,
+   "title": "What you're watching"
+  },
+  {
+   "start": 278.966,
+   "end": 495.81,
+   "title": "Erase, then write (part 2)"
+  }
+ ],
+ "markers_in_file": 3,
+ "warnings": []
+}

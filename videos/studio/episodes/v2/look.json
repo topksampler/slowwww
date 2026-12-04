@@ -1,0 +1,5 @@
+{"titleFont":"CaveatBrush","spotlight":[
+ {"beat":"tokenizer","frac":0.0,"focus":[]},
+ {"beat":"network","frac":0.0,"focus":["input","net"]},
+ {"beat":"punchline","frac":0.0,"focus":[]}
+]}

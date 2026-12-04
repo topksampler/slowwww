@@ -1,0 +1,76 @@
+TASTE  old
+  effects /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/session/out/fx.wav
+  music   /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/session/out/music.wav
+  eye /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/feel/eye.json  names /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/feel/names.json
+
+overpowering  (2026-11-11: "orchestra is too overpowering")  -> FAIL
+    music audible 76.7% of the film (< 35%); carried stretches 3 (<= 3): 9.9-12.7, 14.4-93.8, 102.2-114.5
+    loudest music around the 17 strong big-class eye hits: -24.8 dBFS (at the hit 88.12) (< -60)
+
+rocket  ("there was a rocket ... and nothing happened")  0/20 strong sounding eye hits have an effects onset within 100 ms  -> FAIL
+     18.167 burst  shock      str  2.27  MISSING
+     33.125 impact shock      str  5.51  MISSING
+     40.917 flash  hum        str  2.49  MISSING
+     48.083 burst  thud       str  3.70  MISSING
+     50.042 flash  thud       str  2.50  MISSING
+     52.625 burst  shock      str  2.40  MISSING
+     54.667 flash  unknown    str  1.55  MISSING
+     57.708 burst  shock      str  5.38  MISSING
+     58.000 impact shock      str  7.34  MISSING
+     61.667 burst  arcing     str  4.33  MISSING
+     62.167 flash  launch     str  2.45  MISSING
+     64.292 burst  shock      str  2.25  MISSING
+     64.750 flash  shock      str  2.89  MISSING
+     88.125 flash  shock      str  4.30  MISSING
+     90.958 impact thud       str  3.65  MISSING
+     91.375 impact thud       str  3.10  MISSING
+     92.208 flash  arcing     str  9.16  MISSING
+    101.625 impact thud       str  6.92  MISSING
+    102.125 flash  thud       str  2.17  MISSING
+    110.542 flash  unknown    str  2.39  MISSING
+
+eating  ("the eating bit wasn't covered properly")  4 cyclic eating mouth spans  -> FAIL
+    s000    1.92-   4.58 wide  lick   0/5 cycles with an onset (0%, on the bus) FAIL
+    s014   14.67-  17.33 close chew   0/7 cycles with an onset (0%, on the bus) FAIL
+    s087   95.83-  97.96 close lick   0/3 cycles with an onset (0%, on the bus) FAIL
+    s091  110.12- 112.00 wide  chew   0/4 cycles with an onset (0%, on the bus) FAIL
+    level measured on: effects bus
+    chew: close -140.7 vs wide -140.7 LUFS-ish, +0.0 dB FAIL (>= +6)
+    lick: close -140.7 vs wide -140.7 LUFS-ish, +0.0 dB FAIL (>= +6)
+
+multiple_actions  ("wherever there are multiple actions, like walking and eating, it picked one")  30 overlaps of two parts with different classes  -> FAIL
+       1.92-   4.04  mouth/lick 0% of 4 (bus) FAIL;  feet/steps 0% of 4 (bus) FAIL;
+       2.92-   3.67  mouth/lick 0% of 2 (bus) FAIL;  body/steps 0% of 2 (bus) FAIL;
+       6.67-   7.38  mouth/chew 0% of 1 (bus) FAIL;  feet/steps 0% of 2 (bus) FAIL;
+       8.12-   8.92  mouth/chew 0% of 2 (bus) FAIL;  feet/steps 0% of 2 (bus) FAIL;
+      10.75-  12.21  mouth/grumble 0% of 2 (bus) FAIL;  feet/steps 0% of 4 (bus) FAIL;
+      11.42-  12.21  mouth/grumble 0% of 2 (bus) FAIL;  body/steps: no cycles inside, not judged;
+      24.21-  24.83  mouth/grumble 0% of 1 (bus) FAIL;  feet/steps 0% of 1 (bus) FAIL;
+      23.83-  24.29  mouth/grumble 0% of 2 (bus) FAIL;  body/launch 0% of 2 (bus) FAIL;
+      25.79-  26.29  mouth/grumble 0% of 1 (bus) FAIL;  feet/steps 0% of 2 (bus) FAIL;
+      26.92-  27.42  mouth/grumble: no cycles inside, not judged;  feet/steps 0% of 1 (bus) FAIL;
+      20.21-  21.75  feet/steps 0% of 2 (bus) FAIL;  body/launch 0% of 3 (bus) FAIL;
+      22.21-  23.79  feet/gallop 0% of 4 (bus) FAIL;  body/launch 0% of 3 (bus) FAIL;
+      45.54-  47.33  mouth/head_shake 0% of 4 (bus) FAIL;  body/gallop 0% of 3 (bus) FAIL;
+      48.12-  48.58  mouth/grumble: no cycles inside, not judged;  feet/launch 0% of 2 (bus) FAIL;
+      47.96-  48.58  mouth/grumble 0% of 1 (bus) FAIL;  body/launch 0% of 2 (bus) FAIL;
+      52.46-  53.46  feet/steps 0% of 4 (bus) FAIL;  body/gallop 0% of 2 (bus) FAIL;
+      73.50-  73.92  mouth/grumble 0% of 1 (bus) FAIL;  feet/gallop 0% of 1 (bus) FAIL;
+      72.71-  73.21  feet/gallop 0% of 1 (bus) FAIL;  body/thud 0% of 1 (bus) FAIL;
+      80.21-  80.62  mouth/lick 0% of 2 (bus) FAIL;  feet/drag 0% of 1 (bus) FAIL;
+      81.62-  82.12  feet/steps 0% of 2 (bus) FAIL;  body/lick 0% of 1 (bus) FAIL;
+      82.50-  83.21  feet/steps 0% of 2 (bus) FAIL;  body/arcing 0% of 2 (bus) FAIL;
+      83.62-  84.38  feet/sniff 0% of 2 (bus) FAIL;  body/arcing 0% of 2 (bus) FAIL;
+      85.50-  85.92  feet/steps 0% of 1 (bus) FAIL;  body/arcing 0% of 1 (bus) FAIL;
+      87.92-  88.42  mouth/breath: no cycles inside, not judged;  body/steps: no cycles inside, not judged;
+      92.75-  93.17  mouth/shock 0% of 1 (bus) FAIL;  feet/gallop 0% of 1 (bus) FAIL;
+     105.08- 105.67  mouth/breath: no cycles inside, not judged;  feet/steps 0% of 1 (bus) FAIL;
+     106.25- 107.17  mouth/breath 0% of 3 (bus) FAIL;  feet/launch 0% of 3 (bus) FAIL;
+     104.71- 105.29  mouth/breath 0% of 1 (bus) FAIL;  body/head_shake 0% of 2 (bus) FAIL;
+     110.12- 110.83  mouth/chew 0% of 2 (bus) FAIL;  feet/gallop 0% of 1 (bus) FAIL;
+     110.46- 111.25  mouth/chew 0% of 3 (bus) FAIL;  body/thud 0% of 2 (bus) FAIL;
+
+nothing_dropped  ("between 0:30-0:37 eating isn't covered")  uncovered 67.6 s of 67.6 s of sounding eye activity = 100.0% (< 5%)  -> FAIL
+    uncovered: 1.9-5.2, 6.7-7.5, 8.1-9.1, 9.3-13.0, 13.4-14.5, 14.7-17.3, 17.9-18.4, 18.7-24.9, 25.7-28.0, 30.4-32.1, 32.9-33.4, 36.2-36.8, 40.6-41.0, 43.9-47.3, 47.9-50.5, 52.2-53.7, 54.1-54.8, 58.6-60.0, 61.4-63.0, 64.2-65.9, 67.1-69.5, 71.7-74.2, 80.1-80.8, 81.5-85.9, 86.8-87.3, 87.9-88.4, 92.2-98.0, 101.5-102.2, 103.0-107.6, 107.9-112.4, 113.5-114.0, 114.8-117.5
+
+VERDICT overpowering FAIL, rocket FAIL, eating FAIL, multiple_actions FAIL, nothing_dropped FAIL

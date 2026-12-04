@@ -1,0 +1,275 @@
+{
+ "episode": "cpp-ep01-ownership-move",
+ "total": 809.496,
+ "budget": {
+  "strong_max": 11,
+  "strong": 0,
+  "drops": 0,
+  "small_target": 32,
+  "small": 29,
+  "note_breaks": 0
+ },
+ "events": [
+  {
+   "kind": "rest",
+   "beat": "i-cold-open",
+   "offset": 22.0,
+   "t": 22.0,
+   "layer": "stab",
+   "dur": 2.99,
+   "why": "small break: the moving part skips a bar"
+  },
+  {
+   "kind": "visual",
+   "beat": "i-name-it",
+   "offset": 3.989,
+   "t": 46.709,
+   "suggest": "an unexpected layout for this beat",
+   "why": "small break for the camera / art department (sound does nothing here)"
+  },
+  {
+   "kind": "visual",
+   "beat": "i-map",
+   "offset": 6.065,
+   "t": 71.537,
+   "suggest": "hold the frame still one beat longer",
+   "why": "small break for the camera / art department (sound does nothing here)"
+  },
+  {
+   "kind": "rest",
+   "beat": "c1-three-bugs",
+   "offset": 0.516,
+   "t": 100.572,
+   "layer": "stab",
+   "dur": 2.28,
+   "why": "small break: the moving part skips a bar"
+  },
+  {
+   "kind": "visual",
+   "beat": "c1-leak-run",
+   "offset": 1.46,
+   "t": 133.46,
+   "suggest": "let the drawing land 0.2 s before the word",
+   "why": "small break for the camera / art department (sound does nothing here)"
+  },
+  {
+   "kind": "visual",
+   "beat": "c1-uaf-run",
+   "offset": 2.033,
+   "t": 166.265,
+   "suggest": "reverse the next camera move",
+   "why": "small break for the camera / art department (sound does nothing here)"
+  },
+  {
+   "kind": "rest",
+   "beat": "c1-double-free",
+   "offset": 11.44,
+   "t": 192.736,
+   "layer": "mel",
+   "dur": 2.65,
+   "why": "small break: the moving part skips a bar"
+  },
+  {
+   "kind": "rest",
+   "beat": "c2-destructor",
+   "offset": 8.835,
+   "t": 219.171,
+   "layer": "arp",
+   "dur": 2.55,
+   "why": "small break: the moving part skips a bar"
+  },
+  {
+   "kind": "rest",
+   "beat": "c2-predict",
+   "offset": 2.77,
+   "t": 246.61,
+   "layer": "stab",
+   "dur": 1.86,
+   "why": "small break: the moving part skips a bar"
+  },
+  {
+   "kind": "visual",
+   "beat": "c2-run",
+   "offset": 15.446,
+   "t": 267.614,
+   "suggest": "reverse the next camera move",
+   "why": "small break for the camera / art department (sound does nothing here)"
+  },
+  {
+   "kind": "visual",
+   "beat": "c2-raii",
+   "offset": 3.444,
+   "t": 289.932,
+   "suggest": "hold the frame still one beat longer",
+   "why": "small break for the camera / art department (sound does nothing here)"
+  },
+  {
+   "kind": "rest",
+   "beat": "c3-unique-intro",
+   "offset": 5.371,
+   "t": 312.763,
+   "layer": "stab",
+   "dur": 2.48,
+   "why": "small break: the moving part skips a bar"
+  },
+  {
+   "kind": "visual",
+   "beat": "c3-sizeof-run",
+   "offset": 4.805,
+   "t": 334.781,
+   "suggest": "let the drawing land 0.2 s before the word",
+   "why": "small break for the camera / art department (sound does nothing here)"
+  },
+  {
+   "kind": "rest",
+   "beat": "c3-read-error",
+   "offset": 0.645,
+   "t": 368.781,
+   "layer": "stab",
+   "dur": 2.99,
+   "why": "small break: the moving part skips a bar"
+  },
+  {
+   "kind": "rest",
+   "beat": "c3-move-run",
+   "offset": 2.401,
+   "t": 397.465,
+   "layer": "stab",
+   "dur": 1.98,
+   "why": "small break: the moving part skips a bar"
+  },
+  {
+   "kind": "visual",
+   "beat": "c3-who-deletes",
+   "offset": 10.178,
+   "t": 421.706,
+   "suggest": "an unexpected layout for this beat",
+   "why": "small break for the camera / art department (sound does nothing here)"
+  },
+  {
+   "kind": "rest",
+   "beat": "c4-cast-run",
+   "offset": 1.306,
+   "t": 453.442,
+   "layer": "mel",
+   "dur": 2.27,
+   "why": "small break: the moving part skips a bar"
+  },
+  {
+   "kind": "visual",
+   "beat": "c4-steal",
+   "offset": 12.778,
+   "t": 481.258,
+   "suggest": "hold the frame still one beat longer",
+   "why": "small break for the camera / art department (sound does nothing here)"
+  },
+  {
+   "kind": "visual",
+   "beat": "c4-copy-vs-move-run",
+   "offset": 0.577,
+   "t": 514.753,
+   "suggest": "let the drawing land 0.2 s before the word",
+   "why": "small break for the camera / art department (sound does nothing here)"
+  },
+  {
+   "kind": "visual",
+   "beat": "c4-return",
+   "offset": 2.068,
+   "t": 550.084,
+   "suggest": "an unexpected layout for this beat",
+   "why": "small break for the camera / art department (sound does nothing here)"
+  },
+  {
+   "kind": "rest",
+   "beat": "c5-predict",
+   "offset": 0.823,
+   "t": 582.343,
+   "layer": "stab",
+   "dur": 1.95,
+   "why": "small break: the moving part skips a bar"
+  },
+  {
+   "kind": "visual",
+   "beat": "c5-run",
+   "offset": 19.428,
+   "t": 605.652,
+   "suggest": "reverse the next camera move",
+   "why": "small break for the camera / art department (sound does nothing here)"
+  },
+  {
+   "kind": "visual",
+   "beat": "c5-rule-zero",
+   "offset": 14.203,
+   "t": 633.259,
+   "suggest": "reverse the next camera move",
+   "why": "small break for the camera / art department (sound does nothing here)"
+  },
+  {
+   "kind": "rest",
+   "beat": "c6-setup",
+   "offset": 11.19,
+   "t": 662.238,
+   "layer": "mel",
+   "dur": 1.85,
+   "why": "small break: the moving part skips a bar"
+  },
+  {
+   "kind": "visual",
+   "beat": "c6-why",
+   "offset": 2.886,
+   "t": 690.294,
+   "suggest": "hold the frame still one beat longer",
+   "why": "small break for the camera / art department (sound does nothing here)"
+  },
+  {
+   "kind": "rest",
+   "beat": "c7-run",
+   "offset": 2.93,
+   "t": 719.762,
+   "layer": "stab",
+   "dur": 2.69,
+   "why": "small break: the moving part skips a bar"
+  },
+  {
+   "kind": "rest",
+   "beat": "p-four",
+   "offset": 0.628,
+   "t": 747.22,
+   "layer": "arp",
+   "dur": 2.13,
+   "why": "small break: the moving part skips a bar"
+  },
+  {
+   "kind": "visual",
+   "beat": "p-replay",
+   "offset": 10.595,
+   "t": 769.931,
+   "suggest": "reverse the next camera move",
+   "why": "small break for the camera / art department (sound does nothing here)"
+  },
+  {
+   "kind": "visual",
+   "beat": "p-answer",
+   "offset": 4.761,
+   "t": 794.337,
+   "suggest": "let the drawing land 0.2 s before the word",
+   "why": "small break for the camera / art department (sound does nothing here)"
+  }
+ ],
+ "guarded": [
+  "c1-owner",
+  "c1-leak-code",
+  "c1-uaf-code",
+  "c2-widget-code",
+  "c3-no-copy",
+  "c3-move-code",
+  "c4-cast-code",
+  "c4-copy-vs-move-code",
+  "c4-moved-from",
+  "c5-buffer-code",
+  "c6-code",
+  "c7-shared"
+ ],
+ "candidates": [],
+ "note": "times are recomputed by build.py from beat + offset, so a re-voiced episode keeps its breaks on the same words"
+}

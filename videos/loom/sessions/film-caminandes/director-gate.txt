@@ -1,0 +1,6 @@
+PASS  measure proves itself: accents                       fails when every turning point is moved 0.5 s   (want must fail)
+PASS  accents land on their words                          lift +4 ms, +16 dB; lift +6 ms, +16 dB; sting -3 ms, +40 dB; lift +3 ms, +4 dB; drop -2 ms, +14 dB; land +6 ms, +16 dB   (want each within 45 ms of its word and at least 3 dB above what came before)
+PASS  held notes stop at the drop ('cut at 92.2s')         -21 dB before, -79 dB after   (want playing before, silent after)
+PASS  themes enter in a breath, not on a word              14 of 14 entries   (want at least 7 in 10)
+PASS  every desk plays only notes its instrument has       all   (want none out of range)
+PASS  the feeling changes the music                        b00: dorian 62 bpm; b01: major 71 bpm; b02: major 77 bpm; b03: major 80 bpm; b04: major 68 bpm; b05: major 71 bpm; b06: dorian 74 bpm; b07: dorian 77 bpm; b08: dorian 74 bpm; b09: dorian 77 bpm; b10: aeolian 86 bpm; b11: dorian 113 bpm; b12: dorian 59 bpm; b13: dorian 68 bpm; b14: dorian 65 bpm   (want mode or tempo differs between beats)

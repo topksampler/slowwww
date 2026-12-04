@@ -1,0 +1,7 @@
+{
+ "wind":  {"prompt": "soft steady wind, air moving over an empty open plain, quiet outdoor nature ambience, no people", "clap": "wind", "dur": 30, "n": 4},
+ "step":  {"prompt": "walking footsteps crunching on gravel, steady slow pace, close up foley recording", "clap": "footsteps crunching on gravel", "dur": 10, "n": 6},
+ "dust":  {"prompt": "small pebbles and gravel trickling and scattering onto the ground", "clap": "gravel falling", "dur": 4, "n": 4},
+ "arc":   {"prompt": "electric sparks crackling and buzzing, tesla coil discharge", "clap": "electric sparks crackling", "dur": 5, "n": 4},
+ "snort": {"prompt": "a horse snorting, blowing air out through its nostrils", "clap": "horse snort", "dur": 3, "n": 4}
+}

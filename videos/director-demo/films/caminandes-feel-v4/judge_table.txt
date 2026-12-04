@@ -1,0 +1,22 @@
+TASTE JUDGE, rule x version (feel/judge.py --table; reads eye_v4.json + names.json, never the hand events.json; same thresholds for every version)
+cell: film-wide result; [his verdict -> result on the stretch he spoke about, = match / X mismatch]
+
+rule             old                           v1                            v2                            v3                            v4                            
+overpowering     FAIL [FAIL->FAIL =]           PASS [PASS->PASS =]           PASS [PASS->PASS =]           PASS                          PASS                          
+rocket           FAIL [FAIL->FAIL =]           FAIL                          FAIL                          FAIL                          PASS                          
+eating           FAIL                          FAIL [FAIL->FAIL =]           FAIL [PASS 12-18->FAIL X]     FAIL                          PASS                          
+multiple_actions FAIL                          FAIL [FAIL->FAIL =]           FAIL [PASS 12-18->FAIL X]     FAIL                          FAIL                          
+nothing_dropped  FAIL                          FAIL                          FAIL [FAIL 30-37->FAIL =]     FAIL                          PASS                          
+
+verdicts reproduced: 7 of 9
+  old overpowering FAIL: "orchestra is too overpowering"
+  old rocket FAIL: "there was a rocket ... and nothing happened"
+  v1 overpowering PASS: "the music in v1 was on point"
+  v1 eating FAIL: "the eating bit wasn't covered properly"
+  v1 multiple_actions FAIL: "wherever there are multiple actions, like walking and eating, it picked one"
+  v2 overpowering PASS: "music unchanged from v1, accepted"
+  v2 eating PASS (12-18 s): "accepted the per-cycle eating and the layers at 12-18"
+  v2 multiple_actions PASS (12-18 s): "accepted the per-cycle eating and the layers at 12-18"
+  v2 nothing_dropped FAIL (30-37 s): "between 0:30-0:37 eating isn't covered"
+v4 film-wide: overpowering PASS, rocket PASS, eating PASS, multiple_actions FAIL, nothing_dropped PASS
+per-version detail: taste-<version>.txt, windowed: taste-<version>-<a>-<b>.txt

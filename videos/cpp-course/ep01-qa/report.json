@@ -1,0 +1,955 @@
+{
+ "video": "/tmp/claude-0/local/studio/episodes/cpp-ep01-ownership-move/score/ep01-clean.mp4",
+ "pass": true,
+ "checks": [
+  {
+   "check": "voice in sync with picture (start, middle, end)",
+   "ok": true,
+   "value": [
+    0,
+    0,
+    0
+   ],
+   "target": "within 40 ms, drift under 20 ms",
+   "note": "",
+   "warn": false
+  },
+  {
+   "check": "video length matches narration",
+   "ok": true,
+   "value": -0.0,
+   "target": "within 1.5 s",
+   "note": "",
+   "warn": false
+  },
+  {
+   "check": "every drawing finds its spoken word",
+   "ok": true,
+   "value": "0 of 262 missing",
+   "target": "all found",
+   "note": "",
+   "warn": false
+  },
+  {
+   "check": "voice pitch moves (not monotone)",
+   "ok": true,
+   "value": "median 13.8 st, 0 flat beats",
+   "target": "p10 to p90 range of 4 semitones or more per beat",
+   "note": "",
+   "warn": false
+  },
+  {
+   "check": "no level jumps between beats",
+   "ok": true,
+   "value": [],
+   "target": "under 4 dB from one beat to the next",
+   "note": "",
+   "warn": false
+  },
+  {
+   "check": "no unexplained silences inside a beat",
+   "ok": true,
+   "value": [],
+   "target": "no gap over 1.2 s beyond a [pause]",
+   "note": "",
+   "warn": false
+  },
+  {
+   "check": "spoken text: respelled letters",
+   "ok": true,
+   "value": "0 (0.0/min)",
+   "target": "at most 1 per minute",
+   "note": "",
+   "warn": false
+  },
+  {
+   "check": "spoken text: code read symbol by symbol",
+   "ok": true,
+   "value": "0 (0.0/min)",
+   "target": "at most 1 every 2 minutes",
+   "note": "",
+   "warn": false
+  },
+  {
+   "check": "spoken text: toy metaphors (box, arrow)",
+   "ok": true,
+   "value": "0 (0.0/min)",
+   "target": "at most 1 per minute",
+   "note": "",
+   "warn": false
+  },
+  {
+   "check": "variable a said as a letter, not \"uh\"",
+   "ok": true,
+   "value": [],
+   "target": "each variable a lasts 0.15 s or more (the article is about 0.10 s)",
+   "note": "",
+   "warn": false
+  },
+  {
+   "check": "no words skipped by the voice",
+   "ok": true,
+   "value": 0,
+   "target": "no run of 3+ script words missing",
+   "note": "",
+   "warn": false
+  },
+  {
+   "check": "named variables heard as letters",
+   "ok": true,
+   "value": 0,
+   "target": "at most 1 miss",
+   "note": "",
+   "warn": false
+  },
+  {
+   "check": "speech rate",
+   "ok": true,
+   "value": 141,
+   "target": "120 to 175 words per minute",
+   "note": "",
+   "warn": false
+  },
+  {
+   "check": "residual is clean of voice (bed checks are valid)",
+   "ok": true,
+   "value": -0.21,
+   "target": "correlation with the voice under 0.5",
+   "note": "if NO, the bed and event checks are not reliable for this file",
+   "warn": false
+  },
+  {
+   "check": "no crackle or clicks in music and effects",
+   "ok": true,
+   "value": "0 per minute",
+   "target": "at most 6 per minute",
+   "note": "",
+   "warn": false
+  },
+  {
+   "check": "music and effects not hissy (energy above 7 kHz)",
+   "ok": true,
+   "value": "0.0%",
+   "target": "under 2% of their energy",
+   "note": "",
+   "warn": false
+  },
+  {
+   "check": "no rumble (energy below 80 Hz)",
+   "ok": true,
+   "value": "0.8%",
+   "target": "under 15%",
+   "note": "",
+   "warn": false
+  },
+  {
+   "check": "music in the gaps sits under the voice",
+   "ok": true,
+   "value": "-13.8 dB",
+   "target": "at least 12 dB under the voice level",
+   "note": "",
+   "warn": false
+  },
+  {
+   "check": "music under speech leaves room",
+   "ok": true,
+   "value": "-25.0 dB",
+   "target": "at least 20 dB under the voice",
+   "note": "",
+   "warn": false
+  },
+  {
+   "check": "pencil texture stays low",
+   "ok": true,
+   "value": "-58.6 dB",
+   "target": "at least 30 dB under the voice",
+   "note": "",
+   "warn": false
+  },
+  {
+   "check": "gaps are not hiss (spectral flatness)",
+   "ok": true,
+   "value": 0.0,
+   "target": "flatness under 0.2 (1 = white noise)",
+   "note": "",
+   "warn": false
+  },
+  {
+   "check": "every audible sound has a reason (a cue or something on screen)",
+   "ok": true,
+   "value": "0 unexplained of 10",
+   "target": "at most 1 every 2 minutes",
+   "note": "",
+   "warn": false
+  },
+  {
+   "check": "no sound louder than the voice",
+   "ok": true,
+   "value": [],
+   "target": "every onset under the voice level",
+   "note": "",
+   "warn": false
+  },
+  {
+   "check": "no black stretches",
+   "ok": true,
+   "value": [],
+   "target": "none over 0.5 s",
+   "note": "",
+   "warn": false
+  },
+  {
+   "check": "picture never frozen for 12 s+",
+   "ok": false,
+   "value": [
+    "242.167",
+    "294.467",
+    "385.133"
+   ],
+   "target": "none",
+   "note": "warning only: look at these boards",
+   "warn": true
+  }
+ ],
+ "beats": [
+  {
+   "beat": "i-cold-open",
+   "start": 0.0,
+   "range_st": 20.1,
+   "wpm": 156,
+   "max_gap": 0.72,
+   "pause_asked": 0.6,
+   "lufs_ish": -16.1,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "i-cold-open-unique",
+   "start": 19.66,
+   "range_st": 18.1,
+   "wpm": 139,
+   "max_gap": 0.58,
+   "pause_asked": 0.4,
+   "lufs_ish": -16.4,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "i-name-it",
+   "start": 37.8,
+   "range_st": 11.8,
+   "wpm": 157,
+   "max_gap": 0.62,
+   "pause_asked": 0.3,
+   "lufs_ish": -16.1,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "i-promise",
+   "start": 48.1,
+   "range_st": 12.2,
+   "wpm": 177,
+   "max_gap": 0.48,
+   "pause_asked": 0,
+   "lufs_ish": -16.0,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "i-map",
+   "start": 58.92,
+   "range_st": 20.4,
+   "wpm": 144,
+   "max_gap": 0.46,
+   "pause_asked": 0,
+   "lufs_ish": -16.2,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c1-owner",
+   "start": 75.14,
+   "range_st": 20.2,
+   "wpm": 137,
+   "max_gap": 0.72,
+   "pause_asked": 0,
+   "lufs_ish": -16.3,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c1-three-bugs",
+   "start": 91.75,
+   "range_st": 20.1,
+   "wpm": 133,
+   "max_gap": 0.66,
+   "pause_asked": 0,
+   "lufs_ish": -16.1,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c1-leak-code",
+   "start": 105.77,
+   "range_st": 14.0,
+   "wpm": 152,
+   "max_gap": 0.66,
+   "pause_asked": 0,
+   "lufs_ish": -16.2,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c1-leak-run",
+   "start": 124.34,
+   "range_st": 11.2,
+   "wpm": 135,
+   "max_gap": 1.02,
+   "pause_asked": 0,
+   "lufs_ish": -16.4,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c1-uaf-code",
+   "start": 142.97,
+   "range_st": 11.0,
+   "wpm": 159,
+   "max_gap": 0.68,
+   "pause_asked": 0,
+   "lufs_ish": -16.2,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c1-uaf-run",
+   "start": 155.02,
+   "range_st": 13.3,
+   "wpm": 121,
+   "max_gap": 0.68,
+   "pause_asked": 0,
+   "lufs_ish": -16.3,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c1-double-free",
+   "start": 171.86,
+   "range_st": 13.5,
+   "wpm": 126,
+   "max_gap": 0.4,
+   "pause_asked": 0,
+   "lufs_ish": -16.5,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c1-the-question",
+   "start": 182.33,
+   "range_st": 13.7,
+   "wpm": 166,
+   "max_gap": 0.48,
+   "pause_asked": 0,
+   "lufs_ish": -16.4,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c2-destructor",
+   "start": 195.34,
+   "range_st": 12.5,
+   "wpm": 168,
+   "max_gap": 0.68,
+   "pause_asked": 0,
+   "lufs_ish": -16.3,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c2-widget-code",
+   "start": 207.5,
+   "range_st": 16.7,
+   "wpm": 140,
+   "max_gap": 0.48,
+   "pause_asked": 0,
+   "lufs_ish": -16.3,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c2-predict",
+   "start": 221.69,
+   "range_st": 21.3,
+   "wpm": 115,
+   "max_gap": 0.36,
+   "pause_asked": 0.6,
+   "lufs_ish": -16.3,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c2-run",
+   "start": 230.02,
+   "range_st": 17.0,
+   "wpm": 106,
+   "max_gap": 0.46,
+   "pause_asked": 0,
+   "lufs_ish": -16.6,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c2-frame",
+   "start": 248.71,
+   "range_st": 16.7,
+   "wpm": 127,
+   "max_gap": 0.52,
+   "pause_asked": 0,
+   "lufs_ish": -16.4,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c2-raii",
+   "start": 264.34,
+   "range_st": 10.4,
+   "wpm": 109,
+   "max_gap": 0.66,
+   "pause_asked": 0,
+   "lufs_ish": -16.2,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c3-unique-intro",
+   "start": 285.24,
+   "range_st": 13.1,
+   "wpm": 115,
+   "max_gap": 0.5,
+   "pause_asked": 0,
+   "lufs_ish": -16.1,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c3-sizeof-predict",
+   "start": 301.34,
+   "range_st": 19.5,
+   "wpm": 114,
+   "max_gap": 0.68,
+   "pause_asked": 0.6,
+   "lufs_ish": -16.1,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c3-sizeof-run",
+   "start": 310.27,
+   "range_st": 12.4,
+   "wpm": 115,
+   "max_gap": 0.66,
+   "pause_asked": 0,
+   "lufs_ish": -16.4,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c3-no-copy",
+   "start": 327.0,
+   "range_st": 20.8,
+   "wpm": 156,
+   "max_gap": 0.54,
+   "pause_asked": 0,
+   "lufs_ish": -16.3,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c3-read-error",
+   "start": 344.74,
+   "range_st": 13.1,
+   "wpm": 140,
+   "max_gap": 0.5,
+   "pause_asked": 0,
+   "lufs_ish": -16.0,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c3-move-code",
+   "start": 359.28,
+   "range_st": 9.9,
+   "wpm": 159,
+   "max_gap": 0.62,
+   "pause_asked": 0,
+   "lufs_ish": -16.3,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c3-move-run",
+   "start": 372.1,
+   "range_st": 12.7,
+   "wpm": 129,
+   "max_gap": 0.5,
+   "pause_asked": 0,
+   "lufs_ish": -16.1,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c3-who-deletes",
+   "start": 389.35,
+   "range_st": 21.3,
+   "wpm": 153,
+   "max_gap": 0.72,
+   "pause_asked": 0,
+   "lufs_ish": -16.7,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c4-what-move",
+   "start": 404.21,
+   "range_st": 15.0,
+   "wpm": 105,
+   "max_gap": 0.0,
+   "pause_asked": 0.5,
+   "lufs_ish": -16.1,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c4-cast-code",
+   "start": 412.75,
+   "range_st": 18.7,
+   "wpm": 167,
+   "max_gap": 0.94,
+   "pause_asked": 0,
+   "lufs_ish": -16.4,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c4-cast-run",
+   "start": 428.16,
+   "range_st": 11.8,
+   "wpm": 138,
+   "max_gap": 0.7,
+   "pause_asked": 0,
+   "lufs_ish": -16.3,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c4-steal",
+   "start": 444.7,
+   "range_st": 19.2,
+   "wpm": 145,
+   "max_gap": 0.48,
+   "pause_asked": 0,
+   "lufs_ish": -15.9,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c4-steal-why",
+   "start": 462.48,
+   "range_st": 10.4,
+   "wpm": 162,
+   "max_gap": 0.66,
+   "pause_asked": 0,
+   "lufs_ish": -16.4,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c4-copy-vs-move-code",
+   "start": 478.01,
+   "range_st": 10.4,
+   "wpm": 162,
+   "max_gap": 0.48,
+   "pause_asked": 0,
+   "lufs_ish": -16.3,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c4-copy-vs-move-run",
+   "start": 489.5,
+   "range_st": 18.9,
+   "wpm": 127,
+   "max_gap": 0.58,
+   "pause_asked": 0,
+   "lufs_ish": -16.3,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c4-moved-from",
+   "start": 510.36,
+   "range_st": 12.1,
+   "wpm": 158,
+   "max_gap": 0.0,
+   "pause_asked": 0,
+   "lufs_ish": -16.2,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c4-return",
+   "start": 527.06,
+   "range_st": 15.2,
+   "wpm": 136,
+   "max_gap": 0.74,
+   "pause_asked": 0,
+   "lufs_ish": -16.3,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c5-buffer-code",
+   "start": 546.53,
+   "range_st": 13.4,
+   "wpm": 114,
+   "max_gap": 0.8,
+   "pause_asked": 0,
+   "lufs_ish": -16.1,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c5-predict",
+   "start": 563.9,
+   "range_st": 22.6,
+   "wpm": 140,
+   "max_gap": 0.66,
+   "pause_asked": 0.6,
+   "lufs_ish": -16.6,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c5-run",
+   "start": 569.04,
+   "range_st": 12.7,
+   "wpm": 128,
+   "max_gap": 0.7,
+   "pause_asked": 0,
+   "lufs_ish": -16.2,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c5-rule-three",
+   "start": 591.14,
+   "range_st": 20.1,
+   "wpm": 152,
+   "max_gap": 0.54,
+   "pause_asked": 0,
+   "lufs_ish": -16.4,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c5-rule-zero",
+   "start": 604.92,
+   "range_st": 10.8,
+   "wpm": 160,
+   "max_gap": 0.72,
+   "pause_asked": 0,
+   "lufs_ish": -16.4,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c5-takeaway",
+   "start": 621.38,
+   "range_st": 18.4,
+   "wpm": 154,
+   "max_gap": 0.5,
+   "pause_asked": 0,
+   "lufs_ish": -16.2,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c6-setup",
+   "start": 635.81,
+   "range_st": 15.6,
+   "wpm": 159,
+   "max_gap": 0.6,
+   "pause_asked": 0,
+   "lufs_ish": -16.2,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c6-code",
+   "start": 648.67,
+   "range_st": 15.0,
+   "wpm": 128,
+   "max_gap": 0.0,
+   "pause_asked": 0,
+   "lufs_ish": -16.6,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c6-run",
+   "start": 665.57,
+   "range_st": 4.3,
+   "wpm": 112,
+   "max_gap": 0.4,
+   "pause_asked": 0,
+   "lufs_ish": -16.1,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c6-why",
+   "start": 673.06,
+   "range_st": 11.9,
+   "wpm": 166,
+   "max_gap": 0.66,
+   "pause_asked": 0,
+   "lufs_ish": -16.2,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c7-shared",
+   "start": 688.56,
+   "range_st": 17.1,
+   "wpm": 130,
+   "max_gap": 0.68,
+   "pause_asked": 0,
+   "lufs_ish": -16.3,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c7-run",
+   "start": 701.98,
+   "range_st": 11.9,
+   "wpm": 143,
+   "max_gap": 0.66,
+   "pause_asked": 0,
+   "lufs_ish": -16.4,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "c7-default",
+   "start": 718.8,
+   "range_st": 12.3,
+   "wpm": 153,
+   "max_gap": 0.0,
+   "pause_asked": 0,
+   "lufs_ish": -16.3,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "p-four",
+   "start": 731.33,
+   "range_st": 17.8,
+   "wpm": 146,
+   "max_gap": 0.72,
+   "pause_asked": 0,
+   "lufs_ish": -16.5,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "p-replay",
+   "start": 744.07,
+   "range_st": 12.1,
+   "wpm": 140,
+   "max_gap": 0.48,
+   "pause_asked": 0,
+   "lufs_ish": -16.3,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "p-checklist",
+   "start": 759.1,
+   "range_st": 19.9,
+   "wpm": 147,
+   "max_gap": 0.7,
+   "pause_asked": 0,
+   "lufs_ish": -16.1,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "p-answer",
+   "start": 773.78,
+   "range_st": 10.8,
+   "wpm": 142,
+   "max_gap": 0.72,
+   "pause_asked": 0,
+   "lufs_ish": -16.1,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  },
+  {
+   "beat": "p-teaser",
+   "start": 785.16,
+   "range_st": 18.1,
+   "wpm": 162,
+   "max_gap": 0.54,
+   "pause_asked": 0,
+   "lufs_ish": -16.3,
+   "letters": [],
+   "codey": [],
+   "toy": []
+  }
+ ],
+ "sync_ms": [
+  0,
+  0,
+  0
+ ],
+ "bed_from": "stems",
+ "voice_leak": -0.21,
+ "events_from": "stem-fx",
+ "onsets": [
+  {
+   "t": 193.29,
+   "level_db": -34.2,
+   "cue": "recap",
+   "visual_dt": -0.57,
+   "word": "own.",
+   "beat": "c1-the-question"
+  },
+  {
+   "t": 235.49,
+   "level_db": -30.4,
+   "cue": "land",
+   "visual_dt": 0.04,
+   "word": "three",
+   "beat": "c2-run"
+  },
+  {
+   "t": 310.31,
+   "level_db": -29.4,
+   "cue": "land",
+   "visual_dt": 3.72,
+   "word": "8.",
+   "beat": "c3-sizeof-run"
+  },
+  {
+   "t": 408.33,
+   "level_db": -29.2,
+   "cue": "land",
+   "visual_dt": 0.04,
+   "word": "nothing",
+   "beat": "c4-what-move"
+  },
+  {
+   "t": 540.23,
+   "level_db": -33.1,
+   "cue": "recap",
+   "visual_dt": 1.03,
+   "word": "cheap,",
+   "beat": "c4-return"
+  },
+  {
+   "t": 571.56,
+   "level_db": -29.8,
+   "cue": "land",
+   "visual_dt": 0.04,
+   "word": "It",
+   "beat": "c5-run"
+  },
+  {
+   "t": 622.1,
+   "level_db": -34.4,
+   "cue": "recap",
+   "visual_dt": 1.16,
+   "word": "habit",
+   "beat": "c5-takeaway"
+  },
+  {
+   "t": 682.62,
+   "level_db": -34.2,
+   "cue": "recap",
+   "visual_dt": 1.91,
+   "word": "promise",
+   "beat": "c6-why"
+  },
+  {
+   "t": 733.86,
+   "level_db": -33.9,
+   "cue": "recap",
+   "visual_dt": 0.05,
+   "word": "owns",
+   "beat": "p-four"
+  },
+  {
+   "t": 777.74,
+   "level_db": -33.1,
+   "cue": "recap",
+   "visual_dt": 1.91,
+   "word": "four",
+   "beat": "p-answer"
+  }
+ ],
+ "cues_not_heard": []
+}

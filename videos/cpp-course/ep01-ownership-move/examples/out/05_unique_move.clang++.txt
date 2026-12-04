@@ -1,0 +1,6 @@
+$ clang++ -std=c++20 -O0 05_unique_move.cpp -o 05_unique_move && ./05_unique_move
+p holds 0x56516909a2b0, value 5
+q holds 0x56516909a2b0, value 5
+p is null
+sizeof(unique_ptr<int>) = 8, sizeof(int*) = 8
+[exit 0]

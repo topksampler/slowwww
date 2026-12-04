@@ -1,0 +1,253 @@
+{
+ "scores": {
+  "run": [
+   {
+    "i": 0,
+    "clap": 0.2582,
+    "prompt": "three soft quiet keystrokes on a laptop keyboard, close microphone, dry, quiet room",
+    "gs": 3.5,
+    "score": 0.194,
+    "low": 0.219,
+    "hiss": 0.0,
+    "flat": 0.001
+   },
+   {
+    "i": 1,
+    "clap": 0.2458,
+    "prompt": "a few gentle clicks of a mechanical keyboard, soft, dry, no background",
+    "gs": 3.5,
+    "score": 0.2632,
+    "low": 0.077,
+    "hiss": 0.003,
+    "flat": 0.002
+   },
+   {
+    "i": 2,
+    "clap": 0.3345,
+    "prompt": "quiet typing on a keyboard, short, close up",
+    "gs": 3.5,
+    "score": 0.3251,
+    "low": 0.104,
+    "hiss": 0.001,
+    "flat": 0.001
+   },
+   {
+    "i": 3,
+    "clap": 0.2979,
+    "prompt": "three soft quiet keystrokes on a laptop keyboard, close microphone, dry, quiet room",
+    "gs": 4.5,
+    "score": 0.233,
+    "low": 0.189,
+    "hiss": 0.0,
+    "flat": 0.001
+   },
+   {
+    "i": 4,
+    "clap": 0.3238,
+    "prompt": "a few gentle clicks of a mechanical keyboard, soft, dry, no background",
+    "gs": 4.5,
+    "score": 0.332,
+    "low": 0.042,
+    "hiss": 0.004,
+    "flat": 0.002
+   },
+   {
+    "i": 5,
+    "clap": 0.3679,
+    "prompt": "quiet typing on a keyboard, short, close up",
+    "gs": 4.5,
+    "score": 0.3718,
+    "low": 0.07,
+    "hiss": 0.001,
+    "flat": 0.001
+   }
+  ],
+  "place": [
+   {
+    "i": 0,
+    "clap": 0.3418,
+    "prompt": "a single soft tap of a small wooden block placed on a wooden desk, dry, close microphone",
+    "gs": 3.5,
+    "score": 0.3199,
+    "low": 0.055,
+    "hiss": 0.0,
+    "flat": 0.0
+   },
+   {
+    "i": 1,
+    "clap": 0.26,
+    "prompt": "one wooden game piece set down on a table, soft knock",
+    "gs": 3.5,
+    "score": 0.2435,
+    "low": 0.043,
+    "hiss": 0.0,
+    "flat": 0.0
+   },
+   {
+    "i": 2,
+    "clap": 0.2488,
+    "prompt": "a small wooden cube placed on wood, single soft click",
+    "gs": 3.5,
+    "score": 0.2426,
+    "low": 0.02,
+    "hiss": 0.0,
+    "flat": 0.0
+   },
+   {
+    "i": 3,
+    "clap": 0.4129,
+    "prompt": "a single soft tap of a small wooden block placed on a wooden desk, dry, close microphone",
+    "gs": 4.5,
+    "score": 0.4048,
+    "low": 0.035,
+    "hiss": 0.0,
+    "flat": 0.0
+   },
+   {
+    "i": 4,
+    "clap": 0.2933,
+    "prompt": "one wooden game piece set down on a table, soft knock",
+    "gs": 4.5,
+    "score": 0.2752,
+    "low": 0.046,
+    "hiss": 0.0,
+    "flat": 0.0
+   },
+   {
+    "i": 5,
+    "clap": 0.2684,
+    "prompt": "a small wooden cube placed on wood, single soft click",
+    "gs": 4.5,
+    "score": 0.2659,
+    "low": 0.012,
+    "hiss": 0.0,
+    "flat": 0.0
+   }
+  ],
+  "turn": [
+   {
+    "i": 0,
+    "clap": 0.1864,
+    "prompt": "one paper page turning in a book, soft, close microphone, quiet room",
+    "gs": 3.5,
+    "score": 0.0526,
+    "low": 0.316,
+    "hiss": 0.0,
+    "flat": 0.001
+   },
+   {
+    "i": 1,
+    "clap": 0.1228,
+    "prompt": "a single sheet of paper flipped over, crisp but soft",
+    "gs": 3.5,
+    "score": 0.1062,
+    "low": 0.101,
+    "hiss": 0.001,
+    "flat": 0.001
+   },
+   {
+    "i": 2,
+    "clap": 0.1951,
+    "prompt": "turning a page of a notebook, gentle",
+    "gs": 3.5,
+    "score": 0.2043,
+    "low": 0.042,
+    "hiss": 0.0,
+    "flat": 0.0
+   },
+   {
+    "i": 3,
+    "clap": 0.1855,
+    "prompt": "one paper page turning in a book, soft, close microphone, quiet room",
+    "gs": 4.5,
+    "score": 0.0782,
+    "low": 0.255,
+    "hiss": 0.0,
+    "flat": 0.001
+   },
+   {
+    "i": 4,
+    "clap": 0.1215,
+    "prompt": "a single sheet of paper flipped over, crisp but soft",
+    "gs": 4.5,
+    "score": 0.0881,
+    "low": 0.1,
+    "hiss": 0.001,
+    "flat": 0.0
+   },
+   {
+    "i": 5,
+    "clap": 0.1672,
+    "prompt": "turning a page of a notebook, gentle",
+    "gs": 4.5,
+    "score": 0.1675,
+    "low": 0.02,
+    "hiss": 0.0,
+    "flat": 0.0
+   }
+  ],
+  "fault": [
+   {
+    "i": 0,
+    "clap": 0.1886,
+    "prompt": "one dry muted thump of a heavy book dropped flat on a table, short, no echo",
+    "gs": 3.5,
+    "score": 0.1543,
+    "low": 0.088,
+    "hiss": 0.0,
+    "flat": 0.001
+   },
+   {
+    "i": 1,
+    "clap": 0.1396,
+    "prompt": "a single dull wooden thud, short, dry",
+    "gs": 3.5,
+    "score": 0.0819,
+    "low": 0.124,
+    "hiss": 0.0,
+    "flat": 0.0
+   },
+   {
+    "i": 2,
+    "clap": 0.1727,
+    "prompt": "a soft heavy knock on a wooden door, one hit",
+    "gs": 3.5,
+    "score": 0.1233,
+    "low": 0.299,
+    "hiss": 0.0,
+    "flat": 0.0
+   },
+   {
+    "i": 3,
+    "clap": 0.1814,
+    "prompt": "one dry muted thump of a heavy book dropped flat on a table, short, no echo",
+    "gs": 4.5,
+    "score": 0.1532,
+    "low": 0.082,
+    "hiss": 0.0,
+    "flat": 0.001
+   },
+   {
+    "i": 4,
+    "clap": 0.1424,
+    "prompt": "a single dull wooden thud, short, dry",
+    "gs": 4.5,
+    "score": 0.0832,
+    "low": 0.129,
+    "hiss": 0.0,
+    "flat": 0.0
+   },
+   {
+    "i": 5,
+    "clap": 0.1916,
+    "prompt": "a soft heavy knock on a wooden door, one hit",
+    "gs": 4.5,
+    "score": 0.1705,
+    "low": 0.242,
+    "hiss": 0.0,
+    "flat": 0.0
+   }
+  ]
+ },
+ "gpu_seconds": 174.2
+}

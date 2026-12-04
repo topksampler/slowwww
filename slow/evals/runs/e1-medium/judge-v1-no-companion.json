@@ -1,0 +1,93 @@
+[
+  {
+    "chapter": 3,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.000748,
+    "faithful": 2,
+    "complete": 3,
+    "paper": 4,
+    "voice": 2,
+    "density": 4,
+    "unsupported_claims": [
+      "Take the sequence `aaabdaaabac`, which has 11 symbols.",
+      "The sequence becomes `ZabdZabac`, which has nine tokens.",
+      "The sequence becomes `ZYdZYac`, with seven tokens",
+      "The sequence becomes `XdXac`.",
+      "every new token we mint is a record of a merge we performed",
+      "The vocabulary grows by one, and the sequence gets shorter by one token for every occurrence we replaced."
+    ],
+    "worst_problem": "The chapter invents a concrete byte sequence (`aaabdaaabac`) and its intermediate forms (`ZabdZabac`, `ZYdZYac`, `XdXac`) that the transcript never writes out, presenting them as the worked example. It also drops the transcript's opening discussion of the raw-byte tokenization-free paper and why attention cost forces compression, and it rewrites the speaker's spoken walkthrough into a more polished, less personal voice."
+  },
+  {
+    "chapter": 4,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.000794,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "The get_stats code block (counts = {}; counts.get(pair, 0) + 1; return counts) is not in the transcript, which only describes incrementing a dictionary count by one.",
+      "The sorted(((count, pair) for ...), reverse=True) code block and print(top_pairs) line are not shown in the transcript, which only describes building a value-key list and sorting it.",
+      "\"using the Pythonic zip pattern\" names zip, which the speaker never says; he only refers to a pythonic way to iterate consecutive elements.",
+      "\"This tells us that a lot of words in this paragraph end with the letter e\" drops the speaker's hedge \"seem to end with e\" and turns an observation into a firm claim.",
+      "\"The pair 'e ' appears so often that it is the first candidate for merging\" and \"The count tells us which pair is worth replacing\" are the author's inferences, not statements from the transcript.",
+      "\"The most commonly occurring consecutive pair is (101, 32)\" is presented in tuple notation the speaker never wrote, though the numbers match."
+    ],
+    "worst_problem": "The chapter presents code blocks (get_stats body and the sorted/print snippet) as the speaker's implementation, but the transcript never shows that code; the speaker only describes it in words, so the book invents code the reader will take as shown."
+  },
+  {
+    "chapter": 5,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.001163,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 2,
+    "density": 4,
+    "unsupported_claims": [
+      "\"In other words, 20 merges were enough to shrink this text by about a quarter.\" The transcript gives only the ratio of roughly 1.27 and does not say 'a quarter'.",
+      "\"because each new merge can replace more pairs in the sequence\" adds a causal reason the speaker did not give.",
+      "\"What remains is to use the learned merges to encode new text and to decode tokens back into text.\" This forward-looking claim is not in the transcript slice.",
+      "The merge() function code block (while loop with an explicit bounds check) and the training-loop code block are reconstructions, not the code shown in the transcript, though they follow its description.",
+      "The toy example output [5, 6, 99, 9, 1] is derived by the chapter rather than stated in the transcript."
+    ],
+    "worst_problem": "The chapter rewrites the speaker's narration into a formal textbook voice and adds unsupported claims, such as 'about a quarter' compression and a forward-looking statement about encoding and decoding, which the transcript does not make."
+  },
+  {
+    "chapter": 6,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.000986,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "Characters that need more than one byte have a specific envelope: the first byte signals how many bytes follow, and the continuation bytes have to start with a particular pattern.",
+      "A leading byte that begins with a single one and then a zero is not valid under those rules, so it cannot start a character.",
+      "The problem is not with the token itself but with the fact that not every sequence of bytes is valid UTF-8.",
+      "The code blocks, including the vocab dictionary comprehension and the decode function with its inline comments, are not shown in the transcript; they are a reconstruction presented as the lecture's code.",
+      "decode([128]) # '\\ufffd' is shown as the output of the fixed function, which the transcript only describes as 'that replacement character'."
+    ],
+    "worst_problem": "The chapter presents full Python code blocks (vocab construction, decode function, and example outputs) as if they were shown in the lecture, when the transcript only describes them in words, and it also opens by saying 'a diagram helps here' though no diagram appears in the text."
+  },
+  {
+    "chapter": 7,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.00194,
+    "faithful": 4,
+    "complete": 4,
+    "paper": 4,
+    "voice": 2,
+    "density": 3,
+    "unsupported_claims": [
+      "\"So at some point, OpenAI must have enforced an additional rule that these spaces would never be merged\" overstates the transcript, where the speaker says \"I think openai at some point ... enforce some rule\".",
+      "\"The approach I came up with works in three stages.\" The transcript never frames the method as three stages.",
+      "\"The approach is also specific to English contractions\" goes beyond the transcript, which only says the patterns are probably language specific.",
+      "\"Running this on a small example ... 32 ... appears as its own token where we expect it\" adds detail beyond the speaker's brief remark that 32 is a space in ASCII and the output looks reasonable."
+    ],
+    "worst_problem": "The chapter is largely a formal rewrite that drops the speaker's conversational voice and reasoning flow, and it presents a second encode function that repeats the first with only the length guard added, which is padded and confusing on paper. It also overstates the speaker's tentative claim about OpenAI enforcing an extra whitespace rule as 'must have'."
+  }
+]

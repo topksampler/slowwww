@@ -1,0 +1,235 @@
+1
+00:00:00,112 --> 00:00:02,549
+Hatke one the bloom Start with one
+
+2
+00:00:02,412 --> 00:00:06,012
+seed delta It sprouts four buds old
+
+3
+00:00:05,875 --> 00:00:09,775
+page fade erase write Each bud opens
+
+4
+00:00:09,887 --> 00:00:12,025
+and the pieces gather into one rule
+
+5
+00:00:13,152 --> 00:00:16,289
+Two fill then collapse The page gets
+
+6
+00:00:16,152 --> 00:00:19,789
+crowded with everything we learned keys values
+
+7
+00:00:19,890 --> 00:00:22,664
+errors gates Then it all falls into
+
+8
+00:00:22,527 --> 00:00:24,089
+one symbol S
+
+9
+00:00:25,244 --> 00:00:28,232
+Three the spiral We wind inward one
+
+10
+00:00:28,094 --> 00:00:31,457
+step at a time Read compare erase
+
+11
+00:00:31,519 --> 00:00:34,107
+write fade And at the very centre
+
+12
+00:00:34,244 --> 00:00:35,219
+the new page
+
+13
+00:00:36,389 --> 00:00:38,852
+Four the zoom-through Here is the page
+
+14
+00:00:38,814 --> 00:00:41,739
+S Let's dive into one cell Inside
+
+15
+00:00:41,602 --> 00:00:43,752
+that single number lives a whole page
+
+16
+00:00:43,614 --> 00:00:44,314
+of its own
+
+17
+00:00:45,493 --> 00:00:48,243
+Five the conveyor Tokens ride a belt
+
+18
+00:00:48,168 --> 00:00:50,781
+into one fixed machine Each one goes
+
+19
+00:00:50,643 --> 00:00:53,143
+in the memory updates and an output
+
+20
+00:00:53,006 --> 00:00:53,806
+pops out
+
+21
+00:00:54,931 --> 00:00:58,056
+Six the fold-out One small card Open
+
+22
+00:00:57,919 --> 00:01:01,494
+it predict Then compare Then correct Four
+
+23
+00:01:01,356 --> 00:01:03,531
+panels folded into one card
+
+24
+00:01:04,672 --> 00:01:07,572
+Seven the wall of everything Every idea
+
+25
+00:01:07,434 --> 00:01:09,434
+at once far too much to read
+
+26
+00:01:09,697 --> 00:01:11,884
+Now cut one out Only beta matters
+
+27
+00:01:11,747 --> 00:01:12,184
+here
+
+28
+00:01:13,307 --> 00:01:16,257
+Eight the breaking frame Three tidy panels
+
+29
+00:01:16,520 --> 00:01:18,982
+Alpha shrinks the memory shrinks it more
+
+30
+00:01:19,220 --> 00:01:20,482
+and then it breaks right out of
+
+31
+00:01:20,345 --> 00:01:21,907
+the box Forget
+
+32
+00:01:23,035 --> 00:01:25,885
+Nine the scale jump This tiny thing
+
+33
+00:01:25,810 --> 00:01:28,235
+is the whole memory of Gated DeltaNet
+
+34
+00:01:28,535 --> 00:01:30,610
+Four numbers And this is what attention
+
+35
+00:01:30,473 --> 00:01:31,435
+keeps instead
+
+36
+00:01:32,560 --> 00:01:35,172
+Ten the split reveal A ball rolling
+
+37
+00:01:35,035 --> 00:01:37,247
+down a bowl Pull the picture apart
+
+38
+00:01:37,485 --> 00:01:40,072
+and underneath is the rule itself one
+
+39
+00:01:39,935 --> 00:01:40,922
+gradient step
+
+40
+00:01:42,035 --> 00:01:46,548
+Eleven the constellation Scattered ideas key guess
+
+41
+00:01:46,648 --> 00:01:49,698
+wanted error step Join the dots in
+
+42
+00:01:49,560 --> 00:01:51,485
+order and they draw a delta
+
+43
+00:01:52,603 --> 00:01:55,603
+Twelve the layer cake One block five
+
+44
+00:01:55,466 --> 00:01:58,716
+layers Peel them back output then the
+
+45
+00:01:58,578 --> 00:02:01,153
+gate then the delta update down to
+
+46
+00:02:01,016 --> 00:02:01,878
+the tokens
+
+47
+00:02:03,041 --> 00:02:05,841
+Thirteen the race As the tokens pile
+
+48
+00:02:05,703 --> 00:02:08,841
+up attention's cache keeps on growing Gated
+
+49
+00:02:08,703 --> 00:02:11,666
+DeltaNet's page stays exactly the same size
+
+50
+00:02:12,842 --> 00:02:15,942
+Fourteen the rotate reveal A plain list
+
+51
+00:02:15,804 --> 00:02:18,679
+of alpha values Turn it ninety degrees
+
+52
+00:02:18,767 --> 00:02:20,292
+and it was a chart over time
+
+53
+00:02:20,429 --> 00:02:21,167
+all along
+
+54
+00:02:22,354 --> 00:02:25,716
+Fifteen words as the diagram Remember fades
+
+55
+00:02:25,779 --> 00:02:28,616
+letter by letter That's alpha And erase
+
+56
+00:02:28,479 --> 00:02:30,616
+gets erased so write can write over
+
+57
+00:02:30,479 --> 00:02:30,779
+it
+
+58
+00:02:31,912 --> 00:02:34,587
+That's part two Fifteen layouts that grow
+
+59
+00:02:34,824 --> 00:02:36,237
+move and surprise

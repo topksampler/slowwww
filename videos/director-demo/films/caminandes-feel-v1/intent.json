@@ -1,0 +1,513 @@
+{
+ "moments": [
+  {
+   "t0": 0.0,
+   "t1": 1.9,
+   "feel": "silence",
+   "lead": "silence",
+   "under": "",
+   "owed": [],
+   "leave": "all sound",
+   "turn": false
+  },
+  {
+   "feel": "arrival, light and bouncy",
+   "lead": "music",
+   "under": "hoof steps, light wind",
+   "owed": [
+    "e00",
+    "e05"
+   ],
+   "leave": "big effects",
+   "turn": false,
+   "t0": 1.9,
+   "t1": 12.0
+  },
+  {
+   "t0": 12.0,
+   "t1": 14.4,
+   "feel": "sniffing, grazing",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e06"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 14.4,
+   "t1": 18.4,
+   "feel": "close chewing",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e07"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 18.4,
+   "t1": 21.5,
+   "feel": "hoof steps along wire",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e08"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 21.5,
+   "t1": 26.0,
+   "feel": "small hop and shake",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e09",
+    "e10"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "feel": "head shake, ears flap",
+   "lead": "effects",
+   "under": "",
+   "owed": [
+    "e11"
+   ],
+   "leave": "music",
+   "turn": false,
+   "t0": 26.0,
+   "t1": 26.6
+  },
+  {
+   "t0": 26.6,
+   "t1": 33.75,
+   "feel": "close stare, eyes narrow",
+   "lead": "silence",
+   "under": "",
+   "owed": [],
+   "leave": "music, effects",
+   "turn": false
+  },
+  {
+   "t0": 33.75,
+   "t1": 36.7,
+   "feel": "bush is desirable",
+   "lead": "music",
+   "under": "soft warm tone",
+   "owed": [],
+   "leave": "effects",
+   "turn": false
+  },
+  {
+   "t0": 36.7,
+   "t1": 41.0,
+   "feel": "lip smack, anticipation",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e12"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 41.0,
+   "t1": 45.0,
+   "feel": "electric hum and ticking",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e13"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 45.0,
+   "t1": 46.0,
+   "feel": "head shake and stamp",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e14"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 46.0,
+   "t1": 47.3,
+   "feel": "gallops off right",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e15"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 47.3,
+   "t1": 50.208,
+   "feel": "gallops in toward fence",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e16",
+    "e17"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 50.208,
+   "t1": 54.667,
+   "feel": "lands sitting in dust",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e18"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 54.667,
+   "t1": 55.0,
+   "feel": "spark snaps on nose",
+   "lead": "effects",
+   "under": "",
+   "owed": [
+    "e19"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 55.0,
+   "t1": 58.0,
+   "feel": "annoyed grumble",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e20"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 58.0,
+   "t1": 61.4,
+   "feel": "quiet anticipation",
+   "lead": "silence",
+   "under": "",
+   "owed": [],
+   "leave": "music, effects",
+   "turn": false
+  },
+  {
+   "t0": 61.4,
+   "t1": 62.167,
+   "feel": "runs in fast from left",
+   "lead": "effects",
+   "under": "",
+   "owed": [
+    "e21"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 62.167,
+   "t1": 62.542,
+   "feel": "SECOND SHOCK, lightning arc",
+   "lead": "effects",
+   "under": "",
+   "owed": [
+    "e22"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 62.542,
+   "t1": 64.317,
+   "feel": "thrown onto back, thud",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e23"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "feel": "third shock",
+   "lead": "effects",
+   "under": "",
+   "owed": [
+    "e24",
+    "e25"
+   ],
+   "leave": "music",
+   "turn": false,
+   "t0": 64.317,
+   "t1": 66.0
+  },
+  {
+   "feel": "defeat, one solo instrument, falling",
+   "lead": "music",
+   "under": "light wind",
+   "owed": [],
+   "leave": "big effects",
+   "turn": false,
+   "t0": 66.0,
+   "t1": 74.9
+  },
+  {
+   "t0": 74.9,
+   "t1": 76.9,
+   "feel": "silence",
+   "lead": "silence",
+   "under": "",
+   "owed": [],
+   "leave": "all sound",
+   "turn": false
+  },
+  {
+   "t0": 76.9,
+   "t1": 85.9,
+   "feel": "dragging, crawling under fence",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e01",
+    "e26"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 85.9,
+   "t1": 87.375,
+   "feel": "tail fur rises, tension",
+   "lead": "silence",
+   "under": "",
+   "owed": [],
+   "leave": "music, effects",
+   "turn": false
+  },
+  {
+   "t0": 87.375,
+   "t1": 88.4,
+   "feel": "ENORMOUS SHOCK, white-out",
+   "lead": "effects",
+   "under": "",
+   "owed": [
+    "e27"
+   ],
+   "leave": "music",
+   "turn": true
+  },
+  {
+   "feel": "space: the joke is the silence",
+   "lead": "silence",
+   "under": "",
+   "owed": [
+    "e02"
+   ],
+   "leave": "music and effects",
+   "turn": false,
+   "t0": 88.4,
+   "t1": 92.2
+  },
+  {
+   "t0": 92.2,
+   "t1": 95.8,
+   "feel": "continuous huge arcing",
+   "lead": "effects",
+   "under": "night crickets",
+   "owed": [
+    "e03",
+    "e28",
+    "e29"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 95.8,
+   "t1": 97.6,
+   "feel": "smoke trail rising",
+   "lead": "effects",
+   "under": "night crickets",
+   "owed": [
+    "e30",
+    "e31"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "feel": "dark sky, wait for it",
+   "lead": "silence",
+   "under": "",
+   "owed": [],
+   "leave": "music and effects",
+   "turn": false,
+   "t0": 97.6,
+   "t1": 101.483
+  },
+  {
+   "t0": 101.483,
+   "t1": 102.0,
+   "feel": "CRASH into dirt",
+   "lead": "effects",
+   "under": "",
+   "owed": [
+    "e32"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 102.0,
+   "t1": 102.5,
+   "feel": "night turns to day",
+   "lead": "air",
+   "under": "",
+   "owed": [],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 102.5,
+   "t1": 103.292,
+   "feel": "morning wind",
+   "lead": "air",
+   "under": "",
+   "owed": [
+    "e04"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 103.292,
+   "t1": 106.0,
+   "feel": "charred head lifts",
+   "lead": "effects",
+   "under": "morning wind",
+   "owed": [
+    "e33"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 106.0,
+   "t1": 107.4,
+   "feel": "scrambles to feet",
+   "lead": "effects",
+   "under": "morning wind",
+   "owed": [
+    "e34"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 107.4,
+   "t1": 110.542,
+   "feel": "wobbles to bush",
+   "lead": "effects",
+   "under": "morning wind",
+   "owed": [
+    "e35"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 110.542,
+   "t1": 111.0,
+   "feel": "BUSH BURSTS INTO FLAME",
+   "lead": "effects",
+   "under": "",
+   "owed": [
+    "e36"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 111.0,
+   "t1": 114.6,
+   "feel": "burnt bush crumbles, ash",
+   "lead": "effects",
+   "under": "morning wind",
+   "owed": [
+    "e37"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 114.6,
+   "t1": 116.0,
+   "feel": "dejected sit",
+   "lead": "silence",
+   "under": "",
+   "owed": [],
+   "leave": "music, effects",
+   "turn": false
+  },
+  {
+   "t0": 116.0,
+   "t1": 116.5,
+   "feel": "small spark",
+   "lead": "effects",
+   "under": "morning wind",
+   "owed": [
+    "e38"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 116.5,
+   "t1": 118.75,
+   "feel": "flinches, morning wind",
+   "lead": "air",
+   "under": "",
+   "owed": [],
+   "leave": "music",
+   "turn": false
+  }
+ ],
+ "waived": [],
+ "fixes": [
+  "override 64.32-65.62 -> effects: model had 65.42-74.90 silence",
+  "override 88.40-92.20 -> silence: model had 88.38-92.20 air",
+  "override 97.60-101.48 -> silence: model had 97.50-101.58 air",
+  "music-led moment expected by the plan at 1.9-12.0 was missing (model had 1.90-6.00 air, 6.00-12.00 effects); set music",
+  "music-led moment expected by the plan at 66.0-74.9 was missing (model had 65.62-74.90 silence); set music",
+  "hit e11 at 26.0 sat in silence moment 26.0-33.75; gave it its own effects moment 26.00-26.60",
+  "sliver 49.80-50.00 silence merged into effects",
+  "sliver 50.00-50.21 effects merged into effects",
+  "sliver 62.00-62.17 silence merged into effects",
+  "sliver 65.62-66.00 silence merged into effects",
+  "sliver 88.38-88.40 air merged into effects",
+  "sliver 95.50-95.58 silence merged into effects",
+  "sliver 95.58-95.80 effects merged into effects",
+  "sliver 97.40-97.50 effects merged into effects",
+  "sliver 97.50-97.60 air merged into effects",
+  "sliver 101.48-101.58 air merged into effects"
+ ]
+}

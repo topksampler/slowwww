@@ -1,0 +1,1356 @@
+<title>slowwww V1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap">
+<style>
+/* Layout: a long-form design memo on the left, a live phone on the right that the memo drives. Typeset system, paper-white only. */
+:root{
+  --paper:#F4F1EA; --sheet:#FDFCF9; --ink:#1C1B19; --ink2:#5F5B53; --ink3:#8E897E;
+  --rule:#D8D2C4; --pencil:#2F4C9C; --pencil-soft:#E3E8F4; --press:#1C1B19;
+  --serif:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --hand:"Kalam", "Bradley Hand", "Segoe Print", cursive;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body{background:var(--paper);color:var(--ink)}
+body{font-family:var(--serif);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--pencil)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--pencil);outline-offset:2px}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.hand{font-family:var(--hand);color:var(--pencil)}
+
+/* page frame */
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 80px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:10px}
+.wm{font-family:var(--serif);font-weight:500;font-size:30px;letter-spacing:-.01em;margin:0}
+.wm span{display:inline-block;transition:letter-spacing 1.6s ease, font-weight 1.6s ease}
+.wm .w1{opacity:1}.wm .w2{opacity:.8;font-weight:400}.wm .w3{opacity:.6;font-weight:300}.wm .w4{opacity:.45;font-weight:300}
+.wm.drift .w2{margin-left:.04em}.wm.drift .w3{margin-left:.12em}.wm.drift .w4{margin-left:.24em}
+.top .mono{color:var(--ink2)}
+.hero{padding:30px 0 22px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:880px}
+.hero h1{font-weight:300;font-size:clamp(36px,5vw,58px);line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.hero h1 em{font-style:italic;font-weight:300}
+.hero p{font-size:21px;color:var(--ink2);margin:0;max-width:660px}
+.hero .note{font-family:var(--hand);color:var(--pencil);font-size:20px;transform:rotate(-1.2deg);display:inline-block}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:56px;align-items:start}
+.story{min-width:0}
+.stage{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px)}
+@media (max-width:1000px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .stage{position:relative;top:0;order:-1}
+}
+
+/* chapters */
+.ch{padding:34px 0 30px;border-top:1px solid var(--rule)}
+.ch:first-child{border-top:0;padding-top:0}
+.ch .mono{color:var(--pencil)}
+.ch h2{font-weight:400;font-size:34px;line-height:1.1;letter-spacing:-.01em;margin:8px 0 14px;text-wrap:balance}
+.ch p{margin:0 0 14px;max-width:640px}
+.ch ul{margin:0 0 14px;padding-left:20px;max-width:640px}
+.ch li{margin:0 0 6px}
+.show{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--ink);background:var(--sheet);padding:9px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:6px 8px 6px 0}
+.show:hover{background:var(--ink);color:var(--sheet)}
+.show::before{content:"";width:8px;height:8px;border:1px solid currentColor;border-radius:50%}
+.show.on::before{background:currentColor}
+pre.ascii{font-family:var(--mono);font-size:12.5px;line-height:1.45;background:var(--sheet);border:1px solid var(--rule);padding:16px 18px;overflow-x:auto;margin:6px 0 16px;color:var(--ink)}
+.rules{counter-reset:r;list-style:none;padding:0!important}
+.rules li{counter-increment:r;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px;padding:10px 0;border-bottom:1px solid var(--rule);margin:0!important}
+.rules li::before{content:counter(r);font-family:var(--mono);font-size:12px;color:var(--pencil);padding-top:4px}
+.rules b{font-weight:600}
+.fix{width:100%;border-collapse:collapse;font-size:16px;margin:4px 0 16px}
+.fix th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:400;color:var(--ink2);text-align:left;border-bottom:1px solid var(--ink);padding:6px 8px 6px 0}
+.fix td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top}
+.fix td:first-child{font-style:italic;color:var(--ink2);width:46%}
+.tablewrap{overflow-x:auto}
+.ask{background:var(--sheet);border:1px solid var(--ink);padding:18px 20px;margin:10px 0 0}
+.ask h3{font-weight:500;font-size:20px;margin:0 0 8px}
+.ask ol{margin:0;padding-left:20px}
+.ask li{margin:0 0 8px}
+
+/* ---------- phone ---------- */
+.phone{width:390px;max-width:100%;margin:0 auto;border-radius:52px;background:#141412;padding:12px;box-shadow:0 30px 60px -30px rgba(28,27,25,.45),0 2px 0 rgba(0,0,0,.2) inset}
+.screen{position:relative;height:780px;max-height:calc(100vh - 140px);min-height:600px;border-radius:40px;overflow:hidden;background:var(--paper)}
+@media (max-width:1000px){.screen{max-height:none;height:760px}}
+.sbar{position:absolute;inset:0 0 auto;height:46px;background:var(--paper);display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0;font-family:-apple-system,system-ui,sans-serif;font-size:15px;font-weight:600;z-index:30;pointer-events:none}
+.sbar .isl{position:absolute;left:50%;top:10px;width:118px;height:33px;border-radius:20px;background:#000;transform:translateX(-50%)}
+.sbar .ico{display:flex;gap:6px;align-items:center}
+.sbar .bat{width:24px;height:11px;border:1.5px solid currentColor;border-radius:3px;position:relative}
+.sbar .bat::after{content:"";position:absolute;inset:1.5px 5px 1.5px 1.5px;background:currentColor;border-radius:1px}
+.view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:58px 22px 170px;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .28s ease, transform .28s ease;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.view.on{opacity:1;pointer-events:auto;transform:none}
+.pm{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+.pm .wm{font-size:21px}
+.pm .mono{font-size:10px;color:var(--ink2)}
+.pm button{background:none;border:0;padding:0}
+.back{background:none;border:0;padding:0;font-style:italic;color:var(--ink2);font-size:16px;margin-bottom:14px}
+.back::before{content:"<  ";font-family:var(--mono);font-style:normal;font-size:12px}
+.vt{font-weight:300;font-size:36px;line-height:1.05;letter-spacing:-.015em;margin:0 0 6px;text-wrap:balance}
+.vs{font-style:italic;color:var(--ink2);margin:0 0 18px;font-size:16px}
+.lbl{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);border-bottom:1px solid var(--ink);padding-bottom:6px;margin:22px 0 0;display:flex;justify-content:space-between}
+.lbl b{font-weight:400;color:var(--pencil)}
+.btn{display:block;width:100%;padding:14px;border:1px solid var(--ink);background:var(--ink);color:var(--sheet);font-size:17px;text-align:center}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn + .btn{margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{border:1px solid var(--ink3);background:var(--sheet);padding:7px 11px;font-size:14.5px;line-height:1.2;border-radius:0;text-align:left}
+.chip:hover{border-color:var(--ink)}
+.chip.rec{border-color:var(--pencil);color:var(--pencil)}
+.chip.rec::after{content:"  my pick";font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.chip.done{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+
+/* the meter */
+.meter{margin:4px 0 0}
+.meter .big{display:flex;align-items:baseline;gap:10px}
+.meter .n{font-weight:300;font-size:84px;line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.meter .of{font-style:italic;font-size:19px;color:var(--ink2)}
+.meter .of button{background:none;border:0;border-bottom:1px dashed var(--pencil);color:var(--pencil);font-style:italic;font-size:19px;padding:0 1px}
+.ruler{position:relative;height:40px;margin-top:10px}
+.ruler svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ruler{touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.ruler input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;pointer-events:none}
+.ruler.drag circle{r:8}
+.ruler .hint{position:absolute;top:-22px;font-family:var(--hand);color:var(--pencil);font-size:14px;transform:translateX(-50%);white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.swipe{position:relative;overflow:hidden}
+.swipe .row{position:relative;background:var(--paper);display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:8px;padding:11px 0;touch-action:pan-y;transition:transform .2s, box-shadow .2s;user-select:none;-webkit-user-select:none}
+.swipe .strike{position:absolute;left:0;right:34px;top:30px;height:14px;pointer-events:none;overflow:visible}
+.swipe .strike path{fill:none;stroke:var(--pencil);stroke-width:2.4;stroke-linecap:round}
+.swipe.lifted{z-index:5;overflow:visible}
+.swipe.lifted .row{transform:rotate(-1.2deg) scale(1.02);box-shadow:0 14px 28px -12px rgba(28,27,25,.45);background:var(--sheet);padding-inline:8px}
+.swipe.struck .t{color:var(--ink3)}
+.setaside{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;font-family:var(--hand);color:var(--pencil);font-size:15.5px;border-bottom:1px solid var(--rule)}
+.setaside s{color:var(--ink3);font-family:var(--serif);font-size:16px;text-decoration-color:var(--pencil);text-decoration-thickness:2px}
+.setaside button{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline}
+.hl{outline:2px solid var(--pencil)!important;outline-offset:4px;animation:hlp 1.8s ease}
+@keyframes hlp{0%,100%{outline-color:transparent}15%,70%{outline-color:var(--pencil)}}
+.hold{position:relative;background:none;border:0;padding:0 0 6px;color:var(--ink2);font-size:14.5px;margin-top:22px}
+.hold::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--ink)}
+.hold.on::after{width:100%;transition:width 1.5s linear}
+/* tab bar: a printed running foot. Selected tab gets the heavy rule a magazine puts over a section head. */
+.tabs{position:absolute;left:0;right:0;bottom:0;height:78px;z-index:22;background:var(--paper);border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 6px 18px}
+.tabs button{position:relative;background:none;border:0;padding:9px 2px 0;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink3);min-width:0}
+.tabs button::before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:3px;background:var(--ink);transform:scaleX(0);transition:transform .25s ease}
+.tabs button.on{color:var(--ink)}
+.tabs button.on::before{transform:scaleX(1)}
+.tabs .tl{font-family:var(--serif);font-size:15px;line-height:1.1}
+.tabs button.on .tl{font-style:italic}
+.tabs .tv{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;color:var(--ink3)}
+.tabs button.on .tv{color:var(--pencil)}
+.tabs .tq{position:absolute;top:8px;right:22%;width:7px;height:7px;border-radius:50%;background:var(--pencil);display:none}
+.tabs .tq.on{display:block}
+.tg{width:20px;height:16px;display:block;position:relative}
+.tg-issue{border:1.4px solid currentColor;width:14px;height:17px}
+.tg-issue::after{content:"";position:absolute;left:2px;right:2px;top:3px;height:1.4px;background:currentColor;box-shadow:0 4px 0 currentColor,0 8px 0 currentColor}
+.tg-list::before,.tg-list::after{content:"";position:absolute;left:1px;right:1px;height:1.4px;background:currentColor}
+.tg-list::before{top:3px;box-shadow:0 5px 0 currentColor}
+.tg-list::after{top:13px;right:7px}
+.tg-shelf{border-bottom:2px solid currentColor}
+.tg-shelf::before,.tg-shelf::after{content:"";position:absolute;bottom:0;width:4px;border:1.4px solid currentColor;border-bottom:0}
+.tg-shelf::before{left:3px;height:13px;box-shadow:6px 2px 0 -1.4px var(--paper),6px 2px 0 0 currentColor}
+.tg-shelf::after{right:2px;height:15px}
+.tg-you{width:16px;height:17px}
+.tg-you::before{content:"";position:absolute;left:4px;top:0;width:8px;height:8px;border:1.4px solid currentColor;border-radius:50%}
+.tg-you::after{content:"";position:absolute;left:1px;right:1px;bottom:0;height:6px;border:1.4px solid currentColor;border-bottom:0;border-radius:8px 8px 0 0}
+/* layers */
+.layers{display:flex;gap:0;border:1px solid var(--ink);margin:0 0 6px;flex-wrap:wrap}
+.layers button{flex:1;min-width:0;background:transparent;border:0;border-right:1px solid var(--ink);padding:10px 6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;display:flex;gap:8px;justify-content:center;align-items:baseline}
+.layers button:last-child{border-right:0}
+.layers button span{font-family:var(--serif);font-size:18px;letter-spacing:0}
+.layers button.on{background:var(--ink);color:var(--sheet)}
+.layer{display:none;padding:26px 0 10px}
+.layer.on{display:block;animation:slipin .35s ease}
+.layer h2{font-weight:400;font-size:32px;line-height:1.1;letter-spacing:-.01em;margin:0 0 18px;text-wrap:balance}
+.things{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.thing{background:var(--sheet);border:1px solid var(--rule);padding:16px 16px 12px}
+.thing b{font-weight:500;font-size:22px}
+.thing p{margin:4px 0 10px;font-size:16px;color:var(--ink2)}
+.thing pre{margin:0;font-family:var(--mono);font-size:11.5px;line-height:1.5;color:var(--pencil);white-space:pre;overflow-x:auto}
+.rule{font-style:italic;color:var(--ink2);border-left:2px solid var(--pencil);padding-left:12px;margin:18px 0!important}
+.next{margin-top:8px;background:var(--ink);color:var(--sheet);border:0;padding:12px 18px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.next::after{content:"  >"}
+.acts-t{width:100%;border-collapse:collapse;font-size:16.5px}
+.acts-t th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:400;color:var(--ink2);text-align:left;border-bottom:1px solid var(--ink);padding:6px 10px 6px 0}
+.acts-t td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+.acts-t td:first-child b{font-family:var(--mono);font-weight:500;font-size:13px;color:var(--pencil)}
+.acts-t td:last-child{color:var(--ink2);font-style:italic;font-size:15px;white-space:nowrap}
+.acts-t tr{cursor:pointer}
+.acts-t tr:hover td{background:var(--sheet)}
+.gest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 16px}
+.gest div{background:var(--sheet);border:1px solid var(--rule);padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.gest b{font-family:var(--mono);font-weight:500;font-size:12px;color:var(--pencil)}
+.gest small{font-size:13px;color:var(--ink2);line-height:1.3}
+.demo-strike{position:relative;font-size:18px;align-self:flex-start}
+.demo-strike::after{content:"";position:absolute;right:0;top:55%;height:2px;background:var(--pencil);width:0;animation:strk 3s ease-in-out infinite;border-radius:2px}
+@keyframes strk{0%,15%{width:0}55%,100%{width:100%}}
+.demo-lift{font-size:18px;align-self:flex-start;background:var(--paper);padding:2px 8px;animation:lift 3s ease-in-out infinite}
+@keyframes lift{0%,20%,90%,100%{transform:none;box-shadow:none}40%,70%{transform:rotate(-2deg) translateY(-4px);box-shadow:0 10px 18px -8px rgba(28,27,25,.45)}}
+.demo-undo{font-family:var(--hand);color:var(--pencil);font-size:17px}
+.jr{list-style:none;padding:0!important;margin:0 0 10px}
+.jr li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--rule);margin:0!important}
+.jr button{background:none;border:0;padding:0;text-align:left;font-size:18px;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+.jr button:hover{text-decoration-color:var(--ink)}
+.jr code{font-family:var(--mono);font-size:12px;color:var(--pencil)}
+@media (max-width:640px){.things,.gest{grid-template-columns:minmax(0,1fr)}.jr li{grid-template-columns:minmax(0,1fr);gap:2px}.layers button{font-size:9px;flex-direction:column;align-items:center;gap:0}}
+.swipe.gone{animation:gone .35s ease forwards}
+@keyframes gone{to{height:0;opacity:0;padding:0;border:0}}
+.one{margin-top:12px;border:1px solid var(--pencil);background:var(--sheet);padding:12px 14px}
+.one .mono{color:var(--pencil);font-size:9.5px;display:flex;justify-content:space-between}
+.one p{margin:4px 0 0;font-family:var(--hand);color:var(--pencil);font-size:16px;line-height:1.35}
+.one .chips{margin-top:8px}
+.aside{background:none;border:0;padding:10px 0 0;font-style:italic;color:var(--ink2);font-size:14.5px;text-decoration:underline}
+.acts{display:grid;gap:0;margin-top:6px;border-top:1px solid var(--rule)}
+.acts button{background:none;border:0;border-bottom:1px solid var(--rule);text-align:left;padding:13px 0;font-size:17px;display:flex;justify-content:space-between;gap:8px}
+.acts button small{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ink2);text-transform:uppercase;padding-top:4px}
+.acts button.red{color:#8A2A1E}
+.rlab{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--ink2);letter-spacing:.08em;margin-top:2px}
+.rlab b{color:var(--pencil);font-weight:400}
+
+/* editor line */
+.desk{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;align-items:start;margin:16px 0 0;padding:10px 12px;background:var(--pencil-soft);border-left:2px solid var(--pencil)}
+.desk .dot{width:9px;height:9px;border-radius:50%;background:var(--pencil);margin-top:7px;animation:pulse 1.4s ease-in-out infinite}
+.desk.idle .dot{animation:none;opacity:.5}
+.desk p{margin:0;font-family:var(--hand);color:var(--pencil);font-size:16.5px;line-height:1.35}
+@keyframes pulse{50%{opacity:.25;transform:scale(.8)}}
+
+/* contents */
+.toc{list-style:none;margin:0;padding:0}
+.toc li{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:8px;padding:11px 0;border-bottom:1px solid var(--rule);align-items:start;cursor:pointer}
+.toc li:hover .t{text-decoration:underline;text-decoration-color:var(--rule)}
+.toc .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.toc .t{font-size:18px;line-height:1.2;margin-top:2px}
+.toc .m{font-family:var(--mono);font-size:12px;text-align:right;padding-top:16px;font-variant-numeric:tabular-nums}
+.toc .s{font-family:var(--hand);color:var(--pencil);font-size:14.5px;margin-top:3px;line-height:1.3}
+.toc li.out{opacity:.45}
+.toc li.out .m{text-decoration:line-through}
+.toc li.new{animation:slipin .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes slipin{from{opacity:0;transform:translateY(-10px) rotate(-1deg)}}
+.rowbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.rowbtns .btn{font-size:15px;padding:12px 8px}
+
+/* shelf */
+.shelf{display:flex;gap:10px;align-items:flex-end;margin-top:14px;padding-bottom:10px;border-bottom:3px solid var(--ink)}
+.spine{width:58px;background:var(--sheet);border:1px solid var(--rule);box-shadow:2px 2px 0 rgba(28,27,25,.06);padding:8px 6px;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+.spine .mono{font-size:8.5px;letter-spacing:.08em;color:var(--ink2)}
+.spine .st{font-size:11.5px;line-height:1.15}
+.spine:hover{transform:translateY(-3px)}
+.spine{transition:transform .2s}
+.spine.next{border:1px dashed var(--pencil);background:transparent;color:var(--pencil);justify-content:center;align-items:center;text-align:center}
+
+/* editor bar */
+.bar{position:absolute;left:0;right:0;bottom:78px;padding:10px 14px 8px;background:linear-gradient(to bottom,rgba(244,241,234,0),var(--paper) 22%);z-index:20}
+.bar .sugg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 2px 8px}
+.bar .sugg::-webkit-scrollbar{display:none}
+.bar .sugg button{flex:none;border:1px solid var(--rule);background:var(--sheet);font-family:var(--hand);color:var(--pencil);font-size:14px;padding:4px 10px}
+.bar form{display:flex;gap:8px;align-items:center}
+.bar .plus{flex:none;width:46px;height:46px;border:1px solid var(--ink);background:var(--ink);color:var(--sheet);font-size:26px;line-height:1;font-weight:300}
+.bar input{flex:1;min-width:0;height:46px;border:1px solid var(--ink);background:var(--sheet);font-family:var(--hand);font-size:17px;padding:0 12px;color:var(--ink)}
+.bar input::placeholder{color:var(--ink3)}
+.reply{position:absolute;left:14px;right:14px;bottom:150px;background:var(--sheet);border:1px solid var(--pencil);padding:12px 14px;z-index:21;box-shadow:0 10px 30px -14px rgba(28,27,25,.35);transform:rotate(-.4deg);display:none}
+.reply.on{display:block;animation:slipin .4s ease}
+.reply .mono{color:var(--pencil);font-size:9.5px}
+.reply p{margin:4px 0 0;font-family:var(--hand);color:var(--pencil);font-size:17px;line-height:1.35}
+.reply .you{font-family:var(--serif);font-style:italic;color:var(--ink2);font-size:14.5px;margin:0 0 6px}
+.reply .x{position:absolute;right:8px;top:6px;background:none;border:0;font-family:var(--mono);font-size:12px;color:var(--ink3)}
+.reply .undo{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);background:none;border:0;padding:0;margin-top:8px;text-decoration:underline}
+
+/* sheets */
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--sheet);border-top:1px solid var(--ink);padding:22px 22px 34px;z-index:40;transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.8,.2,1);max-height:88%;overflow-y:auto}
+.sheet.on{transform:none}
+.scrim{position:absolute;inset:0;background:rgba(28,27,25,.28);z-index:39;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet h3{font-weight:400;font-size:26px;line-height:1.1;margin:4px 0 8px}
+.sheet p{margin:0 0 12px;font-size:16px}
+.press{list-style:none;padding:0;margin:12px 0}
+.press li{font-family:var(--mono);font-size:12px;padding:6px 0;color:var(--ink3);display:flex;gap:10px}
+.press li.ok{color:var(--ink)}
+.press li.ok::before{content:"x";color:var(--pencil)}
+.press li::before{content:".";width:10px}
+
+/* share */
+.web{position:absolute;inset:0;background:#fff;padding:58px 0 0;font-family:-apple-system,system-ui,sans-serif}
+.web .url{margin:0 14px;background:#EEE;border-radius:10px;padding:9px 12px;font-size:14px;color:#555;text-align:center}
+.web .art{padding:22px 20px;color:#222}
+.web .art h4{font-family:Georgia,serif;font-size:28px;margin:0 0 6px;font-weight:400}
+.web .art p{font-family:Georgia,serif;font-size:16px;line-height:1.5;color:#333}
+.web .tb{position:absolute;left:0;right:0;bottom:0;height:84px;border-top:1px solid #ddd;background:#F7F7F7;display:flex;justify-content:space-around;align-items:flex-start;padding-top:14px}
+.web .tb button{background:none;border:0;font-size:12px;color:#0A64D8}
+.web .tb .sh{border:2px solid #0A64D8;border-radius:8px;padding:6px 10px;font-weight:600;animation:hint 1.6s ease-in-out infinite}
+@keyframes hint{50%{box-shadow:0 0 0 6px rgba(10,100,216,.15)}}
+.ios{position:absolute;left:8px;right:8px;bottom:8px;background:#F2F2F7;border-radius:16px;padding:14px;z-index:41;font-family:-apple-system,system-ui,sans-serif;transform:translateY(110%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.ios.on{transform:none}
+.ios .apps{display:flex;gap:16px;padding:6px 4px 12px;overflow:hidden}
+.ios .app{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:#333;background:none;border:0;padding:0}
+.ios .app i{width:58px;height:58px;border-radius:14px;display:block;background:#ccc}
+.ios .app.us i{background:var(--paper);border:1px solid var(--rule);position:relative}
+.ios .app.us i::after{content:"s";position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:36px;font-weight:400;color:var(--ink);line-height:1;padding-bottom:6px}
+.ios .app.us i::before{content:"";position:absolute;left:14px;right:14px;bottom:12px;height:2px;background:var(--pencil)}
+.ios .app.us{animation:hint2 1.6s ease-in-out infinite}
+@keyframes hint2{50%{transform:translateY(-3px)}}
+.slip{background:var(--sheet);border:1px solid var(--rule);padding:14px 16px 16px;box-shadow:0 2px 0 rgba(28,27,25,.05);transform:rotate(-.6deg)}
+.slip .mono{color:var(--ink2);font-size:9.5px}
+.slip .t{font-size:21px;line-height:1.15;margin:4px 0 2px}
+.slip .meta{font-family:var(--mono);font-size:10.5px;color:var(--ink2);letter-spacing:.06em}
+.ghosttxt{display:inline-block;background:var(--rule);color:transparent;border-radius:2px;animation:pulse 1.2s infinite}
+.pen{font-family:var(--hand);color:var(--pencil);font-size:17px;line-height:1.35;margin-top:10px;min-height:24px}
+.caret::after{content:"|";animation:pulse .8s infinite;margin-left:1px}
+
+/* lock */
+.lock{position:absolute;inset:0;background:linear-gradient(170deg,#3B4A6B 0%,#26314A 55%,#1A2136 100%);color:#fff;padding:70px 16px 30px;font-family:-apple-system,system-ui,sans-serif;text-align:center}
+.lock .d{font-size:17px;opacity:.85}
+.lock .clk{font-size:88px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.lock .wid{margin:16px auto 0;width:170px;background:rgba(253,252,249,.92);color:var(--ink);border-radius:20px;padding:12px 14px;text-align:left}
+.lock .wid .mono{font-size:8.5px;color:var(--ink2)}
+.lock .wid .n{font-family:var(--serif);font-size:30px;font-weight:300;line-height:1}
+.lock .wid .n i{font-size:14px;color:var(--ink2)}
+.lock .wid .bar2{height:4px;background:var(--rule);margin-top:6px;position:relative}
+.lock .wid .bar2 b{position:absolute;inset:0 auto 0 0;background:var(--pencil)}
+.notif{position:absolute;left:10px;right:10px;bottom:120px;background:rgba(245,245,247,.95);color:#111;border-radius:22px;padding:12px 14px;text-align:left;display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;cursor:pointer;border:0;animation:drop .6s cubic-bezier(.2,.8,.2,1) .4s both}
+@keyframes drop{from{opacity:0;transform:translateY(-30px)}}
+.notif i{width:38px;height:38px;border-radius:9px;background:var(--paper);border:1px solid var(--rule);display:grid;place-items:center;font-family:var(--serif);font-style:normal;font-size:22px;color:var(--ink)}
+.notif b{font-size:14px}
+.notif span{display:block;font-size:14px;line-height:1.3;margin-top:1px}
+.notif small{float:right;color:#777;font-size:12px}
+
+/* cover */
+.cover{background:var(--sheet);border:1px solid var(--rule);box-shadow:0 20px 40px -24px rgba(28,27,25,.4);padding:20px 20px 22px;margin:4px 0 18px;transform:rotate(-.5deg)}
+.cover .wm{font-size:26px}
+.cover .rule2{height:3px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:8px 0 6px}
+.cover .mono{font-size:9.5px;color:var(--ink2);display:flex;justify-content:space-between}
+.cover h4{font-weight:300;font-size:30px;line-height:1.05;margin:26px 0 6px;letter-spacing:-.01em}
+.cover .lede{font-style:italic;color:var(--ink2);font-size:15px;margin:0}
+.cover ul{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--rule)}
+.cover li{display:flex;justify-content:space-between;gap:8px;font-size:14.5px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.cover li span:last-child{font-family:var(--mono);font-size:11px;color:var(--ink2)}
+.cover .gnote{font-family:var(--hand);color:var(--pencil);font-size:18px;line-height:1.3;margin-top:14px;transform:rotate(-1deg)}
+.ways{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.way{border:1px solid var(--ink);background:var(--sheet);padding:12px 8px 10px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:118px}
+.way svg{width:30px;height:30px}
+.way b{font-weight:500;font-size:15px;line-height:1.15}
+.way span{font-size:12.5px;color:var(--ink2);line-height:1.25}
+.way.sel{background:var(--ink);color:var(--sheet)}
+.way.sel span{color:#CFCAC0}
+
+/* where we left off */
+.wwlo{background:var(--sheet);border:1px solid var(--rule);padding:18px 18px 8px}
+.wwlo .row{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15.5px;line-height:1.35}
+.wwlo .row:last-child{border-bottom:0}
+.wwlo .row .mono{color:var(--pencil);font-size:9.5px;padding-top:3px}
+.thread{display:flex;align-items:center;gap:8px;margin-top:5px}
+.thread .tr{flex:1;height:3px;background:var(--rule);position:relative}
+.thread .tr b{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.thread small{font-family:var(--mono);font-size:10px;color:var(--ink2)}
+
+/* card */
+.card{background:var(--sheet);border:1px dashed var(--ink3);padding:16px 16px 6px}
+.cq{margin:0 0 14px}
+.cq .q{font-size:17px;margin-bottom:6px}
+.circ{display:flex;justify-content:space-between;gap:4px}
+.circ button{position:relative;background:none;border:0;padding:10px 6px;font-size:16.5px;flex:1}
+.circ svg{position:absolute;inset:-2px -4px;width:calc(100% + 8px);height:calc(100% + 4px);pointer-events:none;overflow:visible}
+.circ svg path{fill:none;stroke:var(--pencil);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:260;transition:stroke-dashoffset .5s ease}
+.circ button.sel svg path{stroke-dashoffset:0}
+.pages{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-top:6px}
+.pages button{aspect-ratio:.7;border:1px solid var(--rule);background:var(--paper);padding:0;position:relative}
+.pages button.sel{border-color:var(--pencil);background:var(--pencil-soft)}
+.pages button.sel::after{content:"x";position:absolute;inset:0;display:grid;place-items:center;font-family:var(--hand);color:var(--pencil);font-size:16px}
+.pagesl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--ink2);margin-top:4px}
+.margin{width:100%;min-height:62px;border:0;border-bottom:1px solid var(--rule);background:transparent;font-family:var(--hand);font-size:17px;color:var(--pencil);resize:none;padding:4px 0}
+.photo{display:flex;gap:10px;align-items:center;border:1px solid var(--ink);background:transparent;width:100%;padding:12px;font-size:15.5px;margin-top:10px}
+.photo svg{width:22px;height:22px;flex:none}
+
+/* gift + house + you */
+.field{margin:14px 0 0}
+.field label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
+.field input{width:100%;border:0;border-bottom:1px solid var(--ink);background:transparent;font-family:var(--serif);font-size:20px;padding:4px 0;color:var(--ink)}
+.field textarea{width:100%;min-height:70px;border:1px solid var(--rule);background:var(--sheet);font-family:var(--hand);font-size:18px;color:var(--pencil);padding:8px 10px;resize:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}
+.seg button{border:0;background:transparent;padding:11px 6px;font-size:15px}
+.seg button + button{border-left:1px solid var(--ink)}
+.seg button.sel{background:var(--ink);color:var(--sheet)}
+.mast{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.mini{width:52px;height:70px;background:var(--sheet);border:1px solid var(--rule);padding:5px;font-size:7px;font-family:var(--mono);color:var(--ink2);box-shadow:2px 2px 0 rgba(28,27,25,.05)}
+.mini b{display:block;font-family:var(--serif);font-size:10px;color:var(--ink);font-weight:500;border-bottom:1px solid var(--ink);padding-bottom:2px;margin-bottom:12px}
+.mast .who{font-size:19px}
+.mast .st{font-size:14.5px;color:var(--ink2);line-height:1.35;margin-top:2px}
+.mast .hn{font-family:var(--hand);color:var(--pencil);font-size:15.5px;margin-top:4px;line-height:1.3}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:16.5px}
+.kv span:last-child{color:var(--ink2);text-align:right}
+.said{padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.said .y{font-style:italic;color:var(--ink2)}
+.said .e{font-family:var(--hand);color:var(--pencil);font-size:15.5px;margin-top:3px}
+.said .mono{font-size:9px;color:var(--ink3)}
+.quiet{font-style:italic;color:var(--ink2);font-size:14.5px;text-align:center;margin:22px 0 0}
+.danger{background:none;border:0;padding:0;color:var(--ink2);font-size:14.5px;text-decoration:underline;margin-top:20px}
+
+/* pdf */
+.pdf{background:#5A5852;position:absolute;inset:0;padding:60px 16px 30px;overflow-y:auto}
+.pdf .pg{background:var(--sheet);padding:22px 20px;font-size:13px;line-height:1.5;margin:0 auto 12px;max-width:330px}
+.pdf .pg h5{font-weight:400;font-size:22px;margin:16px 0 8px;line-height:1.1}
+.pdf .pg .rh{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);border-bottom:1px solid var(--rule);padding-bottom:4px}
+.pdf .pg p{margin:0 0 8px;text-align:left}
+.pdf .close{position:absolute;top:56px;right:16px;background:var(--sheet);border:0;padding:6px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;z-index:2}
+
+/* tour */
+.tour{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin:14px auto 0;max-width:400px}
+.tour button{border:1px solid var(--rule);background:transparent;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;color:var(--ink2)}
+.tour button.on{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.cap{text-align:center;font-style:italic;color:var(--ink2);font-size:15px;margin:12px auto 0;max-width:380px;min-height:44px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:440px){
+  .phone{border-radius:0;padding:0;background:transparent;box-shadow:none;width:100%}
+  .screen{border-radius:18px;border:1px solid var(--rule);height:720px}
+  .ways{grid-template-columns:1fr}
+  .way{min-height:0}
+  .ch h2{font-size:28px}
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1 class="wm" id="wm"><span class="w1">slow</span><span class="w2">w</span><span class="w3">w</span><span class="w4">w</span></h1>
+    <span class="mono">V1 journey &middot; a proposal &middot; 17 Oct 2026</span>
+  </header>
+
+
+  <div class="grid">
+    <div class="story">
+      <section class="hero">
+        <h1>Four things, eight actions, four tabs.</h1>
+        <p>V1 is built in layers. Each layer uses only the one below it, so the app stays small and every control means one thing.</p>
+        <span class="note">Go one layer at a time. The phone on the right is clickable.</span>
+      </section>
+
+      <nav class="layers" id="layers" aria-label="Layers">
+        <button data-l="0" class="on"><span>0</span>Things</button>
+        <button data-l="1"><span>1</span>Actions</button>
+        <button data-l="2"><span>2</span>Parts</button>
+        <button data-l="3"><span>3</span>Tabs</button>
+        <button data-l="4"><span>4</span>Journeys</button>
+      </nav>
+
+      <!-- LAYER 0 -->
+      <section class="layer on" data-l="0">
+        <h2>Everything in slowwww is one of four things.</h2>
+        <div class="things">
+          <div class="thing"><b>Piece</b><p>One thing you meant to read. A talk, an essay, a book, or just a wish.</p><pre>waiting > planned > in an issue > read
+              \> set aside</pre></div>
+          <div class="thing"><b>Issue</b><p>Pieces that fill one sitting. Opens with Where we left off, ends with the card.</p><pre>filling > ready > made > read</pre></div>
+          <div class="thing"><b>Editor</b><p>The one voice that works on your pieces. It speaks in only three ways.</p><pre>note    what it is doing
+ask     one question, with its pick
+done    what changed, with undo</pre></div>
+          <div class="thing"><b>Reader</b><p>You, or someone you start one for. A name, a sitting length, ways to read.</p><pre>Lalith . 30 min . screen + paper</pre></div>
+        </div>
+        <p class="rule">The list is pieces that are waiting. The shelf is issues that are made. Neither is a new thing.</p>
+        <button class="next" data-next="1">Next: actions</button>
+      </section>
+
+      <!-- LAYER 1 -->
+      <section class="layer" data-l="1">
+        <h2>Eight actions, each with one gesture, the same everywhere.</h2>
+        <div class="tablewrap"><table class="acts-t">
+          <thead><tr><th>Action</th><th>Gesture</th><th>On</th></tr></thead>
+          <tbody>
+            <tr data-go="home" data-hl="#plus"><td><b>add</b></td><td>the + button, share, or forward on WhatsApp</td><td>piece, reader</td></tr>
+            <tr data-go="list" data-hl="#list .swipe"><td><b>change</b></td><td>tap it, a sheet opens</td><td>piece, issue, reader</td></tr>
+            <tr data-go="list" data-hl="#list .swipe" data-demo="hold"><td><b>move</b></td><td>hold it, it lifts like a slip of paper, drop it</td><td>piece</td></tr>
+            <tr data-go="list" data-hl="#list .swipe" data-demo="strike"><td><b>remove</b></td><td>draw a line through it, right to left</td><td>piece, reader</td></tr>
+            <tr data-go="home" data-hl="#reply"><td><b>undo</b></td><td>the word "undo", on every done</td><td>anything</td></tr>
+            <tr data-go="home" data-hl="#ein"><td><b>tell</b></td><td>write in the bar, or on the card</td><td>editor</td></tr>
+            <tr data-go="list" data-hl="#one"><td><b>answer</b></td><td>tap a word, or do nothing and the pick applies tonight</td><td>editor</td></tr>
+            <tr data-go="home" data-hl="#mk"><td><b>make</b></td><td>"Make it now", or tell it "go now"</td><td>issue</td></tr>
+          </tbody>
+        </table></div>
+        <p class="rule">No system controls. No red delete buttons, no iOS pop-ups, no edit mode, no swipe buttons. Removing is crossing out in pencil. Nothing asks "are you sure", because everything has undo.</p>
+        <div class="gest">
+          <div><b>Remove</b><span class="demo-strike">Shooting an Elephant</span><small>the line follows your finger; past half, it stays crossed out</small></div>
+          <div><b>Move</b><span class="demo-lift">Fun to Imagine</span><small>hold for a moment, it lifts and tilts; the others make room</small></div>
+          <div><b>Undo</b><span class="demo-undo">Set aside. <u>undo</u></span><small>written in place of the line, for the rest of the session</small></div>
+        </div>
+        <p>Read is the ninth, and it is just opening an issue.</p>
+        <button class="next" data-next="2">Next: parts</button>
+      </section>
+
+      <!-- LAYER 2 -->
+      <section class="layer" data-l="2">
+        <h2>Six parts. Each one is built only from the actions.</h2>
+<pre class="ascii">
+  PART     WHAT IT IS                         ACTIONS IT USES
+  -------  ---------------------------------  ----------------------
+  Row      a piece or an issue on a line      change, move, remove
+  Ruler    the sitting length, 15 to 60 min   change (drag)
+  Note     the editor's line, in pencil       (editor speaks: note)
+  Chip     a word you can tap                 answer
+  Bar      the strip at the bottom            tell, add
+  Sheet    one thing, opened up               change, remove, undo
+</pre>
+        <p class="rule">A screen is only allowed to use these six parts. If a screen needs something else, the design is wrong, not the parts.</p>
+        <button class="show" data-go="home" data-hl="#r1">Ruler</button><button class="show" data-go="home" data-hl="#desk">Note</button><button class="show" data-go="list" data-hl="#one">Chip</button><button class="show" data-go="home" data-hl="#bar">Bar</button>
+        <br><button class="next" data-next="3">Next: screens</button>
+      </section>
+
+      <!-- LAYER 3 -->
+      <section class="layer" data-l="3">
+        <h2>Four tabs, one per thing you look after. The editor is on every one.</h2>
+<pre class="ascii">
+  NEXT ISSUE        LIST              SHELF             YOU
+  the issue         the pieces        made issues       the reader
+  +-------------+   +-------------+   +-------------+   +-------------+
+  | 16 of 30    |   | one thing   |   | |1|2|3|     |   | name, 30 min|
+  | ruler       |   |  for you    |   | issues      |   | screen+paper|
+  | Make it now |   | rows: hold, |   | threads     |   | readers at  |
+  | editor note |   |  cross out  |   |             |   |  your door  |
+  | contents    |   |             |   |             |   |             |
+  | [+] editor  |   | [+] editor  |   |             |   |             |
+  +-------------+   +-------------+   +-------------+   +-------------+
+  ==Next issue==      List  .         Shelf             You
+     16 of 30       4 waiting        3 issues          Lalith
+</pre>
+        <ul>
+          <li><b>Each tab is one of the four things.</b> The editor is not a tab: it is the note line and the bar, on Next issue and List.</li>
+          <li><b>The tab bar is a printed running foot.</b> A serif label, a live value in mono under it (16 of 30, 4 waiting), and a heavy ink rule over the open tab, like a section head in a magazine. No system icons.</li>
+          <li><b>One pencil dot</b> on List when the editor has a question for you. That is the only badge in the app.</li>
+          <li>The first minute and an issue arriving are full screens without tabs. Everything else is a sheet over a tab.</li>
+        </ul>
+        <button class="show" data-go="home">Next issue</button><button class="show" data-go="list">List</button><button class="show" data-go="shelf">Shelf</button><button class="show" data-go="you">You</button>
+        <br><button class="next" data-next="4">Next: journeys</button>
+      </section>
+
+      <!-- LAYER 4 -->
+      <section class="layer" data-l="4">
+        <h2>Every journey is a few base actions in a row.</h2>
+        <ul class="jr">
+          <li><button data-go="first1">First minute</button><code>add piece > change name > change length</code></li>
+          <li><button data-go="share">Share a link</button><code>add piece > editor asks > answer, or nothing</code></li>
+          <li><button data-go="list" data-hl="#list .swipe">Change your mind</button><code>change, move or remove > undo</code></li>
+          <li><button data-go="home" data-hl="#mk">Go now</button><code>make issue</code></li>
+          <li><button data-go="lock">An issue arrives</button><code>read issue</code></li>
+          <li><button data-go="card">Feedback</button><code>tell editor, on the card</code></li>
+          <li><button data-go="gift">Start one for someone</button><code>add reader > change reader > add piece</code></li>
+          <li><button data-go="house">Family</button><code>several readers, one door</code></li>
+        </ul>
+        <p class="rule">Decided: the curator is now "your editor", a new reader starts at 30 minutes, and an unanswered pick applies that evening.</p>
+      </section>
+    </div>
+
+    <aside class="stage" aria-label="Clickable prototype">
+      <div class="phone">
+        <div class="screen" id="screen">
+          <div class="sbar"><span id="clock">9:41</span><span class="isl"></span><span class="ico"><svg width="17" height="11" viewBox="0 0 17 11"><g fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></g></svg><span class="bat"></span></span></div>
+
+          <!-- FIRST MINUTE 1 -->
+          <section class="view" data-v="first1">
+            <div style="text-align:center;margin:30px 0 34px"><div class="wm" style="font-size:34px"><span class="w1">slow</span><span class="w2">w</span><span class="w3">w</span><span class="w4">w</span></div><div style="width:70px;height:3px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:10px auto 0"></div></div>
+            <h2 class="vt">What have you been meaning to get to?</h2>
+            <p class="vs">A talk, an article, a book, a course, or just a subject. It becomes a magazine made for you.</p>
+            <div class="field" style="margin-top:6px"><input id="f1in" placeholder="Paste a link, or say it in a few words" style="font-size:17px" aria-label="What have you been meaning to get to"></div>
+            <div class="lbl" style="margin-top:22px">Or start with one of these <b>examples</b></div>
+            <div class="chips" id="f1ex">
+              <button class="chip" data-t="Fun to Imagine" data-m="Richard Feynman &middot; BBC, 1983 &middot; video &middot; 66 min">Fun to Imagine, Feynman</button>
+              <button class="chip" data-t="How to Do Great Work" data-m="Paul Graham &middot; essay &middot; about 70 min">How to Do Great Work</button>
+              <button class="chip" data-t="The ragas of Carnatic music" data-m="a subject &middot; your editor finds the sources">The ragas of Carnatic music</button>
+              <button class="chip" data-t="Shooting an Elephant" data-m="George Orwell &middot; essay, 1936 &middot; 14 min">Shooting an Elephant</button>
+              <button class="chip" data-t="Surprise me" data-m="your editor picks something you would not have">Surprise me</button>
+            </div>
+            <p class="quiet">Nothing is ever due. An issue is made when there is enough for a sitting.</p>
+          </section>
+
+          <!-- FIRST MINUTE 2 -->
+          <section class="view" data-v="first2">
+            <div class="cover" style="margin-top:10px">
+              <div class="wm"><span class="w1">slow</span><span class="w2">w</span><span class="w3">w</span><span class="w4">w</span></div>
+              <div class="rule2"></div>
+              <div class="mono"><span>No. 1 for <span id="f2name">...</span></span><span>in the making</span></div>
+              <div class="slip" style="margin-top:20px;transform:rotate(-1.2deg)">
+                <div class="mono">First thing</div>
+                <div class="t" id="f2t">Fun to Imagine</div>
+                <div class="meta" id="f2m">Richard Feynman</div>
+                <div class="pen" id="f2pen"></div>
+              </div>
+            </div>
+            <div id="f2step1">
+              <div class="field"><label for="f2in">Whose magazine is this?</label><input id="f2in" value="" placeholder="Your name, as it goes on the cover"></div>
+              <button class="btn" style="margin-top:16px" id="f2ok">That's me</button>
+            </div>
+            <div id="f2step2" hidden>
+              <div class="lbl">One sitting is about <b id="f2len">30 min</b></div>
+              <div class="ruler" id="r2"></div>
+              <div class="rlab"><span>15</span><span>drag to change it any time</span><span>60</span></div>
+              <div class="lbl">Two ways to read every issue</div>
+              <div class="ways" style="grid-template-columns:1fr 1fr">
+                <button class="way sel" data-w="s"><svg viewBox="0 0 30 30"><rect x="6" y="3" width="18" height="24" fill="none" stroke="currentColor"/><line x1="10" y1="9" x2="20" y2="9" stroke="currentColor"/><line x1="10" y1="13" x2="20" y2="13" stroke="currentColor"/><line x1="10" y1="17" x2="17" y2="17" stroke="currentColor"/></svg><b>On your screen</b><span>A PDF, made for you, anywhere</span></button>
+                <button class="way sel" data-w="p"><svg viewBox="0 0 30 30"><path d="M4 8 L15 5 L26 8 L26 25 L15 22 L4 25 Z" fill="none" stroke="currentColor"/><line x1="15" y1="5" x2="15" y2="22" stroke="currentColor"/></svg><b>In your hands</b><span>Printed and left at your door, PDF too</span></button>
+              </div>
+              <button class="btn" style="margin-top:16px" data-go="home" id="f2go">Open my magazine</button>
+            </div>
+          </section>
+
+          <!-- HOME -->
+          <section class="view" data-v="home" id="home">
+            <div class="pm"><span class="wm"><span class="w1">slow</span><span class="w2">w</span><span class="w3">w</span><span class="w4">w</span></span><span class="mono">No. <span class="ino">4</span> for <span class="nm">Lalith</span></span></div>
+            <div class="meter">
+              <div class="big"><span class="n" id="hn">16</span><span class="of">of <button id="hlen" title="Change the length">30</button> minutes</span></div>
+              <div class="ruler" id="r1"></div>
+              <div class="rlab"><span>15</span><span id="hstate">filling</span><span>60</span></div>
+            </div>
+            <div class="rowbtns">
+              <button class="btn" id="mk">Make it now</button>
+              <button class="btn ghost" id="wt">Wait till it's full</button>
+            </div>
+            <div class="desk" id="desk"><span class="dot"></span><p id="deskp">Your editor is reading Shooting an Elephant. 14 minutes, and it will fit.</p></div>
+            <div class="lbl">In No. <span class="ino">4</span> <b id="tocsum"></b></div>
+            <ul class="toc" id="toc"></ul>
+          </section>
+
+          <!-- LIST TAB -->
+          <section class="view" data-v="list">
+            <div class="pm"><span class="wm"><span class="w1">slow</span><span class="w2">w</span><span class="w3">w</span><span class="w4">w</span></span><span class="mono">Nothing is due</span></div>
+            <h2 class="vt">Your list</h2>
+            <p class="vs">Read top to bottom. Hold one to move it, cross one out to set it aside.</p>
+            <div class="one" id="one"></div>
+            <ul class="toc" id="list" style="margin-top:6px"></ul>
+            <div id="struckrows"></div><button class="aside" id="asideb" hidden></button>
+          </section>
+
+          <!-- MARGIN -->
+          <section class="view" data-v="margin">
+            <button class="back" data-go="list">Your list</button>
+            <div class="slip" style="transform:none">
+              <div class="mono">On your list &middot; added Thursday from YouTube</div>
+              <div class="t">Introduction to Ancient Greek History</div>
+              <div class="meta">Donald Kagan &middot; Open Yale &middot; 24 lectures &middot; about 24 hours</div>
+            </div>
+            <div id="mthread" style="margin-top:14px"></div>
+            <div class="chips" id="mchips">
+              <button class="chip rec" data-a="best3">The best three</button>
+              <button class="chip" data-a="all">The whole course</button>
+              <button class="chip" data-a="one">Just lecture 1</button>
+              <button class="chip" data-a="why">Why those three?</button>
+            </div>
+            <div class="field" style="margin-top:18px"><label for="min">Or write in the margin</label><input id="min" placeholder="more about the people, fewer battles" style="font-family:var(--hand);font-size:18px;color:var(--pencil)"></div>
+          </section>
+
+          <!-- SHARE -->
+          <section class="view" data-v="share" style="padding:0">
+            <div class="web">
+              <div class="url">paulgraham.com</div>
+              <div class="art"><h4>How to Do Great Work</h4><p>If you collected lists of techniques for doing great work in a lot of different fields, what would the intersection look like? I decided to find out by making it.</p><p>Partly my goal was to create a guide that could be used by someone working in any field. But I was also curious about the shape of the intersection.</p><p style="color:#999">...</p></div>
+              <div class="tb"><button>&lt;</button><button>&gt;</button><button class="sh" id="shbtn">Share</button><button>Tabs</button></div>
+            </div>
+            <div class="scrim" id="shscrim"></div>
+            <div class="ios" id="ios">
+              <div style="font-size:13px;color:#666;padding:0 4px 8px">How to Do Great Work &middot; paulgraham.com</div>
+              <div class="apps">
+                <button class="app"><i style="background:#34C759"></i>Messages</button>
+                <button class="app"><i style="background:#25D366"></i>WhatsApp</button>
+                <button class="app us" id="usapp"><i></i>slowwww</button>
+                <button class="app"><i style="background:#FF9500"></i>Notes</button>
+              </div>
+            </div>
+            <div class="sheet" id="shsheet" style="background:var(--paper)">
+              <div class="mono" style="color:var(--ink2);display:flex;justify-content:space-between"><span>slowwww</span><span id="shst">reading</span></div>
+              <div class="slip" style="margin-top:12px">
+                <div class="mono">Added to your list</div>
+                <div class="t" id="sht"><span class="ghosttxt">How to Do Great Work, an essay</span></div>
+                <div class="meta" id="shm"><span class="ghosttxt">Paul Graham, 2023</span></div>
+                <div class="pen" id="shpen"></div>
+              </div>
+              <div class="chips" id="shchips" hidden>
+                <button class="chip rec" data-a="two">Two parts</button>
+                <button class="chip" data-a="one">One long Sunday issue</button>
+                <button class="chip" data-a="later">Keep it for later</button>
+              </div>
+              <p class="quiet" id="shfoot" style="margin-top:14px">You can close this. Your editor keeps going.</p>
+            </div>
+          </section>
+
+          <!-- LOCK -->
+          <section class="view" data-v="lock" style="padding:0">
+            <div class="lock">
+              <div class="d">Saturday 18 October</div>
+              <div class="clk">7:02</div>
+              <div class="wid">
+                <div class="mono">slowwww &middot; No. 5</div>
+                <div class="n">6 <i>of 30 min</i></div>
+                <div class="bar2"><b style="width:17%"></b></div>
+                <div class="mono" style="margin-top:6px">No. 4 is ready</div>
+              </div>
+              <button class="notif" data-go="arrive"><i>s</i><div><small>now</small><b>slowwww</b><span>No. 4 for Lalith is ready. 30 minutes. It opens where you left off, with Feynman, part 3.</span></div></button>
+            </div>
+          </section>
+
+          <!-- ARRIVE -->
+          <section class="view" data-v="arrive">
+            <button class="back" data-go="home">Home</button>
+            <div class="cover">
+              <div class="wm"><span class="w1">slow</span><span class="w2">w</span><span class="w3">w</span><span class="w4">w</span></div>
+              <div class="rule2"></div>
+              <div class="mono"><span>No. 4 for <span class="nm">Lalith</span></span><span>18 Oct 2026</span></div>
+              <h4>Fun to Imagine, part 3</h4>
+              <p class="lede">Feynman on why rubber bands get warm, and what "jiggling" really means.</p>
+              <ul><li><span>Where we left off</span><span>2</span></li><li><span>Fun to Imagine, part 3</span><span>14</span></li><li><span>Shooting an Elephant</span><span>14</span></li></ul>
+              <div class="gnote">Orwell is short and sharp. Save him for the second cup.</div>
+            </div>
+            <div class="lbl">Three ways to read No. 4</div>
+            <div class="ways" id="ways">
+              <button class="way" data-go="pdf"><svg viewBox="0 0 30 30"><rect x="6" y="3" width="18" height="24" fill="none" stroke="currentColor"/><line x1="10" y1="9" x2="20" y2="9" stroke="currentColor"/><line x1="10" y1="13" x2="20" y2="13" stroke="currentColor"/></svg><b>On this screen</b><span>Open the PDF now</span></button>
+              <button class="way" data-w="home"><svg viewBox="0 0 30 30"><rect x="5" y="10" width="20" height="10" fill="none" stroke="currentColor"/><rect x="9" y="4" width="12" height="6" fill="none" stroke="currentColor"/><rect x="9" y="17" width="12" height="9" fill="none" stroke="currentColor"/></svg><b>Print at home</b><span>A booklet, 9 sheets, fold and staple</span></button>
+              <button class="way sel" data-w="door"><svg viewBox="0 0 30 30"><rect x="8" y="3" width="14" height="24" fill="none" stroke="currentColor"/><circle cx="19" cy="15" r="1" fill="currentColor"/></svg><b>At your door</b><span>Tomorrow by 7, with the paper</span></button>
+            </div>
+            <button class="btn ghost" style="margin-top:14px" data-go="left">Turn to page one</button>
+          </section>
+
+          <!-- PDF -->
+          <section class="view" data-v="pdf" style="padding:0">
+            <div class="pdf">
+              <button class="close" data-go="arrive">Close</button>
+              <div class="pg"><div class="rh"><span>Where we left off</span><span>No. 4 for Lalith</span></div><h5>Where we left off</h5><p>Last time you read Fun to Imagine, part 2, and circled "right" for length. You lost the thread at page 11, where Feynman moves from magnets to rubber bands, so this part starts there again, slower.</p><p>You are following two threads: Feynman (3 of 5) and Greek history (starting in No. 6).</p></div>
+              <div class="pg"><div class="rh"><span>Fun to Imagine, part 3</span><span>3</span></div><h5>Why the rubber band gets warm</h5><p>Stretch a rubber band quickly and touch it to your lip. It is warm. Let it relax and it cools. Feynman uses this small, almost silly experiment to open the question he cares about: what is heat, really, if it is not a substance that flows?</p><p>His answer is jiggling. Everything is made of atoms, and the atoms are always moving...</p></div>
+            </div>
+          </section>
+
+          <!-- WHERE WE LEFT OFF -->
+          <section class="view" data-v="left">
+            <button class="back" data-go="arrive">The cover</button>
+            <div class="mono" style="color:var(--pencil)">Page one of No. 4</div>
+            <h2 class="vt" style="margin-top:6px">Where we left off</h2>
+            <div class="wwlo" style="margin-top:12px">
+              <div class="row"><span class="mono">Last time</span><span>No. 3: Fun to Imagine, part 2, and Once More to the Lake.</span></div>
+              <div class="row"><span class="mono">You told us</span><span>Length was right. You lost the thread on page 11, at the jump to rubber bands, so part 3 starts there again, slower. <span class="hand">"Loved the lake."</span></span></div>
+              <div class="row"><span class="mono">Threads</span><span>Feynman<div class="thread"><span class="tr"><b style="width:60%"></b></span><small>3 of 5</small></div><div style="margin-top:8px">Greek history, the best three lectures</div><div class="thread"><span class="tr"><b style="width:0%"></b></span><small>starts No. 6</small></div></span></div>
+              <div class="row"><span class="mono">Why now</span><span>Orwell came in on Friday and filled it to 30 minutes.</span></div>
+              <div class="row"><span class="mono">Still waiting</span><span>How to Do Great Work (2 parts), the ragas (your editor is still choosing).</span></div>
+            </div>
+            <button class="btn ghost" style="margin-top:16px" data-go="card">Skip to the card at the back</button>
+          </section>
+
+          <!-- CARD -->
+          <section class="view" data-v="card">
+            <button class="back" data-go="left">No. 4</button>
+            <div class="mono" style="color:var(--pencil)">The back page of No. 4</div>
+            <h2 class="vt" style="margin-top:6px">How was it?</h2>
+            <p class="vs">Circle one in each row. It takes less than a minute.</p>
+            <div class="card">
+              <div class="cq"><div class="q">Length</div><div class="circ" data-g="len"><button>too short</button><button>right</button><button>too long</button></div></div>
+              <div class="cq"><div class="q">Density</div><div class="circ" data-g="den"><button>too light</button><button>right</button><button>too dense</button></div></div>
+              <div class="cq"><div class="q">Where did you lose the thread? Tap the page.</div><div class="pages" id="pages"></div><div class="pagesl"><span>p. 1</span><button style="background:none;border:0;padding:0;font:inherit;color:var(--pencil);text-decoration:underline" id="nolose">I didn't</button><span>p. 24</span></div></div>
+              <div class="cq"><div class="q">Next, more of</div><div class="circ" data-g="nx"><button>the same</button><button>shorter things</button><button>surprise me</button></div></div>
+              <div class="cq"><textarea class="margin" id="cnote" aria-label="Margin note" placeholder="a note in the margin, if you like"></textarea></div>
+            </div>
+            <button class="photo"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" fill="none" stroke="currentColor"/><circle cx="12" cy="13" r="4" fill="none" stroke="currentColor"/><rect x="8" y="3" width="8" height="3" fill="none" stroke="currentColor"/></svg>Or photograph the card on your paper copy</button>
+            <button class="btn" style="margin-top:10px" id="csend">Send it to your editor</button>
+            <div class="reply" id="cdone" style="position:relative;left:auto;right:auto;bottom:auto;margin-top:14px"><div class="mono">Your editor</div><p id="cdonep"></p></div>
+          </section>
+
+          <!-- SHELF -->
+          <section class="view" data-v="shelf">
+            <div class="pm"><span class="wm"><span class="w1">slow</span><span class="w2">w</span><span class="w3">w</span><span class="w4">w</span></span><span class="mono">3 issues</span></div>
+            <h2 class="vt">Shelf</h2>
+            <p class="vs">Every issue so far. Tap one to read it.</p>
+            <div class="shelf" id="shelf2" style="margin-top:4px"></div>
+            <div class="lbl">Issues</div>
+            <ul class="toc" id="shelfl"></ul>
+            <div class="lbl">Threads</div>
+            <div style="padding:12px 0;border-bottom:1px solid var(--rule)">Fun to Imagine<div class="thread"><span class="tr"><b style="width:60%"></b></span><small>3 of 5</small></div></div>
+            <div style="padding:12px 0;border-bottom:1px solid var(--rule)">Greek history, the best three<div class="thread"><span class="tr"><b style="width:0"></b></span><small>No. 6</small></div></div>
+          </section>
+
+          <!-- GIFT -->
+          <section class="view" data-v="gift">
+            <button class="back" data-go="you">You</button>
+            <h2 class="vt">Start a magazine for someone</h2>
+            <p class="vs">They never need the app. You make the first cover.</p>
+            <div class="cover" style="padding:16px 16px 14px">
+              <div class="wm" style="font-size:20px"><span class="w1">slow</span><span class="w2">w</span><span class="w3">w</span><span class="w4">w</span></div>
+              <div class="rule2"></div>
+              <div class="mono"><span>No. 1 for <span id="gname">Amma</span></span><span>a gift from Lalith</span></div>
+              <div class="gnote" id="gnoteout">For your mornings, with chai. Love, Lalith</div>
+            </div>
+            <div class="field"><label for="gin">Their name, as it goes on the cover</label><input id="gin" value="Amma"></div>
+            <div class="field"><label>Three things they love</label><div class="chips" id="gl"><button class="chip done">gardening</button><button class="chip done">temple history</button><button class="chip done">old Kannada songs</button><button class="chip">+ another</button></div></div>
+            <div class="field"><label for="gnote">A note, printed in handwriting on their first cover</label><textarea id="gnote">For your mornings, with chai. Love, Lalith</textarea></div>
+            <div class="field"><label>Their first piece</label><div class="seg" id="gfirst"><button class="sel">Your editor finds it</button><button>I'll forward one</button></div></div>
+            <div class="field"><label>How it reaches them</label><div class="seg" id="greach"><button class="sel">At their door</button><button>On their WhatsApp</button></div></div>
+            <button class="btn" style="margin-top:18px" id="gok">Start Amma's magazine</button>
+            <div class="reply" id="gdone" style="position:relative;left:auto;right:auto;bottom:auto;margin-top:14px"><div class="mono">Your editor</div><p>Lovely. I'm looking for a first piece on the temples of Belur and Halebidu, in Kannada and English. You'll see it before it prints. Her copy rides with yours, in the same run.</p></div>
+          </section>
+
+          <!-- HOUSE -->
+          <section class="view" data-v="house">
+            <button class="back" data-go="you">You</button>
+            <h2 class="vt">Our house</h2>
+            <p class="vs">Three magazines, one door, one print run.</p>
+            <div class="mast"><div class="mini"><b>slowwww</b>No. 4<br>Lalith</div><div><div class="who">Lalith</div><div class="st">No. 4 ready. At the door tomorrow by 7.</div></div></div>
+            <div class="mast"><div class="mini"><b>slowwww</b>No. 2<br>Amma</div><div><div class="who">Amma</div><div class="st">Read No. 2. Shared with you:</div><div class="hn">"More like the Belur piece. The print was a bit small."</div><div class="st" style="font-size:13px">Her editor moved her type up a size.</div></div></div>
+            <div class="mast"><div class="mini"><b>slowwww</b>No. 1<br>Appa</div><div><div class="who">Appa</div><div class="st">No. 1 is being made: cricket in the 1983 World Cup.</div></div></div>
+            <div class="lbl">For the table</div>
+            <p style="font-size:15.5px;margin:10px 0">One piece that goes into everyone's issue this week, to read and talk about at dinner.</p>
+            <div class="slip" style="transform:rotate(.4deg)"><div class="mono">This week, for all three</div><div class="t">The story of filter coffee in Karnataka</div><div class="meta">about 9 min &middot; your editors agreed on it</div></div>
+            <p class="quiet">You see only what each person shares with you.</p>
+          </section>
+
+          <!-- YOU -->
+          <section class="view" data-v="you">
+            <div class="pm"><span class="wm"><span class="w1">slow</span><span class="w2">w</span><span class="w3">w</span><span class="w4">w</span></span><span class="mono">Reader file</span></div>
+            <h2 class="vt">You</h2>
+            <p class="vs">What your editor knows about how you read, and everything you have told it.</p>
+            <div class="kv"><span>Name on the cover</span><span class="nm">Lalith</span></div>
+            <div class="kv"><span>One sitting</span><span><span class="lenv">30</span> minutes, set on the page</span></div>
+            <div class="kv"><span>Ways to read</span><span>Screen and paper</span></div>
+            <div class="kv"><span>Reading pace</span><span>about 150 words a minute, from 3 cards</span></div>
+            <div class="lbl">What it has noticed</div>
+            <div class="said"><div>You finish essays, and you lose the thread in long middles.</div><div class="e">So I keep book parts under 20 minutes and put a short piece after them.</div></div>
+            <div class="lbl">Things you told it</div>
+            <div id="saidlog"></div>
+            <div class="lbl">Readers at your door</div>
+            <div class="kv"><span class="nm">Lalith</span><span>you</span></div>
+            <button class="kv" style="width:100%;background:none;border:0;border-bottom:1px solid var(--rule);text-align:left" data-go="gift"><span>+ Start one for someone</span><span>add a reader</span></button>
+            <button class="kv" style="width:100%;background:none;border:0;border-bottom:1px solid var(--rule);text-align:left" data-go="house"><span>Our house</span><span>2 others</span></button>
+            <button class="hold" id="hold">Hold to clear your list, issues and cards</button>
+          </section>
+
+          <!-- shared overlays -->
+          <div class="reply" id="reply"><button class="x" aria-label="Close">x</button><div class="you" id="ryou"></div><div class="mono">Your editor</div><p id="rp"></p><button class="undo" id="rundo" hidden>Undo</button></div>
+          <div class="bar" id="bar">
+            <div class="sugg" id="sugg" hidden>
+              <button>what are you doing?</button><button>go now</button><button>make it 25 minutes</button>
+            </div>
+            <form id="ebar"><button type="button" class="plus" id="plus" aria-label="Add something">+</button><input id="ein" placeholder="tell your editor, like: go now" aria-label="Write to your editor" autocomplete="off"></form>
+          </div>
+          <nav class="tabs" id="tabs" aria-label="Sections">
+            <button data-go="home" data-tab="home"><i class="tg tg-issue"></i><span class="tl">Next issue</span><span class="tv" id="tv-home">16 of 30</span></button>
+            <button data-go="list" data-tab="list"><i class="tg tg-list"></i><span class="tl">List</span><span class="tv" id="tv-list">4 waiting</span><b class="tq" id="tq"></b></button>
+            <button data-go="shelf" data-tab="shelf"><i class="tg tg-shelf"></i><span class="tl">Shelf</span><span class="tv">3 issues</span></button>
+            <button data-go="you" data-tab="you"><i class="tg tg-you"></i><span class="tl">You</span><span class="tv nm">Lalith</span></button>
+          </nav>
+          <div class="scrim" id="scrim"></div>
+          <div class="sheet" id="mksheet">
+            <div class="mono" style="color:var(--pencil)">Going to press</div>
+            <h3 id="mkh">No. 4 now, at 21 minutes?</h3>
+            <p id="mkp">It will hold Where we left off and Fun to Imagine, part 3. Orwell is still being read, so he would go into No. 5.</p>
+            <div id="mkbtns"><button class="btn" id="mkgo">Make it now</button><button class="btn ghost" id="mkwait">Wait a minute for Orwell</button></div>
+            <ul class="press" id="press" hidden><li>Writing Where we left off</li><li>Setting Fun to Imagine, part 3</li><li>Drawing two diagrams</li><li>Making the PDF and the booklet</li></ul>
+          </div>
+          <div class="sheet" id="itemsheet">
+            <div class="mono" style="color:var(--ink2)" id="isk"></div>
+            <h3 id="ist"></h3>
+            <div class="desk idle" style="margin:6px 0 10px"><span class="dot"></span><p id="isn"></p></div>
+            <div id="isread"><div class="lbl" style="margin-top:8px">Read it as</div><div class="seg" style="grid-template-columns:1fr 1fr 1fr;margin-top:8px" id="isseg"><button data-r="whole">One sitting</button><button data-r="parts">In parts</button><button data-r="best">The best bits</button></div></div>
+            <div class="acts" id="isacts"></div>
+          </div>
+          <div class="sheet" id="addsheet">
+            <div class="mono" style="color:var(--pencil)">Add to your list</div>
+            <h3>What would you like in your magazine?</h3>
+            <p>In your clipboard: <b>youtube.com/watch?v=Unzc731iCUY</b></p>
+            <button class="btn" id="addclip">Add "How to Speak", Patrick Winston</button>
+            <button class="btn ghost" data-go="share">Share from another app instead</button>
+            <p class="quiet">Or forward anything to slowwww on WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+      <div class="tour" id="tour">
+        <button data-go="first1">first minute</button><button data-go="home">next issue</button><button data-go="list">list</button><button data-go="share">share</button><button data-go="margin">margin</button><button data-go="lock">lock screen</button><button data-go="arrive">arrival</button><button data-go="left">left off</button><button data-go="card">card</button><button data-go="shelf">shelf</button><button data-go="gift">gift</button><button data-go="house">house</button><button data-go="you">you</button>
+      </div>
+      <p class="cap" id="cap"></p>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $ = function(s,r){return (r||document).querySelector(s)};
+  var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  setTimeout(function(){ $$('.wm').forEach(function(w){w.classList.add('drift')}) }, 300);
+
+  var S = {
+    name:'Lalith', len:30, no:4,
+    toc:[
+      {id:'wwlo', k:'Always first', t:'Where we left off', m:2, s:'What you said about No. 3, and your threads.'},
+      {id:'fey', k:'Feature &middot; part 3 of 5', t:'Fun to Imagine, part 3', m:14, s:'Starts again at the rubber bands, where you lost it.'},
+      {id:'orw', k:'Short', t:'Shooting an Elephant', m:14, s:'', reading:true}
+    ],
+    list:[
+      {id:'kag', k:'Course &middot; from YouTube', t:'Introduction to Ancient Greek History', m:'24h', s:'Waiting on one answer, above. My pick is the best three.'},
+      {id:'bern', k:'Video &middot; from YouTube', t:'What Does Music Mean?', m:55, s:'Leonard Bernstein, 1958. Two parts, after Feynman.'},
+      {id:'carl', k:'Podcast &middot; 6 episodes', t:'Blueprint for Armageddon', m:'6h', s:'Kept for later. I will plan it when you ask.'},
+      {id:'lake', k:'Essay', t:'Once More to the Lake', m:11, s:'Read in No. 3. You wrote "loved the lake".', done:true},
+      {id:'raga', k:'A wish &middot; voice note', t:'I want to understand ragas', m:'..', s:'Looking. Two good starts so far, I want a third.'}
+    ],
+    shelf:[
+      {no:1,t:'Fun to Imagine, part 1',d:'11 Oct',m:30,v:'right'},
+      {no:2,t:'Fun to Imagine, part 2',d:'14 Oct',m:33,v:'right'},
+      {no:3,t:'Fun to Imagine, part 2 and the lake',d:'16 Oct',m:31,v:'right, lost at p. 11'}
+    ],
+    said:[]
+  };
+
+  /* ---------- ruler ---------- */
+  function ruler(el, opts){
+    var min=15,max=60;
+    el.innerHTML = '<svg viewBox="0 0 300 40" preserveAspectRatio="none"></svg><input type="range" min="'+min+'" max="'+max+'" step="1" aria-label="Minutes in one sitting">';
+    var svg=el.querySelector('svg'), inp=el.querySelector('input');
+    function draw(){
+      var len=S.len, fill=opts.fill?opts.fill():0, h='';
+      for(var i=min;i<=max;i++){
+        var x=(i-min)/(max-min)*296+2, tall=(i%5===0)?18:10, on=(i-min)<fill && i<=len;
+        var col = i>len ? 'var(--rule)' : (on?'var(--ink)':'var(--ink3)');
+        var w = on?2.2:1;
+        h+='<line x1="'+x+'" x2="'+x+'" y1="'+(28-tall)+'" y2="28" stroke="'+col+'" stroke-width="'+w+'"/>';
+      }
+      var lx=(len-min)/(max-min)*296+2;
+      h+='<line x1="'+lx+'" x2="'+lx+'" y1="0" y2="34" stroke="var(--pencil)" stroke-width="2"/>';
+      h+='<circle cx="'+lx+'" cy="34" r="6" fill="var(--pencil)"/><circle cx="'+lx+'" cy="34" r="2" fill="var(--sheet)"/>';
+      svg.innerHTML=h; inp.value=len;
+    }
+    inp.addEventListener('input', function(){ S.len=+inp.value; opts.onchange&&opts.onchange(); });
+    function at(e){ var r=el.getBoundingClientRect(); var v=Math.round(min+(e.clientX-r.left)/r.width*(max-min)); v=Math.max(min,Math.min(max,v)); if(v!==S.len){ S.len=v; opts.onchange&&opts.onchange(); } }
+    el.addEventListener('pointerdown', function(e){ el.setPointerCapture(e.pointerId); el.classList.add('drag'); at(e); });
+    el.addEventListener('pointermove', function(e){ if(el.classList.contains('drag')) at(e); });
+    ['pointerup','pointercancel'].forEach(function(t){ el.addEventListener(t, function(){ el.classList.remove('drag'); }); });
+    return draw;
+  }
+
+  /* ---------- home ---------- */
+  function filled(){
+    var t=0; S.toc.forEach(function(x){ if(!x.reading && !x.out && !x.skip) t+=x.m; }); return t;
+  }
+  function reflow(){
+    var t=0;
+    S.toc.forEach(function(x){
+      if(x.skip){x.out=true;return}
+      if(x.reading){x.out=false;return}
+      if(t + x.m <= S.len || x.id==='wwlo'){ t+=x.m; x.out=false; } else x.out=true;
+    });
+  }
+  var drawR1, drawR2;
+  function renderHome(){
+    reflow();
+    var f=filled();
+    $('#hn').textContent=f; $('#hlen').textContent=S.len;
+    $$('.lenv').forEach(function(e){e.textContent=S.len});
+    $$('.nm').forEach(function(e){e.textContent=S.name});
+    var st = f>=S.len-1 ? 'full, ready to print' : (S.len-f)+' min to go';
+    var anyReading = S.toc.some(function(x){return x.reading});
+    $('#hstate').innerHTML = '<b>'+st+'</b>';
+    $('#tocsum').textContent = S.toc.filter(function(x){return !x.out}).length+' pieces';
+    $('#toc').innerHTML = S.toc.map(function(x){
+      var s = x.reading ? '<span class="caret">reading it now</span>' : (x.out ? (x.skip?'Skipped. It stays on your list.':'Will not fit at '+S.len+' minutes. It moves to No. '+(S.no+1)+'.') : x.s);
+      return '<li class="'+(x.out?'out':'')+(x.fresh?' new':'')+'" data-i="'+x.id+'"><div><div class="k">'+x.k+'</div><div class="t">'+x.t+'</div><div class="s">'+s+'</div></div><div class="m">'+x.m+'</div></li>';
+    }).join('');
+    S.toc.forEach(function(x){x.fresh=false});
+    var vis=S.list.filter(function(x){return !x.done && !x.removed});
+    $('#list').innerHTML = vis.map(function(x){
+      return '<li class="swipe'+(x.fresh?' new':'')+'" data-i="'+x.id+'" style="display:block;padding:0"><svg class="strike" viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M300 8 C 220 4, 120 11, 0 6" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1"/></svg><div class="row"><div><div class="k">'+x.k+'</div><div class="t">'+x.t+'</div><div class="s">'+x.s+'</div></div><div class="m">'+x.m+'</div></div></li>';
+    }).join('') || '<li style="display:block;cursor:default"><div class="s">Your list is empty, and that is fine. Your editor will surprise you, or forward it anything.</div></li>';
+    var rem=S.list.filter(function(x){return x.removed});
+    $('#struckrows').innerHTML = rem.filter(function(x){return x.recent}).map(function(x){return '<div class="setaside"><span><s>'+x.t+'</s> set aside.</span><button data-un="'+x.id+'">undo</button></div>'}).join('');
+    var old=rem.filter(function(x){return !x.recent});
+    $('#asideb').hidden=!old.length; $('#asideb').textContent=old.length+' set aside. Bring one back';
+    renderOne();
+    bindSwipes();
+    $('#tv-home').textContent = f+' of '+S.len;
+    $('#tv-list').textContent = vis.length+' waiting';
+    $('#tq').classList.toggle('on', pending().length>0);
+    S.list.forEach(function(x){x.fresh=false});
+    var sh = S.shelf.map(function(x,i){return '<button class="spine" style="height:'+(76+i*4)+'px" data-go="pdf"><span class="mono">No. '+x.no+'</span><span class="st">'+x.t.split(',')[0]+'</span></button>'}).join('') + '<button class="spine next" style="height:88px" data-go="home"><span class="mono" style="color:var(--pencil)">No. '+S.no+'</span><span class="st" style="font-family:var(--hand)">in the making</span></button>';
+    $('#shelf2').innerHTML = sh;
+    $('#shelfl').innerHTML = S.shelf.slice().reverse().map(function(x){return '<li data-go="pdf"><div><div class="k">No. '+x.no+' &middot; '+x.d+'</div><div class="t">'+x.t+'</div><div class="s">You circled: '+x.v+'</div></div><div class="m">'+x.m+'</div></li>'}).join('');
+    $('#mkh').textContent = anyReading ? 'No. '+S.no+' now, at '+f+' minutes?' : 'No. '+S.no+' now, at '+f+' minutes';
+    var inn = S.toc.filter(function(x){return !x.out && !x.reading}).map(function(x){return x.t}).join(', ');
+    $('#mkp').textContent = anyReading ? 'It will hold '+inn+'. Orwell is still being read, so he would go into No. '+(S.no+1)+'.' : 'It will hold '+inn+'. About two minutes to set, then it is on your shelf.';
+    $('#mkwait').hidden = !anyReading;
+    drawR1 && drawR1(); drawR2 && drawR2();
+  }
+
+  function desk(t, idle){ $('#deskp').textContent=t; $('#desk').classList.toggle('idle', !!idle); }
+
+  var orwellTimer=null;
+  function startOrwell(){
+    clearTimeout(orwellTimer);
+    orwellTimer=setTimeout(function(){
+      var o=S.toc.find(function(x){return x.id==='orw'});
+      if(o && o.reading){ o.reading=false; o.fresh=true; o.s='Short and sharp. A good second piece after Feynman.'; renderHome();
+        desk(filled()>=S.len ? 'Orwell fits. No. 4 is full and can go to press whenever you like.' : 'Orwell is set. No. 4 is at '+filled()+' of '+S.len+'.', true); }
+    }, 5200);
+  }
+
+  /* ---------- editor bar ---------- */
+  var lastUndo=null;
+  function say(you, t, undo){
+    $('#ryou').textContent = you ? '"'+you+'"' : '';
+    $('#rp').textContent = t;
+    lastUndo = undo||null; $('#rundo').hidden = !undo;
+    var r=$('#reply'); r.classList.remove('on'); void r.offsetWidth; r.classList.add('on');
+    if(you){ S.said.unshift({y:you,e:t}); renderSaid(); }
+  }
+  function renderSaid(){
+    $('#saidlog').innerHTML = (S.said.length?S.said:[{y:'Nothing about cricket, please.',e:'Noted. No cricket, unless you ask.'}]).map(function(x){return '<div class="said"><div class="y">"'+x.y+'"</div><div class="e">'+x.e+'</div></div>'}).join('');
+  }
+  $('#reply .x').onclick=function(){ $('#reply').classList.remove('on') };
+  $('#rundo').onclick=function(){ if(lastUndo){ lastUndo(); lastUndo=null; $('#rundo').hidden=true; $('#rp').textContent='Undone. Back as it was.'; } };
+
+  function ask(q){
+    var t=q.trim(), l=t.toLowerCase(); if(!t) return;
+    var m;
+    if(/what.*(doing|happening)|status|what's next|whats next/.test(l)){
+      var o=S.toc.find(function(x){return x.id==='orw'});
+      say(t, (o&&o.reading ? 'Reading Shooting an Elephant for No. 4, it is 14 minutes and will fit. ' : 'No. 4 is set and ready to print. ')+'Meanwhile: choosing a third source on ragas, and waiting on you for one thing, whether you want all of the Greek history course or the best three lectures.');
+    } else if(/\b(go|now|print|immediately|make it now)\b/.test(l) && !/minute/.test(l)){
+      say(t,'On it. Here is what No. 4 would hold.'); setTimeout(openMake,500);
+    } else if((m=l.match(/(\d{2})\s*(min|minutes)?/)) && /(make|minute|shorter|longer|length|min)/.test(l)){
+      var prev=S.len, n=Math.max(15,Math.min(60,+m[1])); S.len=n; renderHome();
+      var outs=S.toc.filter(function(x){return x.out}).map(function(x){return x.t});
+      say(t,'Done, one sitting is now '+n+' minutes, for this issue and the next ones.'+(outs.length?' '+outs.join(', ')+' moves to No. '+(S.no+1)+'.':' Everything still fits.'), function(){S.len=prev;renderHome();});
+    } else if(/skip|drop|remove|not now/.test(l)){
+      var hit=S.toc.concat(S.list).find(function(x){return l.indexOf(x.t.toLowerCase().split(' ').slice(-1)[0])>-1 || (x.id==='orw'&&/orwell|elephant/.test(l)) || (x.id==='fey'&&/feynman|imagine/.test(l)) || (x.id==='kag'&&/greek|kagan/.test(l))});
+      if(hit && S.toc.indexOf(hit)>-1){ hit.skip=true; renderHome(); say(t,'Struck '+hit.t+' from No. 4. It stays on your list, nothing is lost. No. 4 is now '+filled()+' minutes.', function(){hit.skip=false;renderHome();}); }
+      else say(t,'Which one? Tap the line in the contents and tell me in its margin.');
+    } else if(/understand|learn|want to|curious|teach me/.test(l)){
+      var item={id:'w'+Date.now(),k:'A wish &middot; just now',t:t.replace(/^i want to /i,'').replace(/^./,function(c){return c.toUpperCase()}),m:'..',s:'Looking for the best way in. I\'ll bring you two or three to choose from.',fresh:true};
+      S.list.unshift(item); renderHome(); say(t,'Lovely one. It is on your list. I will look for a primary source, something with a different angle, and something you can hear about. Back with a shortlist this evening.', function(){S.list.splice(S.list.indexOf(item),1);renderHome();});
+      desk('Your editor is looking for ways into "'+item.t+'".');
+    } else if(/why/.test(l)){
+      say(t,'Every pick has to add something new, work on paper and come from someone trustworthy. Then I rank by: primary source first, fills the biggest gap, still true in five years, a different angle, fits how you read. Tap any line to ask about that one.');
+    } else if(/more|less|fewer|like|love|hate|don't|dont/.test(l)){
+      say(t,'Noted in your reader file. You will see it in No. '+(S.no+1)+', and page one will say so.');
+    } else {
+      say(t,'Noted. I have put it in your reader file and will act on it for the next issue. Ask me "what are you doing?" any time.');
+    }
+  }
+  $('#ebar').addEventListener('submit', function(e){ e.preventDefault(); var v=$('#ein').value; $('#ein').value=''; ask(v); });
+  $$('#sugg button').forEach(function(b){ b.onclick=function(){ ask(b.textContent) } });
+
+  /* ---------- sheets ---------- */
+  function openSheet(id){ $('#scrim').classList.add('on'); $(id).classList.add('on'); }
+  function closeSheets(){ $('#scrim').classList.remove('on'); $$('#screen > .sheet').forEach(function(s){s.classList.remove('on')}); }
+  $('#scrim').onclick=closeSheets;
+  function openMake(){ renderHome(); $('#press').hidden=true; $('#mkbtns').hidden=false; $$('#press li').forEach(function(l){l.classList.remove('ok')}); openSheet('#mksheet'); }
+  $('#mk').onclick=openMake;
+  $('#wt').onclick=function(){ say('','Good. I will make No. 4 the moment it reaches '+S.len+' minutes and tell you once, when it is ready.') };
+  $('#hlen').onclick=function(){ var inp=$('#r1 input'); inp.focus(); say('','Drag the ruler under the number. The contents reflow as you go.') };
+  $('#mkwait').onclick=function(){ closeSheets(); clearTimeout(orwellTimer); desk('Finishing Orwell now...'); orwellTimer=setTimeout(function(){ var o=S.toc.find(function(x){return x.id==='orw'}); o.reading=false;o.fresh=true;o.s='Short and sharp. A good second piece after Feynman.'; renderHome(); desk('Orwell is in. No. 4 is full at '+filled()+' minutes.',true); openMake(); },1600); };
+  $('#mkgo').onclick=function(){
+    $('#mkbtns').hidden=true; $('#press').hidden=false;
+    var lis=$$('#press li'); lis.forEach(function(l,i){ setTimeout(function(){l.classList.add('ok')}, 500+i*600) });
+    setTimeout(function(){ closeSheets(); go('arrive'); }, 500+lis.length*600+400);
+  };
+  $('#plus').onclick=function(){ openSheet('#addsheet') };
+  $('#addclip').onclick=function(){
+    closeSheets();
+    var it={id:'win',k:'Lecture &middot; from your clipboard',t:'How to Speak',m:'63',s:'<span class="caret">Patrick Winston, MIT. Reading it</span>',fresh:true};
+    S.list.unshift(it); renderHome();
+    setTimeout(function(){ it.s='An hour, and very good on paper. Two issues, or one weekend issue? I\'ll make it two unless you say.'; it.m='63'; renderHome(); },1800);
+  };
+
+  /* ---------- the one question ---------- */
+  var QS=[
+    {id:'kag', q:'Greek history is 24 hours of lectures. The best three, about 75 minutes over three issues, or the whole course?', c:[['best3','The best three',1],['all','The whole course'],['one','Just lecture 1']]},
+    {id:'win', q:'How to Speak is an hour. Two issues, or one weekend issue?', c:[['two','Two issues',1],['one','One weekend issue']]},
+    {id:'raga', q:'For ragas, would you rather start from listening or from the theory?', c:[['listen','Listening first',1],['theory','The theory']]}
+  ];
+  function pending(){ return QS.filter(function(q){ var it=S.list.find(function(x){return x.id===q.id}); return it && !it.removed && !q.answered; }); }
+  function renderOne(){
+    var p=pending(), el=$('#one');
+    if(!p.length){ el.innerHTML='<div class="mono"><span>Nothing needs you</span><span>all clear</span></div><p>Every item on your list has a plan. Change any of them by tapping it.</p>'; return; }
+    var q=p[0];
+    el.innerHTML='<div class="mono"><span>One thing for you</span><span>pick applies tonight</span></div><p>'+q.q+'</p><div class="chips">'+q.c.map(function(c){return '<button class="chip'+(c[2]?' rec':'')+'" data-q="'+q.id+'" data-a="'+c[0]+'">'+c[1]+'</button>'}).join('')+'<button class="chip" data-q="'+q.id+'" data-a="pick">You decide</button></div>';
+  }
+  var ANS={
+    kag:{best3:['The best three lectures, about 75 min, from No. 6.','75'],all:['The whole course, one lecture per issue, always with a short piece after it.','24h'],one:['Lecture 1 only, in No. 5. Then I will ask again.','40'],pick:['The best three lectures, about 75 min, from No. 6.','75']},
+    win:{two:['Two issues, No. 5 and No. 6.','63'],one:['One weekend issue, on its own.','63'],pick:['Two issues, No. 5 and No. 6.','63']},
+    raga:{listen:['Listening first: three short pieces, each with what to listen for.','..'],theory:['The theory first, from the swaras up.','..'],pick:['Listening first: three short pieces, each with what to listen for.','..']}
+  };
+  document.addEventListener('click', function(e){
+    var b=e.target.closest('#one .chip'); if(!b) return;
+    var id=b.getAttribute('data-q'), a=b.getAttribute('data-a'), q=QS.find(function(x){return x.id===id}), it=S.list.find(function(x){return x.id===id});
+    q.answered=true; var r=ANS[id][a]; it.s=r[0]; it.m=r[1]; it.fresh=true;
+    $('#one').style.opacity=.3; setTimeout(function(){ $('#one').style.opacity=1; renderHome(); },220);
+  });
+
+  /* ---------- remove = cross it out, move = hold and drop ---------- */
+  function removeItem(x){
+    x.removed=true; x.recent=true; renderHome();
+    lastUndo=function(){ x.removed=false; x.recent=false; x.fresh=true; renderHome(); };
+  }
+  document.addEventListener('click', function(e){ var b=e.target.closest('[data-un]'); if(!b) return; var x=S.list.find(function(y){return y.id===b.getAttribute('data-un')}); x.removed=false; x.recent=false; x.fresh=true; renderHome(); });
+  function bindSwipes(){
+    $$('#list .swipe').forEach(function(li){
+      var row=$('.row',li), path=$('.strike path',li), x0=null, y0=0, dx=0, moved=false, timer=null, lifted=false;
+      function setStrike(f){ path.style.strokeDashoffset = 1-f; }
+      row.addEventListener('pointerdown', function(e){
+        x0=e.clientX; y0=e.clientY; dx=0; moved=false; lifted=false;
+        timer=setTimeout(function(){ if(!moved){ lifted=true; li.classList.add('lifted'); row.setPointerCapture(e.pointerId); } },380);
+      });
+      row.addEventListener('pointermove', function(e){
+        if(x0===null) return;
+        if(lifted){
+          var sibs=$$('#list .swipe').filter(function(o){return o!==li});
+          var after=sibs.find(function(o){ var r=o.getBoundingClientRect(); return e.clientY < r.top + r.height/2; });
+          if(after){ if(li.nextElementSibling!==after) li.parentNode.insertBefore(li, after); } else if(li.parentNode.lastElementChild!==li) li.parentNode.appendChild(li);
+          moved=true; return;
+        }
+        dx=Math.min(0,e.clientX-x0);
+        if(Math.abs(e.clientX-x0)>6 || Math.abs(e.clientY-y0)>6){ moved=true; clearTimeout(timer); }
+        if(dx<-6){ row.setPointerCapture && row.setPointerCapture(e.pointerId); setStrike(Math.min(1,-dx/(row.offsetWidth*0.5))); }
+      });
+      function end(){
+        if(x0===null) return; clearTimeout(timer); x0=null;
+        if(lifted){
+          lifted=false; li.classList.remove('lifted');
+          var before=S.list.slice(), ids=$$('#list .swipe').map(function(o){return o.getAttribute('data-i')});
+          var vis=ids.map(function(id){return S.list.find(function(y){return y.id===id})});
+          S.list = vis.concat(S.list.filter(function(y){return vis.indexOf(y)<0}));
+          var it=S.list.find(function(y){return y.id===li.getAttribute('data-i')});
+          renderHome(); say('','Moved '+it.t+'. Your list is read top to bottom.', function(){ S.list=before; renderHome(); });
+        } else if(dx < -row.offsetWidth*0.5){
+          setStrike(1); var it2=S.list.find(function(y){return y.id===li.getAttribute('data-i')}); setTimeout(function(){ removeItem(it2); },220);
+        } else { path.style.transition='stroke-dashoffset .25s'; setStrike(0); setTimeout(function(){path.style.transition=''},260); }
+        if(moved){ li.dataset.swiped='1'; setTimeout(function(){ delete li.dataset.swiped },60); }
+      }
+      row.addEventListener('pointerup', end); row.addEventListener('pointercancel', end);
+    });
+  }
+  // hold to confirm the one thing undo cannot cover
+  (function(){ var h=$('#hold'), t=null;
+    function stop(){ clearTimeout(t); h.classList.remove('on'); }
+    h.addEventListener('pointerdown', function(){ h.classList.add('on'); t=setTimeout(function(){ h.classList.remove('on'); h.textContent='Cleared. Your editor starts fresh with you.'; },1500); });
+    ['pointerup','pointerleave','pointercancel'].forEach(function(ev){ h.addEventListener(ev, stop); });
+  })();
+  $('#asideb').onclick=function(){ var x=S.list.filter(function(y){return y.removed && !y.recent})[0]; if(x){ x.removed=false; x.fresh=true; renderHome(); say('','Brought back '+x.t+'. It is at the top of your list again.'); } };
+
+  /* ---------- item sheet: add, update, move, remove ---------- */
+  var NOTE={
+      wwlo:'Page one of every issue. This time it says you lost the thread at page 11 of part 2, so part 3 starts there.',
+      fey:'Part 3 of 5. I trimmed the magnets section you had already read and drew the rubber band experiment as a diagram.',
+      orw:'14 minutes, an essay from 1936. I picked it because you finished Once More to the Lake in one go and wrote "loved the lake".',
+      kag:'24 hours of lectures. I would take the best three: the rise of Athens, Pericles, and the plague.',
+      raga:'Two good starts so far: a lecture by T. M. Krishna and a short book chapter. I want one more you can hear.',
+      win:'Patrick Winston\'s last lecture at MIT, on speaking. Works well on paper, he talks in lists.',
+      pg:'Paul Graham, about 70 minutes read slowly.'
+  };
+  var sheetItem=null;
+  function openItem(id){
+    var inToc=S.toc.find(function(y){return y.id===id}), x=inToc||S.list.find(function(y){return y.id===id}); if(!x) return;
+    sheetItem=x;
+    $('#isk').innerHTML=(inToc?'In No. '+S.no+' &middot; ':'On your list &middot; ')+x.k;
+    $('#ist').textContent=x.t; $('#isn').textContent=NOTE[id]||x.s.replace(/<[^>]+>/g,'');
+    $('#isread').hidden=!!inToc || id==='raga';
+    $$('#isseg button').forEach(function(b){ b.classList.toggle('sel', b.getAttribute('data-r')===(x.read||'parts')); });
+    var a=[];
+    if(inToc){
+      if(id!=='wwlo'){ a.push(['next','Move it to No. '+(S.no+1),'later']); }
+      if(id==='fey'){ a.push(['short','Make it shorter','14 to 10 min']); }
+      a.push(['talk','Talk to your editor about it','margin']);
+      if(id!=='wwlo') a.push(['skip','Take it out of this issue','stays on your list','red']);
+    } else {
+      if(/^\d+$/.test(String(x.m))) a.push(['now','Put it in No. '+S.no,'next issue']);
+      a.push(['top','Move it to the top of the list','sooner']);
+      a.push(['later','Keep it for later','no plan yet']);
+      a.push(['talk','Talk to your editor about it','margin']);
+      a.push(['remove','Remove from my list','undo any time','red']);
+    }
+    $('#isacts').innerHTML=a.map(function(r){return '<button data-ia="'+r[0]+'" class="'+(r[3]||'')+'"><span>'+r[1]+'</span><small>'+r[2]+'</small></button>'}).join('');
+    openSheet('#itemsheet');
+  }
+  $$('#isseg button').forEach(function(b){ b.onclick=function(){
+    $$('#isseg button').forEach(function(y){y.classList.remove('sel')}); b.classList.add('sel');
+    var r=b.getAttribute('data-r'), x=sheetItem; x.read=r;
+    x.s = r==='whole' ? 'In one sitting, a long weekend issue of its own.' : (r==='best'?'Only the best bits. I will pick them and tell you why.':'In parts, under 20 minutes each, with a short piece after.');
+    x.fresh=true; $('#isn').textContent='Done. '+x.s; renderHome();
+  }});
+  document.addEventListener('click', function(e){
+    var b=e.target.closest('#isacts button'); if(!b) return;
+    var a=b.getAttribute('data-ia'), x=sheetItem; closeSheets();
+    if(a==='remove'){ removeItem(x); return; }
+    if(a==='talk'){ if(x.id==='kag'){ go('margin'); return; } $('#ein').placeholder='about '+x.t+'...'; $('#ein').focus({preventScroll:true}); return; }
+    if(a==='skip'){ x.skip=true; renderHome(); say('','Took '+x.t+' out of No. '+S.no+'. It is still on your list.', function(){x.skip=false;renderHome();}); return; }
+    if(a==='next'){ x.skip=true; renderHome(); say('','Moved '+x.t+' to No. '+(S.no+1)+'. No. '+S.no+' is now '+filled()+' minutes.', function(){x.skip=false;renderHome();}); return; }
+    if(a==='short'){ var pm=x.m; x.m=10; x.s='Cut to 10 minutes. The pendulum aside goes to the notes.'; x.fresh=true; renderHome(); say('','Cut Fun to Imagine, part 3 to 10 minutes. No. '+S.no+' is '+filled()+' of '+S.len+'.', function(){x.m=pm;x.s=NOTE.fey;renderHome();}); return; }
+    var i=S.list.indexOf(x);
+    if(a==='top'){ S.list.splice(i,1); S.list.unshift(x); x.fresh=true; renderHome(); say('','Moved '+x.t+' to the top. It goes in the next issue that has room.', function(){ S.list.splice(S.list.indexOf(x),1); S.list.splice(i,0,x); renderHome(); }); return; }
+    if(a==='later'){ var ps=x.s; S.list.splice(i,1); S.list.push(x); x.s='Kept for later. I will not plan it until you ask.'; renderHome(); say('','Kept '+x.t+' for later.', function(){ x.s=ps; S.list.splice(S.list.indexOf(x),1); S.list.splice(i,0,x); renderHome(); }); return; }
+    if(a==='now'){ S.list.splice(i,1); var t={id:x.id,k:x.k,t:x.t,m:+x.m,s:'Moved up from your list.',fresh:true}; S.toc.push(t); renderHome(); say('','Put '+x.t+' in No. '+S.no+'.'+(t.out?' It does not fit at '+S.len+' minutes, so drag the ruler up or it goes first in No. '+(S.no+1)+'.':''), function(){ S.toc.splice(S.toc.indexOf(t),1); S.list.splice(i,0,x); renderHome(); }); return; }
+  });
+  document.addEventListener('click', function(e){
+    var li=e.target.closest('#toc li, #list li[data-i]'); if(!li || li.dataset.swiped) return;
+    openItem(li.getAttribute('data-i'));
+  });
+
+  /* ---------- margin ---------- */
+  function mthread(){
+    $('#mthread').innerHTML = '<div class="desk idle" style="margin:0"><span class="dot"></span><p>This is 24 hours of lectures, too much to read all of. I would take the best three: the rise of Athens, Pericles, and the plague. About 75 minutes, over three issues, starting in No. 6.</p></div>';
+    $$('#mchips .chip').forEach(function(c){c.classList.remove('done')});
+  }
+  function mreply(t, you){
+    var d=document.createElement('div'); d.style.marginTop='10px';
+    d.innerHTML=(you?'<div style="font-style:italic;color:var(--ink2);font-size:15px;text-align:right;margin-bottom:6px">"'+you+'"</div>':'')+'<div class="desk idle" style="margin:0;animation:slipin .4s"><span class="dot"></span><p>'+t+'</p></div>';
+    $('#mthread').appendChild(d);
+    var v=$('[data-v=margin]'); setTimeout(function(){ v.scrollTo({top:v.scrollHeight,behavior:'smooth'}) },50);
+  }
+  $$('#mchips .chip').forEach(function(c){ c.onclick=function(){
+    var a=c.getAttribute('data-a');
+    if(a==='why'){ mreply('They fill the biggest gap: you know nothing yet about how Athens worked, and these three are where Kagan is at his best. They are primary-source heavy and they still hold up. The battles lectures are better as a short piece later.', 'Why those three?'); return; }
+    $$('#mchips .chip').forEach(function(x){x.classList.remove('done')}); c.classList.add('done');
+    var k=S.list.find(function(x){return x.id==='kag'});
+    if(a==='best3'){ k.s='The best three lectures, about 75 min over three issues, from No. 6.'; k.m='75'; mreply('Done. Three parts, from No. 6. Page one will show it as a thread so you can see how far along you are.'); }
+    if(a==='all'){ k.s='The whole course, as a long thread. About 24 issues, one feature each.'; k.m='24h'; mreply('Done. It becomes a long thread, one lecture per issue, always with a short piece after it so it never feels like a course.'); }
+    if(a==='one'){ k.s='Lecture 1 only, 40 min. Then I will ask again.'; k.m='40'; mreply('Done. Lecture 1 goes into No. 5, then I will ask if you want more.'); }
+  }});
+  $('#min').addEventListener('keydown', function(e){ if(e.key==='Enter'){ var v=this.value.trim(); if(!v) return; this.value=''; mreply('Noted. I will lean on the people: Pericles, Aspasia, Socrates in the street. The battles get one page, with a map.', v); var k=S.list.find(function(x){return x.id==='kag'}); k.s='The best three, leaning on people, fewer battles.'; } });
+
+  /* ---------- share ---------- */
+  function resetShare(){
+    $('#ios').classList.remove('on'); $('#shscrim').classList.remove('on'); $('#shsheet').classList.remove('on');
+    $('#sht').innerHTML='<span class="ghosttxt">How to Do Great Work, an essay</span>'; $('#shm').innerHTML='<span class="ghosttxt">Paul Graham, 2023</span>';
+    $('#shpen').textContent=''; $('#shchips').hidden=true; $('#shst').textContent='reading'; $('#shfoot').textContent='You can close this. Your editor keeps going.';
+    $$('#shchips .chip').forEach(function(c){c.classList.remove('done')});
+  }
+  function write(el, text, done){
+    el.classList.add('caret'); var i=0;
+    (function step(){ el.textContent=text.slice(0,i); i+=2; if(i<=text.length+1) setTimeout(step,18); else { el.classList.remove('caret'); done&&done(); } })();
+  }
+  $('#shbtn').onclick=function(){ $('#shscrim').classList.add('on'); $('#ios').classList.add('on'); };
+  $('#usapp').onclick=function(){
+    $('#ios').classList.remove('on'); $('#shsheet').classList.add('on');
+    setTimeout(function(){ $('#sht').textContent='How to Do Great Work'; $('#shm').textContent='Paul Graham &middot; essay, 2023 &middot; about 11,000 words'.replace(/&middot;/g,'·'); },500);
+    setTimeout(function(){ write($('#shpen'),'About 70 minutes, read slowly. Too long for one sitting. I would split it in two, for No. 5 and No. 6. I\'ll go with that tonight unless you say.', function(){ $('#shchips').hidden=false; $('#shst').textContent='waiting on you, or not'; }); },1300);
+  };
+  $$('#shchips .chip').forEach(function(c){ c.onclick=function(){
+    $$('#shchips .chip').forEach(function(x){x.classList.remove('done')}); c.classList.add('done');
+    var a=c.getAttribute('data-a');
+    $('#shfoot').textContent = a==='two'?'Two parts, No. 5 and No. 6. Done.':(a==='one'?'One long Sunday issue, on its own. Done.':'On your list, not scheduled. Done.');
+    $('#shst').textContent='done';
+    if(!S.list.find(function(x){return x.id==='pg'})) S.list.unshift({id:'pg',k:'Essay &middot; from Safari',t:'How to Do Great Work',m:'70',s:a==='two'?'Two parts, No. 5 and No. 6.':(a==='one'?'One long Sunday issue.':'Kept for later.'),fresh:true});
+    renderHome();
+    setTimeout(function(){ go('home'); },1400);
+  }});
+
+  /* ---------- first minute ---------- */
+  var f1pick={t:'Fun to Imagine',m:'Richard Feynman · BBC, 1983 · video · 66 min'};
+  function toFirst2(t,m){
+    f1pick={t:t,m:m}; go('first2');
+    $('#f2t').textContent=t; $('#f2m').textContent=m.replace(/&middot;/g,'·'); $('#f2pen').textContent='';
+    $('#f2step1').hidden=false; $('#f2step2').hidden=true; $('#f2name').textContent='...'; $('#f2in').value='';
+    var line = t==='Surprise me' ? 'Then I will start you with Feynman\'s Fun to Imagine, a 1983 BBC talk. Curious, warm, and it reads beautifully.' :
+      (/subject/.test(m) ? 'A subject, lovely. I will find the best ways in and show you before anything is written.' : 'Reading it now. This is a lovely way to start.');
+    setTimeout(function(){ write($('#f2pen'), line) },700);
+    setTimeout(function(){ $('#f2in').focus({preventScroll:true}) },400);
+  }
+  $$('#f1ex .chip').forEach(function(c){ c.onclick=function(){ toFirst2(c.getAttribute('data-t'), c.getAttribute('data-m')) } });
+  $('#f1in').addEventListener('keydown', function(e){ if(e.key==='Enter' && this.value.trim()){ var v=this.value.trim(); toFirst2(/^https?:|\.\w{2,}\//.test(v)?'Your link':v, /^https?:/.test(v)?'reading the page':'a subject · your editor finds the sources'); } });
+  $('#f2in').addEventListener('input', function(){ $('#f2name').textContent=this.value||'...' });
+  function f2ok(){
+    var n=$('#f2in').value.trim()||'Lalith'; S.name=n; $('#f2name').textContent=n;
+    $('#f2step1').hidden=true; $('#f2step2').hidden=false; drawR2();
+    write($('#f2pen'), 'Hello, '+n+'. This will be most of No. 1. I will tell you when it is ready.');
+  }
+  $('#f2ok').onclick=f2ok; $('#f2in').addEventListener('keydown',function(e){ if(e.key==='Enter') f2ok() });
+  $$('[data-v=first2] .way').forEach(function(b){ b.onclick=function(){ b.classList.toggle('sel'); if(!$$('[data-v=first2] .way.sel').length) b.classList.add('sel'); } });
+  $('#f2go').addEventListener('click', function(){ renderHome(); });
+
+  /* ---------- arrival ways ---------- */
+  $$('#ways .way').forEach(function(b){ if(b.hasAttribute('data-w')) b.onclick=function(){ $$('#ways .way').forEach(function(x){x.classList.remove('sel')}); b.classList.add('sel'); } });
+
+  /* ---------- card ---------- */
+  var circle='<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M10 22 C 8 8, 60 2, 88 10 C 102 16, 96 34, 60 37 C 30 40, 4 34, 8 18 C 10 12, 22 6, 34 6"/></svg>';
+  $$('.circ').forEach(function(g){
+    $$('button',g).forEach(function(b){ b.insertAdjacentHTML('beforeend',circle); b.onclick=function(){ $$('button',g).forEach(function(x){x.classList.remove('sel')}); b.classList.add('sel'); } });
+  });
+  var pg=''; for(var i=1;i<=24;i+=2) pg+='<button aria-label="Page '+i+'" data-p="'+i+'"></button>';
+  $('#pages').innerHTML=pg;
+  $$('#pages button').forEach(function(b){ b.onclick=function(){ $$('#pages button').forEach(function(x){x.classList.remove('sel')}); b.classList.add('sel'); } });
+  $('#nolose').onclick=function(){ $$('#pages button').forEach(function(x){x.classList.remove('sel')}); this.textContent='never lost it'; };
+  $('#csend').onclick=function(){
+    var len=$('[data-g=len] .sel'), p=$('#pages .sel'), nx=$('[data-g=nx] .sel'), note=$('#cnote').value.trim();
+    var t='Thank you. ';
+    t += len ? (len.textContent.indexOf('long')>-1?'I will bring the next one down to '+(S.len-5)+' minutes. ':(len.textContent.indexOf('short')>-1?'I will make the next one a little longer. ':'Length stays at '+S.len+'. ')) : '';
+    t += p ? 'You lost it around page '+p.getAttribute('data-p')+', so No. 5 picks up a page before that, slower. ' : '';
+    t += nx ? (nx.textContent.indexOf('surprise')>-1?'And next, something you would not have picked. ':(nx.textContent.indexOf('shorter')>-1?'And more short pieces next. ':'')) : '';
+    t += note ? 'I read your note. ' : '';
+    t += 'No. 5 opens with all of this.';
+    $('#cdonep').textContent=t; $('#cdone').classList.add('on');
+    var v=$('[data-v=card]'); setTimeout(function(){ v.scrollTo({top:v.scrollHeight,behavior:'smooth'}) },60);
+  };
+
+  /* ---------- gift ---------- */
+  $('#gin').addEventListener('input', function(){ var n=this.value||'them'; $('#gname').textContent=n; $('#gok').textContent='Start '+n+'\'s magazine'; });
+  $('#gnote').addEventListener('input', function(){ $('#gnoteout').textContent=this.value });
+  $$('.seg').forEach(function(s){ $$('button',s).forEach(function(b){ b.onclick=function(){ $$('button',s).forEach(function(x){x.classList.remove('sel')}); b.classList.add('sel'); } }) });
+  $('#gok').onclick=function(){ $('#gdone').classList.add('on'); var v=$('[data-v=gift]'); setTimeout(function(){ v.scrollTo({top:v.scrollHeight,behavior:'smooth'}) },60); };
+
+  /* ---------- navigation ---------- */
+  var CAP={
+    first1:'The first screen asks one question. Pick an example or type something and press return.',
+    first2:'A slip lands on your cover and the editor starts reading. Type a name, then drag the ruler.',
+    home:'Next issue: drag the ruler, tap a line, or write to your editor.',
+    list:'Your list: answer the one question, hold a row to move it, draw a line through it to set it aside.',
+    margin:'Tap a line and you talk about that one thing. One question, with the editor\'s pick marked.',
+    share:'Tap Share, then slowwww. The slip fills in and the editor answers before you close it.',
+    lock:'One notification per issue, and a widget that shows how full the next one is. Tap the notification.',
+    arrive:'The cover, and three ways to read it with equal weight.',
+    pdf:'The PDF, opening on page one.',
+    left:'Page one of every issue: where we left off.',
+    card:'Tap a word to circle it. Tap the page where you lost the thread.',
+    shelf:'Every issue you have had, and your threads.',
+    gift:'Make the first cover for someone. Change the name and the note.',
+    house:'One door, several mastheads, and one piece for the table.',
+    you:'Your reader file: what the editor knows, and everything you told it.'
+  };
+  var BAR={home:1,list:1}, TABS={home:1,list:1,shelf:1,you:1};
+  var cur='home';
+  function go(v){
+    if(!$('[data-v="'+v+'"]')) return;
+    closeSheets(); $('#reply').classList.remove('on');
+    if(v==='share') resetShare();
+    if(v==='margin') mthread();
+    if(v==='card'){ $('#cdone').classList.remove('on'); }
+    if(v==='gift'){ $('#gdone').classList.remove('on'); }
+    if(v!=='list' && cur==='list'){ S.list.forEach(function(x){ x.recent=false; }); }
+    if(v==='home') renderHome();
+    $$('.view').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-v')===v) });
+    $('[data-v="'+v+'"]').scrollTop=0;
+    $('#bar').hidden = !BAR[v];
+    $('#tabs').hidden = !TABS[v];
+    $$('#tabs button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab')===v) });
+    if(v==='list') renderHome();
+    $('#cap').textContent = CAP[v]||'';
+    $$('#tour button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-go')===v) });
+    $('.sbar').style.color = (v==='lock'||v==='pdf') ? '#fff' : 'var(--ink)';
+    $('.sbar').style.background = v==='lock' ? 'transparent' : (v==='pdf' ? '#5A5852' : (v==='share'?'#fff':'var(--paper)'));
+    $('#clock').textContent = v==='lock' ? '' : '9:41';
+    cur=v;
+  }
+  document.addEventListener('click', function(e){
+    var b=e.target.closest('[data-go]'); if(!b) return;
+    e.preventDefault();
+    var v=b.getAttribute('data-go');
+    if(b.classList.contains('show')){
+      $$('.show').forEach(function(x){x.classList.remove('on')}); b.classList.add('on');
+      if(window.matchMedia('(max-width:1000px)').matches){ $('.stage').scrollIntoView({behavior:'smooth',block:'start'}); }
+    }
+    go(v);
+    var hl=b.getAttribute('data-hl'); if(hl) setTimeout(function(){ highlight(hl, b.getAttribute('data-demo')); },320);
+    if(b.getAttribute('data-then')==='ask'){ setTimeout(function(){ $('#ein').focus({preventScroll:true}); say('','Try "what are you doing?", "go now", "make it 25 minutes" or "skip Orwell".'); },300); }
+    if(v==='home' && S.toc.some(function(x){return x.reading})) startOrwell();
+  });
+
+  function highlight(sel, demo){
+    var el=$('#screen '+sel) || $(sel); if(!el) return;
+    var view=el.closest('.view'); if(view){ var top=el.getBoundingClientRect().top-view.getBoundingClientRect().top+view.scrollTop-120; view.scrollTo({top:Math.max(0,top),behavior:'smooth'}); }
+    if(sel==='#reply'){ say('','Every done ends with undo. Like this one.', function(){}); el=$('#reply'); }
+    el.classList.remove('hl'); void el.offsetWidth; el.classList.add('hl'); setTimeout(function(){el.classList.remove('hl')},1900);
+    if(demo==='strike'){ var p=$('.strike path',el); if(p){ p.style.transition='stroke-dashoffset 1s ease'; setTimeout(function(){p.style.strokeDashoffset=.5},400); setTimeout(function(){p.style.strokeDashoffset=1},1700); setTimeout(function(){p.style.transition=''},2800);} }
+    if(demo==='hold'){ setTimeout(function(){el.classList.add('lifted')},400); setTimeout(function(){el.classList.remove('lifted')},1700); }
+  }
+  $$('#layers button').forEach(function(b){ b.onclick=function(){ showLayer(b.getAttribute('data-l')) } });
+  $$('[data-next]').forEach(function(b){ b.onclick=function(){ showLayer(b.getAttribute('data-next')); $('#layers').scrollIntoView({behavior:'smooth',block:'nearest'}); } });
+  function showLayer(l){ $$('#layers button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===l)}); $$('.layer').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-l')===l)}); }
+  drawR1 = ruler($('#r1'), {fill:filled, onchange:function(){ renderHome(); }});
+  drawR2 = ruler($('#r2'), {fill:function(){return 0}, onchange:function(){ $('#f2len').textContent=S.len+' min'; drawR2(); }});
+  renderSaid(); renderHome(); go('home'); startOrwell();
+})();
+</script>

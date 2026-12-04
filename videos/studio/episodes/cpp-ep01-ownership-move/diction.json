@@ -1,0 +1,384 @@
+{
+ "Four lines. `int* p = new int(5);` A box on the heap, and an arrow to it. Then `int* q = p;` A second arrow to the same box. Then `delete p;` The box goes back. Then `delete q;` [pause 0.6] And the program dies.": {
+  "spoken": "Four lines. int pointer, pee, equals new int holding five. A box on the heap, and an arrow to it. Then int pointer, cue, equals pee. A second arrow to the same box. Then delete pee. The box goes back. Then delete cue. [pause 0.6] And the program dies.",
+  "display": "Four lines. int* p = new int(5); A box on the heap, and an arrow to it. Then int* q = p; A second arrow to the same box. Then delete p; The box goes back. Then delete q; [pause 0.6] And the program dies.",
+  "vars": {},
+  "how": "rules"
+ },
+ "Now the same idea, with a unique pointer. `std::unique_ptr<int> q = p;` [pause 0.4] This time it doesn't even compile. The compiler refuses to let two owners exist. That's not C++ being difficult. That's C++ saving you.": {
+  "spoken": "Now the same idea, with a unique pointer. unique pointer to int, cue, equals pee. [pause 0.4] This time it doesn't even compile. The compiler refuses to let two owners exist. That's not C++ being difficult. That's C++ saving you.",
+  "display": "Now the same idea, with a unique pointer. std::unique_ptr<int> q = p; [pause 0.4] This time it doesn't even compile. The compiler refuses to let two owners exist. That's not C++ being difficult. That's C++ saving you.",
+  "vars": {
+   "cue": "q",
+   "pee": "p"
+  },
+  "how": "llm"
+ },
+ "Last time we answered three questions about bytes. Where are they, how many, and how long do they live. Today is the fourth one. [pause 0.3] Who owns them.": {
+  "spoken": "Last time we answered three questions about bytes. Where are they, how many, and how long do they live. Today is the fourth one. [pause 0.3] Who owns them.",
+  "display": "Last time we answered three questions about bytes. Where are they, how many, and how long do they live. Today is the fourth one. [pause 0.3] Who owns them.",
+  "vars": {},
+  "how": "rules"
+ },
+ "By the end, you'll look at any line of C++ and point at the one object responsible for giving those bytes back. And you'll know why moving is cheap, and copying isn't.": {
+  "spoken": "By the end, you'll look at any line of C plus plus and point at the one object responsible for giving those bytes back. And you'll know why moving is cheap, and copying isn't.",
+  "display": "By the end, you'll look at any line of C++ and point at the one object responsible for giving those bytes back. And you'll know why moving is cheap, and copying isn't.",
+  "vars": {},
+  "how": "llm"
+ },
+ "Here's the road. Raw new and delete, and the three bugs they cause. Then destructors, which clean up for you. Then unique pointer, then move, then the rule of zero, and a sneaky one about vector that interviewers love.": {
+  "spoken": "Here's the road. Raw new and delete, and the three bugs they cause. Then destructors, which clean up for you. Then unique pointer. Then move. Then the rule of zero. And a sneaky one about vector that interviewers love.",
+  "display": "Here's the road. Raw new and delete, and the three bugs they cause. Then destructors, which clean up for you. Then unique pointer, then move, then the rule of zero, and a sneaky one about vector that interviewers love.",
+  "vars": {},
+  "how": "llm"
+ },
+ "First, what owning means. When you write `new int(5)`, four bytes appear on the heap. Somebody must give them back with delete. Exactly once. That somebody is the owner. Not twice. Not zero times. Once.": {
+  "spoken": "First, what owning means. When you write new int holding five, four bytes appear on the heap. Somebody must give them back with delete. Exactly once. That somebody is the owner. Not twice. Not zero times. Once.",
+  "display": "First, what owning means. When you write new int(5), four bytes appear on the heap. Somebody must give them back with delete. Exactly once. That somebody is the owner. Not twice. Not zero times. Once.",
+  "vars": {},
+  "how": "rules"
+ },
+ "So there are exactly three ways to get this wrong. Delete it zero times. Delete it twice. Or use it after you deleted it. Let's watch all three, on real runs.": {
+  "spoken": "So there are exactly three ways to get this wrong. Delete it zero times. Delete it twice. Or use it after you deleted it. Let's watch all three, on real runs.",
+  "display": "So there are exactly three ways to get this wrong. Delete it zero times. Delete it twice. Or use it after you deleted it. Let's watch all three, on real runs.",
+  "vars": {},
+  "how": "llm"
+ },
+ "Zero times first. A function called make returns `new int(42)`. In main, `int* a = make();` We print it. Then `a = make();` again. The arrow now points at the second box.": {
+  "spoken": "Zero times first. A function called make returns new int holding forty two. In main, int pointer, ay, equals make. We print it. Then ay equals make. again. The arrow now points at the second box.",
+  "display": "Zero times first. A function called make returns new int(42). In main, int* a = make(); We print it. Then a = make(); again. The arrow now points at the second box.",
+  "vars": {
+   "ay": "ay"
+  },
+  "how": "llm"
+ },
+ "The program prints got forty two, twice, and exits happily. Nothing crashes. But run it with the address sanitizer, and it says: detected memory leaks. Four bytes, in one allocation. The first box has no arrow left. Nobody can ever give it back.": {
+  "spoken": "The program prints got forty two, twice, and exits happily. Nothing crashes. But run it with the address sanitizer, and it says: detected memory leaks. Four bytes, in one allocation. The first box has no arrow left. Nobody can ever give it back.",
+  "display": "The program prints got forty two, twice, and exits happily. Nothing crashes. But run it with the address sanitizer, and it says: detected memory leaks. Four bytes, in one allocation. The first box has no arrow left. Nobody can ever give it back.",
+  "vars": {},
+  "how": "rules"
+ },
+ "Use after free. `int* p = new int(7);` Then `delete p;` Then we print `*p`. We read a box we already gave back.": {
+  "spoken": "Use after free. int pointer, pee, equals new int holding seven. Then delete pee. Then we print star pee. We read a box we already gave back.",
+  "display": "Use after free. int* p = new int(7); Then delete p; Then we print *p. We read a box we already gave back.",
+  "vars": {},
+  "how": "rules"
+ },
+ "g plus plus prints a big random number. Clang prints a different one. Neither crashes. The sanitizer says: heap use after free, at line five. Remember last episode? The scariest bug is the one that runs.": {
+  "spoken": "Jee plus plus prints a big random number. Clang prints a different one. Neither crashes. The sanitizer says: heap use after free, at line five. Remember last episode? The scariest bug is the one that runs.",
+  "display": "g plus plus prints a big random number. Clang prints a different one. Neither crashes. The sanitizer says: heap use after free, at line five. Remember last episode? The scariest bug is the one that runs.",
+  "vars": {
+   "jee": "g"
+  },
+  "how": "llm"
+ },
+ "And twice is our cold open. Two arrows, one box, two deletes. The C library catches it: free, double free detected. Aborted.": {
+  "spoken": "And twice is our cold open. Two arrows, one box, two deletes. The C library catches it: free, double free detected. Aborted.",
+  "display": "And twice is our cold open. Two arrows, one box, two deletes. The C library catches it: free, double free detected. Aborted.",
+  "vars": {},
+  "how": "llm"
+ },
+ "Notice that all three are the same mistake. Nobody wrote down who owns the box. A raw pointer doesn't say. An arrow is just a number. So C++ gives us objects whose whole job is to own.": {
+  "spoken": "Notice that all three are the same mistake. Nobody wrote down who owns the box. A raw pointer doesn't say. An arrow is just a number. So C plus plus gives us objects whose whole job is to own.",
+  "display": "Notice that all three are the same mistake. Nobody wrote down who owns the box. A raw pointer doesn't say. An arrow is just a number. So C++ gives us objects whose whole job is to own.",
+  "vars": {},
+  "how": "llm"
+ },
+ "The trick is the destructor. Any type can have a function with a tilde in front of its name. C++ calls it automatically, the moment the object's life ends. You never call it yourself.": {
+  "spoken": "The trick is the destructor. Any type can have a function with a tilde in front of its name. C plus plus calls it automatically, the moment the object's life ends. You never call it yourself.",
+  "display": "The trick is the destructor. Any type can have a function with a tilde in front of its name. C++ calls it automatically, the moment the object's life ends. You never call it yourself.",
+  "vars": {},
+  "how": "llm"
+ },
+ "A struct called Widget, with an id. The constructor prints born. The destructor, `~Widget()`, prints dies. In main, Widget one. Then a block, with Widget two and Widget three inside. Then end of main.": {
+  "spoken": "A struct called Widget, with an id. The constructor prints born. The destructor, tilde Widget, prints dies. In main, Widget one. Then a block, with Widget two and Widget three inside. Then end of main.",
+  "display": "A struct called Widget, with an id. The constructor prints born. The destructor, ~Widget(), prints dies. In main, Widget one. Then a block, with Widget two and Widget three inside. Then end of main.",
+  "vars": {},
+  "how": "rules"
+ },
+ "Before I run it. When the inner block closes, which one dies first? Two, or three? [pause 0.6]": {
+  "spoken": "Before I run it. When the inner block closes, which one dies first? Two, or three? [pause 0.6]",
+  "display": "Before I run it. When the inner block closes, which one dies first? Two, or three? [pause 0.6]",
+  "vars": {},
+  "how": "rules"
+ },
+ "Here's the terminal. One born, two born, three born, end of inner block. Then three dies. Then two dies. Reverse order. Last in, first out. Then end of main, and one dies last.": {
+  "spoken": "Here's the terminal. One born, two born, three born, end of inner block. Then three dies. Then two dies. Reverse order. Last in, first out. Then end of main, and one dies last.",
+  "display": "Here's the terminal. One born, two born, three born, end of inner block. Then three dies. Then two dies. Reverse order. Last in, first out. Then end of main, and one dies last.",
+  "vars": {},
+  "how": "llm"
+ },
+ "That's the stack frame from episode zero, doing the cleaning. When a block's frame goes away, every object in it gets its destructor called, newest first. Guaranteed. Even if an exception flies through.": {
+  "spoken": "That's the stack frame from episode zero, doing the cleaning. When a block's frame goes away, every object in it gets its destructor called, newest first. Guaranteed. Even if an exception flies through.",
+  "display": "That's the stack frame from episode zero, doing the cleaning. When a block's frame goes away, every object in it gets its destructor called, newest first. Guaranteed. Even if an exception flies through.",
+  "vars": {},
+  "how": "llm"
+ },
+ "So here's the big idea, and it has an ugly name. R A I I. Resource acquisition is initialization. Said simply: tie every resource to an object. When the object dies, the resource goes back. Memory, files, locks, all of it.": {
+  "spoken": "So here's the big idea, and it has an ugly name. R A I I. Resource acquisition is initialization. Said simply: tie every resource to an object. When the object dies, the resource goes back. Memory, files, locks, all of it.",
+  "display": "So here's the big idea, and it has an ugly name. R A I I. Resource acquisition is initialization. Said simply: tie every resource to an object. When the object dies, the resource goes back. Memory, files, locks, all of it.",
+  "vars": {},
+  "how": "llm"
+ },
+ "A unique pointer is RAII for one heap box. It holds the arrow, and its destructor calls delete. So when the unique pointer dies, the box goes back. Exactly once. Automatically.": {
+  "spoken": "A unique pointer is RAII for one heap box. It holds the arrow, and its destructor calls delete. So when the unique pointer dies, the box goes back. Exactly once. Automatically.",
+  "display": "A unique pointer is RAII for one heap box. It holds the arrow, and its destructor calls delete. So when the unique pointer dies, the box goes back. Exactly once. Automatically.",
+  "vars": {},
+  "how": "rules"
+ },
+ "Quick guess. A unique pointer to an int. How many bytes is it, sitting on the stack? [pause 0.6]": {
+  "spoken": "Quick guess. A unique pointer to an int. How many bytes is it, sitting on the stack? [pause 0.6]",
+  "display": "Quick guess. A unique pointer to an int. How many bytes is it, sitting on the stack? [pause 0.6]",
+  "vars": {},
+  "how": "rules"
+ },
+ "Eight. Exactly the same as a raw pointer. The run prints: unique pointer, eight bytes. Raw pointer, eight bytes. All that safety costs zero bytes. It's the same arrow, with a rule attached.": {
+  "spoken": "Eight. Exactly the same as a raw pointer. The run prints: unique pointer, eight bytes. Raw pointer, eight bytes. All that safety costs zero bytes. It's the same arrow, with a rule attached.",
+  "display": "Eight. Exactly the same as a raw pointer. The run prints: unique pointer, eight bytes. Raw pointer, eight bytes. All that safety costs zero bytes. It's the same arrow, with a rule attached.",
+  "vars": {},
+  "how": "llm"
+ },
+ "The rule is: one owner. So a copy is forbidden. Back to the cold open. `std::unique_ptr<int> q = p;` g plus plus says: use of deleted function, and then the name of unique pointer's copy constructor. It was deleted on purpose.": {
+  "spoken": "The rule is: one owner. So a copy is forbidden. Back to the cold open. unique pointer to int, cue, equals pee. g plus plus says: use of deleted function, and then the name of unique pointer's copy constructor. It was deleted on purpose.",
+  "display": "The rule is: one owner. So a copy is forbidden. Back to the cold open. std::unique_ptr<int> q = p; g plus plus says: use of deleted function, and then the name of unique pointer's copy constructor. It was deleted on purpose.",
+  "vars": {
+   "cue": "cue",
+   "pee": "pee"
+  },
+  "how": "llm"
+ },
+ "That error looks scary, but read it slowly. Use of deleted function, then a copy constructor. Whenever you see that in your interview, think: I tried to copy something that's only allowed to move.": {
+  "spoken": "That error looks scary, but read it slowly. Use of deleted function, then a copy constructor. Whenever you see that in your interview, think: I tried to copy something that's only allowed to move.",
+  "display": "That error looks scary, but read it slowly. Use of deleted function, then a copy constructor. Whenever you see that in your interview, think: I tried to copy something that's only allowed to move.",
+  "vars": {},
+  "how": "llm"
+ },
+ "So how do you hand the box to someone else? `auto q = std::move(p);` Then we print where p and q point, and whether p is null.": {
+  "spoken": "So how do you hand the box to someone else? auto, cue, equals move pee. Then we print where pee and cue point, and whether pee is null.",
+  "display": "So how do you hand the box to someone else? auto q = std::move(p); Then we print where p and q point, and whether p is null.",
+  "vars": {
+   "pee": "p",
+   "cue": "q"
+  },
+  "how": "llm"
+ },
+ "p holds an address ending in two b zero. Then q holds, ending in two b zero. The same box. And p is now null. The arrow was handed over, not copied. Still one owner. Still one delete.": {
+  "spoken": "Pee holds an address ending in two bee zero. Then cue holds, ending in two bee zero. The same box. And pee is now null. The arrow was handed over, not copied. Still one owner. Still one delete.",
+  "display": "p holds an address ending in two b zero. Then q holds, ending in two b zero. The same box. And p is now null. The arrow was handed over, not copied. Still one owner. Still one delete.",
+  "vars": {
+   "pee": "p",
+   "bee": "b",
+   "cue": "q"
+  },
+  "how": "llm"
+ },
+ "So who owns the box now? q does. When q's frame ends, q's destructor deletes it. p is empty, so its destructor does nothing. The double free from the cold open is now impossible to write.": {
+  "spoken": "So who owns the box now? cue does. When cue's frame ends, cue's destructor deletes it. pee is empty, so its destructor does nothing. The double free from the cold open is now impossible to write.",
+  "display": "So who owns the box now? q does. When q's frame ends, q's destructor deletes it. p is empty, so its destructor does nothing. The double free from the cold open is now impossible to write.",
+  "vars": {
+   "cue": "q",
+   "pee": "p"
+  },
+  "how": "llm"
+ },
+ "Now the confusing part. What does std move actually do? [pause 0.5] Nothing. Really. It moves nothing.": {
+  "spoken": "Now the confusing part. What does std move actually do? [pause 0.5] Nothing. Really. It moves nothing.",
+  "display": "Now the confusing part. What does std move actually do? [pause 0.5] Nothing. Really. It moves nothing.",
+  "vars": {},
+  "how": "rules"
+ },
+ "Watch. A string called a, holding a hundred x's, so its bytes live on the heap. We print where they are. Then, `std::string&& r = std::move(a);` Then we print a's size.": {
+  "spoken": "Watch. A string called ay, holding a hundred ex's, so its bytes live on the heap. We print where they are. Then, string double ampersand, ar, equals move ay. Then we print ay's size.",
+  "display": "Watch. A string called a, holding a hundred x's, so its bytes live on the heap. We print where they are. Then, std::string&& r = std::move(a); Then we print a's size.",
+  "vars": {
+   "ay": "a",
+   "ex": "x",
+   "ar": "ar"
+  },
+  "how": "llm"
+ },
+ "After std move, a's size is still one hundred. Nothing happened. Because std move is a cast. It just stamps a label on a that says: I'm done with this. You may take its guts.": {
+  "spoken": "After std move, ay's size is still one hundred. Nothing happened. Because std move is a cast. It just stamps a label on ay that says, I'm done with this. You may take its guts.",
+  "display": "After std move, a's size is still one hundred. Nothing happened. Because std move is a cast. It just stamps a label on a that says: I'm done with this. You may take its guts.",
+  "vars": {
+   "ay": "a"
+  },
+  "how": "llm"
+ },
+ "The taking happens on the next line. `std::string b = std::move(a);` Now the string's move constructor runs. b's data ends in two b zero. The same address a had. And a's size is zero.": {
+  "spoken": "The taking happens on the next line. string, bee, equals move ay. Now the string's move constructor runs. bee's data ends in two b zero. The same address ay had. And ay's size is zero.",
+  "display": "The taking happens on the next line. std::string b = std::move(a); Now the string's move constructor runs. b's data ends in two b zero. The same address a had. And a's size is zero.",
+  "vars": {
+   "bee": "b",
+   "ay": "a"
+  },
+  "how": "llm"
+ },
+ "So a move is a theft. b takes a's arrow to the heap bytes, and leaves a empty, but still valid. No characters copied. Just the few slots of the handle, like vector's twenty four bytes from last time.": {
+  "spoken": "So a move is a theft. bee takes ay's arrow to the heap bytes, and leaves ay empty, but still valid. No characters copied. Just the few slots of the handle, like vector's twenty four bytes from last time.",
+  "display": "So a move is a theft. b takes a's arrow to the heap bytes, and leaves a empty, but still valid. No characters copied. Just the few slots of the handle, like vector's twenty four bytes from last time.",
+  "vars": {
+   "bee": "b",
+   "ay": "a"
+  },
+  "how": "llm"
+ },
+ "Same idea with a vector of a million ints. c is a copy of a. m is a move of a. We print all three buffer addresses.": {
+  "spoken": "Same idea with a vector of a million ints. see is a copy of ay. em is a move of ay. We print all three buffer addresses.",
+  "display": "Same idea with a vector of a million ints. c is a copy of a. m is a move of a. We print all three buffer addresses.",
+  "vars": {
+   "see": "c",
+   "ay": "a",
+   "em": "m"
+  },
+  "how": "llm"
+ },
+ "a's buffer ends in zero one zero. The copy, c, got a brand new buffer, somewhere else on the heap. Four megabytes copied. The move, m, has a's exact buffer. Zero bytes copied. And a's size is now zero.": {
+  "spoken": "Ay's buffer ends in zero one zero. The copy, see, got a brand new buffer, somewhere else on the heap. Four megabytes copied. The move, em, has ay's exact buffer. Zero bytes copied. And ay's size is now zero.",
+  "display": "a's buffer ends in zero one zero. The copy, c, got a brand new buffer, somewhere else on the heap. Four megabytes copied. The move, m, has a's exact buffer. Zero bytes copied. And a's size is now zero.",
+  "vars": {
+   "ay": "a",
+   "see": "c",
+   "em": "m"
+  },
+  "how": "llm"
+ },
+ "One warning. After you move from a, a is valid but unspecified. You can assign to it, or let it die. Don't read from it and expect your old data. In an interview bug hunt, a read after a move is a classic.": {
+  "spoken": "One warning. After you move from ay, ay is valid but unspecified. You can assign to it, or let it die. Don't read from it and expect your old data. In an interview bug hunt, a read after a move is a classic.",
+  "display": "One warning. After you move from a, a is valid but unspecified. You can assign to it, or let it die. Don't read from it and expect your old data. In an interview bug hunt, a read after a move is a classic.",
+  "vars": {
+   "ay": "a"
+  },
+  "how": "llm"
+ },
+ "And here's a gift. Returning a big vector by value. Inside make, the buffer ends in zero one zero. In main, it ends in zero one zero. Same buffer. No copy. Return by value is cheap, so stop returning pointers to avoid copies.": {
+  "spoken": "And here's a gift. Returning a big vector by value. Inside make, the buffer ends in zero one zero. In main, it ends in zero one zero. Same buffer. No copy. Return by value is cheap, so stop returning pointers to avoid copies.",
+  "display": "And here's a gift. Returning a big vector by value. Inside make, the buffer ends in zero one zero. In main, it ends in zero one zero. Same buffer. No copy. Return by value is cheap, so stop returning pointers to avoid copies.",
+  "vars": {
+   "make": "make",
+   "buffer": "buffer",
+   "main": "main"
+  },
+  "how": "llm"
+ },
+ "Now a bug interviewers love. A struct called Buffer, holding a raw char pointer. The constructor calls new. The destructor calls delete. Looks responsible. Then, `Buffer b = a;`": {
+  "spoken": "Now a bug interviewers love. A struct called Buffer, holding a raw char pointer. The constructor calls new. The destructor calls delete. Looks responsible. Then, Buffer bee equals ay.",
+  "display": "Now a bug interviewers love. A struct called Buffer, holding a raw char pointer. The constructor calls new. The destructor calls delete. Looks responsible. Then, Buffer b = a;",
+  "vars": {
+   "bee": "bee",
+   "ay": "ay"
+  },
+  "how": "llm"
+ },
+ "What does that copy do? We never wrote a copy constructor. [pause 0.6]": {
+  "spoken": "What does that copy do? We never wrote a copy constructor. [pause 0.6]",
+  "display": "What does that copy do? We never wrote a copy constructor. [pause 0.6]",
+  "vars": {},
+  "how": "rules"
+ },
+ "The compiler wrote one for us. It copies each member. The member is an arrow, so it copies the arrow. a's data ends in two b zero. b's data ends in two b zero. Two owners, one box. Then main ends, both destructors run. Double free. Aborted.": {
+  "spoken": "The compiler wrote one for us. It copies each member. The member is an arrow, so it copies the arrow. ay's data ends in two b zero. bee's data ends in two b zero. Two owners, one box. Then main ends, both destructors run. Double free. Aborted.",
+  "display": "The compiler wrote one for us. It copies each member. The member is an arrow, so it copies the arrow. a's data ends in two b zero. b's data ends in two b zero. Two owners, one box. Then main ends, both destructors run. Double free. Aborted.",
+  "vars": {
+   "ay": "a",
+   "bee": "b"
+  },
+  "how": "llm"
+ },
+ "That's the rule of three. If your class needs a destructor, it almost surely needs a copy constructor, and a copy assignment too. Add the two move operations, and it's the rule of five.": {
+  "spoken": "That's the rule of three. If your class needs a destructor, it almost surely needs a copy constructor, and a copy assignment too. Add the two move operations, and it's the rule of five.",
+  "display": "That's the rule of three. If your class needs a destructor, it almost surely needs a copy constructor, and a copy assignment too. Add the two move operations, and it's the rule of five.",
+  "vars": {},
+  "how": "llm"
+ },
+ "But the best answer writes none of them. The rule of zero. Make the member a std string. The string owns its bytes, and knows how to copy and move itself. Our run: a and b have different data addresses, and it exits clean.": {
+  "spoken": "But the best answer writes none of them. The rule of zero. Make the member a std string. The string owns its bytes, and knows how to copy and move itself. Our run: ay and bee have different data addresses, and it exits clean.",
+  "display": "But the best answer writes none of them. The rule of zero. Make the member a std string. The string owns its bytes, and knows how to copy and move itself. Our run: a and b have different data addresses, and it exits clean.",
+  "vars": {
+   "ay": "a",
+   "bee": "b"
+  },
+  "how": "llm"
+ },
+ "So the habit is: never own with a raw pointer. Own with a member that already knows how. vector, string, unique pointer. Then your class gets correct copies, moves, and cleanup for free.": {
+  "spoken": "So the habit is: never own with a raw pointer. Own with a member that already knows how. vector, string, unique pointer. Then your class gets correct copies, moves, and cleanup for free.",
+  "display": "So the habit is: never own with a raw pointer. Own with a member that already knows how. vector, string, unique pointer. Then your class gets correct copies, moves, and cleanup for free.",
+  "vars": {},
+  "how": "rules"
+ },
+ "Last one, and it's sneaky. Remember vector doubling its buffer last episode? When it moves to the bigger buffer, it has to bring the old elements along. Does it copy them, or move them?": {
+  "spoken": "Last one, and it's sneaky. Remember vector doubling its buffer last episode? When it moves to the bigger buffer, it has to bring the old elements along. Does it copy them, or move them?",
+  "display": "Last one, and it's sneaky. Remember vector doubling its buffer last episode? When it moves to the bigger buffer, it has to bring the old elements along. Does it copy them, or move them?",
+  "vars": {},
+  "how": "llm"
+ },
+ "Two types, Slow and Fast. Both print copy or move. The only difference: Fast's move constructor says `noexcept`. Slow's doesn't. We fill each vector to two, then add a third, which forces a grow.": {
+  "spoken": "Two types, Slow and Fast. Both print copy or move. The only difference. Fast's move constructor says no except. Slow's doesn't. We fill each vector to two, then add a third, which forces a grow.",
+  "display": "Two types, Slow and Fast. Both print copy or move. The only difference: Fast's move constructor says noexcept. Slow's doesn't. We fill each vector to two, then add a third, which forces a grow.",
+  "vars": {
+   "Slow": "Slow",
+   "Fast": "Fast"
+  },
+  "how": "llm"
+ },
+ "Slow: copy, copy. Fast: move, move. Same code. One word changed what vector did.": {
+  "spoken": "Slow: copy, copy. Fast: move, move. Same code. One word changed what vector did.",
+  "display": "Slow: copy, copy. Fast: move, move. Same code. One word changed what vector did.",
+  "vars": {},
+  "how": "rules"
+ },
+ "Here's why. If a move threw halfway through a grow, vector would have broken elements in both buffers. A copy can be undone. So vector only moves when you promise the move can't throw. Mark your move constructors noexcept.": {
+  "spoken": "Here's why. If a move threw halfway through a grow, vector would have broken elements in both buffers. A copy can be undone. So vector only moves when you promise the move can't throw. Mark your move constructors noexcept.",
+  "display": "Here's why. If a move threw halfway through a grow, vector would have broken elements in both buffers. A copy can be undone. So vector only moves when you promise the move can't throw. Mark your move constructors noexcept.",
+  "vars": {},
+  "how": "llm"
+ },
+ "Sometimes you genuinely need many owners. That's shared pointer. It keeps a count. Make shared, count one. Copy it inside a block, count two. The block ends, count one.": {
+  "spoken": "Sometimes you genuinely need many owners. That's shared pointer. It keeps a count. Make shared, count one. Copy it inside a block, count two. The block ends, count one.",
+  "display": "Sometimes you genuinely need many owners. That's shared pointer. It keeps a count. Make shared, count one. Copy it inside a block, count two. The block ends, count one.",
+  "vars": {},
+  "how": "llm"
+ },
+ "Then we reset a. The count hits zero, and Widget dies prints, before end of main. The last owner turns off the lights. And a shared pointer is sixteen bytes. One arrow to the object, one arrow to the count.": {
+  "spoken": "Then we reset a. The count hits zero, and Widget dies prints, before end of main. The last owner turns off the lights. And a shared pointer is sixteen bytes. One arrow to the object, one arrow to the count.",
+  "display": "Then we reset a. The count hits zero, and Widget dies prints, before end of main. The last owner turns off the lights. And a shared pointer is sixteen bytes. One arrow to the object, one arrow to the count.",
+  "vars": {},
+  "how": "rules"
+ },
+ "So the default is unique pointer. Reach for shared pointer only when ownership really is shared. The count isn't free. It costs extra bytes, and every copy updates it.": {
+  "spoken": "So the default is unique pointer. Reach for shared pointer only when ownership really is shared. The count isn't free. It costs extra bytes, and every copy updates it.",
+  "display": "So the default is unique pointer. Reach for shared pointer only when ownership really is shared. The count isn't free. It costs extra bytes, and every copy updates it.",
+  "vars": {},
+  "how": "llm"
+ },
+ "So, the fourth question. Who owns these bytes? Point at any line. If the answer is a raw pointer, that's your bug. If it's an object, its destructor is your cleanup.": {
+  "spoken": "So, the fourth question. Who owns these bytes? Point at any line. If the answer is a raw pointer, that's your bug. If it's an object, its destructor is your cleanup.",
+  "display": "So, the fourth question. Who owns these bytes? Point at any line. If the answer is a raw pointer, that's your bug. If it's an object, its destructor is your cleanup.",
+  "vars": {},
+  "how": "llm"
+ },
+ "Back to the cold open. Two raw arrows, one box, two deletes. With a unique pointer, the copy doesn't compile. With move, the arrow is handed over, and exactly one destructor gives the box back.": {
+  "spoken": "Back to the cold open. Two raw arrows, one box, two deletes. With a unique pointer, the copy doesn't compile. With move, the arrow is handed over, and exactly one destructor gives the box back.",
+  "display": "Back to the cold open. Two raw arrows, one box, two deletes. With a unique pointer, the copy doesn't compile. With move, the arrow is handed over, and exactly one destructor gives the box back.",
+  "vars": {},
+  "how": "llm"
+ },
+ "For your interview, four checks on any code. Who owns each heap box? Is anything read after a move? Does a class with a destructor also handle copies? Are the move constructors noexcept?": {
+  "spoken": "For your interview, four checks on any code. Who owns each heap box? Is anything read after a move? Does a class with a destructor also handle copies? Are the move constructors noexcept?",
+  "display": "For your interview, four checks on any code. Who owns each heap box? Is anything read after a move? Does a class with a destructor also handle copies? Are the move constructors noexcept?",
+  "vars": {},
+  "how": "rules"
+ },
+ "Where, how many, how long, and who owns. All four questions. That's the whole machine model, and every bug today was an answer to one of them.": {
+  "spoken": "Where, how many, how long, and who owns. All four questions. That's the whole machine model, and every bug today was an answer to one of them.",
+  "display": "Where, how many, how long, and who owns. All four questions. That's the whole machine model, and every bug today was an answer to one of them.",
+  "vars": {},
+  "how": "llm"
+ },
+ "Next time, we make it fast. Why can the order you walk an array change the speed by ten times? See you there.": {
+  "spoken": "Next time, we make it fast. Why can the order you walk an array change the speed by ten times? See you there.",
+  "display": "Next time, we make it fast. Why can the order you walk an array change the speed by ten times? See you there.",
+  "vars": {},
+  "how": "rules"
+ }
+}

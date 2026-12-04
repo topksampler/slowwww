@@ -1,0 +1,56 @@
+{
+ "about": "Calm bed; soft hand-placed notes on the real reveals (name it, it compiles, 8 not 5, clang prints 1, the doubling) and one chime on the teaser.",
+ "levels": {
+  "pencil": 1.0,
+  "camera": 0.0,
+  "notes": 0.0,
+  "music": 0.7
+ },
+ "music": {
+  "on": true,
+  "bpm": 74
+ },
+ "cues": [
+  {
+   "beat": "i-name-it",
+   "frac": 0.1,
+   "cue": "note",
+   "idx": 1,
+   "gain": 0.5
+  },
+  {
+   "beat": "c1-reference-run",
+   "frac": 0.05,
+   "cue": "note",
+   "idx": 2,
+   "gain": 0.5
+  },
+  {
+   "beat": "c2-struct-predict",
+   "frac": 0.6,
+   "cue": "note",
+   "idx": 3,
+   "gain": 0.55
+  },
+  {
+   "beat": "c3-clang",
+   "frac": 0.85,
+   "cue": "note",
+   "idx": 4,
+   "gain": 0.55
+  },
+  {
+   "beat": "c3-capacity-run",
+   "frac": 0.5,
+   "cue": "note",
+   "idx": 5,
+   "gain": 0.5
+  },
+  {
+   "beat": "p-teaser",
+   "frac": 0.3,
+   "cue": "chime",
+   "gain": 0.42
+  }
+ ]
+}

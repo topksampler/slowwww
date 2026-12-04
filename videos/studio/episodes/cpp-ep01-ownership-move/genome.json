@@ -1,0 +1,230 @@
+{
+ "seed": 14360949,
+ "music": {
+  "family": "marimba_pluck",
+  "label": "marimba and pluck",
+  "key": "Eb",
+  "mode": "major",
+  "bpm": 95,
+  "tempo_band": [
+   90,
+   100
+  ],
+  "progression": "I-IV-vi-V",
+  "swing": 0.094,
+  "humanise": 0.63,
+  "base_layers": [
+   "arp",
+   "bass"
+  ],
+  "extra_layers": [
+   "stab",
+   "perc",
+   "mel"
+  ],
+  "payoff_shape": "full",
+  "sections": [
+   {
+    "beat": "i-cold-open",
+    "room": "intro",
+    "change": "start",
+    "what": "",
+    "dense": false,
+    "layers": [
+     "arp",
+     "bass"
+    ],
+    "bpm": 95,
+    "register": {},
+    "relative": false,
+    "t": 0.0
+   },
+   {
+    "beat": "c1-owner",
+    "room": "c1",
+    "change": "add",
+    "what": "+stab",
+    "dense": false,
+    "layers": [
+     "arp",
+     "bass",
+     "stab"
+    ],
+    "bpm": 95,
+    "register": {},
+    "relative": false,
+    "t": 82.8
+   },
+   {
+    "beat": "c2-destructor",
+    "room": "c2",
+    "change": "tempo",
+    "what": "89 bpm",
+    "dense": false,
+    "layers": [
+     "arp",
+     "bass",
+     "stab"
+    ],
+    "bpm": 89,
+    "register": {},
+    "relative": false,
+    "t": 210.336
+   },
+   {
+    "beat": "c3-unique-intro",
+    "room": "c3",
+    "change": "register",
+    "what": "arp -12",
+    "dense": false,
+    "layers": [
+     "arp",
+     "bass",
+     "stab"
+    ],
+    "bpm": 89,
+    "register": {
+     "arp": -12
+    },
+    "relative": false,
+    "t": 307.392
+   },
+   {
+    "beat": "c4-what-move",
+    "room": "c4",
+    "change": "relative",
+    "what": "relative minor on",
+    "dense": false,
+    "layers": [
+     "arp",
+     "bass",
+     "stab"
+    ],
+    "bpm": 89,
+    "register": {
+     "arp": -12
+    },
+    "relative": true,
+    "t": 429.096
+   },
+   {
+    "beat": "c5-buffer-code",
+    "room": "c5",
+    "change": "tempo",
+    "what": "95 bpm",
+    "dense": false,
+    "layers": [
+     "arp",
+     "bass",
+     "stab"
+    ],
+    "bpm": 95,
+    "register": {
+     "arp": -12
+    },
+    "relative": true,
+    "t": 567.792
+   },
+   {
+    "beat": "c6-setup",
+    "room": "c6",
+    "change": "relative",
+    "what": "relative minor off",
+    "dense": false,
+    "layers": [
+     "arp",
+     "bass",
+     "stab"
+    ],
+    "bpm": 95,
+    "register": {
+     "arp": -12
+    },
+    "relative": false,
+    "t": 651.048
+   },
+   {
+    "beat": "c7-shared",
+    "room": "c7",
+    "change": "remove",
+    "what": "-stab",
+    "dense": false,
+    "layers": [
+     "arp",
+     "bass"
+    ],
+    "bpm": 95,
+    "register": {
+     "arp": -12
+    },
+    "relative": false,
+    "t": 703.416
+   },
+   {
+    "beat": "p-four",
+    "room": "payoff",
+    "change": "tempo",
+    "what": "89 bpm",
+    "dense": false,
+    "layers": [
+     "arp",
+     "bass"
+    ],
+    "bpm": 89,
+    "register": {
+     "arp": -12
+    },
+    "relative": false,
+    "t": 746.592
+   }
+  ]
+ },
+ "sfx": {
+  "texture": "brush",
+  "note_timbre": "wood",
+  "note_scale": [
+   67,
+   70,
+   72,
+   75,
+   77,
+   79,
+   82,
+   84,
+   87,
+   89,
+   91
+  ],
+  "signature": [
+   2,
+   4
+  ],
+  "transition_family": "page-turn"
+ },
+ "visual": {
+  "palette": "harbour",
+  "hl": [
+   "#FFD8A8",
+   "#C9D3F5",
+   "#D4EDB2"
+  ],
+  "pen": "#1F4E79",
+  "camera_rhythm": "calm drifts",
+  "note": "suggestion for the look and camera departments"
+ },
+ "structure": {
+  "intro_shape": "a wrong answer",
+  "lead_layouts": [
+   "beforeAfter",
+   "splitScreen",
+   "cascade"
+  ],
+  "note": "suggestion for the writer and art departments"
+ },
+ "episode": "cpp-ep01-ownership-move",
+ "differs_from": [
+  "ep01-pilot-c4-v2-g2",
+  "ep01-pilot-c4-v2-g3",
+  "cpp-ep00-machine-model"
+ ]
+}

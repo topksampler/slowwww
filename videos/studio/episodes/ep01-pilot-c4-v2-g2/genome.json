@@ -1,0 +1,226 @@
+{
+ "seed": 34,
+ "music": {
+  "family": "felt_piano",
+  "label": "felt piano",
+  "key": "C",
+  "mode": "minor",
+  "bpm": 62,
+  "tempo_band": [
+   56,
+   65
+  ],
+  "progression": "i-VI-III-VII",
+  "swing": 0.047,
+  "humanise": 0.76,
+  "base_layers": [
+   "comp",
+   "mel"
+  ],
+  "extra_layers": [
+   "bass",
+   "pad",
+   "arp"
+  ],
+  "payoff_shape": "strip",
+  "sections": [
+   {
+    "beat": "i-cold",
+    "room": "i",
+    "change": "start",
+    "what": "",
+    "dense": false,
+    "layers": [
+     "comp",
+     "mel"
+    ],
+    "bpm": 62,
+    "register": {},
+    "relative": false,
+    "t": 0.0
+   },
+   {
+    "beat": "r-page",
+    "room": "r",
+    "change": "register",
+    "what": "mel -12",
+    "dense": true,
+    "layers": [
+     "comp",
+     "mel"
+    ],
+    "bpm": 62,
+    "register": {
+     "mel": -12
+    },
+    "relative": false,
+    "t": 43.24
+   },
+   {
+    "beat": "p-puzzle",
+    "room": "p",
+    "change": "add",
+    "what": "+bass",
+    "dense": false,
+    "layers": [
+     "comp",
+     "mel",
+     "bass"
+    ],
+    "bpm": 62,
+    "register": {
+     "mel": -12
+    },
+    "relative": false,
+    "t": 56.644
+   },
+   {
+    "beat": "f-card",
+    "room": "f",
+    "change": "remove",
+    "what": "-bass",
+    "dense": false,
+    "layers": [
+     "comp",
+     "mel"
+    ],
+    "bpm": 62,
+    "register": {
+     "mel": -12
+    },
+    "relative": false,
+    "t": 72.924
+   },
+   {
+    "beat": "b-hero",
+    "room": "b",
+    "change": "relative",
+    "what": "relative major on",
+    "dense": false,
+    "layers": [
+     "comp",
+     "mel"
+    ],
+    "bpm": 62,
+    "register": {
+     "mel": -12
+    },
+    "relative": true,
+    "t": 107.9
+   },
+   {
+    "beat": "e-slow",
+    "room": "e",
+    "change": "tempo",
+    "what": "56 bpm",
+    "dense": true,
+    "layers": [
+     "comp",
+     "mel"
+    ],
+    "bpm": 56,
+    "register": {
+     "mel": -12
+    },
+    "relative": true,
+    "t": 129.716
+   },
+   {
+    "beat": "n-dive",
+    "room": "n",
+    "change": "remove",
+    "what": "-mel",
+    "dense": true,
+    "layers": [
+     "comp"
+    ],
+    "bpm": 56,
+    "register": {
+     "mel": -12
+    },
+    "relative": true,
+    "t": 171.828
+   },
+   {
+    "beat": "w-wall",
+    "room": "w",
+    "change": "relative",
+    "what": "relative major off",
+    "dense": false,
+    "layers": [
+     "comp"
+    ],
+    "bpm": 56,
+    "register": {
+     "mel": -12
+    },
+    "relative": false,
+    "t": 219.952
+   },
+   {
+    "beat": "t-twist",
+    "room": "t",
+    "change": "tempo",
+    "what": "62 bpm",
+    "dense": false,
+    "layers": [
+     "comp"
+    ],
+    "bpm": 62,
+    "register": {
+     "mel": -12
+    },
+    "relative": false,
+    "t": 233.096
+   }
+  ]
+ },
+ "sfx": {
+  "texture": "chalk",
+  "note_timbre": "kalimba",
+  "note_scale": [
+   67,
+   70,
+   72,
+   75,
+   77,
+   79,
+   82,
+   84,
+   87,
+   89,
+   91
+  ],
+  "signature": [
+   2,
+   4
+  ],
+  "transition_family": "none"
+ },
+ "visual": {
+  "palette": "dusk",
+  "hl": [
+   "#F9D29D",
+   "#D9C2F0",
+   "#B9DDF2"
+  ],
+  "pen": "#2E6F73",
+  "camera_rhythm": "snappy cuts",
+  "note": "suggestion for the look and camera departments"
+ },
+ "structure": {
+  "intro_shape": "a challenge",
+  "lead_layouts": [
+   "radial",
+   "beforeAfter",
+   "marginConversation"
+  ],
+  "note": "suggestion for the writer and art departments"
+ },
+ "episode": "ep01-pilot-c4-v2-g2",
+ "differs_from": [
+  "ep01-pilot-c4",
+  "ep01-pilot-c4-v2",
+  "ep01-pilot-c4-v2-g1"
+ ]
+}

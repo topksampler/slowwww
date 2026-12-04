@@ -1,0 +1,6 @@
+COMES FROM WHERE IT IS: PASS
+  attacks heard while the llama is in view: 166; of those, llama clearly off centre: 103
+  heard side follows seen side: corr 1.00 (need > .5); same side as the llama 100% (need > 80%)
+  self-proof, ears swapped: corr -1.00, same side 0% (must turn against the picture)
+  far sounds are duller: share above 5 kHz -20.7 dB when near, -18.8 dB when far (not a pass mark: different sounds happen at different distances)
+  the eye's coverage: bush in 85% of frames, electric fence in 0% of frames, electric fence box in 0% of frames, fence in 0% of frames, llama in 56% of frames

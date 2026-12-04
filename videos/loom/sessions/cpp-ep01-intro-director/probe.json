@@ -1,0 +1,428 @@
+{
+ "violins1": {
+  "preset": 2,
+  "onset_ms": 126.4,
+  "attack_ms": 606.5,
+  "release_ms": 189.7,
+  "sustains": true,
+  "pitch_off_st": 0.04,
+  "rms_db": {
+   "40": -41.2,
+   "80": -29.2,
+   "120": -22.1
+  },
+  "expr_half_db": -11.9,
+  "range": [
+   55,
+   96
+  ]
+ },
+ "violins2": {
+  "preset": 4,
+  "onset_ms": 115.4,
+  "attack_ms": 1191.3,
+  "release_ms": 245.5,
+  "sustains": true,
+  "pitch_off_st": -0.0,
+  "rms_db": {
+   "40": -46.2,
+   "80": -34.2,
+   "120": -27.1
+  },
+  "expr_half_db": -11.9,
+  "range": [
+   55,
+   93
+  ]
+ },
+ "violas": {
+  "preset": 6,
+  "onset_ms": 39.9,
+  "attack_ms": 536.0,
+  "release_ms": 215.1,
+  "sustains": true,
+  "pitch_off_st": -0.01,
+  "rms_db": {
+   "40": -41.5,
+   "80": -29.5,
+   "120": -22.4
+  },
+  "expr_half_db": -11.9,
+  "range": [
+   48,
+   84
+  ]
+ },
+ "cellos": {
+  "preset": 8,
+  "onset_ms": 103.1,
+  "attack_ms": 928.2,
+  "release_ms": 283.8,
+  "sustains": true,
+  "pitch_off_st": 0.02,
+  "rms_db": {
+   "40": -40.9,
+   "80": -28.9,
+   "120": -21.8
+  },
+  "expr_half_db": -11.9,
+  "range": [
+   36,
+   77
+  ]
+ },
+ "basses": {
+  "preset": 10,
+  "onset_ms": 111.8,
+  "attack_ms": 525.9,
+  "release_ms": 221.4,
+  "sustains": true,
+  "pitch_off_st": -0.02,
+  "rms_db": {
+   "40": -38.2,
+   "80": -26.2,
+   "120": -19.1
+  },
+  "expr_half_db": -11.9,
+  "range": [
+   24,
+   57
+  ]
+ },
+ "violins1_pizz": {
+  "preset": 3,
+  "onset_ms": 1.5,
+  "attack_ms": 19.6,
+  "release_ms": 3000,
+  "sustains": false,
+  "pitch_off_st": 0.05,
+  "rms_db": {
+   "40": -53.0,
+   "80": -41.0,
+   "120": -33.9
+  },
+  "expr_half_db": -11.9,
+  "range": [
+   55,
+   96
+  ]
+ },
+ "violins2_pizz": {
+  "preset": 5,
+  "onset_ms": 2.0,
+  "attack_ms": 7.2,
+  "release_ms": 3000,
+  "sustains": false,
+  "pitch_off_st": -0.03,
+  "rms_db": {
+   "40": -52.3,
+   "80": -40.3,
+   "120": -33.2
+  },
+  "expr_half_db": -11.9,
+  "range": [
+   55,
+   91
+  ]
+ },
+ "violas_pizz": {
+  "preset": 7,
+  "onset_ms": 2.1,
+  "attack_ms": 6.2,
+  "release_ms": 3000,
+  "sustains": false,
+  "pitch_off_st": 0.08,
+  "rms_db": {
+   "40": -48.4,
+   "80": -36.4,
+   "120": -29.3
+  },
+  "expr_half_db": -11.9,
+  "range": [
+   48,
+   84
+  ]
+ },
+ "cellos_pizz": {
+  "preset": 9,
+  "onset_ms": 1.6,
+  "attack_ms": 15.2,
+  "release_ms": 3000,
+  "sustains": false,
+  "pitch_off_st": -0.12,
+  "rms_db": {
+   "40": -47.7,
+   "80": -35.7,
+   "120": -28.6
+  },
+  "expr_half_db": -11.9,
+  "range": [
+   36,
+   72
+  ]
+ },
+ "basses_pizz": {
+  "preset": 11,
+  "onset_ms": 6.8,
+  "attack_ms": 33.8,
+  "release_ms": 3000,
+  "sustains": false,
+  "pitch_off_st": 0.0,
+  "rms_db": {
+   "40": -44.2,
+   "80": -32.2,
+   "120": -25.1
+  },
+  "expr_half_db": -11.9,
+  "range": [
+   24,
+   55
+  ]
+ },
+ "solo_violin": {
+  "preset": 12,
+  "onset_ms": 100.7,
+  "attack_ms": 881.8,
+  "release_ms": 69.9,
+  "sustains": true,
+  "pitch_off_st": -0.03,
+  "rms_db": {
+   "40": -43.9,
+   "80": -31.9,
+   "120": -24.8
+  },
+  "expr_half_db": -11.9,
+  "range": [
+   55,
+   96
+  ]
+ },
+ "solo_cello": {
+  "preset": 13,
+  "onset_ms": 18.5,
+  "attack_ms": 193.7,
+  "release_ms": 197.4,
+  "sustains": true,
+  "pitch_off_st": 0.08,
+  "rms_db": {
+   "40": -44.8,
+   "80": -32.8,
+   "120": -25.7
+  },
+  "expr_half_db": -11.9,
+  "range": [
+   36,
+   81
+  ]
+ },
+ "flute": {
+  "preset": 14,
+  "onset_ms": 46.4,
+  "attack_ms": 349.7,
+  "release_ms": 82.2,
+  "sustains": true,
+  "pitch_off_st": 12.09,
+  "rms_db": {
+   "40": -39.8,
+   "80": -27.8,
+   "120": -20.7
+  },
+  "expr_half_db": -11.9,
+  "range": [
+   55,
+   84
+  ]
+ },
+ "oboe": {
+  "preset": 16,
+  "onset_ms": 12.7,
+  "attack_ms": 302.5,
+  "release_ms": 79.8,
+  "sustains": false,
+  "pitch_off_st": 0.06,
+  "rms_db": {
+   "40": -41.6,
+   "80": -29.6,
+   "120": -22.5
+  },
+  "expr_half_db": -11.9,
+  "range": [
+   58,
+   84
+  ]
+ },
+ "clarinet": {
+  "preset": 20,
+  "onset_ms": 18.4,
+  "attack_ms": 100.6,
+  "release_ms": 111.8,
+  "sustains": true,
+  "pitch_off_st": 0.06,
+  "rms_db": {
+   "40": -38.0,
+   "80": -26.0,
+   "120": -18.9
+  },
+  "expr_half_db": -11.9,
+  "range": [
+   50,
+   86
+  ]
+ },
+ "bassoon": {
+  "preset": 23,
+  "onset_ms": 9.4,
+  "attack_ms": 102.9,
+  "release_ms": 100.0,
+  "sustains": true,
+  "pitch_off_st": -0.01,
+  "rms_db": {
+   "40": -38.0,
+   "80": -26.0,
+   "120": -18.9
+  },
+  "expr_half_db": -11.9,
+  "range": [
+   34,
+   72
+  ]
+ },
+ "horn": {
+  "preset": 29,
+  "onset_ms": 89.0,
+  "attack_ms": 571.4,
+  "release_ms": 131.8,
+  "sustains": true,
+  "pitch_off_st": 0.03,
+  "rms_db": {
+   "40": -39.2,
+   "80": -27.2,
+   "120": -20.1
+  },
+  "expr_half_db": -11.9,
+  "range": [
+   40,
+   76
+  ]
+ },
+ "horns": {
+  "preset": 30,
+  "onset_ms": 23.6,
+  "attack_ms": 161.6,
+  "release_ms": 175.6,
+  "sustains": true,
+  "pitch_off_st": 0.0,
+  "rms_db": {
+   "40": -42.3,
+   "80": -30.3,
+   "120": -23.2
+  },
+  "expr_half_db": -11.9,
+  "range": [
+   40,
+   72
+  ]
+ },
+ "trumpets": {
+  "preset": 28,
+  "onset_ms": 61.9,
+  "attack_ms": 339.3,
+  "release_ms": 134.3,
+  "sustains": true,
+  "pitch_off_st": -0.02,
+  "rms_db": {
+   "40": -48.5,
+   "80": -36.5,
+   "120": -29.4
+  },
+  "expr_half_db": -11.9,
+  "range": [
+   52,
+   87
+  ]
+ },
+ "trombones": {
+  "preset": 32,
+  "onset_ms": 22.1,
+  "attack_ms": 495.1,
+  "release_ms": 152.9,
+  "sustains": true,
+  "pitch_off_st": -0.01,
+  "rms_db": {
+   "40": -45.0,
+   "80": -33.0,
+   "120": -25.9
+  },
+  "expr_half_db": -11.9,
+  "range": [
+   40,
+   75
+  ]
+ },
+ "tuba": {
+  "preset": 34,
+  "onset_ms": 8.2,
+  "attack_ms": 251.5,
+  "release_ms": 120.9,
+  "sustains": true,
+  "pitch_off_st": -0.02,
+  "rms_db": {
+   "40": -41.2,
+   "80": -29.2,
+   "120": -22.1
+  },
+  "expr_half_db": -11.9,
+  "range": [
+   28,
+   60
+  ]
+ },
+ "harp": {
+  "preset": 1,
+  "onset_ms": 5.8,
+  "attack_ms": 14.5,
+  "release_ms": 5.6,
+  "sustains": false,
+  "pitch_off_st": 0.02,
+  "rms_db": {
+   "40": -42.2,
+   "80": -30.2,
+   "120": -23.1
+  },
+  "expr_half_db": -11.9,
+  "range": [
+   36,
+   96
+  ]
+ },
+ "piano": {
+  "preset": 0,
+  "onset_ms": 2.6,
+  "attack_ms": 50.8,
+  "release_ms": 181.5,
+  "sustains": false,
+  "pitch_off_st": 0.1,
+  "rms_db": {
+   "40": -44.0,
+   "80": -32.2,
+   "120": -25.1
+  },
+  "expr_half_db": -11.9,
+  "range": [
+   24,
+   101
+  ]
+ },
+ "glock": {
+  "preset": 39,
+  "silent": true
+ },
+ "timpani": {
+  "preset": 40,
+  "silent": true
+ },
+ "bass_drum": {
+  "preset": 37,
+  "silent": true
+ }
+}

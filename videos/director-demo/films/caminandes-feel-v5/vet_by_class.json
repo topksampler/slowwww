@@ -1,0 +1,102 @@
+{
+ "arcing": {
+  "made": 6,
+  "rejected": 3,
+  "ok": 3
+ },
+ "breath": {
+  "made": 6,
+  "rejected": 5,
+  "ok": 1
+ },
+ "chew": {
+  "made": 9,
+  "rejected": 6,
+  "ok": 3
+ },
+ "crickets": {
+  "made": 6,
+  "rejected": 0,
+  "ok": 6
+ },
+ "drag": {
+  "made": 6,
+  "rejected": 0,
+  "ok": 6
+ },
+ "dust": {
+  "made": 6,
+  "rejected": 1,
+  "ok": 5
+ },
+ "flame": {
+  "made": 9,
+  "rejected": 9,
+  "ok": 0
+ },
+ "gallop": {
+  "made": 6,
+  "rejected": 1,
+  "ok": 5
+ },
+ "graze": {
+  "made": 6,
+  "rejected": 5,
+  "ok": 1
+ },
+ "grumble": {
+  "made": 6,
+  "rejected": 0,
+  "ok": 6
+ },
+ "head_shake": {
+  "made": 6,
+  "rejected": 6,
+  "ok": 0
+ },
+ "hum": {
+  "made": 6,
+  "rejected": 1,
+  "ok": 5
+ },
+ "launch": {
+  "made": 6,
+  "rejected": 5,
+  "ok": 1
+ },
+ "lick": {
+  "made": 6,
+  "rejected": 5,
+  "ok": 1
+ },
+ "shock": {
+  "made": 9,
+  "rejected": 5,
+  "ok": 4
+ },
+ "sniff": {
+  "made": 6,
+  "rejected": 5,
+  "ok": 1
+ },
+ "steps": {
+  "made": 9,
+  "rejected": 6,
+  "ok": 3
+ },
+ "thud": {
+  "made": 6,
+  "rejected": 5,
+  "ok": 1
+ },
+ "whoosh": {
+  "made": 6,
+  "rejected": 6,
+  "ok": 0
+ },
+ "wind": {
+  "made": 6,
+  "rejected": 2,
+  "ok": 4
+ }
+}

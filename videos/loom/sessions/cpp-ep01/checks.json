@@ -1,0 +1,349 @@
+{
+ "ok": true,
+ "checks": [
+  {
+   "check": "detector proves itself: clicks",
+   "ok": true,
+   "got": "caught the planted fault",
+   "want": "caught",
+   "kind": "self-test",
+   "warn": false
+  },
+  {
+   "check": "detector proves itself: woofer",
+   "ok": true,
+   "got": "caught the planted fault",
+   "want": "caught",
+   "kind": "self-test",
+   "warn": false
+  },
+  {
+   "check": "detector proves itself: hiss",
+   "ok": true,
+   "got": "caught the planted fault",
+   "want": "caught",
+   "kind": "self-test",
+   "warn": false
+  },
+  {
+   "check": "detector proves itself: loudness",
+   "ok": true,
+   "got": "caught the planted fault",
+   "want": "caught",
+   "kind": "self-test",
+   "warn": false
+  },
+  {
+   "check": "detector proves itself: true_peak",
+   "ok": true,
+   "got": "caught the planted fault",
+   "want": "caught",
+   "kind": "self-test",
+   "warn": false
+  },
+  {
+   "check": "detector proves itself: dead_air",
+   "ok": true,
+   "got": "caught the planted fault",
+   "want": "caught",
+   "kind": "self-test",
+   "warn": false
+  },
+  {
+   "check": "detector proves itself: stereo",
+   "ok": true,
+   "got": "caught the planted fault",
+   "want": "caught",
+   "kind": "self-test",
+   "warn": false
+  },
+  {
+   "check": "loudness",
+   "ok": true,
+   "got": -15.91,
+   "want": "-16.0 +-0.5 LUFS",
+   "kind": "sound",
+   "warn": false
+  },
+  {
+   "check": "true peak",
+   "ok": true,
+   "got": -1.4,
+   "want": "<= -1.0 dBTP",
+   "kind": "sound",
+   "warn": false
+  },
+  {
+   "check": "voice level even across beats",
+   "ok": true,
+   "got": "spread 1.2 LU, sd 0.26",
+   "want": "spread <= 4 LU, sd <= 1.2",
+   "kind": "sound",
+   "warn": false
+  },
+  {
+   "check": "detector proves itself: word timing",
+   "ok": true,
+   "got": "89 s flagged when the words are slid 1.5 s",
+   "want": "far more than on the real timings",
+   "kind": "self-test",
+   "warn": false
+  },
+  {
+   "check": "word timings match the audio",
+   "ok": true,
+   "got": "0.4 s of voice with no word timed",
+   "want": "<= 7.9 s",
+   "kind": "sync",
+   "warn": false
+  },
+  {
+   "check": "voice clear of music",
+   "ok": true,
+   "got": 16.3,
+   "want": ">= 14.0 LU under the voice level, 97% of speaking time",
+   "kind": "sound",
+   "warn": false
+  },
+  {
+   "check": "consonant band clear",
+   "ok": true,
+   "got": 25.7,
+   "want": ">= 18 dB at the worst tenth",
+   "kind": "sound",
+   "warn": false
+  },
+  {
+   "check": "music present in pauses",
+   "ok": true,
+   "got": 11.2,
+   "want": "7 to 16 LU under the voice",
+   "kind": "sound",
+   "warn": false
+  },
+  {
+   "check": "no effect near the voice level",
+   "ok": true,
+   "got": 16.7,
+   "want": ">= 8 LU under the voice",
+   "kind": "sound",
+   "warn": false
+  },
+  {
+   "check": "pen stays far under the voice",
+   "ok": true,
+   "got": 32.0,
+   "want": ">= 22 LU under, even at its loudest",
+   "kind": "sound",
+   "warn": false
+  },
+  {
+   "check": "notes land in breaths, not on words",
+   "ok": true,
+   "got": "all",
+   "want": "none on a word",
+   "kind": "sound",
+   "warn": false
+  },
+  {
+   "check": "no clicks: dialogue",
+   "ok": true,
+   "got": 0,
+   "want": 0,
+   "kind": "sound",
+   "warn": false
+  },
+  {
+   "check": "no clicks: music",
+   "ok": true,
+   "got": 0,
+   "want": 0,
+   "kind": "sound",
+   "warn": false
+  },
+  {
+   "check": "no clicks: fx",
+   "ok": true,
+   "got": 0,
+   "want": 0,
+   "kind": "sound",
+   "warn": false
+  },
+  {
+   "check": "no clicks: bed",
+   "ok": true,
+   "got": 0,
+   "want": 0,
+   "kind": "sound",
+   "warn": false
+  },
+  {
+   "check": "no clicks: master",
+   "ok": true,
+   "got": 0,
+   "want": 0,
+   "kind": "sound",
+   "warn": false
+  },
+  {
+   "check": "no woofer: master",
+   "ok": true,
+   "got": -38.2,
+   "want": "<= -22 dB of energy below 60 Hz",
+   "kind": "sound",
+   "warn": false
+  },
+  {
+   "check": "no bass in effects",
+   "ok": true,
+   "got": -58.9,
+   "want": "<= -30 dB below 180 Hz",
+   "kind": "sound",
+   "warn": false
+  },
+  {
+   "check": "no hiss in pauses",
+   "ok": true,
+   "got": -78.3,
+   "want": "<= -60 dBFS in 6-14 kHz",
+   "kind": "sound",
+   "warn": false
+  },
+  {
+   "check": "voice dead centre",
+   "ok": true,
+   "got": -283.8,
+   "want": "<= -50 dB side",
+   "kind": "sound",
+   "warn": false
+  },
+  {
+   "check": "survives mono (phone speaker)",
+   "ok": true,
+   "got": 0.02,
+   "want": ">= -1.5 LU change",
+   "kind": "sound",
+   "warn": false
+  },
+  {
+   "check": "no dead air",
+   "ok": true,
+   "got": 0.0,
+   "want": "<= 3 s of digital silence",
+   "kind": "sound",
+   "warn": false
+  },
+  {
+   "check": "a speech recogniser loses no words to the mix",
+   "ok": true,
+   "got": "585s: 0.97 alone, 0.99 mixed; 630s: 1.00 alone, 0.98 mixed; 315s: 1.00 alone, 0.98 mixed",
+   "want": "mixed within 0.03 of voice alone, and >= 0.90",
+   "kind": "sound",
+   "warn": false
+  },
+  {
+   "check": "every pen sound starts on its stroke",
+   "ok": true,
+   "got": "worst 0 ms over 341 strokes",
+   "want": "<= half a frame",
+   "kind": "sync",
+   "warn": false
+  },
+  {
+   "check": "every sound has a reason",
+   "ok": true,
+   "got": "all",
+   "want": "none without",
+   "kind": "trace",
+   "warn": false
+  },
+  {
+   "check": "every bus setting is in the journal",
+   "ok": true,
+   "got": "all",
+   "want": "none untraced",
+   "kind": "trace",
+   "warn": false
+  },
+  {
+   "check": "pins respected",
+   "ok": true,
+   "got": "0 pins intact",
+   "want": "all",
+   "kind": "trace",
+   "warn": false
+  },
+  {
+   "check": "agents settled",
+   "ok": true,
+   "got": "1 rounds",
+   "want": "last round changed nothing",
+   "kind": "trace",
+   "warn": false
+  },
+  {
+   "check": "no agent left its lane",
+   "ok": true,
+   "got": 0,
+   "want": 0,
+   "kind": "trace",
+   "warn": false
+  },
+  {
+   "check": "picture never still over 12 s",
+   "ok": true,
+   "got": "none",
+   "want": "none",
+   "kind": "picture",
+   "warn": true
+  },
+  {
+   "check": "file length matches",
+   "ok": true,
+   "got": 793.7,
+   "want": "793.704 +-0.1 s",
+   "kind": "file",
+   "warn": false
+  },
+  {
+   "check": "audio in the file lines up with the master",
+   "ok": true,
+   "got": 0.0,
+   "want": "+-25 ms",
+   "kind": "sync",
+   "warn": false
+  },
+  {
+   "check": "picture changes on the frame the timeline says",
+   "ok": true,
+   "got": "median 33 ms, worst 67 ms over 22 strokes",
+   "want": "median within 50 ms, worst within 100 ms",
+   "kind": "sync",
+   "warn": false
+  },
+  {
+   "check": "no blank stretch (a failed render)",
+   "ok": true,
+   "got": "longest 3 s",
+   "want": "<= 4 s",
+   "kind": "picture",
+   "warn": false
+  },
+  {
+   "check": "board never empty while the voice talks",
+   "ok": false,
+   "got": "empty at seconds [196, 197, 198, 265, 266, 267, 328, 360, 405, 406, 637, 638, 639]",
+   "want": "never",
+   "kind": "picture",
+   "warn": true
+  },
+  {
+   "check": "picture never frozen over 12 s (measured)",
+   "ok": true,
+   "got": 7,
+   "want": "<= 12 s",
+   "kind": "picture",
+   "warn": true
+  }
+ ]
+}

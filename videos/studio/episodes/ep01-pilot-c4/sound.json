@@ -1,0 +1,42 @@
+{
+ "about": "Calm plan (as ep01): continuous pencil bed, camera air off, automatic reveal taps muted (notes 0); three hand-placed soft notes on the real reveals (beta = 0 answer, the delta rule named, the exact read-back) and one chime on the chapter payoff. No booms. Gains on the two cues that follow silence (beta=0 answer, payoff chime) lowered so they rise gently.",
+ "levels": {
+  "pencil": 1.0,
+  "camera": 0.0,
+  "notes": 0.0,
+  "music": 0.75
+ },
+ "music": {
+  "on": true,
+  "bpm": 72
+ },
+ "cues": [
+  {
+   "beat": "p-answer",
+   "frac": 0.0,
+   "cue": "note",
+   "idx": 2,
+   "gain": 0.45
+  },
+  {
+   "beat": "p-eq-name",
+   "frac": 0.671,
+   "cue": "note",
+   "idx": 4,
+   "gain": 0.7
+  },
+  {
+   "beat": "p-num-read",
+   "frac": 0.379,
+   "cue": "note",
+   "idx": 3,
+   "gain": 0.7
+  },
+  {
+   "beat": "p-payoff",
+   "frac": 0.738,
+   "cue": "chime",
+   "gain": 0.42
+  }
+ ]
+}

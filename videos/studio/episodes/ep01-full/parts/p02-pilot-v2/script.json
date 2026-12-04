@@ -1,0 +1,811 @@
+{
+ "title": "Gated DeltaNet, chapter 4 (pilot v2): Erase, then write",
+ "question": "A key's meaning changes, and adding the new value just smudges it with the old one. How do we update the page cleanly?",
+ "payoff": "Predict, compare, correct: the eraser wipes only along the key, the pen writes the new value, and that is one gradient step. The page is learning while it reads.",
+ "voice": {
+  "engine": "higgs",
+  "name": "en_man",
+  "ref_audio": "/mnt/project-files/videos/studio/voices/en_man.wav",
+  "ref_text": "Maintaining your ability to learn translates into increased marketability, improved career options and higher salaries.",
+  "scene": "A warm, curious teacher talking to one student at a whiteboard in a quiet room. Clear and expressive: brisk on the easy parts, slower and quieter on the hard parts, and openly delighted when an idea lands."
+ },
+ "persona": "the excited explainer (departments/00b-persona.md): friend at a whiteboard, slows right down for the equation, lifts for the payoff",
+ "handles": {
+  "the page": "S",
+  "the eraser": "(I - beta k k^T)",
+  "the pen": "+ beta v k^T (the write)",
+  "the dial": "beta",
+  "the guess": "S k",
+  "the error": "wanted minus guess",
+  "the smudge": "what plain adding gives ([3,3]; the meeting at 'three-ish-five')"
+ },
+ "chapters": [
+  {
+   "id": "intro",
+   "title": "What you're watching",
+   "goal": "Know this is Gated DeltaNet, what the series promises, the three stops, and that this chapter is stop two: the fix."
+  },
+  {
+   "id": "c4",
+   "title": "Erase, then write",
+   "goal": "Explain the delta rule as predict, compare, correct; read S_t = S_{t-1}(I - beta_t k_t k_t^T) + beta_t v_t k_t^T piece by piece; run the toy numbers; say why only the mistake is edited and why it is one gradient step."
+  }
+ ],
+ "beats": [
+  {
+   "id": "i-cold",
+   "chapter": "intro",
+   "tone": "curious",
+   "pause": 0.9,
+   "text": "Tell a friend your meeting is at three. Ten minutes later, tell them it moved to five. [pause 0.5] Now ask them: when's the meeting?",
+   "show": "Nearly empty close frame (negativeSpace). A yellow sticky note 'meeting: 3:00' lands, then a pink one 'moved: 5:00' slaps half over it.",
+   "new_idea": "Cold open: one fact, then an update to the same fact.",
+   "facts": [],
+   "emphasis": [
+    "five",
+    "meeting"
+   ],
+   "delivery": [
+    {
+     "line": 3,
+     "how": "slower, a real question, lift on 'meeting'"
+    }
+   ]
+  },
+  {
+   "id": "i-smudge",
+   "chapter": "intro",
+   "tone": "playful",
+   "pause": 0.5,
+   "text": "A good friend says five. The simplest AI memory doesn't say three, and doesn't say five. It says... a smudge of both.",
+   "show": "'a friend: 5' with a green tick. Low right, small: a grey hatched smudge with a 3 and a 5 drawn over each other, label 'simple memory'.",
+   "new_idea": "The puzzle: a naive memory blurs an update.",
+   "facts": [
+    "E02"
+   ],
+   "emphasis": [
+    "smudge"
+   ],
+   "delivery": [
+    {
+     "line": 2,
+     "how": "building, a little incredulous"
+    },
+    {
+     "line": 3,
+     "how": "beat before 'a smudge', then dry"
+    }
+   ]
+  },
+  {
+   "id": "i-name",
+   "chapter": "intro",
+   "tone": "excited",
+   "pause": 0.4,
+   "text": "This is Gated DeltaNet. A memory that knows how to change its mind.",
+   "show": "Title card (heroSymbol): a huge delta on a yellow blob, 'Gated DeltaNet' in the title font, authors and ICLR 2025 under it.",
+   "new_idea": "Name it.",
+   "facts": [
+    "F01",
+    "F02"
+   ],
+   "emphasis": [
+    "Gated DeltaNet"
+   ],
+   "delivery": [
+    {
+     "line": 1,
+     "how": "proud, clear, land on 'DeltaNet'"
+    }
+   ]
+  },
+  {
+   "id": "i-promise",
+   "chapter": "intro",
+   "tone": "warm",
+   "pause": 0.3,
+   "text": "By the end, you'll see exactly how a model can forget on purpose. And why forgetting helps it remember.",
+   "show": "Scribble in the teacher's pen beside the title: 'forget on purpose' and 'to remember better'.",
+   "new_idea": "The promise.",
+   "facts": [
+    "F27",
+    "F28"
+   ],
+   "emphasis": [
+    "remember"
+   ],
+   "delivery": [
+    {
+     "line": 2,
+     "how": "lower, warmer, a small smile"
+    }
+   ]
+  },
+  {
+   "id": "i-map",
+   "chapter": "intro",
+   "tone": "curious",
+   "pause": 0.2,
+   "text": "We'll get there in three stops. First, the memory. Then, the fix. Then, the forgetting.",
+   "show": "The map (overviewMap): three highlighter islands on a winding dashed path: 1 the memory, 2 the fix, 3 the forgetting.",
+   "new_idea": "The map.",
+   "facts": [],
+   "emphasis": [
+    "forgetting"
+   ],
+   "delivery": [
+    {
+     "line": 2,
+     "how": "brisk, one stop per breath, rising"
+    }
+   ]
+  },
+  {
+   "id": "i-here",
+   "chapter": "intro",
+   "tone": "careful",
+   "pause": 0.5,
+   "text": "Right now, we're at stop two. The fix.",
+   "show": "A pen pin drops on island 2, 'we are here'.",
+   "new_idea": "Where this chapter sits.",
+   "facts": [],
+   "emphasis": [
+    "fix"
+   ],
+   "delivery": [
+    {
+     "line": 2,
+     "how": "short, settled"
+    }
+   ]
+  },
+  {
+   "id": "r-page",
+   "chapter": "c4",
+   "tone": "warm",
+   "pause": 0.3,
+   "text": "Quick look back at stop one. Our memory is a page, a little grid of numbers. Key one wrote three, one down its column. Key two wrote one, four.",
+   "show": "beforeAfter frame, left: the page S = [[3,1],[1,4]] with k1 and k2 over its columns; the pen circles column 1.",
+   "new_idea": "Recap: the page S, one column per key.",
+   "facts": [
+    "F08",
+    "E01",
+    "E05"
+   ],
+   "emphasis": [
+    "page"
+   ],
+   "delivery": [
+    {
+     "line": 1,
+     "how": "brisk, friendly"
+    }
+   ]
+  },
+  {
+   "id": "p-puzzle",
+   "chapter": "c4",
+   "tone": "curious",
+   "pause": 1.0,
+   "text": "Now the world changes, and key one should mean zero, two. [pause 0.4] So how do we fix the page?",
+   "show": "A card slides in by the arrow: 'k1: now [0, 2]'. A big pink question mark where the answer will go.",
+   "new_idea": "Same key, new value.",
+   "facts": [
+    "E10"
+   ],
+   "emphasis": [
+    "page"
+   ],
+   "delivery": [
+    {
+     "line": 2,
+     "how": "a genuine question, slow"
+    }
+   ]
+  },
+  {
+   "id": "p-blur",
+   "chapter": "c4",
+   "tone": "playful",
+   "pause": 0.4,
+   "text": "The obvious move is to just add it. But read it back, and both numbers come out as three. [pause 0.4] There's our smudge.",
+   "show": "The arrow labelled 'just add'; on the right a big smudged [3, 3] with a red cross, 'a smudge'. Caption: [3,1] + [0,2] = [3,3].",
+   "new_idea": "Adding blurs.",
+   "facts": [
+    "E02",
+    "E10"
+   ],
+   "emphasis": [
+    "smudge"
+   ],
+   "delivery": [
+    {
+     "line": 3,
+     "how": "dry, knowing, callback to the cold open"
+    }
+   ]
+  },
+  {
+   "id": "f-card",
+   "chapter": "c4",
+   "tone": "excited",
+   "pause": 0.2,
+   "text": "Okay. That's the problem. Here's the fix. It's called the delta rule, and it's just three moves.",
+   "show": "Close on a closed yellow card: a big delta, 'the delta rule'.",
+   "new_idea": "Signpost: problem done, fix begins.",
+   "facts": [
+    "F16"
+   ],
+   "emphasis": [
+    "fix",
+    "three moves"
+   ],
+   "delivery": [
+    {
+     "line": 1,
+     "how": "a reset, a breath"
+    },
+    {
+     "line": 3,
+     "how": "lift"
+    }
+   ]
+  },
+  {
+   "id": "f-predict",
+   "chapter": "c4",
+   "tone": "curious",
+   "pause": 0.2,
+   "text": "Move one: predict. Before you write anything, ask the page what it already thinks. Key one reads back three, one. That's the guess.",
+   "show": "Panel 2 unfolds right: 'predict' on yellow; S k1 = [3, 1] circled, 'the guess'.",
+   "new_idea": "Predict: read S k before writing.",
+   "facts": [
+    "F19",
+    "E10"
+   ],
+   "emphasis": [
+    "guess"
+   ],
+   "delivery": [
+    {
+     "line": 4,
+     "how": "short, landing on 'guess'"
+    }
+   ]
+  },
+  {
+   "id": "f-compare",
+   "chapter": "c4",
+   "tone": "careful",
+   "pause": 0.2,
+   "text": "Move two: compare. We wanted zero, two. The arrow from the guess to what we wanted is the error.",
+   "show": "Panel 3 unfolds down: 'compare' on pink; a little plot, guess ring at [3,1], wanted dot at [0,2], red arrow 'error [-3, 1]'.",
+   "new_idea": "Compare: error = wanted minus guess.",
+   "facts": [
+    "E02",
+    "E10",
+    "F19"
+   ],
+   "emphasis": [
+    "error"
+   ],
+   "delivery": [
+    {
+     "line": 3,
+     "how": "slower, land on 'error'"
+    }
+   ]
+  },
+  {
+   "id": "f-correct",
+   "chapter": "c4",
+   "tone": "excited",
+   "pause": 0.2,
+   "text": "Move three: correct. Step from the guess, along the error. And how far you step is set by a dial, called beta.",
+   "show": "Last panel unfolds: 'correct' on mint; 'step = beta x error'; an ochre half-dial labelled beta.",
+   "new_idea": "Correct: step along the error by beta.",
+   "facts": [
+    "F16",
+    "F18",
+    "F19"
+   ],
+   "emphasis": [
+    "beta"
+   ],
+   "delivery": [
+    {
+     "line": 3,
+     "how": "playful lift on 'beta'"
+    }
+   ]
+  },
+  {
+   "id": "b-hero",
+   "chapter": "c4",
+   "tone": "playful",
+   "pause": 0.3,
+   "text": "Beta runs from zero to one. It's how hard you press the pen.",
+   "show": "Close hero shot (heroSymbol, flipped): a huge ochre beta on the right, '0 to 1' on mint, 'how hard you press the pen' in the teacher's pen.",
+   "new_idea": "Beta is the writing strength, 0 to 1.",
+   "facts": [
+    "F16",
+    "F18"
+   ],
+   "emphasis": [
+    "pen"
+   ],
+   "delivery": [
+    {
+     "line": 2,
+     "how": "light, a little grin"
+    }
+   ]
+  },
+  {
+   "id": "b-question",
+   "chapter": "c4",
+   "tone": "curious",
+   "pause": 1.8,
+   "text": "So here's one for you. [pause 0.4] What happens when beta is zero?",
+   "show": "Question card (tilted): 'your turn', 'beta = 0', 'what happens?'; an empty pencil box with a pale question mark. Silence.",
+   "new_idea": "Check: beta = 0.",
+   "facts": [
+    "F18"
+   ],
+   "emphasis": [
+    "zero"
+   ],
+   "delivery": [
+    {
+     "line": 2,
+     "how": "slow, quiet, then wait"
+    }
+   ]
+  },
+  {
+   "id": "b-answer",
+   "chapter": "c4",
+   "tone": "playful",
+   "pause": 0.3,
+   "text": "Nothing at all! We stay on the guess. At one, we land exactly on zero, two. At one half... we stop halfway.",
+   "show": "The blank fills: guess, wanted and the error line; ochre markers at beta 0 (on the guess), 1 (on wanted), 1/2 (midpoint, [1.5, 1.5]).",
+   "new_idea": "beta 0 keeps, 1 replaces, 1/2 blends.",
+   "facts": [
+    "F18",
+    "E02",
+    "E10"
+   ],
+   "emphasis": [
+    "Nothing",
+    "halfway"
+   ],
+   "delivery": [
+    {
+     "line": 1,
+     "how": "delighted"
+    },
+    {
+     "line": 4,
+     "how": "brisk, landing on 'halfway'"
+    }
+   ]
+  },
+  {
+   "id": "e-slow",
+   "chapter": "c4",
+   "tone": "careful",
+   "pause": 0.3,
+   "text": "Okay, here's how the paper writes it. This line confused me the first time, so let's go slowly.",
+   "show": "Bloom frame: the delta seed alone on the left, on a pink blob. Tag 'delta rule, paper section 2.2'.",
+   "new_idea": "Signpost: the hard part, slowly.",
+   "facts": [
+    "F16"
+   ],
+   "emphasis": [
+    "slowly"
+   ],
+   "delivery": [
+    {
+     "line": 2,
+     "how": "slower, lower, honest"
+    }
+   ]
+  },
+  {
+   "id": "e-old",
+   "chapter": "c4",
+   "tone": "careful",
+   "pause": 0.2,
+   "text": "The new page starts from the old page. S t minus one.",
+   "show": "A green stem grows from the delta to the first bud; S_t = S_{t-1} writes there, 'old page' under it.",
+   "new_idea": "S_t is built from S_{t-1}.",
+   "facts": [
+    "F16"
+   ],
+   "emphasis": [
+    "old page"
+   ],
+   "delivery": [
+    {
+     "line": 2,
+     "how": "slow, each symbol separate"
+    }
+   ]
+  },
+  {
+   "id": "e-kk",
+   "chapter": "c4",
+   "tone": "careful",
+   "pause": 0.2,
+   "text": "Next, k times k transpose. It's a little grid that only cares about one direction. The key's.",
+   "show": "Second bud: blue k_t k_t^T, circled by the pen, 'the key's direction'.",
+   "new_idea": "k k^T picks out the key's direction.",
+   "facts": [
+    "F22"
+   ],
+   "emphasis": [
+    "key's"
+   ],
+   "delivery": [
+    {
+     "line": 3,
+     "how": "a whisper of emphasis, alone"
+    }
+   ]
+  },
+  {
+   "id": "e-eraser",
+   "chapter": "c4",
+   "tone": "careful",
+   "pause": 0.2,
+   "text": "Put beta in front, and take it away from the identity. [pause 0.4] That's the eraser. It wipes along the key, and nowhere else.",
+   "show": "The bud grows into (I - beta_t k_t k_t^T) on a pink stripe; label 'the eraser'.",
+   "new_idea": "(I - beta k k^T) erases along the key only.",
+   "facts": [
+    "F16",
+    "F22"
+   ],
+   "emphasis": [
+    "eraser",
+    "nowhere else"
+   ],
+   "delivery": [
+    {
+     "line": 2,
+     "how": "reveal, a touch brighter"
+    },
+    {
+     "line": 3,
+     "how": "slow, land on 'nowhere else'"
+    }
+   ]
+  },
+  {
+   "id": "e-pen",
+   "chapter": "c4",
+   "tone": "careful",
+   "pause": 0.3,
+   "text": "Then the pen. Beta, v, k transpose writes the new value, under the same key.",
+   "show": "Third bud: + beta_t v_t k_t^T on a mint stripe; label 'the pen'.",
+   "new_idea": "+ beta v k^T writes the new value.",
+   "facts": [
+    "F16",
+    "F17",
+    "F08"
+   ],
+   "emphasis": [
+    "same key"
+   ],
+   "delivery": [
+    {
+     "line": 2,
+     "how": "even, careful, land on 'same key'"
+    }
+   ]
+  },
+  {
+   "id": "e-name",
+   "chapter": "c4",
+   "tone": "wow",
+   "pause": 1.0,
+   "text": "Erase, then write. [pause 0.5] That's the delta rule.",
+   "show": "The three pieces fly in and join into one line: S_t = S_{t-1}(I - beta_t k_t k_t^T) + beta_t v_t k_t^T. The pen boxes it; 'erase, then write'.",
+   "new_idea": "Name: the delta rule.",
+   "facts": [
+    "F16",
+    "F17"
+   ],
+   "emphasis": [
+    "delta rule"
+   ],
+   "delivery": [
+    {
+     "line": 1,
+     "how": "slow, two words then two"
+    },
+    {
+     "line": 2,
+     "how": "quiet pride"
+    }
+   ]
+  },
+  {
+   "id": "n-dive",
+   "chapter": "c4",
+   "tone": "excited",
+   "pause": 0.2,
+   "text": "Now let's open up the old page and run real numbers. Key one is one, zero.",
+   "show": "The pen circles S_{t-1}; the camera dives into it and lands on a whole worked page inside: the rule small at the top, TOY tag, k1 = [1, 0], v = [0, 2], and S_{t-1} = [[3,1],[1,4]].",
+   "new_idea": "Toy setup.",
+   "facts": [
+    "E10"
+   ],
+   "emphasis": [
+    "numbers"
+   ],
+   "delivery": [
+    {
+     "line": 1,
+     "how": "eager, quicker"
+    }
+   ]
+  },
+  {
+   "id": "n-kk",
+   "chapter": "c4",
+   "tone": "careful",
+   "pause": 0.2,
+   "text": "So k times k transpose is a single one, in the top left corner.",
+   "show": "k k^T = [[1,0],[0,0]] in blue, the 1 circled.",
+   "new_idea": "Toy: k1 k1^T.",
+   "facts": [
+    "E10"
+   ],
+   "emphasis": [
+    "corner"
+   ],
+   "delivery": [
+    {
+     "line": 1,
+     "how": "careful, land on 'corner'"
+    }
+   ]
+  },
+  {
+   "id": "n-eraser",
+   "chapter": "c4",
+   "tone": "careful",
+   "pause": 0.2,
+   "text": "Set beta to one. Now the eraser keeps only the bottom right.",
+   "show": "'beta = 1' in ochre; I - beta k k^T = [[0,0],[0,1]] on a pink stripe.",
+   "new_idea": "The eraser matrix for beta = 1.",
+   "facts": [
+    "E10"
+   ],
+   "emphasis": [
+    "bottom right"
+   ],
+   "delivery": [
+    {
+     "line": 2,
+     "how": "slow, land on 'bottom right'"
+    }
+   ]
+  },
+  {
+   "id": "n-question",
+   "chapter": "c4",
+   "tone": "curious",
+   "pause": 1.8,
+   "text": "So which column of our page do you think survives?",
+   "show": "A pink question mark over the two columns of S_{t-1}. Silence.",
+   "new_idea": "Check: which column survives?",
+   "facts": [
+    "E10"
+   ],
+   "emphasis": [
+    "survives"
+   ],
+   "delivery": [
+    {
+     "line": 1,
+     "how": "quiet, genuinely asking"
+    }
+   ]
+  },
+  {
+   "id": "n-erased",
+   "chapter": "c4",
+   "tone": "excited",
+   "pause": 0.3,
+   "text": "Multiply it out. Key one's column, three, one, is gone. And key two's column? One, four, completely untouched.",
+   "show": "S_{t-1}(I - beta k k^T) = [[0,1],[0,4]]: column 1 red zeros with a cross, 'gone'; column 2 on mint, margin 'untouched!'.",
+   "new_idea": "The eraser acts only along k.",
+   "facts": [
+    "E10",
+    "F22",
+    "E05"
+   ],
+   "emphasis": [
+    "gone",
+    "untouched"
+   ],
+   "delivery": [
+    {
+     "line": 2,
+     "how": "flat, final: 'gone'"
+    },
+    {
+     "line": 4,
+     "how": "lift, delighted"
+    }
+   ]
+  },
+  {
+   "id": "n-pen",
+   "chapter": "c4",
+   "tone": "careful",
+   "pause": 0.2,
+   "text": "Now the pen drops zero, two into that empty column.",
+   "show": "+ beta v k^T = [[0,0],[2,0]] in green, then S_t = [[0,1],[2,4]] with the new column green.",
+   "new_idea": "The write fills the erased column.",
+   "facts": [
+    "E10"
+   ],
+   "emphasis": [
+    "empty column"
+   ],
+   "delivery": [
+    {
+     "line": 1,
+     "how": "even, land on 'empty column'"
+    }
+   ]
+  },
+  {
+   "id": "n-read",
+   "chapter": "c4",
+   "tone": "wow",
+   "pause": 0.8,
+   "text": "Read it back with key one. [pause 0.4] Zero, two. Exactly the new fact, and no smudge.",
+   "show": "S_t k1 = [0, 2] circled on yellow; S_t k2 = [1, 4] pinned; margin: 'just add: [3, 3]' struck out, 'no smudge'.",
+   "new_idea": "Exact update; the other memory survives.",
+   "facts": [
+    "E10",
+    "E05"
+   ],
+   "emphasis": [
+    "no smudge"
+   ],
+   "delivery": [
+    {
+     "line": 2,
+     "how": "slow, satisfied"
+    }
+   ]
+  },
+  {
+   "id": "w-wall",
+   "chapter": "c4",
+   "tone": "careful",
+   "pause": 0.2,
+   "text": "And here's why that's surprising. A real page holds hundreds of memories, all at once.",
+   "show": "A wall of memory cards slams down, filling the frame: k2, k3, ... k28.",
+   "new_idea": "A real state holds many key directions.",
+   "facts": [
+    "F33",
+    "F11"
+   ],
+   "emphasis": [
+    "all at once"
+   ],
+   "delivery": [
+    {
+     "line": 2,
+     "how": "building, a little faster"
+    }
+   ]
+  },
+  {
+   "id": "w-spot",
+   "chapter": "c4",
+   "tone": "wow",
+   "pause": 0.8,
+   "text": "The eraser works along one key. So it fixes the mistake... and only the mistake.",
+   "show": "Every card fades except k1, which flies to the middle and grows; a dashed pen ring; inside it [3,1] struck, [0,2]; 'only the mistake'.",
+   "new_idea": "Targeted edit: nothing else is touched.",
+   "facts": [
+    "F17",
+    "F22",
+    "F28"
+   ],
+   "emphasis": [
+    "only the mistake"
+   ],
+   "delivery": [
+    {
+     "line": 2,
+     "how": "slow, quiet on 'only the mistake'"
+    }
+   ]
+  },
+  {
+   "id": "t-twist",
+   "chapter": "c4",
+   "tone": "excited",
+   "pause": 0.3,
+   "text": "One more thing. Guess, compare, step along the error. That's gradient descent. And beta is the learning rate.",
+   "show": "Close thirds frame: a downhill curve on the top-right power point, a ball taking one step; 'one gradient step' on yellow; 'beta = learning rate' lower left.",
+   "new_idea": "The delta rule is one gradient step.",
+   "facts": [
+    "F19",
+    "F20"
+   ],
+   "emphasis": [
+    "gradient descent",
+    "learning rate"
+   ],
+   "delivery": [
+    {
+     "line": 2,
+     "how": "quick, three beats"
+    },
+    {
+     "line": 3,
+     "how": "a reveal, land on 'descent'"
+    }
+   ]
+  },
+  {
+   "id": "t-payoff",
+   "chapter": "c4",
+   "tone": "wow",
+   "pause": 1.2,
+   "text": "So the page is learning while it reads. One tiny step for every word.",
+   "show": "The pen writes 'learns as it reads!' under the ball.",
+   "new_idea": "Payoff: the memory learns as it reads.",
+   "facts": [
+    "F20"
+   ],
+   "emphasis": [
+    "while it reads"
+   ],
+   "delivery": [
+    {
+     "line": 1,
+     "how": "lift, wonder"
+    },
+    {
+     "line": 2,
+     "how": "softer"
+    }
+   ]
+  },
+  {
+   "id": "o-next",
+   "chapter": "c4",
+   "tone": "warm",
+   "pause": 1.2,
+   "text": "That's stop two, the fix. Next stop: the forgetting. How to wipe the whole page, on purpose.",
+   "show": "Back on the map: island 2 gets a tick, the pin moves on to island 3, 'next'.",
+   "new_idea": "Map: on to forgetting.",
+   "facts": [
+    "F27"
+   ],
+   "emphasis": [
+    "on purpose"
+   ],
+   "delivery": [
+    {
+     "line": 3,
+     "how": "warm, a hint of mischief on 'on purpose'"
+    }
+   ]
+  }
+ ],
+ "open_questions": [
+  "'hundreds of memories' rests on F33 (head dim 256) and F11 (at most d orthogonal keys); the wall is an illustration, not a count.",
+  "The cold-open meeting analogy is an analogy: plain adding gives the sum [3,3], not an average; the script only calls it 'a smudge of both'."
+ ],
+ "voice_notes": "Higgs speaks each beat in one take: emphasis is written into word order (stressed word last), short landing lines, and ellipses. Long silences after questions use the beat 'pause' field (1.8 s)."
+}

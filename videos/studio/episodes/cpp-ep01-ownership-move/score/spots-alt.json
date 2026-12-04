@@ -1,0 +1,282 @@
+[
+ {
+  "beat": "i-cold-open",
+  "sound": "place",
+  "word": "box",
+  "nth": 1,
+  "why": "key heap box appears"
+ },
+ {
+  "beat": "i-cold-open",
+  "sound": "fault",
+  "word": "dies",
+  "nth": 1,
+  "why": "cold-open program crashes"
+ },
+ {
+  "beat": "i-cold-open-unique",
+  "sound": "fault",
+  "word": "compile",
+  "nth": 1,
+  "why": "compile failure shown"
+ },
+ {
+  "beat": "c1-owner",
+  "sound": "turn",
+  "word": "First",
+  "nth": 1,
+  "why": "ownership chapter begins"
+ },
+ {
+  "beat": "c1-leak-run",
+  "sound": "run",
+  "word": "prints",
+  "nth": 1,
+  "why": "program output shown"
+ },
+ {
+  "beat": "c1-leak-run",
+  "sound": "fault",
+  "word": "leaks",
+  "nth": 1,
+  "why": "sanitizer reports memory leak"
+ },
+ {
+  "beat": "c1-uaf-run",
+  "sound": "run",
+  "word": "prints",
+  "nth": 1,
+  "why": "program output shown"
+ },
+ {
+  "beat": "c1-uaf-run",
+  "sound": "fault",
+  "word": "free",
+  "nth": 1,
+  "why": "sanitizer reports use-after-free"
+ },
+ {
+  "beat": "c1-double-free",
+  "sound": "fault",
+  "word": "Aborted",
+  "nth": 1,
+  "why": "double free aborts program"
+ },
+ {
+  "beat": "c2-destructor",
+  "sound": "turn",
+  "word": "The",
+  "nth": 1,
+  "why": "destructor chapter begins"
+ },
+ {
+  "beat": "c2-predict",
+  "sound": "ask",
+  "word": "first",
+  "nth": 1,
+  "why": "viewer predicts destructor order"
+ },
+ {
+  "beat": "c2-run",
+  "sound": "run",
+  "word": "terminal",
+  "nth": 1,
+  "why": "terminal output shown"
+ },
+ {
+  "beat": "c2-run",
+  "sound": "land",
+  "word": "three",
+  "nth": 2,
+  "why": "answer: three dies first"
+ },
+ {
+  "beat": "c3-unique-intro",
+  "sound": "turn",
+  "word": "A",
+  "nth": 1,
+  "why": "unique pointer chapter begins"
+ },
+ {
+  "beat": "c3-sizeof-predict",
+  "sound": "ask",
+  "word": "stack",
+  "nth": 1,
+  "why": "viewer guesses pointer size"
+ },
+ {
+  "beat": "c3-sizeof-run",
+  "sound": "land",
+  "word": "Eight",
+  "nth": 1,
+  "why": "answer lands: eight bytes"
+ },
+ {
+  "beat": "c3-sizeof-run",
+  "sound": "run",
+  "word": "run",
+  "nth": 1,
+  "why": "run output shown"
+ },
+ {
+  "beat": "c3-no-copy",
+  "sound": "fault",
+  "word": "deleted",
+  "nth": 1,
+  "why": "compile error: deleted function"
+ },
+ {
+  "beat": "c3-move-run",
+  "sound": "run",
+  "word": "holds",
+  "nth": 1,
+  "why": "address output shown"
+ },
+ {
+  "beat": "c4-what-move",
+  "sound": "turn",
+  "word": "Now",
+  "nth": 1,
+  "why": "move chapter begins"
+ },
+ {
+  "beat": "c4-what-move",
+  "sound": "ask",
+  "word": "do",
+  "nth": 1,
+  "why": "viewer predicts what move does"
+ },
+ {
+  "beat": "c4-what-move",
+  "sound": "land",
+  "word": "Nothing",
+  "nth": 1,
+  "why": "answer: std::move does nothing"
+ },
+ {
+  "beat": "c4-cast-run",
+  "sound": "run",
+  "word": "size",
+  "nth": 1,
+  "why": "output after std::move shown"
+ },
+ {
+  "beat": "c4-copy-vs-move-run",
+  "sound": "run",
+  "word": "ends",
+  "nth": 1,
+  "why": "buffer addresses output"
+ },
+ {
+  "beat": "c5-buffer-code",
+  "sound": "turn",
+  "word": "Now",
+  "nth": 1,
+  "why": "rule-of-three chapter begins"
+ },
+ {
+  "beat": "c5-predict",
+  "sound": "ask",
+  "word": "do",
+  "nth": 1,
+  "why": "viewer predicts copy behavior"
+ },
+ {
+  "beat": "c5-run",
+  "sound": "land",
+  "word": "copies",
+  "nth": 1,
+  "why": "answer: compiler copies members"
+ },
+ {
+  "beat": "c5-run",
+  "sound": "fault",
+  "word": "Aborted",
+  "nth": 1,
+  "why": "double free aborts"
+ },
+ {
+  "beat": "c5-takeaway",
+  "sound": "recap",
+  "word": "habit",
+  "nth": 1,
+  "why": "ownership habit recap"
+ },
+ {
+  "beat": "c6-setup",
+  "sound": "turn",
+  "word": "Last",
+  "nth": 1,
+  "why": "vector chapter begins"
+ },
+ {
+  "beat": "c6-setup",
+  "sound": "ask",
+  "word": "them",
+  "nth": 2,
+  "why": "viewer predicts copy vs move"
+ },
+ {
+  "beat": "c6-run",
+  "sound": "run",
+  "word": "Slow",
+  "nth": 1,
+  "why": "run output shown"
+ },
+ {
+  "beat": "c6-run",
+  "sound": "land",
+  "word": "copy",
+  "nth": 1,
+  "why": "answer: Slow copies"
+ },
+ {
+  "beat": "c7-shared",
+  "sound": "turn",
+  "word": "Sometimes",
+  "nth": 1,
+  "why": "shared pointer chapter begins"
+ },
+ {
+  "beat": "c7-run",
+  "sound": "run",
+  "word": "count",
+  "nth": 1,
+  "why": "refcount output shown"
+ },
+ {
+  "beat": "p-four",
+  "sound": "turn",
+  "word": "So",
+  "nth": 1,
+  "why": "final recap section begins"
+ },
+ {
+  "beat": "p-four",
+  "sound": "recap",
+  "word": "owns",
+  "nth": 1,
+  "why": "ownership payoff"
+ },
+ {
+  "beat": "p-replay",
+  "sound": "recap",
+  "word": "handed",
+  "nth": 1,
+  "why": "cold-open pieces join"
+ },
+ {
+  "beat": "p-checklist",
+  "sound": "recap",
+  "word": "checks",
+  "nth": 1,
+  "why": "interview checklist recap"
+ },
+ {
+  "beat": "p-answer",
+  "sound": "recap",
+  "word": "owns",
+  "nth": 1,
+  "why": "four questions recap"
+ }
+]

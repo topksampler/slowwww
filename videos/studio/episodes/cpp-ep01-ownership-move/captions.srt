@@ -1,0 +1,1163 @@
+1
+00:00:00,110 --> 00:00:02,419
+4 lines, I make a pointer P
+
+2
+00:00:02,270 --> 00:00:03,720
+to a new int on the heap,
+
+3
+00:00:03,830 --> 00:00:06,679
+holding 5, then a second pointer, Q.
+
+4
+00:00:07,030 --> 00:00:08,740
+And I set Q equal to P.
+
+5
+00:00:09,070 --> 00:00:11,160
+Now two pointers hold the same address.
+
+6
+00:00:11,509 --> 00:00:13,900
+Then I delete P. The int goes
+
+7
+00:00:13,750 --> 00:00:16,839
+back. Then I delete Q. And the
+
+8
+00:00:16,690 --> 00:00:17,559
+program dies.
+
+9
+00:00:19,675 --> 00:00:22,365
+Now, the same idea, with the unique
+
+10
+00:00:22,215 --> 00:00:24,545
+pointer. I try to copy it into
+
+11
+00:00:24,396 --> 00:00:27,085
+a second unique pointer queue. This time
+
+12
+00:00:26,936 --> 00:00:29,585
+it doesn't even compile. The compiler refuses
+
+13
+00:00:29,435 --> 00:00:31,965
+to let two owners exist. That's not
+
+14
+00:00:31,815 --> 00:00:35,405
+C++ being difficult. That's C++ saving you.
+
+15
+00:00:37,820 --> 00:00:40,489
+Last time we answered three questions about
+
+16
+00:00:40,339 --> 00:00:42,789
+bites. Where are they? How many and
+
+17
+00:00:42,640 --> 00:00:44,809
+how long do they live? Today is
+
+18
+00:00:44,659 --> 00:00:46,629
+the fourth one. Who owns them?
+
+19
+00:00:48,205 --> 00:00:50,035
+By the end, you'll look at any
+
+20
+00:00:49,885 --> 00:00:52,215
+line of C++ and point at the
+
+21
+00:00:52,065 --> 00:00:54,275
+one object responsible for giving those bytes
+
+22
+00:00:54,125 --> 00:00:56,395
+back, and you'll know why moving is
+
+23
+00:00:56,245 --> 00:00:57,955
+cheap and copying isn't.
+
+24
+00:00:59,029 --> 00:01:01,419
+Here's the road, raw new, and delete,
+
+25
+00:01:01,529 --> 00:01:03,539
+in the three bugs they cause, then
+
+26
+00:01:03,389 --> 00:01:06,019
+destructors, which clean up for you, then
+
+27
+00:01:05,869 --> 00:01:08,299
+unique pointer, then move, then the rule
+
+28
+00:01:08,149 --> 00:01:09,960
+of zero, and a sneaky one about
+
+29
+00:01:09,810 --> 00:01:11,620
+vector, that interviewers love.
+
+30
+00:01:15,283 --> 00:01:18,153
+First, what owning means? When you write
+
+31
+00:01:18,003 --> 00:01:20,153
+a new int holding 5, 4 bytes
+
+32
+00:01:20,003 --> 00:01:22,153
+appear on the heap. Somebody must give
+
+33
+00:01:22,003 --> 00:01:25,194
+them back with delete. Exactly once. That
+
+34
+00:01:25,043 --> 00:01:28,213
+somebody is the owner. Not twice. Not
+
+35
+00:01:28,063 --> 00:01:29,953
+zero times. Once.
+
+36
+00:01:31,771 --> 00:01:34,421
+So there are exactly three ways to
+
+37
+00:01:34,271 --> 00:01:36,721
+get this wrong. Delete it zero times,
+
+38
+00:01:37,051 --> 00:01:39,801
+delete it twice, or use it after
+
+39
+00:01:39,652 --> 00:01:42,521
+you deleted it. Let's watch all three
+
+40
+00:01:42,371 --> 00:01:43,762
+on real runs.
+
+41
+00:01:45,817 --> 00:01:48,688
+0 times first, a function called make
+
+42
+00:01:48,537 --> 00:01:51,668
+returns a new int, holding 42. In
+
+43
+00:01:51,518 --> 00:01:53,748
+main, I make a pointer A, and
+
+44
+00:01:53,597 --> 00:01:55,787
+set it to what make returns, we
+
+45
+00:01:55,638 --> 00:01:57,987
+print it. Then I call make again,
+
+46
+00:01:58,057 --> 00:02:00,927
+and overwrite pointer A. Now pointer A
+
+47
+00:02:00,778 --> 00:02:02,068
+points at the second int.
+
+48
+00:02:04,453 --> 00:02:07,804
+The program prints got 42 twice and
+
+49
+00:02:07,653 --> 00:02:11,123
+exits happily. Nothing crashes, but run it
+
+50
+00:02:10,973 --> 00:02:13,203
+with the address sanitizer and it says,
+
+51
+00:02:13,593 --> 00:02:16,884
+detected memory leaks, 4 bytes in one
+
+52
+00:02:16,733 --> 00:02:19,524
+allocation. Nothing points at the first int
+
+53
+00:02:19,373 --> 00:02:22,343
+anymore. Nobody can ever give it back.
+
+54
+00:02:22,967 --> 00:02:25,837
+Use after free. I make a pointer
+
+55
+00:02:25,687 --> 00:02:27,957
+P to a new int holding 7.
+
+56
+00:02:28,048 --> 00:02:30,677
+Then I delete P. Then we print
+
+57
+00:02:30,527 --> 00:02:32,878
+what P points at. We read memory
+
+58
+00:02:32,727 --> 00:02:34,397
+we already gave back.
+
+59
+00:02:35,626 --> 00:02:38,335
+G++ prints a big random number, playing
+
+60
+00:02:38,185 --> 00:02:40,896
+prints a different one, neither crashes. The
+
+61
+00:02:40,745 --> 00:02:43,716
+sanitizer says, heap use after free, at
+
+62
+00:02:43,566 --> 00:02:47,455
+line 5. Remember last episode? The scariest
+
+63
+00:02:47,305 --> 00:02:48,835
+bug is the one that runs.
+
+64
+00:02:51,913 --> 00:02:54,583
+And twice is our cold open, two
+
+65
+00:02:54,433 --> 00:02:57,383
+pointers, one int, two deletes. The C
+
+66
+00:02:57,233 --> 00:02:59,903
+library catches it, free, double free detected,
+
+67
+00:03:00,073 --> 00:03:00,524
+aborted.
+
+68
+00:03:02,377 --> 00:03:04,707
+Notice all three are the same mistake,
+
+69
+00:03:05,017 --> 00:03:06,707
+nobody wrote down who owns the memory,
+
+70
+00:03:06,957 --> 00:03:09,347
+a raw pointer doesn't say, the pointer
+
+71
+00:03:09,197 --> 00:03:11,828
+is just a number, so C++ gives
+
+72
+00:03:11,677 --> 00:03:13,487
+us objects whose whole job is to
+
+73
+00:03:13,337 --> 00:03:13,667
+own.
+
+74
+00:03:15,475 --> 00:03:18,286
+The trick is the destructor. Any type
+
+75
+00:03:18,135 --> 00:03:19,645
+can have a function with a tilde
+
+76
+00:03:19,495 --> 00:03:21,906
+in front of its name. C++ calls
+
+77
+00:03:21,755 --> 00:03:24,345
+it automatically. The moment the object's life
+
+78
+00:03:24,195 --> 00:03:26,165
+ends. You never call it yourself.
+
+79
+00:03:27,584 --> 00:03:29,894
+A struct called widget, with an id,
+
+80
+00:03:30,024 --> 00:03:32,433
+the constructor prince born, the destructor prince
+
+81
+00:03:32,283 --> 00:03:35,033
+dies. In main, widget 1, then a
+
+82
+00:03:34,883 --> 00:03:37,313
+block, with widget 2, and widget 3
+
+83
+00:03:37,163 --> 00:03:38,794
+inside, then end of main.
+
+84
+00:03:41,768 --> 00:03:43,918
+Before I run it, when the inner
+
+85
+00:03:43,768 --> 00:03:46,418
+block closes which one dies first, two
+
+86
+00:03:46,268 --> 00:03:47,258
+or three?
+
+87
+00:03:50,155 --> 00:03:53,145
+Here's the terminal, one born, two born,
+
+88
+00:03:53,415 --> 00:03:55,685
+three born, end of inner block, then
+
+89
+00:03:55,536 --> 00:03:58,406
+three dies, then two dies, reverse order,
+
+90
+00:03:58,536 --> 00:04:00,705
+last in, first out, then end of
+
+91
+00:04:00,555 --> 00:04:02,586
+main, and one dies, last.
+
+92
+00:04:08,851 --> 00:04:11,502
+That's the stack frame from episode 0,
+
+93
+00:04:11,591 --> 00:04:13,701
+doing the cleaning. When a block's frame
+
+94
+00:04:13,551 --> 00:04:15,581
+goes away, every object in it gets
+
+95
+00:04:15,431 --> 00:04:18,561
+its destructor called, newest first, guaranteed, even
+
+96
+00:04:18,411 --> 00:04:19,901
+if an exception flies through.
+
+97
+00:04:24,386 --> 00:04:27,016
+So, here's the big idea, and it
+
+98
+00:04:26,865 --> 00:04:30,675
+has an ugly name. RAII resource acquisition
+
+99
+00:04:30,526 --> 00:04:34,655
+is initialization. Said simply, tie every resource
+
+100
+00:04:34,506 --> 00:04:36,955
+to an object. When the object dies,
+
+101
+00:04:37,066 --> 00:04:39,716
+the resource goes back. Memory, files, locks,
+
+102
+00:04:39,786 --> 00:04:40,415
+all of it.
+
+103
+00:04:45,290 --> 00:04:49,319
+A unique pointer is RAII for one
+
+104
+00:04:49,170 --> 00:04:52,160
+heap allocation. It holds the pointer and
+
+105
+00:04:52,009 --> 00:04:54,639
+its destructor calls delete. So when the
+
+106
+00:04:54,490 --> 00:04:56,839
+unique pointer dies, the memory goes back
+
+107
+00:04:56,689 --> 00:04:59,079
+exactly once, automatically.
+
+108
+00:05:01,483 --> 00:05:04,633
+Quick guess, a unique pointer to an
+
+109
+00:05:04,483 --> 00:05:06,993
+int. How many bytes is it sitting
+
+110
+00:05:06,843 --> 00:05:07,673
+on the stack?
+
+111
+00:05:10,351 --> 00:05:13,081
+8. Exactly the same as a raw
+
+112
+00:05:12,932 --> 00:05:17,241
+pointer, the runprints, unique pointer, 8 bytes,
+
+113
+00:05:17,632 --> 00:05:21,061
+raw pointer, 8 bytes. All that safety
+
+114
+00:05:20,911 --> 00:05:24,361
+costs, 0 bytes. It's the same pointer
+
+115
+00:05:24,211 --> 00:05:25,581
+with a rule attached.
+
+116
+00:05:27,139 --> 00:05:29,749
+The rule is one owner. So a
+
+117
+00:05:29,600 --> 00:05:31,610
+copy is forbidden, back to the cold
+
+118
+00:05:31,459 --> 00:05:33,829
+open. We try to build unique pointer
+
+119
+00:05:33,680 --> 00:05:36,769
+Q from pointer P, and G++ says
+
+120
+00:05:36,620 --> 00:05:38,769
+use of deleted function and then the
+
+121
+00:05:38,620 --> 00:05:41,349
+name of unique pointers copy constructor. It
+
+122
+00:05:41,199 --> 00:05:42,409
+was deleted on purpose.
+
+123
+00:05:44,846 --> 00:05:47,275
+That error looks scary, but read it
+
+124
+00:05:47,125 --> 00:05:49,995
+slowly, use of deleted function, then a
+
+125
+00:05:49,846 --> 00:05:52,516
+copy constructor. Whenever you see that in
+
+126
+00:05:52,365 --> 00:05:54,635
+your interview, think, I tried to copy
+
+127
+00:05:54,485 --> 00:05:56,536
+something that's only allowed to move.
+
+128
+00:05:59,389 --> 00:06:01,459
+So, how do you hand ownership to
+
+129
+00:06:01,309 --> 00:06:04,339
+someone else? I write autocue and I
+
+130
+00:06:04,189 --> 00:06:06,439
+initialize it with standard move of p.
+
+131
+00:06:06,729 --> 00:06:08,759
+Then we print where p and q
+
+132
+00:06:08,609 --> 00:06:10,219
+point and whether p is null.
+
+133
+00:06:12,275 --> 00:06:14,785
+First, pointer P holds an address ending
+
+134
+00:06:14,635 --> 00:06:18,005
+in 2B0. Then pointer Q holds, ending
+
+135
+00:06:17,855 --> 00:06:20,925
+in 2B0. The same int, and P
+
+136
+00:06:20,775 --> 00:06:23,005
+is now null. The pointer was handed
+
+137
+00:06:22,855 --> 00:06:25,765
+over, not copied. Still one owner, still
+
+138
+00:06:25,615 --> 00:06:26,305
+one delete.
+
+139
+00:06:29,431 --> 00:06:32,181
+So who owns the int now? Pointer
+
+140
+00:06:32,031 --> 00:06:34,841
+Q does. When Q's frame ends Q's
+
+141
+00:06:34,691 --> 00:06:37,241
+destructor deletes it and P is empty
+
+142
+00:06:37,091 --> 00:06:39,841
+So its destructor does nothing. The double
+
+143
+00:06:39,691 --> 00:06:41,341
+free from the cold open is now
+
+144
+00:06:41,191 --> 00:06:42,322
+impossible to write
+
+145
+00:06:44,287 --> 00:06:47,277
+Now the confusing part what does standard
+
+146
+00:06:47,127 --> 00:06:51,197
+move actually do nothing really it moves
+
+147
+00:06:51,047 --> 00:06:51,577
+nothing
+
+148
+00:06:52,831 --> 00:06:56,161
+Watch! A string called a... holding a
+
+149
+00:06:56,011 --> 00:06:58,641
+hundred x characters, so its bytes live
+
+150
+00:06:58,491 --> 00:07:00,541
+on the heap. We print where they
+
+151
+00:07:00,391 --> 00:07:03,101
+are, then a string reference called r,
+
+152
+00:07:03,351 --> 00:07:05,201
+set to standard move of string a.
+
+153
+00:07:05,511 --> 00:07:07,141
+Then we print the size of string
+
+154
+00:07:06,991 --> 00:07:07,361
+a.
+
+155
+00:07:08,209 --> 00:07:10,939
+After standard move, the size of string
+
+156
+00:07:10,789 --> 00:07:14,139
+A is still 100. Nothing happened. Because
+
+157
+00:07:13,989 --> 00:07:16,199
+standard move is a cast, it just
+
+158
+00:07:16,049 --> 00:07:17,919
+stamps a label on string A that
+
+159
+00:07:17,769 --> 00:07:20,259
+says, I'm done with this. You may
+
+160
+00:07:20,109 --> 00:07:20,979
+take its guts.
+
+161
+00:07:24,835 --> 00:07:26,945
+The taking happens on the next line,
+
+162
+00:07:27,215 --> 00:07:29,765
+a string named B, initialized with standard
+
+163
+00:07:29,615 --> 00:07:32,225
+move of string A. Now the string's
+
+164
+00:07:32,075 --> 00:07:34,705
+move constructor runs, now B's data ends
+
+165
+00:07:34,555 --> 00:07:37,585
+in 2B0, the same address string A
+
+166
+00:07:37,435 --> 00:07:39,805
+had, and string A now has size
+
+167
+00:07:39,655 --> 00:07:40,165
+0.
+
+168
+00:07:42,529 --> 00:07:44,799
+So a move is a theft. String
+
+169
+00:07:44,649 --> 00:07:46,559
+B takes the heat pointer out of
+
+170
+00:07:46,409 --> 00:07:48,659
+string A, and leaves string A empty
+
+171
+00:07:48,509 --> 00:07:52,119
+but still valid. No characters copied. Just
+
+172
+00:07:51,969 --> 00:07:53,839
+the few slots of the handle, like
+
+173
+00:07:53,689 --> 00:07:55,999
+the vector's 24 bytes from last time.
+
+174
+00:07:58,187 --> 00:08:00,097
+Same idea with a vector of a
+
+175
+00:07:59,947 --> 00:08:03,017
+million ints. Vector C is a copy
+
+176
+00:08:02,867 --> 00:08:05,497
+of vector A. Vector M is a
+
+177
+00:08:05,347 --> 00:08:07,597
+move of vector A. We print all
+
+178
+00:08:07,447 --> 00:08:08,637
+three buffer addresses.
+
+179
+00:08:09,583 --> 00:08:13,313
+Vector A's buffer ends in 010. The
+
+180
+00:08:13,163 --> 00:08:15,973
+copy, Vector C, got a brand new
+
+181
+00:08:15,823 --> 00:08:18,193
+buffer somewhere else on the heap. 4
+
+182
+00:08:18,043 --> 00:08:21,653
+megabytes copied. The move, Vector M, has
+
+183
+00:08:21,503 --> 00:08:24,573
+the exact buffer vector A -hat. 0
+
+184
+00:08:24,423 --> 00:08:26,873
+bytes copied. And Vector A now has
+
+185
+00:08:26,723 --> 00:08:27,553
+size 0.
+
+186
+00:08:30,359 --> 00:08:32,709
+One warning after you move from vector
+
+187
+00:08:32,559 --> 00:08:35,429
+a it's valid but unspecified you can
+
+188
+00:08:35,279 --> 00:08:37,109
+assign to it or just let it
+
+189
+00:08:36,959 --> 00:08:39,409
+die Don't read from it and expect
+
+190
+00:08:39,259 --> 00:08:41,389
+your old data in an interview bug
+
+191
+00:08:41,240 --> 00:08:42,949
+hunt a read after a move is
+
+192
+00:08:42,799 --> 00:08:43,489
+a classic
+
+193
+00:08:47,173 --> 00:08:49,483
+And here's a gift, returning a big
+
+194
+00:08:49,333 --> 00:08:52,063
+vector by value. Inside make, the buffer
+
+195
+00:08:51,913 --> 00:08:54,543
+ends in 0 1 0. In main,
+
+196
+00:08:54,653 --> 00:08:57,124
+it ends in 0 1 0. Same
+
+197
+00:08:56,973 --> 00:09:00,423
+buffer. No copy. Returning by value is
+
+198
+00:09:00,274 --> 00:09:02,663
+cheap, so stop returning pointers just to
+
+199
+00:09:02,514 --> 00:09:03,323
+avoid copies.
+
+200
+00:09:06,528 --> 00:09:10,097
+Now, here's a bug interviewers love, a
+
+201
+00:09:09,947 --> 00:09:12,298
+struct called buffer, holding a raw char
+
+202
+00:09:12,148 --> 00:09:15,258
+pointer, the constructor calls new, the destructor
+
+203
+00:09:15,108 --> 00:09:19,057
+calls delete, looks responsible, right? Then, buffer
+
+204
+00:09:18,908 --> 00:09:20,817
+b, set equal to a.
+
+205
+00:09:23,984 --> 00:09:26,733
+So what does that copy do? We
+
+206
+00:09:26,583 --> 00:09:28,014
+never wrote a copy constructor.
+
+207
+00:09:29,120 --> 00:09:31,749
+The compiler wrote one for us. It
+
+208
+00:09:31,599 --> 00:09:34,149
+copies each member. And the member is
+
+209
+00:09:34,000 --> 00:09:36,309
+a raw pointer. So it copies the
+
+210
+00:09:36,159 --> 00:09:39,449
+pointer. Now A's data ends in 2B0.
+
+211
+00:09:39,819 --> 00:09:42,870
+And B's data ends in 2B0. Two
+
+212
+00:09:42,719 --> 00:09:45,809
+owners, one buffer. Then main ends, both
+
+213
+00:09:45,659 --> 00:09:48,689
+destructors run. Double free. Aborted.
+
+214
+00:09:51,224 --> 00:09:53,433
+That's the rule of three. If your
+
+215
+00:09:53,283 --> 00:09:55,634
+class needs a destructor, it almost surely
+
+216
+00:09:55,484 --> 00:09:57,533
+needs a copy constructor and a copy
+
+217
+00:09:57,384 --> 00:10:00,053
+assignment too. Add the two move operations,
+
+218
+00:10:00,283 --> 00:10:02,053
+and now, it's the rule of five.
+
+219
+00:10:05,029 --> 00:10:07,419
+But the best answer, writes none of
+
+220
+00:10:07,269 --> 00:10:09,799
+them. The rule of zero, make the
+
+221
+00:10:09,649 --> 00:10:12,059
+member a standard string. The string owns
+
+222
+00:10:11,909 --> 00:10:14,080
+its bytes, and knows how to copy
+
+223
+00:10:13,929 --> 00:10:16,939
+and move itself. Our run, A and
+
+224
+00:10:16,789 --> 00:10:19,159
+B have different data addresses, and it
+
+225
+00:10:19,009 --> 00:10:19,919
+exits clean.
+
+226
+00:10:21,464 --> 00:10:23,814
+So the habit is, never own with
+
+227
+00:10:23,663 --> 00:10:25,473
+a raw pointer, own with a member
+
+228
+00:10:25,324 --> 00:10:27,894
+that already knows how. A vector, a
+
+229
+00:10:27,744 --> 00:10:30,394
+string, a unique pointer. Then your class
+
+230
+00:10:30,244 --> 00:10:32,833
+gets correct copies, moves, and clean up
+
+231
+00:10:32,683 --> 00:10:33,254
+for free.
+
+232
+00:10:35,888 --> 00:10:38,757
+Last one, and it's sneaky. Remember vector
+
+233
+00:10:38,607 --> 00:10:41,278
+doubling its buffer last episode? When it
+
+234
+00:10:41,128 --> 00:10:42,957
+moves to the bigger buffer, it has
+
+235
+00:10:42,807 --> 00:10:44,957
+to bring the old elements along. Does
+
+236
+00:10:44,807 --> 00:10:46,517
+it copy them or move them?
+
+237
+00:10:48,721 --> 00:10:51,812
+Two types slow and fast both print
+
+238
+00:10:51,662 --> 00:10:54,551
+copy or move the only difference fast
+
+239
+00:10:54,402 --> 00:10:57,211
+move constructor is marked No, except those
+
+240
+00:10:57,062 --> 00:10:59,812
+isn't we fill each vector to two
+
+241
+00:10:59,662 --> 00:11:01,812
+then add a third which forces a
+
+242
+00:11:01,662 --> 00:11:02,072
+grow
+
+243
+00:11:05,567 --> 00:11:08,597
+slow, copy, copy, fast, move, move, same
+
+244
+00:11:08,447 --> 00:11:10,837
+code, one word changed what vector did
+
+245
+00:11:13,166 --> 00:11:15,795
+Here's why. If a move threw halfway
+
+246
+00:11:15,646 --> 00:11:17,416
+through a grow, vector would be left
+
+247
+00:11:17,266 --> 00:11:19,836
+with broken elements in both buffers. A
+
+248
+00:11:19,686 --> 00:11:22,116
+copy can be undone. So vector only
+
+249
+00:11:21,966 --> 00:11:23,916
+moves when you promise the move can't
+
+250
+00:11:23,766 --> 00:11:26,836
+throw. Mark your move constructor's no, except
+
+251
+00:11:26,686 --> 00:11:27,336
+...
+
+252
+00:11:28,670 --> 00:11:31,640
+Sometimes you genuinely need many owners. That's
+
+253
+00:11:31,490 --> 00:11:34,240
+shared pointer. It keeps a count. Make
+
+254
+00:11:34,090 --> 00:11:36,779
+shared count 1. Copy it inside a
+
+255
+00:11:36,630 --> 00:11:39,180
+block count 2. The block ends count
+
+256
+00:11:39,030 --> 00:11:39,540
+1.
+
+257
+00:11:42,056 --> 00:11:45,186
+Then, we reset A. The count hits
+
+258
+00:11:45,036 --> 00:11:47,866
+zero, and widget dies prints. Before end
+
+259
+00:11:47,716 --> 00:11:50,126
+of main, the last owner turns off
+
+260
+00:11:49,976 --> 00:11:52,346
+the lights, and a shared pointer is
+
+261
+00:11:52,196 --> 00:11:54,966
+16 bytes. One pointer to the object,
+
+262
+00:11:55,216 --> 00:11:56,726
+one pointer to the count.
+
+263
+00:11:58,880 --> 00:12:01,610
+So the default is the unique pointer
+
+264
+00:12:01,460 --> 00:12:03,769
+reach for a shared pointer only when
+
+265
+00:12:03,620 --> 00:12:06,490
+ownership really is shared that count isn't
+
+266
+00:12:06,340 --> 00:12:08,710
+free It costs extra bytes and every
+
+267
+00:12:08,560 --> 00:12:10,130
+single copy updates it
+
+268
+00:12:11,348 --> 00:12:14,778
+So, the fourth question. Who owns these
+
+269
+00:12:14,628 --> 00:12:17,578
+bytes? Point at any line. If the
+
+270
+00:12:17,428 --> 00:12:19,258
+answer is a raw pointer, that's your
+
+271
+00:12:19,108 --> 00:12:21,838
+bug. If it's an object, its destructor
+
+272
+00:12:21,688 --> 00:12:22,358
+is your cleanup.
+
+273
+00:12:24,152 --> 00:12:26,602
+Back to the cold open. Two raw
+
+274
+00:12:26,452 --> 00:12:29,462
+pointers to one int, two deletes. With
+
+275
+00:12:29,312 --> 00:12:32,342
+unique pointer, the copy doesn't compile. With
+
+276
+00:12:32,192 --> 00:12:34,442
+move, the pointer is handed over and
+
+277
+00:12:34,292 --> 00:12:36,742
+exactly one destructor gives the int back.
+
+278
+00:12:39,236 --> 00:12:41,686
+For your interview, 4 checks on any
+
+279
+00:12:41,536 --> 00:12:44,746
+code. Who owns each heap object? Is
+
+280
+00:12:44,596 --> 00:12:47,066
+anything red after a move? Does a
+
+281
+00:12:46,916 --> 00:12:49,286
+class with a destructor also handle copies?
+
+282
+00:12:49,756 --> 00:12:51,806
+And are the move constructors marked no
+
+283
+00:12:51,656 --> 00:12:52,206
+except?
+
+284
+00:12:53,864 --> 00:12:56,734
+Where, how many, how long, and who
+
+285
+00:12:56,584 --> 00:12:59,794
+owns? All four questions. That's the whole
+
+286
+00:12:59,644 --> 00:13:02,034
+machine model, and every bug today was
+
+287
+00:13:01,884 --> 00:13:03,054
+an answer to one of them.
+
+288
+00:13:05,240 --> 00:13:08,010
+Next time, we make it fast, why
+
+289
+00:13:07,860 --> 00:13:09,350
+can the order you walk in array
+
+290
+00:13:09,200 --> 00:13:11,950
+change the speed by 10 times? See
+
+291
+00:13:11,800 --> 00:13:12,330
+you there!

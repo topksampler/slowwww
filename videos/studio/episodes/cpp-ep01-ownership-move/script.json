@@ -1,0 +1,606 @@
+{
+ "title": "C++ episode 1: Who owns the bytes",
+ "question": "Why does copying two pointers crash, why does the unique pointer version refuse to compile, and who gives heap bytes back?",
+ "payoff": "Ownership: every heap box has exactly one owner object whose destructor gives it back; move hands ownership over; copy duplicates.",
+ "persona": "the excited explainer (departments/00b-persona.md): friend at a whiteboard, reads code slowly like an equation, delighted when the board proves a guess wrong",
+ "handles": {
+  "the row": "memory as one long row of numbered bytes",
+  "a box": "a variable: N bytes at an address, with a name",
+  "a name tag": "a reference",
+  "an arrow": "a pointer (a box holding an address)",
+  "hatched bytes": "padding",
+  "the frame": "a function's stack frame",
+  "the handle": "vector's 24-byte stack part",
+  "the owner": "the one object responsible for the delete",
+  "a crown": "marks the owner"
+ },
+ "chapters": [
+  {
+   "id": "intro",
+   "title": "Two arrows, one box"
+  },
+  {
+   "id": "c1",
+   "title": "Three ways to get it wrong"
+  },
+  {
+   "id": "c2",
+   "title": "Destructors"
+  },
+  {
+   "id": "c3",
+   "title": "unique_ptr"
+  },
+  {
+   "id": "c4",
+   "title": "What move really does"
+  },
+  {
+   "id": "c5",
+   "title": "The rule of zero"
+  },
+  {
+   "id": "c6",
+   "title": "noexcept and vector"
+  },
+  {
+   "id": "c7",
+   "title": "shared_ptr"
+  },
+  {
+   "id": "payoff",
+   "title": "Who owns"
+  }
+ ],
+ "voice": {
+  "engine": "higgs",
+  "name": "en_man",
+  "ref_audio": "/mnt/project-files/videos/studio/voices/en_man.wav",
+  "ref_text": "Maintaining your ability to learn translates into increased marketability, improved career options and higher salaries.",
+  "scene": "A warm, curious teacher talking to one student at a whiteboard in a quiet room. Clear and expressive: brisk on the easy parts, slower and quieter on the hard parts, and openly delighted when an idea lands."
+ },
+ "beats": [
+  {
+   "id": "i-cold-open",
+   "chapter": "intro",
+   "tone": "playful",
+   "pause": 0.6,
+   "text": "Four lines. `int* p = new int(5);` A box on the heap, and an arrow to it. Then `int* q = p;` A second arrow to the same box. Then `delete p;` The box goes back. Then `delete q;` [pause 0.6] And the program dies.",
+   "show": "Code card left, four lines appear as spoken. Right: one heap box holding 5, arrow p, then arrow q to the same box; box crossed out after delete p. Terminal: 'free(): double free detected in tcache 2' and 'Aborted' in red.",
+   "new_idea": "Two raw pointers to one box, two deletes, crash.",
+   "spoken": "Four lines. I make a pointer p to a new int on the heap, holding five. Then a second pointer q, and I set q equal to p. Now two pointers hold the same address. Then I delete p. The int goes back. Then I delete q. [pause 0.6] And the program dies.",
+   "take": 1
+  },
+  {
+   "id": "i-cold-open-unique",
+   "chapter": "intro",
+   "tone": "curious",
+   "pause": 0.6,
+   "text": "Now the same idea, with a unique pointer. `std::unique_ptr<int> q = p;` [pause 0.4] This time it doesn't even compile. The compiler refuses to let two owners exist. That's not C++ being difficult. That's C++ saving you.",
+   "show": "Second code card under the first. Terminal (real g++): 'error: use of deleted function unique_ptr(const unique_ptr&)' in amber. A small shield next to it.",
+   "new_idea": "unique_ptr forbids the copy at compile time.",
+   "spoken": "Now the same idea, with a unique pointer. I try to copy it into a second unique pointer q. [pause 0.4] This time it doesn't even compile. The compiler refuses to let two owners exist. That's not C++ being difficult. That's C++ saving you."
+  },
+  {
+   "id": "i-name-it",
+   "chapter": "intro",
+   "tone": "excited",
+   "pause": 0.6,
+   "text": "Last time we answered three questions about bytes. Where are they, how many, and how long do they live. Today is the fourth one. [pause 0.3] Who owns them.",
+   "show": "The four question cards from episode 0: WHERE, HOW MANY, HOW LONG in green; WHO OWNS unlocks and grows.",
+   "new_idea": "",
+   "spoken": "Last time we answered three questions about bytes. Where are they, how many, and how long do they live. Today is the fourth one. [pause 0.3] Who owns them."
+  },
+  {
+   "id": "i-promise",
+   "chapter": "intro",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "By the end, you'll look at any line of C++ and point at the one object responsible for giving those bytes back. And you'll know why moving is cheap, and copying isn't.",
+   "show": "WHO OWNS card in the centre; a hand-drawn pointing finger at a single box.",
+   "new_idea": "",
+   "spoken": "By the end, you'll look at any line of C++ and point at the one object responsible for giving those bytes back. And you'll know why moving is cheap, and copying isn't."
+  },
+  {
+   "id": "i-map",
+   "chapter": "intro",
+   "tone": "excited",
+   "pause": 0.6,
+   "text": "Here's the road. Raw new and delete, and the three bugs they cause. Then destructors, which clean up for you. Then unique pointer, then move, then the rule of zero, and a sneaky one about vector that interviewers love.",
+   "show": "A road map: six stops along a curved path: new/delete, destructors, unique_ptr, move, rule of zero, vector + noexcept.",
+   "new_idea": "",
+   "spoken": "Here's the road. Raw new and delete, and the three bugs they cause. Then destructors, which clean up for you. Then unique pointer, then move, then the rule of zero, and a sneaky one about vector that interviewers love."
+  },
+  {
+   "id": "c1-owner",
+   "chapter": "c1",
+   "tone": "careful",
+   "pause": 0.6,
+   "text": "First, what owning means. When you write `new int(5)`, four bytes appear on the heap. Somebody must give them back with delete. Exactly once. That somebody is the owner. Not twice. Not zero times. Once.",
+   "show": "Heap region on the right of the byte row; a 4-square box appears with 5. A tag 'owner?' dangles off it. Big '1x' written beside delete.",
+   "new_idea": "Owning means: responsible for exactly one delete.",
+   "spoken": "First, what owning means. When you write a new int holding five, four bytes appear on the heap. Somebody must give them back with delete. Exactly once. That somebody is the owner. Not twice. Not zero times. Once."
+  },
+  {
+   "id": "c1-three-bugs",
+   "chapter": "c1",
+   "tone": "curious",
+   "pause": 0.6,
+   "text": "So there are exactly three ways to get this wrong. Delete it zero times. Delete it twice. Or use it after you deleted it. Let's watch all three, on real runs.",
+   "show": "Three cards: 0 deletes = leak, 2 deletes = double free, use after delete = use after free.",
+   "new_idea": "Leak, double free, use after free.",
+   "spoken": "So there are exactly three ways to get this wrong. Delete it zero times. Delete it twice. Or use it after you deleted it. Let's watch all three, on real runs."
+  },
+  {
+   "id": "c1-leak-code",
+   "chapter": "c1",
+   "tone": "careful",
+   "pause": 0.6,
+   "text": "Zero times first. A function called make returns `new int(42)`. In main, `int* a = make();` We print it. Then `a = make();` again. The arrow now points at the second box.",
+   "show": "Code card of 02_leak.cpp. On the heap: box 42 #1 with arrow a; then a second box 42 #2, the arrow swings to it, box #1 left with no arrow.",
+   "new_idea": "",
+   "spoken": "Zero times first. A function called make returns a new int holding forty two. In main, I make a pointer a and set it to what make returns. We print it. Then I call make again and overwrite pointer a. Now pointer a points at the second int."
+  },
+  {
+   "id": "c1-leak-run",
+   "chapter": "c1",
+   "tone": "dry",
+   "pause": 0.6,
+   "text": "The program prints got forty two, twice, and exits happily. Nothing crashes. But run it with the address sanitizer, and it says: detected memory leaks. Four bytes, in one allocation. The first box has no arrow left. Nobody can ever give it back.",
+   "show": "Terminal: got 42, got 42, exit 0. Second terminal (ASan): 'ERROR: LeakSanitizer: detected memory leaks' and 'SUMMARY: 4 byte(s) leaked in 1 allocation(s)'. The orphan box gets a red ring.",
+   "new_idea": "A leak is a box nobody points at.",
+   "spoken": "The program prints got forty two, twice, and exits happily. Nothing crashes. But run it with the address sanitizer, and it says: detected memory leaks. Four bytes, in one allocation. Nothing points at the first int anymore. Nobody can ever give it back."
+  },
+  {
+   "id": "c1-uaf-code",
+   "chapter": "c1",
+   "tone": "careful",
+   "pause": 0.6,
+   "text": "Use after free. `int* p = new int(7);` Then `delete p;` Then we print `*p`. We read a box we already gave back.",
+   "show": "Code card of 03_use_after_free.cpp. Box 7 drawn, then dotted after delete, arrow p still pointing at the dotted box.",
+   "new_idea": "",
+   "spoken": "Use after free. I make a pointer p to a new int holding seven. Then I delete p. Then we print what p points at. We read memory we already gave back."
+  },
+  {
+   "id": "c1-uaf-run",
+   "chapter": "c1",
+   "tone": "excited",
+   "pause": 0.6,
+   "text": "g plus plus prints a big random number. Clang prints a different one. Neither crashes. The sanitizer says: heap use after free, at line five. Remember last episode? The scariest bug is the one that runs.",
+   "show": "Two terminals with the real garbage numbers (g++ and clang++), then the ASan line 'heap-use-after-free' in red.",
+   "new_idea": "Use after free often runs without crashing.",
+   "spoken": "G plus plus prints a big random number. Clang prints a different one. Neither crashes. The sanitizer says: heap use after free, at line five. Remember last episode? The scariest bug is the one that runs."
+  },
+  {
+   "id": "c1-double-free",
+   "chapter": "c1",
+   "tone": "playful",
+   "pause": 0.6,
+   "text": "And twice is our cold open. Two arrows, one box, two deletes. The C library catches it: free, double free detected. Aborted.",
+   "show": "Cold-open drawing returns small: two arrows into one box, a second delete stamp. Terminal line 'free(): double free detected in tcache 2'.",
+   "new_idea": "",
+   "spoken": "And twice is our cold open. Two pointers, one int, two deletes. The C library catches it: free, double free detected. Aborted."
+  },
+  {
+   "id": "c1-the-question",
+   "chapter": "c1",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "Notice that all three are the same mistake. Nobody wrote down who owns the box. A raw pointer doesn't say. An arrow is just a number. So C++ gives us objects whose whole job is to own.",
+   "show": "The three bug cards slide together under one label: 'nobody said who owns'. The arrow drawn as just a number '0x...2b0'.",
+   "new_idea": "A raw pointer carries no ownership.",
+   "spoken": "Notice all three are the same mistake. Nobody wrote down who owns the memory. A raw pointer doesn't say. The pointer is just a number. So C++ gives us objects whose whole job is to own."
+  },
+  {
+   "id": "c2-destructor",
+   "chapter": "c2",
+   "tone": "excited",
+   "pause": 0.6,
+   "text": "The trick is the destructor. Any type can have a function with a tilde in front of its name. C++ calls it automatically, the moment the object's life ends. You never call it yourself.",
+   "show": "Big '~' drawn, then the word ~Widget(). Arrow from a closing brace } to the destructor: 'called here, automatically'.",
+   "new_idea": "A destructor runs automatically at end of lifetime.",
+   "spoken": "The trick is the destructor. Any type can have a function with a tilde in front of its name. C++ calls it automatically, the moment the object's life ends. You never call it yourself."
+  },
+  {
+   "id": "c2-widget-code",
+   "chapter": "c2",
+   "tone": "careful",
+   "pause": 0.6,
+   "text": "A struct called Widget, with an id. The constructor prints born. The destructor, `~Widget()`, prints dies. In main, Widget one. Then a block, with Widget two and Widget three inside. Then end of main.",
+   "show": "Code card of 04_raii.cpp with the inner block's braces highlighted.",
+   "new_idea": "",
+   "spoken": "A struct called Widget, with an id. The constructor prints born. The destructor prints dies. In main, Widget one. Then a block, with Widget two and Widget three inside. Then end of main."
+  },
+  {
+   "id": "c2-predict",
+   "chapter": "c2",
+   "tone": "curious",
+   "pause": 0.6,
+   "text": "Before I run it. When the inner block closes, which one dies first? Two, or three? [pause 0.6]",
+   "show": "Two question marks over Widget 2 and Widget 3.",
+   "new_idea": "",
+   "spoken": "Before I run it. When the inner block closes, which one dies first? Two, or three? [pause 0.6]"
+  },
+  {
+   "id": "c2-run",
+   "chapter": "c2",
+   "tone": "excited",
+   "pause": 0.6,
+   "text": "Here's the terminal. One born, two born, three born, end of inner block. Then three dies. Then two dies. Reverse order. Last in, first out. Then end of main, and one dies last.",
+   "show": "Terminal with the 8 real lines; the stack frame drawing with boxes 1, 2, 3 stacked, 3 and 2 popping off in reverse.",
+   "new_idea": "Destructors run in reverse order of construction.",
+   "spoken": "Here's the terminal. One born, two born, three born, end of inner block. Then three dies. Then two dies. Reverse order. Last in, first out. Then end of main, and one dies last."
+  },
+  {
+   "id": "c2-frame",
+   "chapter": "c2",
+   "tone": "proud",
+   "pause": 0.6,
+   "text": "That's the stack frame from episode zero, doing the cleaning. When a block's frame goes away, every object in it gets its destructor called, newest first. Guaranteed. Even if an exception flies through.",
+   "show": "The frame outline from ep 0 with a broom icon; each box gets a small tick as it is destroyed.",
+   "new_idea": "",
+   "spoken": "That's the stack frame from episode zero, doing the cleaning. When a block's frame goes away, every object in it gets its destructor called, newest first. Guaranteed. Even if an exception flies through."
+  },
+  {
+   "id": "c2-raii",
+   "chapter": "c2",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "So here's the big idea, and it has an ugly name. R A I I. Resource acquisition is initialization. Said simply: tie every resource to an object. When the object dies, the resource goes back. Memory, files, locks, all of it.",
+   "show": "Card: RAII = tie the resource to an object's lifetime. Three small icons: memory box, file, lock, each tied with string to an object on the stack.",
+   "new_idea": "RAII: resources are owned by objects.",
+   "spoken": "So here's the big idea, and it has an ugly name. R A I I. Resource acquisition is initialization. Said simply: tie every resource to an object. When the object dies, the resource goes back. Memory, files, locks, all of it."
+  },
+  {
+   "id": "c3-unique-intro",
+   "chapter": "c3",
+   "tone": "excited",
+   "pause": 0.6,
+   "text": "A unique pointer is RAII for one heap box. It holds the arrow, and its destructor calls delete. So when the unique pointer dies, the box goes back. Exactly once. Automatically.",
+   "show": "Stack box labelled unique_ptr with an arrow into a heap box; the destructor drawn as a hand that will delete the heap box.",
+   "new_idea": "unique_ptr = an arrow plus a destructor that deletes.",
+   "spoken": "A unique pointer is R A I I for one heap allocation. It holds the pointer, and its destructor calls delete. So when the unique pointer dies, the memory goes back. Exactly once. Automatically."
+  },
+  {
+   "id": "c3-sizeof-predict",
+   "chapter": "c3",
+   "tone": "curious",
+   "pause": 0.6,
+   "text": "Quick guess. A unique pointer to an int. How many bytes is it, sitting on the stack? [pause 0.6]",
+   "show": "Stack box with question mark for its size.",
+   "new_idea": "",
+   "spoken": "Quick guess. A unique pointer to an int. How many bytes is it, sitting on the stack? [pause 0.6]"
+  },
+  {
+   "id": "c3-sizeof-run",
+   "chapter": "c3",
+   "tone": "proud",
+   "pause": 0.6,
+   "text": "Eight. Exactly the same as a raw pointer. The run prints: unique pointer, eight bytes. Raw pointer, eight bytes. All that safety costs zero bytes. It's the same arrow, with a rule attached.",
+   "show": "Terminal: 'sizeof(unique_ptr<int>) = 8, sizeof(int*) = 8'. The box fills with exactly 8 squares on the row.",
+   "new_idea": "unique_ptr is zero overhead.",
+   "spoken": "Eight. Exactly the same as a raw pointer. The run prints: unique pointer, eight bytes. Raw pointer, eight bytes. All that safety costs zero bytes. It's the same pointer, with a rule attached."
+  },
+  {
+   "id": "c3-no-copy",
+   "chapter": "c3",
+   "tone": "careful",
+   "pause": 0.6,
+   "text": "The rule is: one owner. So a copy is forbidden. Back to the cold open. `std::unique_ptr<int> q = p;` g plus plus says: use of deleted function, and then the name of unique pointer's copy constructor. It was deleted on purpose.",
+   "show": "Terminal with the real g++ error, the words 'use of deleted function' circled, '= delete' from unique_ptr.h underlined.",
+   "new_idea": "",
+   "spoken": "The rule is: one owner. So a copy is forbidden. Back to the cold open. We try to build unique pointer q from pointer p. And G plus plus says: use of deleted function, and then the name of unique pointer's copy constructor. It was deleted on purpose."
+  },
+  {
+   "id": "c3-read-error",
+   "chapter": "c3",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "That error looks scary, but read it slowly. Use of deleted function, then a copy constructor. Whenever you see that in your interview, think: I tried to copy something that's only allowed to move.",
+   "show": "A sticky note: 'use of deleted function + copy constructor = you copied a move-only type'.",
+   "new_idea": "Deleted copy constructor error means a move-only type was copied.",
+   "spoken": "That error looks scary, but read it slowly. Use of deleted function, then a copy constructor. Whenever you see that in your interview, think: I tried to copy something that's only allowed to move."
+  },
+  {
+   "id": "c3-move-code",
+   "chapter": "c3",
+   "tone": "careful",
+   "pause": 0.6,
+   "text": "So how do you hand the box to someone else? `auto q = std::move(p);` Then we print where p and q point, and whether p is null.",
+   "show": "Code card of 05_unique_move.cpp.",
+   "new_idea": "",
+   "spoken": "So how do you hand ownership to someone else? I write auto q, and I initialize it with standard move of p. Then we print where p and q point, and whether p is null."
+  },
+  {
+   "id": "c3-move-run",
+   "chapter": "c3",
+   "tone": "excited",
+   "pause": 0.6,
+   "text": "p holds an address ending in two b zero. Then q holds, ending in two b zero. The same box. And p is now null. The arrow was handed over, not copied. Still one owner. Still one delete.",
+   "show": "Terminal with the real lines; drawing: arrow lifts off p and lands on q; p's box shows 'null'.",
+   "new_idea": "Moving a unique_ptr transfers the arrow.",
+   "spoken": "First, pointer p holds an address ending in two b zero. Then pointer q holds, ending in two b zero. The same int. And p is now null. The pointer was handed over, not copied. Still one owner. Still one delete.",
+   "take": 1
+  },
+  {
+   "id": "c3-who-deletes",
+   "chapter": "c3",
+   "tone": "proud",
+   "pause": 0.6,
+   "text": "So who owns the box now? q does. When q's frame ends, q's destructor deletes it. p is empty, so its destructor does nothing. The double free from the cold open is now impossible to write.",
+   "show": "q's box gets a crown; p's box empty. Cold-open crash card crossed out.",
+   "new_idea": "",
+   "spoken": "So who owns the int now? Pointer q does. When q's frame ends, q's destructor deletes it. And p is empty, so its destructor does nothing. The double free from the cold open is now impossible to write."
+  },
+  {
+   "id": "c4-what-move",
+   "chapter": "c4",
+   "tone": "curious",
+   "pause": 0.6,
+   "text": "Now the confusing part. What does std move actually do? [pause 0.5] Nothing. Really. It moves nothing.",
+   "show": "Big 'std::move' written, then an arrow to 'does nothing?' with a question mark.",
+   "new_idea": "",
+   "spoken": "Now the confusing part. What does standard move actually do? [pause 0.5] Nothing. Really. It moves nothing."
+  },
+  {
+   "id": "c4-cast-code",
+   "chapter": "c4",
+   "tone": "careful",
+   "pause": 0.6,
+   "text": "Watch. A string called a, holding a hundred x's, so its bytes live on the heap. We print where they are. Then, `std::string&& r = std::move(a);` Then we print a's size.",
+   "show": "Code card of 06_move_is_a_cast.cpp (first half).",
+   "new_idea": "",
+   "spoken": "Watch. A string called a, holding a hundred x characters, so its bytes live on the heap. We print where they are. Then a string reference called r, set to standard move of string a. Then we print the size of string a."
+  },
+  {
+   "id": "c4-cast-run",
+   "chapter": "c4",
+   "tone": "excited",
+   "pause": 0.6,
+   "text": "After std move, a's size is still one hundred. Nothing happened. Because std move is a cast. It just stamps a label on a that says: I'm done with this. You may take its guts.",
+   "show": "Terminal: 'after std::move: a.size() = 100'. A label 'take me' stamped on a's handle.",
+   "new_idea": "std::move is only a cast.",
+   "spoken": "After standard move, the size of string a is still one hundred. Nothing happened. Because standard move is a cast. It just stamps a label on string a that says: I'm done with this. You may take its guts."
+  },
+  {
+   "id": "c4-steal",
+   "chapter": "c4",
+   "tone": "excited",
+   "pause": 0.6,
+   "text": "The taking happens on the next line. `std::string b = std::move(a);` Now the string's move constructor runs. b's data ends in two b zero. The same address a had. And a's size is zero.",
+   "show": "Terminal: b.data() = ...2b0, a.size() = 0. Drawing: the arrow to the heap bytes moves from handle a to handle b.",
+   "new_idea": "The move constructor steals the buffer.",
+   "spoken": "The taking happens on the next line. A string named b, initialized with standard move of string a. Now the string's move constructor runs. Now b's data ends in two b zero. The same address string a had. And string a now has size zero."
+  },
+  {
+   "id": "c4-steal-why",
+   "chapter": "c4",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "So a move is a theft. b takes a's arrow to the heap bytes, and leaves a empty, but still valid. No characters copied. Just the few slots of the handle, like vector's twenty four bytes from last time.",
+   "show": "Two handles side by side, a's slots now zeroed, b's slots holding the arrow; heap bytes untouched.",
+   "new_idea": "",
+   "spoken": "So a move is a theft. String b takes the heap pointer out of string a, and leaves string a empty, but still valid. No characters copied. Just the few slots of the handle, like the vector's twenty four bytes from last time."
+  },
+  {
+   "id": "c4-copy-vs-move-code",
+   "chapter": "c4",
+   "tone": "careful",
+   "pause": 0.6,
+   "text": "Same idea with a vector of a million ints. c is a copy of a. m is a move of a. We print all three buffer addresses.",
+   "show": "Code card of 07_copy_vs_move.cpp.",
+   "new_idea": "",
+   "spoken": "Same idea with a vector of a million ints. Vector c is a copy of vector a. Vector m is a move of vector a. We print all three buffer addresses."
+  },
+  {
+   "id": "c4-copy-vs-move-run",
+   "chapter": "c4",
+   "tone": "excited",
+   "pause": 0.6,
+   "text": "a's buffer ends in zero one zero. The copy, c, got a brand new buffer, somewhere else on the heap. Four megabytes copied. The move, m, has a's exact buffer. Zero bytes copied. And a's size is now zero.",
+   "show": "Terminal with real addresses; heap: a's big buffer, a second big buffer for c (4 MB), m's arrow into a's original buffer.",
+   "new_idea": "Copy duplicates the buffer; move steals it.",
+   "spoken": "Vector a's buffer ends in zero one zero. The copy, vector c, got a brand new buffer, somewhere else on the heap. Four megabytes copied. The move, vector m, has the exact buffer vector a had. Zero bytes copied. And vector a now has size zero."
+  },
+  {
+   "id": "c4-moved-from",
+   "chapter": "c4",
+   "tone": "careful",
+   "pause": 0.6,
+   "text": "One warning. After you move from a, a is valid but unspecified. You can assign to it, or let it die. Don't read from it and expect your old data. In an interview bug hunt, a read after a move is a classic.",
+   "show": "a's handle with a warning triangle: 'valid, unspecified: assign or destroy only'.",
+   "new_idea": "Do not use a moved-from object except to assign or destroy it.",
+   "spoken": "One warning. After you move from vector a, it's valid, but unspecified. You can assign to it, or just let it die. Don't read from it and expect your old data. In an interview bug hunt, a read after a move is a classic."
+  },
+  {
+   "id": "c4-return",
+   "chapter": "c4",
+   "tone": "playful",
+   "pause": 0.6,
+   "text": "And here's a gift. Returning a big vector by value. Inside make, the buffer ends in zero one zero. In main, it ends in zero one zero. Same buffer. No copy. Return by value is cheap, so stop returning pointers to avoid copies.",
+   "show": "Terminal of 12_return_by_value.cpp; drawing: make's frame passes the buffer's arrow up to main's frame.",
+   "new_idea": "Returning by value moves or elides, no copy.",
+   "spoken": "And here's a gift. Returning a big vector by value. Inside make, the buffer ends in zero one zero. In main, it ends in zero one zero. Same buffer. No copy. Returning by value is cheap, so stop returning pointers just to avoid copies."
+  },
+  {
+   "id": "c5-buffer-code",
+   "chapter": "c5",
+   "tone": "careful",
+   "pause": 0.6,
+   "text": "Now a bug interviewers love. A struct called Buffer, holding a raw char pointer. The constructor calls new. The destructor calls delete. Looks responsible. Then, `Buffer b = a;`",
+   "show": "Code card of 08_rule_of_three_bug.cpp with the destructor highlighted and 'no copy constructor written' in quiet text.",
+   "new_idea": "",
+   "spoken": "Now here's a bug interviewers love. A struct called Buffer, holding a raw char pointer. The constructor calls new. The destructor calls delete. Looks responsible, right? Then, Buffer b, set equal to a."
+  },
+  {
+   "id": "c5-predict",
+   "chapter": "c5",
+   "tone": "curious",
+   "pause": 0.6,
+   "text": "What does that copy do? We never wrote a copy constructor. [pause 0.6]",
+   "show": "Question mark over 'Buffer b = a;'.",
+   "new_idea": "",
+   "spoken": "So what does that copy do? We never wrote a copy constructor. [pause 0.6]"
+  },
+  {
+   "id": "c5-run",
+   "chapter": "c5",
+   "tone": "dry",
+   "pause": 0.6,
+   "text": "The compiler wrote one for us. It copies each member. The member is an arrow, so it copies the arrow. a's data ends in two b zero. b's data ends in two b zero. Two owners, one box. Then main ends, both destructors run. Double free. Aborted.",
+   "show": "Terminal: a.data ...2b0, b.data ...2b0, double free, Aborted. Drawing: two Buffer objects, two arrows into one heap box, two delete stamps.",
+   "new_idea": "The default copy of a raw pointer member is a shallow copy.",
+   "spoken": "The compiler wrote one for us. It copies each member. And the member is a raw pointer, so it copies the pointer. Now a's data ends in two b zero, and b's data ends in two b zero. Two owners, one buffer. Then main ends, both destructors run. Double free. Aborted."
+  },
+  {
+   "id": "c5-rule-three",
+   "chapter": "c5",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "That's the rule of three. If your class needs a destructor, it almost surely needs a copy constructor, and a copy assignment too. Add the two move operations, and it's the rule of five.",
+   "show": "Card: destructor, copy constructor, copy assignment (rule of 3) + move constructor, move assignment (rule of 5).",
+   "new_idea": "Rule of three and five.",
+   "spoken": "That's the rule of three. If your class needs a destructor, it almost surely needs a copy constructor, and a copy assignment too. Add the two move operations, and now it's the rule of five."
+  },
+  {
+   "id": "c5-rule-zero",
+   "chapter": "c5",
+   "tone": "excited",
+   "pause": 0.6,
+   "text": "But the best answer writes none of them. The rule of zero. Make the member a std string. The string owns its bytes, and knows how to copy and move itself. Our run: a and b have different data addresses, and it exits clean.",
+   "show": "Code card of 09_rule_of_zero.cpp; terminal: two different addresses, 'clean exit' in green.",
+   "new_idea": "Rule of zero: let members own.",
+   "spoken": "But the best answer writes none of them. The rule of zero. Make the member a standard string. The string owns its bytes, and knows how to copy and move itself. Our run: a and b have different data addresses, and it exits clean."
+  },
+  {
+   "id": "c5-takeaway",
+   "chapter": "c5",
+   "tone": "proud",
+   "pause": 0.6,
+   "text": "So the habit is: never own with a raw pointer. Own with a member that already knows how. vector, string, unique pointer. Then your class gets correct copies, moves, and cleanup for free.",
+   "show": "Three stamps: vector, string, unique_ptr, each with a tick.",
+   "new_idea": "",
+   "spoken": "So the habit is: never own with a raw pointer. Own with a member that already knows how. A vector, a string, a unique pointer. Then your class gets correct copies, moves, and cleanup for free."
+  },
+  {
+   "id": "c6-setup",
+   "chapter": "c6",
+   "tone": "curious",
+   "pause": 0.6,
+   "text": "Last one, and it's sneaky. Remember vector doubling its buffer last episode? When it moves to the bigger buffer, it has to bring the old elements along. Does it copy them, or move them?",
+   "show": "Ep 0's doubling buffer drawing: old buffer of 2, new buffer of 4, elements in transit with '?'.",
+   "new_idea": "",
+   "spoken": "Last one, and it's sneaky. Remember vector doubling its buffer last episode? When it moves to the bigger buffer, it has to bring the old elements along. Does it copy them, or move them?"
+  },
+  {
+   "id": "c6-code",
+   "chapter": "c6",
+   "tone": "careful",
+   "pause": 0.6,
+   "text": "Two types, Slow and Fast. Both print copy or move. The only difference: Fast's move constructor says `noexcept`. Slow's doesn't. We fill each vector to two, then add a third, which forces a grow.",
+   "show": "Code card of 10_noexcept_move.cpp with 'noexcept' highlighted in Fast.",
+   "new_idea": "",
+   "spoken": "Two types, Slow and Fast. Both print copy or move. The only difference: Fast's move constructor is marked no except. Slow's isn't. We fill each vector to two, then add a third, which forces a grow."
+  },
+  {
+   "id": "c6-run",
+   "chapter": "c6",
+   "tone": "excited",
+   "pause": 0.6,
+   "text": "Slow: copy, copy. Fast: move, move. Same code. One word changed what vector did.",
+   "show": "Terminal with the real output, 'copy copy' in amber, 'move move' in green.",
+   "new_idea": "vector moves only noexcept move constructors.",
+   "spoken": "Slow: copy, copy. Fast: move, move. Same code. One word changed what vector did."
+  },
+  {
+   "id": "c6-why",
+   "chapter": "c6",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "Here's why. If a move threw halfway through a grow, vector would have broken elements in both buffers. A copy can be undone. So vector only moves when you promise the move can't throw. Mark your move constructors noexcept.",
+   "show": "Two buffers with half-moved elements and a lightning bolt; then a 'noexcept' stamp fixes it.",
+   "new_idea": "",
+   "spoken": "Here's why. If a move threw halfway through a grow, vector would be left with broken elements in both buffers. A copy can be undone. So vector only moves when you promise the move can't throw. Mark your move constructors no except."
+  },
+  {
+   "id": "c7-shared",
+   "chapter": "c7",
+   "tone": "careful",
+   "pause": 0.6,
+   "text": "Sometimes you genuinely need many owners. That's shared pointer. It keeps a count. Make shared, count one. Copy it inside a block, count two. The block ends, count one.",
+   "show": "Heap: Widget box plus a small counter box; arrows a and b; the counter ticks 1, 2, 1.",
+   "new_idea": "shared_ptr counts owners.",
+   "spoken": "Sometimes you genuinely need many owners. That's shared pointer. It keeps a count. Make shared, count one. Copy it inside a block, count two. The block ends, count one."
+  },
+  {
+   "id": "c7-run",
+   "chapter": "c7",
+   "tone": "excited",
+   "pause": 0.6,
+   "text": "Then we reset a. The count hits zero, and Widget dies prints, before end of main. The last owner turns off the lights. And a shared pointer is sixteen bytes. One arrow to the object, one arrow to the count.",
+   "show": "Terminal of 11_shared.cpp; the shared_ptr handle drawn as two 8-byte slots with two arrows.",
+   "new_idea": "Last owner destroys; shared_ptr is 16 bytes.",
+   "spoken": "Then we reset a. The count hits zero, and Widget dies prints, before end of main. The last owner turns off the lights. And a shared pointer is sixteen bytes. One pointer to the object, one pointer to the count."
+  },
+  {
+   "id": "c7-default",
+   "chapter": "c7",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "So the default is unique pointer. Reach for shared pointer only when ownership really is shared. The count isn't free. It costs extra bytes, and every copy updates it.",
+   "show": "Scale: unique_ptr light, shared_ptr heavier with the counter.",
+   "new_idea": "",
+   "spoken": "So the default is the unique pointer. Reach for a shared pointer only when ownership really is shared. That count isn't free. It costs extra bytes, and every single copy updates it."
+  },
+  {
+   "id": "p-four",
+   "chapter": "payoff",
+   "tone": "proud",
+   "pause": 0.6,
+   "text": "So, the fourth question. Who owns these bytes? Point at any line. If the answer is a raw pointer, that's your bug. If it's an object, its destructor is your cleanup.",
+   "show": "The four question cards, WHO OWNS now green.",
+   "new_idea": "",
+   "spoken": "So, the fourth question. Who owns these bytes? Point at any line. If the answer is a raw pointer, that's your bug. If it's an object, its destructor is your cleanup."
+  },
+  {
+   "id": "p-replay",
+   "chapter": "payoff",
+   "tone": "excited",
+   "pause": 0.6,
+   "text": "Back to the cold open. Two raw arrows, one box, two deletes. With a unique pointer, the copy doesn't compile. With move, the arrow is handed over, and exactly one destructor gives the box back.",
+   "show": "Cold open drawing on the left, the unique_ptr version on the right with one crown.",
+   "new_idea": "",
+   "spoken": "Back to the cold open. Two raw pointers to one int, two deletes. With a unique pointer, the copy doesn't compile. With move, the pointer is handed over, and exactly one destructor gives the int back."
+  },
+  {
+   "id": "p-checklist",
+   "chapter": "payoff",
+   "tone": "warm",
+   "pause": 0.6,
+   "text": "For your interview, four checks on any code. Who owns each heap box? Is anything read after a move? Does a class with a destructor also handle copies? Are the move constructors noexcept?",
+   "show": "A checklist of four items written by hand.",
+   "new_idea": "Interview checklist.",
+   "spoken": "For your interview, four checks on any code. Who owns each heap object? Is anything read after a move? Does a class with a destructor also handle copies? And are the move constructors marked no except?"
+  },
+  {
+   "id": "p-answer",
+   "chapter": "payoff",
+   "tone": "proud",
+   "pause": 0.6,
+   "text": "Where, how many, how long, and who owns. All four questions. That's the whole machine model, and every bug today was an answer to one of them.",
+   "show": "Four green cards settle into a banner.",
+   "new_idea": "",
+   "spoken": "Where, how many, how long, and who owns. All four questions. That's the whole machine model, and every bug today was an answer to one of them."
+  },
+  {
+   "id": "p-teaser",
+   "chapter": "payoff",
+   "tone": "curious",
+   "pause": 0.6,
+   "text": "Next time, we make it fast. Why can the order you walk an array change the speed by ten times? See you there.",
+   "show": "A 2D grid with two walking paths, row by row vs column by column, a stopwatch.",
+   "new_idea": "",
+   "spoken": "Next time, we make it fast. Why can the order you walk an array change the speed by ten times? See you there."
+  }
+ ]
+}

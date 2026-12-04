@@ -1,0 +1,87 @@
+[
+  {
+    "chapter": 3,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.00202,
+    "faithful": 4,
+    "complete": 2,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "\"Shorter sequences let the Transformer see more text within its context window.\" The transcript only says long sequences make attention expensive; the context-window link is not made in this slice.",
+      "\"and that trade is exactly what we want\" presents the trade-off as the author's endorsement, which the transcript does not state.",
+      "The table's string values (\"aaabdaaabac\", \"ZabdZabac\", \"ZYdZYac\", \"XdXac\") are not written out in the transcript; they come from the README's Wikipedia example, so they are sourced but not spoken in this slice."
+    ],
+    "worst_problem": "The chapter drops the opening section of the transcript entirely: the 'daydreaming' passage on feeding raw bytes into language models, the hierarchical Transformer paper, and the point that attention cost forces us to compress with BPE. That motivation is the reason for the algorithm, so the chapter starts without it."
+  },
+  {
+    "chapter": 4,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.000884,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "The get_stats code block (counts.get(pair, 0) + 1 inside a zip loop) is written out in full, but the transcript only describes a dictionary with incrementing counts and never shows this code.",
+      "The sorted(((count, pair) ...), reverse=True) one-liner is not in the transcript; the lecturer describes building a value-key list and sorting it.",
+      "\"which is a plausible pattern in English text\" adds a claim the lecturer never makes; he only says many words seem to end with 'e'.",
+      "\"two, three, or even four bytes\" is stated as a range, but the transcript only says characters become multiple bytes, up to four.",
+      "\"The pair 'e ' is therefore the first candidate for merging, and the next step is to replace it with a new token\" goes beyond the transcript's stop at the point where the pair is identified."
+    ],
+    "worst_problem": "Invented code blocks (get_stats body and the sorted one-liner) are presented as the lecturer's code, though the transcript only describes them in prose, so the chapter attributes code to the speaker that he never showed."
+  },
+  {
+    "chapter": 5,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.001334,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "The merge function is shown as a `while` loop with explicit bounds checks; the transcript describes the logic but never shows this code.",
+      "The `merges` loop code calls `get_stats(ids)` and uses `tokens`, neither of which is defined in the chapter or introduced in the transcript slice.",
+      "\"so the original is left untouched\" is an inference the speaker never states.",
+      "\"The function returns the count for each pair, and `max` then gives us the pair with the highest count\" adds an explanation of what `get_stats` returns that the transcript does not give.",
+      "\"For our paragraph, that pair is (101, 32)\" calls the source text a paragraph, while the speaker says the text is the entire blog post, stretched into one line.",
+      "\"that is a reasonable size for large language models today\" paraphrases a garbled transcript line and goes beyond what it clearly says."
+    ],
+    "worst_problem": "The chapter invents code the lecture never shows (a full `merge` loop and a `merges` training loop that rely on the undefined `get_stats` and `tokens`), so a reader cannot be sure which code was actually written in the video."
+  },
+  {
+    "chapter": 6,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.00105,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "A byte beginning with a single one must be a continuation byte, and it cannot appear first.",
+      "print(decode([128])) # \ufffd (the printed output is shown as code, though the transcript only says the replacement character appears)",
+      "The number 128 in binary is a one followed by seven zeros (the transcript says 'one followed by all zeros' without stating the count)"
+    ],
+    "worst_problem": "The chapter rewrites the lecture into formal expository prose and adds code blocks and explanations the speaker never gave (a full decode function, a printed output, and a UTF-8 continuation-byte rule), so the speaker's voice, false starts and step-by-step narration are lost and some details are invented rather than faithfully carried over."
+  },
+  {
+    "chapter": 7,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.001883,
+    "faithful": 4,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "The file is called `encoder.py` (transcript only says 'there is an encoder', the filename is not spoken)",
+      "\"These rules are also fairly specific to English\" (the speaker only said they are probably language specific and he doesn't know about other languages)",
+      "The encode() Python block is a reconstruction not shown in the transcript, and it calls undefined helpers merge() and get_stats() with a break logic the speaker did not state in code form"
+    ],
+    "worst_problem": "The encode() code block is presented as the author's implementation but was never shown in the lecture; it is a reconstruction that calls undefined helpers, and the chapter also invents the filename encoder.py and an English-specific claim."
+  }
+]

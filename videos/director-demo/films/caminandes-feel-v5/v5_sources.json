@@ -1,0 +1,157 @@
+{
+ "share": {
+  "effects_sounds": 239,
+  "model_sounds": 171,
+  "model_sound_share": 0.715,
+  "model_energy_share": 0.514,
+  "air_model_energy_share": 0.998
+ },
+ "by_class": {
+  "steps": {
+   "sounds": 65,
+   "model": 65,
+   "energy": 58.55108799643351,
+   "model_energy": 58.55108799643351
+  },
+  "chew": {
+   "sounds": 41,
+   "model": 41,
+   "energy": 53.69276306086742,
+   "model_energy": 53.69276306086742
+  },
+  "graze": {
+   "sounds": 4,
+   "model": 0,
+   "energy": 2.5375609825010956,
+   "model_energy": 0.0
+  },
+  "head_shake": {
+   "sounds": 20,
+   "model": 0,
+   "energy": 69.65258679341542,
+   "model_energy": 0.0
+  },
+  "launch": {
+   "sounds": 20,
+   "model": 0,
+   "energy": 8843.49905330148,
+   "model_energy": 0.0
+  },
+  "hand": {
+   "sounds": 6,
+   "model": 0,
+   "energy": 1063.4511953190843,
+   "model_energy": 0.0
+  },
+  "shock": {
+   "sounds": 44,
+   "model": 44,
+   "energy": 14764.072841611393,
+   "model_energy": 14764.072841611393
+  },
+  "thud": {
+   "sounds": 9,
+   "model": 3,
+   "energy": 1989.9503839065078,
+   "model_energy": 50.53476689386958
+  },
+  "drag": {
+   "sounds": 12,
+   "model": 12,
+   "energy": 14.215215734634429,
+   "model_energy": 14.215215734634429
+  },
+  "sniff": {
+   "sounds": 4,
+   "model": 4,
+   "energy": 0.8066336510583539,
+   "model_energy": 0.8066336510583539
+  },
+  "hum": {
+   "sounds": 1,
+   "model": 1,
+   "energy": 14.642625455187734,
+   "model_energy": 14.642625455187734
+  },
+  "flame_distant": {
+   "sounds": 2,
+   "model": 0,
+   "energy": 5.92433044779618,
+   "model_energy": 0.0
+  },
+  "flame": {
+   "sounds": 9,
+   "model": 0,
+   "energy": 2231.920641848865,
+   "model_energy": 0.0
+  },
+  "arcing": {
+   "sounds": 1,
+   "model": 1,
+   "energy": 20.270566427174753,
+   "model_energy": 20.270566427174753
+  },
+  "breath": {
+   "sounds": 1,
+   "model": 0,
+   "energy": 0.62150518411999,
+   "model_energy": 0.0
+  }
+ },
+ "air": [
+  {
+   "class": "wind",
+   "t0": 1.9,
+   "t1": 75.0,
+   "source": "model",
+   "unit": [
+    "wind_p1_s37 granular",
+    "wind_p0_s11 granular"
+   ],
+   "energy": 7017.597854511272
+  },
+  {
+   "class": "wind",
+   "t0": 76.9,
+   "t1": 87.4,
+   "source": "model",
+   "unit": [
+    "wind_p1_s37 granular",
+    "wind_p1_s11 granular"
+   ],
+   "energy": 1007.9999777548815
+  },
+  {
+   "class": "space",
+   "t0": 88.4,
+   "t1": 92.2,
+   "source": "synth",
+   "unit": null,
+   "energy": 18.878416310602415
+  },
+  {
+   "class": "crickets",
+   "t0": 92.2,
+   "t1": 102.2,
+   "source": "model",
+   "unit": [
+    "crickets_p0_s11 granular",
+    "crickets_p1_s37 granular",
+    "wind_p0_s11 granular",
+    "wind_p1_s37 granular"
+   ],
+   "energy": 302.510501451432
+  },
+  {
+   "class": "wind_morning",
+   "t0": 102.3,
+   "t1": 118.75,
+   "source": "model",
+   "unit": [
+    "wind_p0_s37 granular",
+    "wind_p1_s11 granular"
+   ],
+   "energy": 1579.1999653229625
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+You are a careful senior test engineer for a film-sound system written in dense Python. You do not have the media files, so you test on synthetic data you build yourself (numpy arrays, small JSON files in temp folders). Install what you need with pip (pytest, numpy, scipy, soundfile, opencv-python-headless, mido, pedalboard; if an import still fails, stub only that import and say so).
+
+An earlier reviewer wrote REVIEW.md (8 findings) and tests/test_review.py. The code under feel/ has since been changed to fix those findings, and two new files were added: feel/where.py (turns per-frame boxes of things on screen into a place for a sound: left to right, distance, movement) and feel/place.py (a check, from finished audio only, that a sound sits on the side its source is on).
+
+PART 1, REGRESSION. Run tests/test_review.py against the code as it is now. For each of the 8 findings in REVIEW.md, say: fixed, not fixed, or fixed wrongly, with the evidence (test name and result, or the lines you read). Do not edit test_review.py to make it pass; if a test is itself wrong, say why.
+
+PART 2, NEW TESTS. Write tests/test_where.py with pytest, on synthetic data:
+  - Build a where.json in a temp folder: {"frames": {"000001": {"thing": [[x0, y0, x1, y1], score]}, ...}} with boxes in 0..1 picture units, 24 frames per second. Read feel/where.py to confirm the exact format before you rely on this.
+  - Where.at: a thing on the left gives a negative pan, on the right positive, in the middle near zero; a small box gives a larger distance than a large one; an unknown label and an unseen frame return seen False.
+  - Where.place on a mono click: with the thing on the right the right channel is louder AND earlier (measure the delay by cross-correlation, expect under 1 ms); mirrored for left. Output length equals input length. A far thing gives a lower level and less energy above 6 kHz than a near one, for the same white-noise burst.
+  - Where.place on a long sound while the thing moves left to right: the heard side at the start and at the end differ in sign, and there is no click (no sample-to-sample jump larger than in the source by a factor of 3).
+  - Where.follow leaves a stem untouched where the thing is unseen and moves it where seen; total energy changes by under 1 dB.
+  - Tracks never bridge a cut: with shots [{"t0": 0}, {"t0": 1.0}] and the thing on the left before the cut and on the right after, the pan just before the cut is still clearly negative.
+  - feel/place.py: build a temp OUT_DIR with stems/parts/{feet,mouth,body}.wav (48 kHz stereo) holding clicks placed by Where.place on a moving thing; place.main must report PASS. Swap left and right in the files; it must report FAIL. Put every click dead centre; it must report FAIL.
+  - Edge cases: empty frames dict, a label seen in only 2 frames, a box covering the whole picture, a sound starting past the last frame, a zero-length sound. None may raise; say what each returns.
+Also write tests/test_taste2.py: critic.backtest must not show the hidden try's answer OR any descendant of it to the model (stub the LLM call and capture the prompt); wild.propose must reject or repair a reply with missing keys (stub the LLM).
+
+PART 3, HUNT. Read feel/where.py and the parts of feel/design.py that use it (sput, SEND, the keep and keepbed masks, the line that adds kept stand-ins through WH.follow). Report any real defect with a concrete triggering input: wrong sign (is the nearer ear really the earlier one?), units, shapes, a sound placed twice, a send that is never mixed, a mute that can be undone. Write a failing test for each defect you are sure of, marked with a comment.
+
+Run everything. Do NOT change any file under feel/, loom/ or director/. Write TESTS.md with: the status of the 8 old findings, the number of new tests passing and failing, each new defect (file, line, trigger, severity), and the three things you are most sure of. Print the same summary at the end.

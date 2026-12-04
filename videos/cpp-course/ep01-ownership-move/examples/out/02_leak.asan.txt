@@ -1,0 +1,15 @@
+$ g++ -fsanitize=address -g 02_leak.cpp && ./a.out
+
+=================================================================
+==2241==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 4 byte(s) in 1 object(s) allocated from:
+    #0 0x7f9b5b6fe548 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x5595dea7025a in make() /mnt/project-files/videos/cpp-course/ep01-ownership-move/examples/02_leak.cpp:2
+    #2 0x5595dea702b0 in main /mnt/project-files/videos/cpp-course/ep01-ownership-move/examples/02_leak.cpp:4
+    #3 0x7f9b5ae2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x7f9b5ae2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x5595dea70184 in _start (/tmp/ex_02_leak_asan+0x1184) (BuildId: e808db94d4f079d936564f6a962fb0d361d0eb4d)
+
+SUMMARY: AddressSanitizer: 4 byte(s) leaked in 1 allocation(s).
+[exit 1]

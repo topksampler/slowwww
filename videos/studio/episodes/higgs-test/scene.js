@@ -1,0 +1,1 @@
+window.SCENE=()=>{region('a',{x:0,y:0,w:1280,h:720});at('a',0,1,txt(200,300,'Gated DeltaNet',{font:'title',size:72}),'write');at('b',0,1,txt(200,450,'only the mistake',{size:40}),'write');};

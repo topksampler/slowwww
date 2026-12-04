@@ -1,0 +1,82 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Kalam;src:url(fonts/Kalam-400.woff2)}
+@font-face{font-family:Kalam;font-weight:700;src:url(fonts/Kalam-700.woff2)}
+@font-face{font-family:CaveatBrush;src:url(fonts/CaveatBrush.woff2)}
+@font-face{font-family:PatrickHand;src:url(fonts/PatrickHand.woff2)}
+@font-face{font-family:ArchitectsDaughter;src:url(fonts/ArchitectsDaughter.woff2)}
+@font-face{font-family:NewsreaderI;font-style:italic;src:url(fonts/Newsreader-Italic.woff2)}
+@font-face{font-family:Newsreader;src:url(fonts/Newsreader.woff2)}
+html,body{margin:0;overflow:hidden}svg{display:block}
+</style><script src="lib/rough.js"></script></head><body>
+<svg id="s" width="1920" height="1080" viewBox="0 0 1280 720"></svg>
+<script>
+const STY={
+ A:{name:'Night board',bg:'#000',grid:null,ink:'#f4f4f0',quiet:'#8a8a8a',key:'#8f8cf2',val:'#7be08a',beta:'#f2d64b',err:'#f47c7c',hand:'Kalam',title:'CaveatBrush',titleSize:64,rough:1.2,glow:false,fill:'hachure'},
+ B:{name:'Lightboard',bg:'radial',grid:null,ink:'#ffffff',quiet:'#8fa3b8',key:'#59c3ff',val:'#5dff9e',beta:'#ffd24a',err:'#ff5f7e',hand:'PatrickHand',title:'PatrickHand',titleSize:62,rough:0.5,glow:true,fill:'solid'},
+ C:{name:'Notebook',bg:'#F4F1EA',grid:'#ddd6c6',ink:'#1C1B19',quiet:'#857f73',key:'#2F4C9C',val:'#2E7D4F',beta:'#B5832A',err:'#C2412D',hand:'Kalam',title:'NewsreaderI',titleSize:60,rough:1.0,glow:false,fill:'hachure'}};
+const st=STY[new URLSearchParams(location.search).get('style')||'A'];
+const NS='http://www.w3.org/2000/svg',svg=document.getElementById('s'),rc=rough.svg(svg);
+const el=(tag,attrs,parent=svg)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e;};
+// background
+const defs=el('defs',{});
+if(st.bg==='radial'){const g=el('radialGradient',{id:'bgg',cx:'50%',cy:'45%',r:'75%'},defs);el('stop',{offset:'0%','stop-color':'#16202b'},g);el('stop',{offset:'100%','stop-color':'#05070a'},g);el('rect',{x:0,y:0,width:1280,height:720,fill:'url(#bgg)'});}
+else el('rect',{x:0,y:0,width:1280,height:720,fill:st.bg});
+if(st.grid){for(let x=0;x<=1280;x+=24)el('line',{x1:x,y1:0,x2:x,y2:720,stroke:st.grid,'stroke-width':0.6});for(let y=0;y<=720;y+=24)el('line',{x1:0,y1:y,x2:1280,y2:y,stroke:st.grid,'stroke-width':0.6});
+  el('line',{x1:96,y1:0,x2:96,y2:720,stroke:'#e3a8a0','stroke-width':1.2});}
+if(st.glow){const f=el('filter',{id:'glow',x:'-20%',y:'-20%',width:'140%',height:'140%'},defs);el('feGaussianBlur',{stdDeviation:2.2,result:'b'},f);const m=el('feMerge',{},f);el('feMergeNode',{in:'b'},m);el('feMergeNode',{in:'SourceGraphic'},m);}
+const layer=el('g',st.glow?{filter:'url(#glow)'}:{});
+const R=o=>Object.assign({roughness:st.rough,bowing:1,strokeWidth:2.2},o);
+const add=n=>{layer.appendChild(n);return n;};
+function T(x,y,s,o={}){const t=el('text',{x,y,fill:o.c||st.ink,...(o.halo?{stroke:st.bg==='radial'?'#0b1016':st.bg,'stroke-width':5,'paint-order':'stroke','stroke-linejoin':'round'}:{}),'font-family':o.f||st.hand,'font-size':o.size||28,'text-anchor':o.a||'start','font-weight':o.bold?700:400},layer);t.textContent=s;return t;}
+// equation made of runs: [text, color, kind] kind: 'sub' | 'sup' | null
+function eq(x,y,runs,size){const spans={};let cx=x;
+  runs.forEach(([s0,c,k,id])=>{const lead=(s0.match(/^ */)[0].length),trail=(s0.match(/ *$/)[0].length),s=s0.trim();cx+=lead*size*0.22;const fs=k?size*0.6:size, yy=k==='sub'?y+size*0.22:k==='sup'?y-size*0.42:y;
+    const t=el('text',{x:cx,y:yy,'font-family':st.hand,'font-size':fs,fill:c||st.ink,'xml:space':'preserve'},layer);t.textContent=s;
+    const w=t.getComputedTextLength(); if(id)spans[id]={x:cx,y:y-size*0.72,width:w,height:size*0.9}; cx+=w+(k?2:0)+trail*size*0.22;});
+  return {spans};}
+const box=e=>e.getBBox?e.getBBox():e;
+// ---- title ----
+T(st.grid?120:60,78,'the delta rule',{f:st.title,size:st.titleSize});
+T(st.grid?122:62,112,'chapter 3  .  how DeltaNet edits its memory',{c:st.quiet,size:22});
+// ---- equation ----
+const E=eq(250,230,[['S',null],['t',null,'sub'],[' = ',null],['S',null,null,'s1'],['t−1',null,'sub'],['  −  ',null],['β',st.beta,null,'b'],[' ( ',null],['S',null,null,'p0'],['t−1',null,'sub'],[' k',st.key,null,'p1'],['  −  ',null],['v',st.val,null,'v'],[' ) ',null,null,'close'],['k',st.key,null,'k2'],['T',st.key,'sup']],64);
+const bb=id=>E.spans[id];
+const p0=bb('p0'),p1=bb('p1'),vv=bb('v'),bt=bb('b'),k2=bb('k2');
+// braces / underlines
+add(rc.path(`M ${p0.x} ${p0.y+p0.height+6} Q ${(p0.x+p1.x+p1.width)/2} ${p0.y+p0.height+24} ${p1.x+p1.width} ${p0.y+p0.height+6}`,R({stroke:st.key,strokeWidth:2.4})));
+T((p0.x+p1.x+p1.width)/2,p0.y+p0.height+50,'predict',{c:st.key,size:24,a:'middle'});
+add(rc.path(`M ${vv.x-6} ${vv.y+vv.height+6} Q ${vv.x+vv.width/2} ${vv.y+vv.height+22} ${vv.x+vv.width+6} ${vv.y+vv.height+6}`,R({stroke:st.val,strokeWidth:2.4})));
+T(vv.x+vv.width/2,vv.y+vv.height+50,'the right answer',{c:st.val,size:24,a:'middle'});
+add(rc.rectangle(p0.x-14,p0.y-8,(vv.x+vv.width)-(p0.x)+28,p0.height+22,R({stroke:st.err,strokeWidth:2.2})));
+T((p0.x+vv.x+vv.width)/2,p0.y-22,'error',{c:st.err,size:26,a:'middle'});
+T(bt.x+bt.width/2,bt.y-22,'how much',{c:st.beta,size:22,a:'middle'});
+T(k2.x+k2.width/2+8,k2.y+k2.height+92,'along key k',{c:st.key,size:22,a:'middle'});
+// ---- matrices ----
+const before=[[0.9,0.1,0,0],[0.2,0.7,0.1,0],[0,0.3,0.5,0.2],[0.1,0,0.2,0.8]];
+const after=before.map((r,i)=>r.map((x,j)=>j===1?[0.1,0.8,0.55,0][i]:x));
+function matrix(x,y,M,label,hiCol,changed){const c=46;
+  T(x+2*c,y-16,label,{c:st.quiet,size:22,a:'middle'});
+  M.forEach((r,i)=>r.forEach((v,j)=>{const a=Math.abs(v);if(a>0.01){const o={fill:st.ink,fillStyle:st.fill,fillWeight:1.2,hachureGap:Math.max(3,9-a*7),stroke:'none',roughness:st.rough*0.6};
+      if(st.fill==='solid'){const r2=el('rect',{x:x+j*c+3,y:y+i*c+3,width:c-6,height:c-6,fill:(changed&&j===hiCol&&before[i][j]!==v)?st.val:st.ink,'fill-opacity':a*0.55,rx:3},layer);}
+      else add(rc.rectangle(x+j*c+5,y+i*c+5,c-10,c-10,{...o,fill:(changed&&j===hiCol&&before[i][j]!==v)?st.val:st.quiet,fillWeight:1+a}));}
+    T(x+j*c+c/2,y+i*c+c/2+7,(''+v).replace(/^0\./,'.'),{size:19,a:'middle',halo:true,c:(changed&&j===hiCol&&before[i][j]!==v)?st.val:st.ink});}));
+  add(rc.rectangle(x,y,4*c,4*c,R({stroke:st.ink,strokeWidth:2})));
+  if(hiCol!=null)add(rc.rectangle(x+hiCol*c-3,y-5,c+6,4*c+10,R({stroke:st.key,strokeWidth:2.6})));}
+const MX=st.grid?150:110, MY=390;
+matrix(MX,MY,before,'memory S, before',1,false);
+add(rc.line(MX+200,MY+92,MX+262,MY+92,R({stroke:st.beta,strokeWidth:2.6})));add(rc.line(MX+262,MY+92,MX+248,MY+82,R({stroke:st.beta})));add(rc.line(MX+262,MY+92,MX+248,MY+102,R({stroke:st.beta})));
+matrix(MX+280,MY,after,'after one update',1,true);
+T(MX+186,MY+226,'only the column for k changes',{c:st.key,size:22,a:'middle'});
+// ---- vectors as bar plots ----
+function bars(x,y,vals,c,label){const w=26,h=110;T(x+2*w,y+h+34,label,{c,size:22,a:'middle'});
+  add(rc.line(x-6,y+h,x+4*w+6,y+h,R({stroke:st.quiet,strokeWidth:1.6})));
+  vals.forEach((v,i)=>{const bh=Math.abs(v)*h; if(bh>1){const yy=v>=0?y+h-bh:y+h; if(st.fill==='solid')el('rect',{x:x+i*w+4,y:yy,width:w-8,height:bh,fill:c,'fill-opacity':0.85,rx:2},layer);else add(rc.rectangle(x+i*w+4,yy,w-8,bh,{stroke:c,strokeWidth:1.6,fill:c,fillStyle:'hachure',hachureGap:4,roughness:st.rough*0.7}));}});}
+const BX=st.grid?780:760, BY=420;
+bars(BX,BY,[0.1,0.7,0.3,0],st.key,'S k: guess');
+T(BX+124,BY+62,'vs',{c:st.quiet,size:26,a:'middle'});
+bars(BX+150,BY,[0.1,0.9,0.8,0],st.val,'v: truth');
+T(BX+274,BY+62,'=',{c:st.quiet,size:30,a:'middle'});
+bars(BX+300,BY,[0,0.2,0.5,0],st.err,'fix this much');
+// credit + style name
+T(1250,700,'style '+new URLSearchParams(location.search).get('style')+': '+st.name,{c:st.quiet,size:18,a:'end'});
+</script></body></html>

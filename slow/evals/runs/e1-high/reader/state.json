@@ -1,0 +1,115 @@
+{
+  "issues": [
+    {
+      "no": 1,
+      "date": "2026-10-16",
+      "minutes": 40,
+      "pages": 20,
+      "sheets": [
+        5
+      ],
+      "pdf": "evals/runs/e1-high/reader/issues/2026-10-16-no001.pdf",
+      "print_pdf": "evals/runs/e1-high/reader/issues/2026-10-16-no001-print.pdf",
+      "book": "evals/runs/e1-high",
+      "title": "Let's build the GPT Tokenizer",
+      "part": 1,
+      "titles": [
+        "Byte Pair Encoding, Step by Step",
+        "Counting Pairs",
+        "Merging the Most Common Pair",
+        "Decoding: From Tokens Back to Text",
+        "Encoding Text into Tokens"
+      ],
+      "whole": true
+    }
+  ],
+  "book": "evals/runs/e1-high",
+  "plan": [
+    {
+      "blocks": [
+        [
+          "03.md",
+          0
+        ],
+        [
+          "03.md",
+          1
+        ],
+        [
+          "03.md",
+          2
+        ],
+        [
+          "03.md",
+          3
+        ],
+        [
+          "04.md",
+          0
+        ],
+        [
+          "04.md",
+          1
+        ],
+        [
+          "04.md",
+          2
+        ],
+        [
+          "05.md",
+          0
+        ],
+        [
+          "05.md",
+          1
+        ],
+        [
+          "05.md",
+          2
+        ],
+        [
+          "05.md",
+          3
+        ],
+        [
+          "06.md",
+          0
+        ],
+        [
+          "06.md",
+          1
+        ],
+        [
+          "06.md",
+          2
+        ],
+        [
+          "06.md",
+          3
+        ],
+        [
+          "07.md",
+          0
+        ],
+        [
+          "07.md",
+          1
+        ],
+        [
+          "07.md",
+          2
+        ]
+      ],
+      "minutes": 40,
+      "whole": true,
+      "titles": [
+        "Byte Pair Encoding, Step by Step",
+        "Counting Pairs",
+        "Merging the Most Common Pair",
+        "Decoding: From Tokens Back to Text",
+        "Encoding Text into Tokens"
+      ]
+    }
+  ],
+  "next": 1
+}

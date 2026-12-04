@@ -1,0 +1,26 @@
+v5 beside v4 (same judge, same thresholds; v4 rows re-run today and identical to the delivered v4 files)
+
+TASTE (feel/judge.py --taste, eye_v4.json + names.json)
+  overpowering       v4 PASS  v5 PASS
+  rocket             v4 PASS  v5 PASS
+  eating             v4 PASS  v5 PASS
+  multiple_actions   v4 FAIL  v5 FAIL
+  nothing_dropped    v4 PASS  v5 PASS
+
+CHECKS 1-5 (feel/judge.py, debts against the v2 hand list)
+  v4 1. DEBTS  7/18 owed hits paid within 80 ms  -> FAIL
+  v5 1. DEBTS  11/18 owed hits paid within 80 ms  -> FAIL
+  v4 2. SYNC  corr(effects envelope, motion+flash) unshifted 0.254, audio shifted 0.5 s 0.134, 1.0 s 0.120  (pass: unshifted highest by 0.05)  -> PASS
+  v5 2. SYNC  corr(effects envelope, motion+flash) unshifted 0.278, audio shifted 0.5 s 0.164, 1.0 s 0.145  (pass: unshifted highest by 0.05)  -> PASS
+  v4 3. RESTRAINT  -> PASS
+  v5 3. RESTRAINT  -> PASS
+  v4 4. SILENCE KEPT (level under -40 dBFS in silence-led moments, first 0.25 s grace for tails)  -> FAIL
+  v5 4. SILENCE KEPT (level under -40 dBFS in silence-led moments, first 0.25 s grace for tails)  -> FAIL
+  v4 5. LOUDNESS  integrated -17.60 LUFS (target -18 +-1), true peak -1.30 dBTP (< -1), loudness range 21.1 LU (> 10), clipped samples 0  -> PASS
+  v5 5. LOUDNESS  integrated -17.53 LUFS (target -18 +-1), true peak -1.30 dBTP (< -1), loudness range 21.8 LU (> 10), clipped samples 0  -> PASS
+
+notes: eating FAILED in the first v5 build (s010 3/4 cycles): chew units cut from model clips started up to 150 ms before their attack;
+library.py now starts every one-shot unit at its own attack (first point within 12 dB of its peak, less 5 ms); after that eating PASSES as in v4.
+debts: e11 (26.0 s, head shake) was paid in v4 (-40 ms) and is late by 120 ms in v5: the onset there came from the chew sound at 25.958 s,
+now the model unit chew_p0_s23@0.111, which the onset detector does not catch within 80 ms. Overall debts 7/18 -> 11/18 (still FAIL).
+silence kept: same two moments too loud in both (26.6-33.75: -39.4 v4, -39.8 v5 dBFS max; 114.6-116: -33.3 v4, -35.0 v5).

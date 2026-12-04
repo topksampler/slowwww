@@ -1,0 +1,394 @@
+{
+ "title": "Gated DeltaNet, chapter 4 (pilot): Erase, then write",
+ "question": "A key's meaning changes. Adding the new value just blurs it with the old one. How do we update the page cleanly?",
+ "payoff": "Guess, compare, step along the error: the page is learning while it reads, one tiny step per word.",
+ "voice": {
+  "engine": "chatterbox",
+  "name": "deep-george",
+  "ref_audio": "/mnt/project-files/videos/studio/voices/ref-deep-george.wav"
+ },
+ "persona": "the excited explainer (departments/00b-persona.md): friend at a whiteboard, slows right down for the equation, lifts for the payoff",
+ "chapters": [
+  {
+   "id": "c4",
+   "title": "Erase, then write",
+   "goal": "Explain the delta rule as predict, compare, correct; read S_t = S_{t-1}(I - beta_t k_t k_t^T) + beta_t v_t k_t^T piece by piece (erase along the key, write with strength beta); run the toy numbers through it; and say why it is one gradient step."
+  }
+ ],
+ "beats": [
+  {
+   "id": "p-recap",
+   "chapter": "c4",
+   "tone": "warm",
+   "pause": 0.0,
+   "text": "Quick recap. Our memory is a page, S. We write by adding v times k transpose, and read by multiplying by a key. But overlapping keys leak.",
+   "show": "Upper-left recap sketch, small and quick: the 2x2 page S = [[3,1],[1,4]] with blue key labels k1, k2 over its columns. Margin to its right: yellow highlighter behind 'write', 'S += v kᵀ'; then 'read', 'S q'. Lower corner: two blue arrows tilted toward each other with a red smudge between them, 'leak'.",
+   "new_idea": "Recap: matrix memory, write v k^T, read S q, overlap leaks.",
+   "facts": [
+    "F08",
+    "E01",
+    "F11"
+   ],
+   "emphasis": [
+    "leak"
+   ]
+  },
+  {
+   "id": "p-puzzle",
+   "chapter": "c4",
+   "tone": "curious",
+   "pause": 0.09,
+   "text": "Now, a puzzle. Key one holds three-one. Then the world changes, and key one should mean zero-two. [pause 0.4] How do we update the page?",
+   "show": "The teacher's pen circles S's first column (key one's column, values 3 and 1). A paper card slides in from the right at a slight tilt: blue 'k1', green 'new: [0, 2]'. A big pink question mark in the margin.",
+   "new_idea": "Same key, new value: the update problem.",
+   "facts": [
+    "E05",
+    "E10"
+   ],
+   "emphasis": [
+    "update"
+   ]
+  },
+  {
+   "id": "p-blur",
+   "chapter": "c4",
+   "tone": "playful",
+   "pause": 0.0,
+   "text": "The obvious move: just add it. Read it back... three-three. [pause 0.4] Neither fact. A blur.",
+   "show": "Under the page, slanted: 'just add' then [3, 1] + [0, 2] = [3, 3]; the [3, 3] is smudged with grey hatching and gets a red cross.",
+   "new_idea": "Adding blurs an update.",
+   "facts": [
+    "E02",
+    "E10"
+   ],
+   "emphasis": [
+    "three-three",
+    "blur"
+   ]
+  },
+  {
+   "id": "p-predict",
+   "chapter": "c4",
+   "tone": "excited",
+   "pause": 0.0,
+   "text": "So here's the trick, and I love it. [pause 0.5] Before writing, ask the page what it already thinks. [pause 0.4] Read it with the same key.",
+   "show": "New area below. Left edge, big word 'predict' on a yellow highlighter stripe. Next to it: S k1 = [3, 1] (green), circled by the teacher's pen, margin note 'the page's own guess'.",
+   "new_idea": "Predict: read S k before writing.",
+   "facts": [
+    "F19",
+    "E10"
+   ],
+   "emphasis": [
+    "already thinks"
+   ]
+  },
+  {
+   "id": "p-compare",
+   "chapter": "c4",
+   "tone": "careful",
+   "pause": 0.0,
+   "text": "It says three-one. We wanted zero-two. [pause 0.4] The gap between them is the error: minus three, plus one.",
+   "show": "'compare' on a pink stripe under 'predict'. A small graph-paper plot on the right: dashed green ring at [3, 1] ('guess'), solid green dot at [0, 2] ('wanted'). A red arrow from guess to wanted, labelled 'error [-3, 1]'.",
+   "new_idea": "Compare: error = target minus prediction.",
+   "facts": [
+    "E02",
+    "E10",
+    "F19"
+   ],
+   "emphasis": [
+    "error"
+   ]
+  },
+  {
+   "id": "p-correct",
+   "chapter": "c4",
+   "tone": "excited",
+   "pause": 0.0,
+   "text": "Now correct. [pause 0.6] Step from the guess, along that red arrow. [pause 0.5] How far? A dial called beta.",
+   "show": "'correct' on a mint stripe under 'compare'. An ochre marker sits at the base of the red arrow; an ochre half-dial appears beside the plot.",
+   "new_idea": "Correct: step along the error by a dial, beta.",
+   "facts": [
+    "F16",
+    "F18"
+   ],
+   "emphasis": [
+    "beta"
+   ]
+  },
+  {
+   "id": "p-beta-big",
+   "chapter": "c4",
+   "tone": "playful",
+   "pause": 0.0,
+   "text": "Beta goes from zero to one. [pause 0.8] It's how hard we press the pencil.",
+   "show": "Cut to one huge ochre β, filling the left half of the frame, with a pencil doodle on the right and a mint stripe behind '0 to 1'.",
+   "new_idea": "Beta is the writing strength, between 0 and 1.",
+   "facts": [
+    "F16",
+    "F18"
+   ],
+   "emphasis": [
+    "how hard"
+   ]
+  },
+  {
+   "id": "p-question",
+   "chapter": "c4",
+   "tone": "curious",
+   "pause": 1.19,
+   "text": "So... what happens when beta is zero?",
+   "show": "Beside the huge β, '= 0 ?' appears in the teacher's pink pen. Silence to think.",
+   "new_idea": "Check: beta = 0.",
+   "facts": [
+    "F18"
+   ],
+   "emphasis": [
+    "zero"
+   ]
+  },
+  {
+   "id": "p-answer",
+   "chapter": "c4",
+   "tone": "playful",
+   "pause": 0.0,
+   "text": "Nothing! [pause 0.6] We stay at the guess. At one, we land exactly on zero-two. At one half, we stop halfway.",
+   "show": "Back to the plot. The ochre dial needle goes to 0: marker stays on the guess. Needle to 1: marker slides to [0, 2]. Needle to ½: marker stops at the midpoint, labelled [1.5, 1.5] (on screen only). Faint ochre ticks remain.",
+   "new_idea": "beta = 0 keeps, 1 replaces, 1/2 blends.",
+   "facts": [
+    "F18",
+    "E02",
+    "E10"
+   ],
+   "emphasis": [
+    "Nothing",
+    "halfway"
+   ]
+  },
+  {
+   "id": "p-eq-intro",
+   "chapter": "c4",
+   "tone": "careful",
+   "pause": 0.0,
+   "text": "Okay. This next line confused me the first time, so let's go slowly. [pause 0.5] Here's how the paper writes it.",
+   "show": "Camera moves to a fresh page. Top third, left-aligned, the equation starts: only 'S_t =' in ink, large. Small tag top-right: 'delta rule, paper §2.2'.",
+   "new_idea": "The paper's form of predict, compare, correct.",
+   "facts": [
+    "F16"
+   ],
+   "emphasis": [
+    "slowly"
+   ]
+  },
+  {
+   "id": "p-eq-old",
+   "chapter": "c4",
+   "tone": "careful",
+   "pause": 0.0,
+   "text": "The new page, S t, [pause 0.4] starts from the old page, S t minus one.",
+   "show": "'S_{t-1}' is written after '='. The pen underlines it; label underneath: 'old page'.",
+   "new_idea": "S_t is built from S_{t-1}.",
+   "facts": [
+    "F16"
+   ],
+   "emphasis": [
+    "old page"
+   ]
+  },
+  {
+   "id": "p-eq-kk",
+   "chapter": "c4",
+   "tone": "careful",
+   "pause": 0.0,
+   "text": "Now this piece: [pause 0.5] k times k transpose. A little grid that only cares about one direction: the key's.",
+   "show": "Bracket opens; the blue 'k_t k_tᵀ' is written and circled by the pen; a pointing arrow 'this one!'. Label below in blue: 'points along the key'.",
+   "new_idea": "k k^T picks out the key's direction.",
+   "facts": [
+    "F22"
+   ],
+   "emphasis": [
+    "one direction"
+   ]
+  },
+  {
+   "id": "p-eq-erase",
+   "chapter": "c4",
+   "tone": "careful",
+   "pause": 0.0,
+   "text": "Put beta in front, take it away from the identity... [pause 0.6] and you get an eraser. [pause 0.6] It wipes only along the key.",
+   "show": "Ochre 'β_t' slides in before k k^T, then 'I −' and the closing bracket. A pink highlighter stripe goes behind the whole bracket; label 'eraser: wipes along k'.",
+   "new_idea": "(I - beta k k^T) erases along the key only.",
+   "facts": [
+    "F16",
+    "F22"
+   ],
+   "emphasis": [
+    "eraser"
+   ]
+  },
+  {
+   "id": "p-eq-write",
+   "chapter": "c4",
+   "tone": "careful",
+   "pause": 0.27,
+   "text": "Then add beta, v, k transpose. [pause 0.6] That's our write from before: the new value, under the same key, at strength beta.",
+   "show": "'+ β_t v_t k_tᵀ' is written piece by piece (ochre, green, blue). Mint highlighter behind it; label 'write: new value under k'.",
+   "new_idea": "+ beta v k^T writes the new value.",
+   "facts": [
+    "F16",
+    "F17",
+    "F08"
+   ],
+   "emphasis": [
+    "same key"
+   ]
+  },
+  {
+   "id": "p-eq-name",
+   "chapter": "c4",
+   "tone": "wow",
+   "pause": 0.66,
+   "text": "Erase, then write. [pause 0.9] That is the delta rule.",
+   "show": "The pen boxes the whole line. Big margin words: 'erase, then write'.",
+   "new_idea": "Name: the delta rule.",
+   "facts": [
+    "F16",
+    "F17"
+   ],
+   "emphasis": [
+    "delta rule"
+   ]
+  },
+  {
+   "id": "p-num-kk",
+   "chapter": "c4",
+   "tone": "excited",
+   "pause": 0.0,
+   "text": "Let's run the numbers. [pause 0.6] Key one is one, zero. [pause 0.5] So k times k transpose is a single one, top left.",
+   "show": "Below-left of the equation: TOY tag, the old page S_{t-1} = [[3,1],[1,4]], then 'k kᵀ =' a blue 2x2 grid [[1,0],[0,0]], the 1 circled. A pen arrow ties it to the k k^T in the equation above.",
+   "new_idea": "Toy: k1 k1^T.",
+   "facts": [
+    "E10"
+   ],
+   "emphasis": [
+    "single one"
+   ]
+  },
+  {
+   "id": "p-num-eraser",
+   "chapter": "c4",
+   "tone": "careful",
+   "pause": 1.22,
+   "text": "With beta at one, the eraser keeps only the bottom right. [pause 0.8] So which column of our page survives?",
+   "show": "'I − β k kᵀ =' with β = 1 written small in ochre: grid [[0,0],[0,1]] on a pink stripe. A pink '?' over the two columns of S. Pause to think.",
+   "new_idea": "The eraser matrix for beta = 1; check question.",
+   "facts": [
+    "E10"
+   ],
+   "emphasis": [
+    "survives"
+   ]
+  },
+  {
+   "id": "p-num-erased",
+   "chapter": "c4",
+   "tone": "excited",
+   "pause": 0.0,
+   "text": "Multiply it out. Key one's column, three-one... gone. [pause 0.5] And key two's column, one-four? Completely untouched!",
+   "show": "'S_{t-1}(I − β k kᵀ) =' grid [[0,1],[0,4]]: the first column shows red zeros with a ghost of 3 and 1 crossed out; the second column 1, 4 with a mint stripe and a margin note 'untouched'.",
+   "new_idea": "Erase acts only along k: the other memory survives.",
+   "facts": [
+    "E10",
+    "F22",
+    "E05"
+   ],
+   "emphasis": [
+    "gone",
+    "untouched"
+   ]
+  },
+  {
+   "id": "p-num-write",
+   "chapter": "c4",
+   "tone": "careful",
+   "pause": 0.0,
+   "text": "Now the write. [pause 0.5] Beta, times zero-two, times key one, drops zero-two into that empty column.",
+   "show": "'+ β v kᵀ =' grid [[0,0],[2,0]] in green, then '=' the new page S_t = [[0,1],[2,4]] with the new column in green.",
+   "new_idea": "The write fills the erased column.",
+   "facts": [
+    "E10"
+   ],
+   "emphasis": [
+    "empty column"
+   ]
+  },
+  {
+   "id": "p-num-read",
+   "chapter": "c4",
+   "tone": "wow",
+   "pause": 0.71,
+   "text": "Read with key one. [pause 0.5] Zero-two. Exactly the new fact. And key two still says one-four.",
+   "show": "Under S_t: 'S_t k1 = [0, 2]' circled green with a yellow stripe; 'S_t k2 = [1, 4]' with a pin. Margin: the old 'just add' [3, 3] blur, crossed.",
+   "new_idea": "The update is exact, and the other memory survives.",
+   "facts": [
+    "E10",
+    "E05"
+   ],
+   "emphasis": [
+    "Exactly"
+   ]
+  },
+  {
+   "id": "p-recap-eq",
+   "chapter": "c4",
+   "tone": "warm",
+   "pause": 0.56,
+   "text": "So, in one sentence: [pause 0.5] wipe what the page believed along this key, [pause 0.4] then write the new value, with strength beta.",
+   "show": "Camera pulls back to the equation and the numbers together. The pen underlines the eraser part, then the write part, as each is said.",
+   "new_idea": "One-sentence recap of the delta rule.",
+   "facts": [
+    "F16",
+    "F17"
+   ],
+   "emphasis": [
+    "wipe",
+    "write"
+   ]
+  },
+  {
+   "id": "p-twist",
+   "chapter": "c4",
+   "tone": "excited",
+   "pause": 0.0,
+   "text": "And here's why that's surprising. [pause 0.4] Guess, compare, step along the error. That's gradient descent. Beta is the learning rate.",
+   "show": "Right margin: a small downhill curve with a ball taking one step; 'one gradient step' and 'β = learning rate' in ochre, on a yellow stripe.",
+   "new_idea": "The delta rule is one gradient step, beta the learning rate.",
+   "facts": [
+    "F19",
+    "F20"
+   ],
+   "emphasis": [
+    "gradient descent"
+   ]
+  },
+  {
+   "id": "p-payoff",
+   "chapter": "c4",
+   "tone": "wow",
+   "pause": 1.37,
+   "text": "So the page is learning while it reads. One tiny step per word. [pause 0.6] And that's the whole trick.",
+   "show": "Widest shot: the recap, the predict-compare-correct column, the big β and the worked equation page all together. A pen line links 'predict / compare / correct' to the equation.",
+   "new_idea": "Payoff: the memory learns as it reads.",
+   "facts": [
+    "F20"
+   ],
+   "emphasis": [
+    "learning while it reads"
+   ]
+  }
+ ],
+ "open_questions": [
+  "E10 is a new computed example added to this pilot's facts.json (intermediates of the delta rule on the E05 page). Research should verify and merge it into the episode facts.",
+  "The online-regression twist is compressed to one beat (weight 2); the loss formula from F20 is not shown, only 'one gradient step, beta = learning rate'."
+ ],
+ "voice_notes": "Silence is written in: [pause x] markers inside beats (after questions 2+ s, around reveals, after short punchy lines, while drawings finish). Timing is word-anchored, so a new reference voice re-times automatically."
+}

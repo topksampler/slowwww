@@ -1,0 +1,94 @@
+[
+  {
+    "chapter": 3,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.000866,
+    "faithful": 3,
+    "complete": 2,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "\"we can compress the sequence as far as we like by minting new vocabulary entries, and the vocabulary size becomes the knob we turn\"",
+      "\"The counting-and-replacing loop shown above is the heart of the training step, and everything else is bookkeeping around it.\"",
+      "\"so there is no need to invent the first 256 entries\"",
+      "\"the Wikipedia page on it is quite instructive about the basic idea\" (supported, but the chapter adds no detail from it)"
+    ],
+    "worst_problem": "The chapter drops the opening motivation from the transcript (the tokenization-free daydream about feeding raw bytes into models, and why BPE is needed to compress byte sequences for attention cost). It also adds editorial claims, such as compressing 'as far as we like' and the 'bookkeeping' remark, that the lecture never makes."
+  },
+  {
+    "chapter": 4,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.000866,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 4,
+    "density": 4,
+    "unsupported_claims": [
+      "text = \"...\" with tokens = list(map(int, tokens)) is presented as the lecture's code, but the transcript shows no such code block; it only describes converting bytes to integers in a list.",
+      "get_stats code block (counts.get(pair, 0) + 1) is shown as the lecture's implementation, but the transcript only says it uses a dictionary and increments by one for each pair; the exact code is not given.",
+      "\"We find the same 20 occurrences, so the count is reliable\" goes beyond the transcript, which only says searching 10132 shows the 20 occurrences and does not describe a separate count check.",
+      "\"many words in the paragraph end in e\" drops the speaker's hedge \"seem to end with e\" and states it as a firm finding.",
+      "\"This pair is the first candidate for a merge\" is an inference; the transcript only calls it the most common pair."
+    ],
+    "worst_problem": "Invented code blocks (the text placeholder, tokens conversion, and get_stats body) are presented as the lecture's code, and the speaker's hedged observation about words ending in e is turned into a firm claim."
+  },
+  {
+    "chapter": 5,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.001215,
+    "faithful": 4,
+    "complete": 4,
+    "paper": 4,
+    "voice": 4,
+    "density": 4,
+    "unsupported_claims": [
+      "\"The `merges` dictionary now holds the mapping from each pair of tokens to the new token that replaced it, and that mapping is the trained tokenizer.\" The transcript never says the merges dictionary is the trained tokenizer.",
+      "\"By default `max` ranks the keys\" is general Python knowledge the transcript does not state.",
+      "The loop code block (`vocab_size = 276`, `num_merges`, `merges = {}`, the f-string print, `merges[pair] = idx`) is reconstructed. The transcript describes these steps but never shows this code, so it is presented as more exact than the source supports.",
+      "\"print(pair) # (101, 32)\" is a reconstructed snippet. The transcript only says the max is 101, 32."
+    ],
+    "worst_problem": "The chapter presents a reconstructed loop and a claim that the merges dictionary is the trained tokenizer as if the lecture said them, and it drops the specific 25 and 259 merge example that the transcript gives."
+  },
+  {
+    "chapter": 6,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.00081,
+    "faithful": 3,
+    "complete": 3,
+    "paper": 4,
+    "voice": 2,
+    "density": 3,
+    "unsupported_claims": [
+      "The chapter says 'We did not enforce the UTF-8 standard when we merged bytes' \u2014 the transcript says the code 'doesn't exactly follow the utf8 standard', which is roughly consistent but the explanation of the cause is expanded.",
+      "'That bit pattern is the form of a continuation byte, which can only appear after the leading byte of a multi-byte character' \u2014 the transcript only says 1 followed by 0 doesn't fit any rule and that a continuation byte must have a 1 then a 0 following; the term 'continuation byte' is added.",
+      "'Python's documentation lists all of them' \u2014 the transcript says 'this is the full list of all the errors' shown on screen, not a reference to documentation.",
+      "'it is also what the OpenAI code that they released does' \u2014 the transcript says 'this is what you will also find in the openai um code', which is supported.",
+      "The vocab code block and decode code block are reconstructions; the speaker pasted code on screen, and the chapter presents them as exact code without the transcript showing them verbatim.",
+      "'Ordering: Starting with Python 3.7, dictionaries preserve insertion order' is general knowledge added beyond the transcript, though the speaker said the same thing."
+    ],
+    "worst_problem": "Voice and structure drift: the chapter restates and re-orders the lecture into prose-essay form with added explanatory sentences, and it drops the speaker's concrete 'Why can't LLM...' framing and the spoken demonstration flow, while also inserting code blocks the speaker only described on screen."
+  },
+  {
+    "chapter": 7,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.002096,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "\"A merge that produces token 300, for example, can only happen after the merge that created token 256 has happened.\" The transcript mentions the 256 dependency but not token 300.",
+      "\"Putting this together gives the following function.\" The encode function body is the chapter writer's own code, not the lecture's; the transcript uses a different loop structure.",
+      "\"The file is named `encoder.py`\" is not stated in the transcript, which only says 'encoder' followed by garbled text.",
+      "\"such as an apostrophe followed by \"s\", \"t\", \"re\", \"ve\", \"m\", \"ll\", or \"d\"\" lists contraction suffixes the transcript never enumerates.",
+      "\"The rules are also quite specific to English\" overstates the transcript, which says only that the rules are 'probably' language specific.",
+      "\"I believe it holds in general\" and \"the round trip ... I believe it holds in general\" go beyond the transcript's 'probably the case'.",
+      "\"This rule is not described clearly anywhere.\" The transcript only says OpenAI is not clear about the extra rules, not that they are undocumented everywhere.",
+      "The regex output `['hello', ' world', ' how', ' are', ' you']` is inferred; the transcript only reports the split conceptually and mentions five elements for a different string context."
+    ],
+    "worst_problem": "The chapter presents an invented encode() implementation as the lecture's own code and adds unsupported specifics (token 300, the encoder.py filename, the list of contraction suffixes, and overstated claims about English-specificity and undocumented rules), so it is not fully faithful to the transcript."
+  }
+]

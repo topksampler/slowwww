@@ -1,0 +1,307 @@
+{
+ "i-cold-open": [
+  "arrow",
+  "delete",
+  "dies",
+  "four",
+  "goes",
+  "heap",
+  "second"
+ ],
+ "i-cold-open-unique": [
+  "compile",
+  "equals",
+  "saving",
+  "unique"
+ ],
+ "i-name-it": [
+  "owns",
+  "three"
+ ],
+ "i-promise": [
+  "moving",
+  "responsible"
+ ],
+ "i-map": [
+  "interviewers"
+ ],
+ "c1-owner": [
+  "appear",
+  "four",
+  "heap",
+  "once",
+  "owner",
+  "write"
+ ],
+ "c1-leak-code": [
+  "again",
+  "main",
+  "points",
+  "print",
+  "returns"
+ ],
+ "c1-leak-run": [
+  "allocation",
+  "arrow",
+  "forty",
+  "happily",
+  "leaks",
+  "sanitizer",
+  "twice"
+ ],
+ "c1-uaf-code": [
+  "already",
+  "delete",
+  "new",
+  "print"
+ ],
+ "c1-uaf-run": [
+  "crashes",
+  "different",
+  "line",
+  "random",
+  "remember",
+  "sanitizer",
+  "use"
+ ],
+ "c1-double-free": [
+  "aborted",
+  "arrows",
+  "catches",
+  "deletes",
+  "detected",
+  "double"
+ ],
+ "c1-the-question": [
+  "job",
+  "nobody",
+  "number",
+  "same"
+ ],
+ "c2-destructor": [
+  "automatically",
+  "name",
+  "never",
+  "tilde"
+ ],
+ "c2-widget-code": [
+  "block",
+  "born",
+  "dies",
+  "end",
+  "main",
+  "one",
+  "three",
+  "two"
+ ],
+ "c2-predict": [
+  "first",
+  "two"
+ ],
+ "c2-run": [
+  "last",
+  "reverse"
+ ],
+ "c2-frame": [
+  "guaranteed",
+  "newest",
+  "zero"
+ ],
+ "c2-raii": [
+  "acquisition",
+  "dies",
+  "name",
+  "object",
+  "tie"
+ ],
+ "c3-unique-intro": [
+  "arrow",
+  "automatically",
+  "destructor",
+  "holds"
+ ],
+ "c3-sizeof-predict": [
+  "bytes"
+ ],
+ "c3-sizeof-run": [
+  "eight",
+  "prints",
+  "raw",
+  "rule",
+  "zero"
+ ],
+ "c3-no-copy": [
+  "cold",
+  "deleted",
+  "equals",
+  "name",
+  "owner",
+  "purpose",
+  "says"
+ ],
+ "c3-read-error": [
+  "copy",
+  "interview",
+  "slowly"
+ ],
+ "c3-move-code": [
+  "equals"
+ ],
+ "c3-move-run": [
+  "handed",
+  "holds",
+  "null",
+  "still",
+  "then"
+ ],
+ "c3-who-deletes": [
+  "does",
+  "impossible",
+  "nothing"
+ ],
+ "c4-what-move": [
+  "move",
+  "nothing"
+ ],
+ "c4-cast-code": [
+  "equals",
+  "heap",
+  "print",
+  "size",
+  "string"
+ ],
+ "c4-cast-run": [
+  "cast",
+  "label",
+  "still"
+ ],
+ "c4-steal": [
+  "constructor",
+  "data",
+  "equals",
+  "runs",
+  "zero"
+ ],
+ "c4-steal-why": [
+  "copied",
+  "theft",
+  "twenty",
+  "valid"
+ ],
+ "c4-copy-vs-move-code": [
+  "copy",
+  "million",
+  "move"
+ ],
+ "c4-copy-vs-move-run": [
+  "brand",
+  "exact",
+  "size",
+  "zero"
+ ],
+ "c4-moved-from": [
+  "assign",
+  "read",
+  "warning"
+ ],
+ "c4-return": [
+  "inside",
+  "main",
+  "returning",
+  "same",
+  "stop"
+ ],
+ "c5-buffer-code": [
+  "delete",
+  "equals",
+  "new",
+  "raw"
+ ],
+ "c5-predict": [
+  "copy",
+  "never"
+ ],
+ "c5-run": [
+  "aborted",
+  "arrow",
+  "copies",
+  "destructors",
+  "double",
+  "ends",
+  "owners"
+ ],
+ "c5-rule-three": [
+  "five"
+ ],
+ "c5-rule-zero": [
+  "clean",
+  "different",
+  "none",
+  "run",
+  "string"
+ ],
+ "c5-takeaway": [
+  "never"
+ ],
+ "c6-setup": [
+  "along",
+  "bigger",
+  "copy",
+  "doubling"
+ ],
+ "c6-code": [
+  "noexcept|except",
+  "third"
+ ],
+ "c6-run": [
+  "copy",
+  "fast",
+  "move",
+  "slow",
+  "word"
+ ],
+ "c6-why": [
+  "broken",
+  "mark",
+  "threw",
+  "undone"
+ ],
+ "c7-shared": [
+  "count",
+  "ends",
+  "make",
+  "two"
+ ],
+ "c7-run": [
+  "dies",
+  "lights",
+  "main",
+  "sixteen",
+  "zero"
+ ],
+ "c7-default": [
+  "default",
+  "free"
+ ],
+ "p-four": [
+  "cleanup",
+  "owns",
+  "raw"
+ ],
+ "p-replay": [
+  "compile",
+  "deletes",
+  "exactly",
+  "handed",
+  "unique"
+ ],
+ "p-answer": [
+  "whole"
+ ],
+ "p-teaser": [
+  "order",
+  "see",
+  "ten",
+  "walk"
+ ]
+}

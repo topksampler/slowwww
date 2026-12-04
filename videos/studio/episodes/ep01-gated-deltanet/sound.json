@@ -1,0 +1,17 @@
+{
+ "about": "Calm plan: continuous pencil bed + soft camera air; automatic reveal taps muted (notes 0) and replaced by six hand-placed soft notes/chime on the real reveals; paper only on card drops; one chime on the payoff; no booms.",
+ "levels": {"pencil": 1.0, "camera": 0.8, "notes": 0.0, "music": 0.75},
+ "music": {"on": true, "bpm": 76},
+ "cues": [
+  {"beat": "c1-hook", "frac": 0.08, "cue": "paper", "gain": 0.6},
+  {"beat": "c1-hook", "frac": 0.305, "cue": "paper", "gain": 0.5},
+  {"beat": "c1-cache", "frac": 0.581, "cue": "paper", "gain": 0.5},
+  {"beat": "c1-quadruple", "frac": 0.741, "cue": "note", "idx": 2, "gain": 0.8},
+  {"beat": "c2-read-aha", "frac": 0.05, "cue": "note", "idx": 4, "gain": 0.8},
+  {"beat": "c4-setup", "frac": 0.717, "cue": "paper", "gain": 0.6},
+  {"beat": "c4-reveal", "frac": 0.758, "cue": "note", "idx": 3, "gain": 0.6},
+  {"beat": "c5-eq10", "frac": 0.5, "cue": "note", "idx": 5, "gain": 0.8},
+  {"beat": "c6-child", "frac": 0.31, "cue": "note", "idx": 4, "gain": 0.8},
+  {"beat": "c6-payoff", "frac": 0.742, "cue": "chime", "gain": 0.8}
+ ]
+}

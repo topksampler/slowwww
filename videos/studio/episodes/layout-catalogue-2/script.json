@@ -1,0 +1,129 @@
+{
+ "title": "Layout catalogue, part 2: hatke",
+ "question": "How can a layout move, grow and surprise?",
+ "payoff": "Fifteen layouts built on time.",
+ "voice": {
+  "name": "en-US-AndrewNeural",
+  "rate": "+0%"
+ },
+ "chapters": [
+  {
+   "id": "hatke",
+   "title": "Hatke layouts"
+  }
+ ],
+ "beats": [
+  {
+   "id": "H01-bloom",
+   "chapter": "hatke",
+   "tone": "excited",
+   "pause": 0.8,
+   "text": "Hatke one: the bloom. Start with one seed, delta. It sprouts four buds: old page, fade, erase, write. Each bud opens, and the pieces gather into one rule."
+  },
+  {
+   "id": "H02-collapse",
+   "chapter": "hatke",
+   "tone": "excited",
+   "pause": 0.8,
+   "text": "Two: fill, then collapse. The page gets crowded with everything we learned: keys, values, errors, gates. Then it all falls into one symbol. S."
+  },
+  {
+   "id": "H03-spiral",
+   "chapter": "hatke",
+   "tone": "excited",
+   "pause": 0.8,
+   "text": "Three: the spiral. We wind inward, one step at a time. Read, compare, erase, write, fade. And at the very centre: the new page."
+  },
+  {
+   "id": "H04-zoom",
+   "chapter": "hatke",
+   "tone": "excited",
+   "pause": 0.8,
+   "text": "Four: the zoom-through. Here is the page, S. Let's dive into one cell. Inside that single number lives a whole page of its own."
+  },
+  {
+   "id": "H05-conveyor",
+   "chapter": "hatke",
+   "tone": "excited",
+   "pause": 0.8,
+   "text": "Five: the conveyor. Tokens ride a belt into one fixed machine. Each one goes in, the memory updates, and an output pops out."
+  },
+  {
+   "id": "H06-fold",
+   "chapter": "hatke",
+   "tone": "excited",
+   "pause": 0.8,
+   "text": "Six: the fold-out. One small card. Open it: predict. Then compare. Then correct. Four panels, folded into one card."
+  },
+  {
+   "id": "H07-wall",
+   "chapter": "hatke",
+   "tone": "excited",
+   "pause": 0.8,
+   "text": "Seven: the wall of everything. Every idea at once, far too much to read. Now cut one out. Only beta matters here."
+  },
+  {
+   "id": "H08-break",
+   "chapter": "hatke",
+   "tone": "excited",
+   "pause": 0.8,
+   "text": "Eight: the breaking frame. Three tidy panels. Alpha shrinks the memory, shrinks it more, and then it breaks right out of the box. Forget!"
+  },
+  {
+   "id": "H09-scale",
+   "chapter": "hatke",
+   "tone": "excited",
+   "pause": 0.8,
+   "text": "Nine: the scale jump. This tiny thing is the whole memory of Gated DeltaNet. Four numbers. And this is what attention keeps instead."
+  },
+  {
+   "id": "H10-split",
+   "chapter": "hatke",
+   "tone": "excited",
+   "pause": 0.8,
+   "text": "Ten: the split reveal. A ball rolling down a bowl. Pull the picture apart, and underneath is the rule itself: one gradient step."
+  },
+  {
+   "id": "H11-stars",
+   "chapter": "hatke",
+   "tone": "excited",
+   "pause": 0.8,
+   "text": "Eleven: the constellation. Scattered ideas: key, guess, wanted, error, step. Join the dots in order, and they draw a delta."
+  },
+  {
+   "id": "H12-cake",
+   "chapter": "hatke",
+   "tone": "excited",
+   "pause": 0.8,
+   "text": "Twelve: the layer cake. One block, five layers. Peel them back: output, then the gate, then the delta update, down to the tokens."
+  },
+  {
+   "id": "H13-race",
+   "chapter": "hatke",
+   "tone": "excited",
+   "pause": 0.8,
+   "text": "Thirteen: the race. As the tokens pile up, attention's cache keeps on growing. Gated DeltaNet's page stays exactly the same size."
+  },
+  {
+   "id": "H14-rotate",
+   "chapter": "hatke",
+   "tone": "excited",
+   "pause": 0.8,
+   "text": "Fourteen: the rotate reveal. A plain list of alpha values. Turn it ninety degrees, and it was a chart over time, all along."
+  },
+  {
+   "id": "H15-type",
+   "chapter": "hatke",
+   "tone": "excited",
+   "pause": 0.8,
+   "text": "Fifteen: words as the diagram. Remember fades, letter by letter. That's alpha. And erase gets erased, so write can write over it."
+  },
+  {
+   "id": "outro",
+   "chapter": "hatke",
+   "tone": "excited",
+   "pause": 1.5,
+   "text": "That's part two. Fifteen layouts that grow, move and surprise."
+  }
+ ]
+}

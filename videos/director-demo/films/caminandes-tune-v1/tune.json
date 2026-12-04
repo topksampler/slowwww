@@ -1,0 +1,325 @@
+{
+ "idea": "the llama has a five-note walking tune; every shock knocks a note out of it",
+ "tune_midi": [
+  76,
+  79,
+  76,
+  74,
+  69
+ ],
+ "statements": [
+  {
+   "t": 6.6,
+   "notes": "11111",
+   "why": "arrival: the tune, whole"
+  },
+  {
+   "t": 9.6,
+   "notes": "11111",
+   "why": "still walking"
+  },
+  {
+   "t": 19.0,
+   "notes": "11111",
+   "why": "along the fence, not yet a problem"
+  },
+  {
+   "t": 34.2,
+   "notes": "11111",
+   "why": "the bush: this is what the tune is for"
+  },
+  {
+   "t": 52.6,
+   "notes": "11011",
+   "why": "after the first shock: one note gone"
+  },
+  {
+   "t": 67.6,
+   "notes": "10010",
+   "why": "on its back after the third: three gone"
+  },
+  {
+   "t": 71.4,
+   "notes": "10010",
+   "why": "again, quieter"
+  },
+  {
+   "t": 104.6,
+   "notes": "00010",
+   "why": "charred: one note left, the one that wants to fall home"
+  },
+  {
+   "t": 108.742,
+   "notes": "11110",
+   "why": "at the bush it remembers all of it; the fire takes the last note"
+  }
+ ],
+ "fence": [
+  [
+   41.0,
+   1.4,
+   0.8
+  ],
+  [
+   50.25,
+   0.7,
+   1.0
+  ],
+  [
+   54.9,
+   0.5,
+   0.7
+  ],
+  [
+   62.45,
+   0.7,
+   1.0
+  ],
+  [
+   64.7,
+   0.7,
+   1.0
+  ],
+  [
+   116.05,
+   2.4,
+   0.9
+  ]
+ ],
+ "played": [
+  {
+   "statement": 0,
+   "note": 0,
+   "t": 6.6,
+   "dur": 0.287,
+   "vel": 68
+  },
+  {
+   "statement": 0,
+   "note": 1,
+   "t": 6.898,
+   "dur": 0.269,
+   "vel": 85
+  },
+  {
+   "statement": 0,
+   "note": 2,
+   "t": 7.209,
+   "dur": 0.534,
+   "vel": 65
+  },
+  {
+   "statement": 0,
+   "note": 3,
+   "t": 7.806,
+   "dur": 0.517,
+   "vel": 74
+  },
+  {
+   "statement": 0,
+   "note": 4,
+   "t": 8.432,
+   "dur": 1.231,
+   "vel": 70
+  },
+  {
+   "statement": 1,
+   "note": 0,
+   "t": 9.603,
+   "dur": 0.261,
+   "vel": 64
+  },
+  {
+   "statement": 1,
+   "note": 1,
+   "t": 9.894,
+   "dur": 0.265,
+   "vel": 76
+  },
+  {
+   "statement": 1,
+   "note": 2,
+   "t": 10.199,
+   "dur": 0.495,
+   "vel": 64
+  },
+  {
+   "statement": 1,
+   "note": 3,
+   "t": 10.809,
+   "dur": 0.489,
+   "vel": 67
+  },
+  {
+   "statement": 1,
+   "note": 4,
+   "t": 11.439,
+   "dur": 1.252,
+   "vel": 67
+  },
+  {
+   "statement": 2,
+   "note": 0,
+   "t": 19.006,
+   "dur": 0.274,
+   "vel": 67
+  },
+  {
+   "statement": 2,
+   "note": 1,
+   "t": 19.286,
+   "dur": 0.273,
+   "vel": 84
+  },
+  {
+   "statement": 2,
+   "note": 2,
+   "t": 19.595,
+   "dur": 0.543,
+   "vel": 67
+  },
+  {
+   "statement": 2,
+   "note": 3,
+   "t": 20.213,
+   "dur": 0.493,
+   "vel": 70
+  },
+  {
+   "statement": 2,
+   "note": 4,
+   "t": 20.839,
+   "dur": 1.217,
+   "vel": 72
+  },
+  {
+   "statement": 3,
+   "note": 0,
+   "t": 34.194,
+   "dur": 0.256,
+   "vel": 67
+  },
+  {
+   "statement": 3,
+   "note": 1,
+   "t": 34.476,
+   "dur": 0.277,
+   "vel": 78
+  },
+  {
+   "statement": 3,
+   "note": 2,
+   "t": 34.801,
+   "dur": 0.533,
+   "vel": 61
+  },
+  {
+   "statement": 3,
+   "note": 3,
+   "t": 35.414,
+   "dur": 0.483,
+   "vel": 66
+  },
+  {
+   "statement": 3,
+   "note": 4,
+   "t": 36.029,
+   "dur": 1.267,
+   "vel": 72
+  },
+  {
+   "statement": 4,
+   "note": 0,
+   "t": 52.598,
+   "dur": 0.282,
+   "vel": 63
+  },
+  {
+   "statement": 4,
+   "note": 1,
+   "t": 52.893,
+   "dur": 0.277,
+   "vel": 81
+  },
+  {
+   "statement": 4,
+   "note": 3,
+   "t": 53.81,
+   "dur": 0.516,
+   "vel": 69
+  },
+  {
+   "statement": 4,
+   "note": 4,
+   "t": 54.436,
+   "dur": 1.282,
+   "vel": 70
+  },
+  {
+   "statement": 5,
+   "note": 0,
+   "t": 67.609,
+   "dur": 0.284,
+   "vel": 63
+  },
+  {
+   "statement": 5,
+   "note": 3,
+   "t": 68.816,
+   "dur": 0.487,
+   "vel": 61
+  },
+  {
+   "statement": 6,
+   "note": 0,
+   "t": 71.398,
+   "dur": 0.262,
+   "vel": 52
+  },
+  {
+   "statement": 6,
+   "note": 3,
+   "t": 72.621,
+   "dur": 0.526,
+   "vel": 64
+  },
+  {
+   "statement": 7,
+   "note": 3,
+   "t": 105.813,
+   "dur": 0.516,
+   "vel": 61
+  },
+  {
+   "statement": 8,
+   "note": 0,
+   "t": 108.732,
+   "dur": 0.263,
+   "vel": 67
+  },
+  {
+   "statement": 8,
+   "note": 1,
+   "t": 109.039,
+   "dur": 0.276,
+   "vel": 77
+  },
+  {
+   "statement": 8,
+   "note": 2,
+   "t": 109.346,
+   "dur": 0.503,
+   "vel": 68
+  },
+  {
+   "statement": 8,
+   "note": 3,
+   "t": 109.967,
+   "dur": 0.514,
+   "vel": 78
+  }
+ ],
+ "lufs": -18.05,
+ "peak_db": -1.22,
+ "master_scaled_by_db": 0.0
+}

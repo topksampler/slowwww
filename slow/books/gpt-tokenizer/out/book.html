@@ -1,0 +1,1123 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Let&#x27;s Build the GPT Tokenizer</title></head>
+<body>
+<section class="title-page">
+  <div class="tp-title">Let&#x27;s Build the GPT Tokenizer</div>
+  <div class="tp-subtitle">A reader&#x27;s edition of Andrej Karpathy&#x27;s lecture on LLM tokenization</div>
+  <div class="tp-author">Andrej Karpathy</div>
+  <div class="tp-edition">Full edition</div>
+</section>
+<section class="colophon">
+  <p>Adapted from Andrej Karpathy&#x27;s lecture &quot;Let&#x27;s build the GPT Tokenizer&quot; (2024), its video transcript, its written companion lecture.md, and the minbpe repository (MIT License, Copyright (c) 2024 Andrej). Not affiliated with or endorsed by the author. Personal reading copy, not for sale.</p>
+  <p>Source: https://www.youtube.com/watch?v=zduSFxRajkE</p>
+  <p>Written from the video's auto-generated captions and checked against the author's published notes and code.</p>
+  <p>Typeset 2026-10-16 with the slow pipeline.</p>
+</section>
+<section class="toc"><div class="toc-title">Contents</div><ol><li class="chapter"><a href="#ch-1">Why tokenization matters</a></li><li class="chapter"><a href="#ch-2">Strings, Unicode and bytes</a></li><li class="chapter"><a href="#ch-3">Byte Pair Encoding</a></li><li class="chapter"><a href="#ch-4">Splitting text before merging</a></li><li class="chapter"><a href="#ch-5">Special tokens</a></li><li class="chapter"><a href="#ch-6">Build your own GPT-4 tokenizer</a></li><li class="chapter"><a href="#ch-7">SentencePiece and Llama 2</a></li><li class="chapter"><a href="#ch-8">Choosing the vocabulary size</a></li><li class="chapter"><a href="#ch-9">The quirks, explained</a></li><li class="chapter"><a href="#ch-10">Final recommendations</a></li><li class="appendix"><a href="#ch-11">The minbpe source code</a></li></ol></section>
+<section class="front" data-title="About this edition"><h1 id="ch-0">About this edition</h1>
+<p>In February 2024 Andrej Karpathy published a lecture of a little over two hours, <em>Let's build the GPT Tokenizer</em>. In it he writes a working byte pair encoding tokenizer from scratch, compares it with the tokenizers behind GPT-2, GPT-4 and Llama 2, and then uses what he has built to explain a long list of strange behaviours in large language models. He also released the code as the <code>minbpe</code> repository and started a written version of the talk, which stops early with a note that he might finish it unless it can be generated from the video automatically.</p>
+<p>This book is an attempt at that. It follows the lecture from start to finish, in its order and with its examples, rewritten as prose for reading on paper. It is meant to be read slowly, with a pencil, and ideally with a Python prompt nearby.</p>
+<p>This is the <strong>full edition</strong>. It was written from the auto-generated captions of the video and cross-checked against the material Karpathy published with it: <code>lecture.md</code>, the <code>minbpe</code> README, the exercise sheet and the source code. It replaces an earlier preview that was built from the written material alone.</p>
+<p>A few notes on how it was made:</p>
+<ul>
+<li>The text is an adaptation, not a transcript. Asides, false starts and on-screen navigation have been removed, and spoken explanations have been turned into explanations on the page. The ideas, the examples and their order are the lecture's.</li>
+<li>Where the lecture shows code, the book shows code from <code>minbpe</code> or short snippets that were run while preparing this edition, and printed outputs come from those runs. Where an output depends on something that could not be reached while typesetting (OpenAI's tokenizer files, the ChatGPT interface), the numbers are the ones read out in the lecture.</li>
+<li>Frames from the video are not included. The one screenshot is from the <code>minbpe</code> repository.</li>
+</ul>
+<p>The code quoted in this book is from <code>minbpe</code>, released under the MIT License. The ideas, examples and structure are Karpathy's; any errors of adaptation are the editor's.</p></section><section class="chapter" data-title="Why tokenization matters"><h1 id="ch-1">Why tokenization matters</h1>
+<p>Karpathy opens the lecture by admitting that tokenization is his least favourite part of working with large language models. It is fiddly, full of hidden traps, and easy to dismiss as plumbing. His argument for spending two hours on it anyway is simple: a surprising amount of the odd behaviour people notice in language models does not come from the neural network at all. It comes from the step that turns text into numbers before the network ever sees it.</p>
+<h2>Where we left off: characters</h2>
+<p>His previous lecture, <em>Let's build GPT from scratch</em>, already contained a tokenizer, though a deliberately naive one. The training data was the collected works of Shakespeare, held in memory as one long Python string. To feed it to a model, every distinct character in that string was given an integer. There turned out to be 65 of them.</p>
+<div class="hl"><pre><span></span><code><span class="n">chars</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">text</span><span class="p">)))</span>
+<span class="n">stoi</span> <span class="o">=</span> <span class="p">{</span> <span class="n">ch</span><span class="p">:</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span><span class="n">ch</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">chars</span><span class="p">)</span> <span class="p">}</span>
+<span class="n">itos</span> <span class="o">=</span> <span class="p">{</span> <span class="n">i</span><span class="p">:</span><span class="n">ch</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span><span class="n">ch</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">chars</span><span class="p">)</span> <span class="p">}</span>
+<span class="n">encode</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="p">[</span><span class="n">stoi</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">s</span><span class="p">]</span>
+<span class="n">decode</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">l</span><span class="p">:</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">itos</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">l</span><span class="p">])</span>
+</code></pre></div>
+
+<p>With a character-level scheme, the first thousand characters of the text become exactly a thousand tokens. Each token is then used as a row index into an embedding table, a matrix with one row per vocabulary entry (here 65 rows). The row it selects is a vector of trainable parameters, adjusted by backpropagation, and that vector is what the Transformer actually receives at that position. Everything the model ever learns about a token, it learns through that one row.</p>
+<h2>From characters to chunks</h2>
+<p>Production models do not work on characters. They work on chunks of characters, and the vocabulary of chunks is built by an algorithm called <strong>byte pair encoding</strong> (BPE), which is the main subject of this book.</p>
+<p>The paper that brought byte-level BPE to language models is OpenAI's GPT-2 paper from 2019. Its section on input representation describes the scheme and lands on a vocabulary of 50,257 tokens and a context of 1,024 tokens. That second number is worth dwelling on. In the attention layers each position looks back at the positions before it, and the limit on how far it can look is counted in tokens, not characters or words. Tokens are the atoms of the model. The Llama 2 paper makes the same point by accident: search it for the word "token" and you get dozens of hits, including the headline figure that the model was trained on two trillion of them.</p>
+<h2>A list of symptoms</h2>
+<p>Before building anything, Karpathy lists the kinds of problems that turn out to be tokenization problems in disguise. The lecture comes back to every one of them in its last hour.</p>
+<ul>
+<li>Language models are bad at spelling, and at simple string manipulation such as reversing a word.</li>
+<li>They do noticeably worse in languages other than English.</li>
+<li>They are unreliable at simple arithmetic.</li>
+<li>GPT-2 was weaker at Python than it needed to be.</li>
+<li>A model may stop dead when it sees the string <code>&lt;|endoftext|&gt;</code>.</li>
+<li>APIs warn you about a "trailing whitespace" at the end of a prompt.</li>
+<li>Asking an early GPT about "SolidGoldMagikarp" sent it off on bizarre tangents.</li>
+<li>Structured data is cheaper as YAML than as JSON.</li>
+</ul>
+<p>None of these look related, and all of them trace back to how text was cut into tokens.</p>
+<h2>Watching a tokenizer work</h2>
+<p>The quickest way to build intuition is to watch a real tokenizer in a browser. The Tiktokenizer web app runs OpenAI's tokenizers live in JavaScript: you type on the left and see the tokens on the right, each in its own colour, together with a running count.</p>
+<p><img alt="The Tiktokenizer web app with the GPT-2 tokenizer selected. Each coloured span is one token." src="assets/tiktokenizer.png" /></p>
+<p>Karpathy pastes in a short block of mixed text and, with the GPT-2 tokenizer selected, it comes to 300 tokens. Reading the colours tells you a lot.</p>
+<p><strong>Spaces belong to words.</strong> The word "Tokenization" at the start of a sentence becomes two tokens. The token for " is" is three characters long, because the space in front of the word is part of it. The same goes for " at" and " the". Visualisations usually hide whitespace, but the model never gets to ignore it.</p>
+<p><strong>Numbers are cut arbitrarily.</strong> In a line of arithmetic, 127 is one token, while 677 is two (" 6" and "77"), and 804 is two again. Four-digit numbers split in whatever way the merges happen to fall: sometimes one token, sometimes two of various shapes. The model has to learn to add numbers that it sees through this broken window.</p>
+<p><strong>The same word has many identities.</strong> "Egg" at the start of a line is two tokens. " egg" with a leading space, in the middle of a sentence, is a single different token. Lowercase "egg" is another token, and "EGG" is yet another split. To the model these are unrelated integers. It has to discover from data alone that they all refer to the same thing.</p>
+<p><strong>Other languages pay more.</strong> Karpathy pastes a short paragraph in Korean. Part of why models do worse outside English is simply that they have seen less non-English text, but the tokenizer has the same bias: it was trained on mostly English data, so English gets long, efficient chunks and other languages get chopped into many small ones. The same sentence costs far more tokens in Korean or Japanese than in English. That means the text is stretched out from the Transformer's point of view, and it fills the fixed context window faster.</p>
+<p><strong>Code can be wasteful.</strong> The last example is a small FizzBuzz program in Python. Under GPT-2, every single space of indentation is its own token (number 220), one after another. The model has to process each of them individually, and an indented file eats through the context window. This is a large part of why GPT-2 was mediocre at Python, and it has nothing to do with the model's intelligence.</p>
+<h2>The same text under GPT-4</h2>
+<p>Switching the app to <code>cl100k_base</code>, the tokenizer used by GPT-4, the same block of text drops from 300 tokens to 185. The GPT-4 vocabulary is roughly twice the size (about 100,000 tokens instead of about 50,000), so common sequences get packed into fewer tokens. For the model this is a real gain: with a fixed context length, denser input means it can see roughly twice as much text when predicting the next token.</p>
+<p>That does not mean bigger is always better. Every extra vocabulary entry adds a row to the embedding table and an output to the final softmax, and there is a sweet spot that a later chapter returns to.</p>
+<p>The most striking change is in the Python code. GPT-4's tokenizer groups runs of spaces together, so four spaces of indentation become a single token and longer runs are merged as well. This was a deliberate choice by OpenAI. It makes Python far denser in tokens, and so part of the improvement in coding ability from GPT-2 to GPT-4 comes not from the network or its training, but from the tokenizer's decision about how to group characters.</p>
+<p>With that motivation in place, the lecture turns to code.</p></section><section class="chapter" data-title="Strings, Unicode and bytes"><h1 id="ch-2">Strings, Unicode and bytes</h1>
+<p>The goal is easy to state. We want to take a string, turn it into a sequence of integers from a fixed vocabulary, look each integer up in an embedding table, and hand the resulting vectors to a Transformer. What makes this awkward is that "a string" can be anything people type: English, Korean, mathematical symbols, emoji. Before we can tokenize text, we need to be precise about what text is.</p>
+<h2>What a Python string is</h2>
+<p>Python's documentation answers in one line: strings are immutable sequences of Unicode code points. A code point is just an integer that the Unicode standard assigns to a character. The standard is maintained by the Unicode Consortium, covers roughly 150,000 characters across 161 scripts, and is still being extended (version 15.1 was released in September 2023).</p>
+<p>The built-in <code>ord</code> gives you the code point of a single character, and <code>chr</code> goes the other way:</p>
+<div class="hl"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="nb">ord</span><span class="p">(</span><span class="s2">"h"</span><span class="p">),</span> <span class="nb">ord</span><span class="p">(</span><span class="s2">"👋"</span><span class="p">),</span> <span class="nb">ord</span><span class="p">(</span><span class="s2">"안"</span><span class="p">))</span>
+<span class="c1"># 104 128075 50504</span>
+</code></pre></div>
+
+<p><code>ord</code> only accepts one character at a time, but a list comprehension turns a whole string into its code points:</p>
+<div class="hl"><pre><span></span><code><span class="n">s</span> <span class="o">=</span> <span class="s2">"안녕하세요 👋 (hello in Korean!)"</span>
+<span class="nb">print</span><span class="p">([</span><span class="nb">ord</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">s</span><span class="p">])</span>
+<span class="c1"># [50504, 45397, 54616, 49464, 50836, 32, 128075, 32, 40, 104, 101, 108,</span>
+<span class="c1">#  108, 111, 32, 105, 110, 32, 75, 111, 114, 101, 97, 110, 33, 41]</span>
+</code></pre></div>
+
+<p>So text is already a sequence of integers. Why not stop here and use code points as tokens? Two reasons. The vocabulary would be enormous, around 150,000 entries, most of them almost never seen. And worse, it would not be stable: the Unicode standard keeps changing, and a model's vocabulary is something we want to fix once and keep.</p>
+<h2>Encodings</h2>
+<p>To find something better we turn to encodings, the rules for turning code points into bytes. Unicode defines three: UTF-8, UTF-16 and UTF-32.</p>
+<p>UTF-8 is by far the most common. It turns each code point into between one and four bytes, so it is a variable-length encoding. UTF-32 uses exactly four bytes for every code point, which makes it fixed-length and simple, but it has other drawbacks. Karpathy does not go through every trade-off; he points readers to a blog post on the subject and to the "UTF-8 Everywhere" manifesto, which argues that UTF-8 is preferable to the others. One decisive advantage is that UTF-8 is backwards compatible with plain ASCII: an ASCII file is already a valid UTF-8 file.</p>
+<p>The difference is easy to see on a short English word:</p>
+<div class="hl"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="s2">"hello"</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="s2">"hello"</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-16"</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="s2">"hello"</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-32"</span><span class="p">)))</span>
+<span class="c1"># [104, 101, 108, 108, 111]</span>
+<span class="c1"># [255, 254, 104, 0, 101, 0, 108, 0, 108, 0, 111, 0]</span>
+<span class="c1"># [255, 254, 0, 0, 104, 0, 0, 0, 101, 0, 0, 0, 108, 0, 0, 0, ...]</span>
+</code></pre></div>
+
+<p>(The leading 255, 254 is a byte order mark.) For simple characters UTF-16 inserts a zero after every byte, and UTF-32 inserts three. For our purposes that is pure waste. UTF-8 is the one we want.</p>
+<p>Our Korean string, encoded in UTF-8, shows the variable length at work. The 26 code points become 39 bytes, because each Korean syllable takes three bytes and the emoji takes four:</p>
+<div class="hl"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)))</span>
+<span class="c1"># [236, 149, 136, 235, 133, 149, 237, 149, 152, 236, 132, 184, 236, 154,</span>
+<span class="c1">#  148, 32, 240, 159, 145, 139, 32, 40, 104, 101, 108, 108, 111, ...]</span>
+</code></pre></div>
+
+<h2>Why not just use bytes</h2>
+<p>If we used these bytes directly as tokens, the vocabulary would be exactly 256. That is tiny, which is pleasant in one way: the embedding table and the output layer would both be small. The problem is the other side of the trade. Every piece of text would be stretched into a very long sequence of bytes, and a Transformer can only attend over a limited context. Long sequences mean the model sees much less text at once when predicting what comes next, and attention over them is expensive.</p>
+<p>So we want to keep the UTF-8 bytes as our foundation, because they can represent any text at all, but we want a larger vocabulary whose size we can choose as a hyperparameter. The tool for that is the byte pair encoding algorithm, which compresses byte sequences by a variable amount.</p>
+<h2>A daydream: no tokenization at all</h2>
+<p>Karpathy pauses here to say what he would really like: to feed raw bytes straight into the model and delete tokenization entirely. There is research in that direction. A 2023 paper proposes a hierarchical restructuring of the Transformer so that it can take byte sequences directly without attention becoming unaffordable, and its authors conclude that tokenization-free autoregressive modelling is viable at scale.</p>
+<p>His view is that this would be wonderful, but that it has not yet been proven out by enough groups at enough scale. Until it is, we compress, and the way we compress is BPE.</p></section><section class="chapter" data-title="Byte Pair Encoding"><h1 id="ch-3">Byte Pair Encoding</h1>
+<p>The tokenizer used by GPT-2, GPT-4, Llama and Mistral rests on one small algorithm. This chapter builds it from nothing, in a few dozen lines of Python, following the <code>BasicTokenizer</code> in <code>minbpe</code>. Every tokenizer does three things: it is <strong>trained</strong> on some text to produce a vocabulary, it <strong>encodes</strong> text into tokens, and it <strong>decodes</strong> tokens back into text. We will write all three.</p>
+<h2>Starting from bytes</h2>
+<p>Recall where the last chapter left us. Encoding text as UTF-8 turns any string in any language into a sequence of bytes, integers from 0 to 255. The starting vocabulary is therefore tiny (256 symbols) and nothing is ever "unknown". The cost is long sequences. BPE exists to win that length back, by repeatedly gluing frequent neighbours together into new symbols.</p>
+<h2>The idea, by hand</h2>
+<p>The algorithm is easiest to see on a toy string. Take the example from the Wikipedia article on byte pair encoding:</p>
+<div class="hl"><pre><span></span><code>aaabdaaabac
+</code></pre></div>
+
+<p>Find the pair of adjacent symbols that occurs most often. Here it is <code>aa</code>. Replace every occurrence with a brand new symbol, say <code>Z</code>, and remember that <code>Z = aa</code>. Now repeat: find the most common pair in the new sequence, mint a new symbol for it, record the rule. After three rounds Wikipedia arrives at</p>
+<div class="hl"><pre><span></span><code>XdXac      where  X = ZY,  Y = ab,  Z = aa
+</code></pre></div>
+
+<p>The sequence went from eleven symbols to five, and the three rules are enough to undo the compression exactly. That is all BPE is: repeatedly merge the most frequent adjacent pair into a new token, and keep the list of merges.</p>
+<p><code>minbpe</code> does the same thing on bytes. It always allocates the 256 single bytes as the first 256 tokens, so in our string <code>a</code> is 97, <code>b</code> is 98, <code>c</code> is 99 and <code>d</code> is 100 (their ASCII values). The first merge mints token 256, the next 257, and so on. Training with a vocabulary of 256 + 3 performs exactly three merges:</p>
+<div class="hl"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">minbpe</span><span class="w"> </span><span class="kn">import</span> <span class="n">BasicTokenizer</span>
+<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">BasicTokenizer</span><span class="p">()</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"aaabdaaabac"</span>
+<span class="n">tokenizer</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="mi">256</span> <span class="o">+</span> <span class="mi">3</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">decode</span><span class="p">([</span><span class="mi">258</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">258</span><span class="p">,</span> <span class="mi">97</span><span class="p">,</span> <span class="mi">99</span><span class="p">]))</span>
+</code></pre></div>
+
+<div class="hl"><pre><span></span><code>merge 1/3: (97, 97) -&gt; 256 (b'aa') had 4 occurrences
+merge 2/3: (256, 97) -&gt; 257 (b'aaa') had 2 occurrences
+merge 3/3: (257, 98) -&gt; 258 (b'aaab') had 2 occurrences
+[258, 100, 258, 97, 99]
+aaabdaaabac
+</code></pre></div>
+
+<p>The details differ from the hand-worked version, because ties between equally frequent pairs can be broken either way (here the counting is also over overlapping pairs: <code>aaa</code> contains <code>aa</code> twice). The result has the same shape: five tokens, <code>X d X a c</code>, where <code>X</code> is 258.</p>
+<h2>The lecture's first experiment</h2>
+<p>In the lecture, Karpathy works in a notebook. He copies the first paragraph of a blog post about Unicode into a string, encodes it as UTF-8 and converts the bytes to a list of integers so they are easy to inspect. The paragraph is 533 code points long and 616 bytes long. The difference comes from the non-ASCII characters in it, each of which becomes two to four bytes.</p>
+<p>He then counts every adjacent pair. The most common turns out to be (101, 32), which occurs 20 times. Converting back with <code>chr</code> shows what it is: the letter "e" followed by a space. Plenty of English words end in "e". Replacing all 20 occurrences with a new token, 256, shrinks the list from 616 to 596 integers, exactly 20 fewer, and the pair (101, 32) no longer appears anywhere. That is one step of the algorithm, and the rest is repetition.</p>
+<p>The two helper functions that do the work are below, as they appear in <code>minbpe</code>.</p>
+<h2>Counting pairs</h2>
+<p>Two helper functions do all the real work. The first counts how often each consecutive pair appears:</p>
+<div class="hl"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_stats</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">counts</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Given a list of integers, return a dictionary of counts of consecutive pairs</span>
+<span class="sd">    Example: [1, 2, 3, 1, 2] -&gt; {(1, 2): 2, (2, 3): 1, (3, 1): 1}</span>
+<span class="sd">    Optionally allows to update an existing dictionary of counts</span>
+<span class="sd">    """</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="p">{}</span> <span class="k">if</span> <span class="n">counts</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">counts</span>
+    <span class="k">for</span> <span class="n">pair</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">ids</span><span class="p">[</span><span class="mi">1</span><span class="p">:]):</span> <span class="c1"># iterate consecutive elements</span>
+        <span class="n">counts</span><span class="p">[</span><span class="n">pair</span><span class="p">]</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pair</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">counts</span>
+</code></pre></div>
+
+<p><code>zip(ids, ids[1:])</code> is the Pythonic way to walk over adjacent elements. The optional <code>counts</code> argument lets us add up counts across several separate lists, which will matter in the next chapter.</p>
+<h2>Merging a pair</h2>
+<p>The second helper replaces every occurrence of a pair with a new token id:</p>
+<div class="hl"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">merge</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">pair</span><span class="p">,</span> <span class="n">idx</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    In the list of integers (ids), replace all consecutive occurrences</span>
+<span class="sd">    of pair with the new integer token idx</span>
+<span class="sd">    Example: ids=[1, 2, 3, 1, 2], pair=(1, 2), idx=4 -&gt; [4, 3, 4]</span>
+<span class="sd">    """</span>
+    <span class="n">newids</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">):</span>
+        <span class="c1"># if not at the very last position AND the pair matches, replace it</span>
+        <span class="k">if</span> <span class="n">ids</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="n">pair</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">and</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">ids</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">pair</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+            <span class="n">newids</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span>
+            <span class="n">i</span> <span class="o">+=</span> <span class="mi">2</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">newids</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ids</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+            <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">newids</span>
+</code></pre></div>
+
+<p>Note the bounds check: at the last position there is no next element, so we must not look for one. On a toy list it does what you expect:</p>
+<div class="hl"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">merge</span><span class="p">([</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="mi">99</span><span class="p">))</span>
+<span class="c1"># [5, 6, 99, 9, 1]</span>
+</code></pre></div>
+
+<h2>Training</h2>
+<p>Training is a loop around those two functions. We decide in advance how big the vocabulary should be; the number of merges is that size minus the 256 bytes we start with. Each iteration counts pairs, picks the most frequent, mints the next id, and rewrites the sequence.</p>
+<div class="hl"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">train</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="n">vocab_size</span> <span class="o">&gt;=</span> <span class="mi">256</span>
+    <span class="n">num_merges</span> <span class="o">=</span> <span class="n">vocab_size</span> <span class="o">-</span> <span class="mi">256</span>
+
+    <span class="c1"># input text preprocessing</span>
+    <span class="n">text_bytes</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="c1"># raw bytes</span>
+    <span class="n">ids</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">text_bytes</span><span class="p">)</span> <span class="c1"># list of integers in range 0..255</span>
+
+    <span class="c1"># iteratively merge the most common pairs to create new tokens</span>
+    <span class="n">merges</span> <span class="o">=</span> <span class="p">{}</span> <span class="c1"># (int, int) -&gt; int</span>
+    <span class="n">vocab</span> <span class="o">=</span> <span class="p">{</span><span class="n">idx</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">([</span><span class="n">idx</span><span class="p">])</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">256</span><span class="p">)}</span> <span class="c1"># int -&gt; bytes</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_merges</span><span class="p">):</span>
+        <span class="c1"># count up the number of times every consecutive pair appears</span>
+        <span class="n">stats</span> <span class="o">=</span> <span class="n">get_stats</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span>
+        <span class="c1"># find the pair with the highest count</span>
+        <span class="n">pair</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">stats</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">stats</span><span class="o">.</span><span class="n">get</span><span class="p">)</span>
+        <span class="c1"># mint a new token: assign it the next available id</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="mi">256</span> <span class="o">+</span> <span class="n">i</span>
+        <span class="c1"># replace all occurrences of pair in ids with idx</span>
+        <span class="n">ids</span> <span class="o">=</span> <span class="n">merge</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">pair</span><span class="p">,</span> <span class="n">idx</span><span class="p">)</span>
+        <span class="c1"># save the merge</span>
+        <span class="n">merges</span><span class="p">[</span><span class="n">pair</span><span class="p">]</span> <span class="o">=</span> <span class="n">idx</span>
+        <span class="n">vocab</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">vocab</span><span class="p">[</span><span class="n">pair</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">+</span> <span class="n">vocab</span><span class="p">[</span><span class="n">pair</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
+
+    <span class="c1"># save class variables</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">merges</span> <span class="o">=</span> <span class="n">merges</span> <span class="c1"># used in encode()</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">vocab</span> <span class="o">=</span> <span class="n">vocab</span>   <span class="c1"># used in decode()</span>
+</code></pre></div>
+
+<p>Two data structures come out. <code>merges</code> maps a pair of ids to the new id; it is the tokenizer's actual knowledge, and it is ordered, because merges were learned in sequence. <code>vocab</code> maps every id to the bytes it stands for, built up by concatenating the bytes of its two parents. It is derived from <code>merges</code> and exists to make decoding fast.</p>
+<p>The vocabulary size is a hyperparameter. GPT-2 used about 50,000 tokens; the GPT-4 tokenizer uses about 100,000. Bigger vocabularies compress text into shorter sequences, at the cost of a larger embedding table and rarer individual tokens.</p>
+<p>In the notebook, Karpathy first swaps the single paragraph for the whole blog post, so that the pair statistics are more representative. He sets the target vocabulary to 276, which means exactly 20 merges on top of the 256 bytes. The first merge is the same "e" plus space as before. Later merges reuse earlier ones: the twentieth merge combines two tokens that were themselves minted a few steps earlier.</p>
+<p>This is why he describes the result as a forest rather than a tree. The 256 raw bytes are the leaves at the bottom. Each merge joins two existing nodes, leaves or earlier merges, under a new parent. There is no single root, just many small binary trees growing upward from the bytes.</p>
+<p>On that blog post, 20 merges took the text from about 24,000 bytes to about 19,000 tokens, a compression ratio of roughly 1.27. More merges, and so a larger vocabulary, give more compression.</p>
+<h3>Watching it learn</h3>
+<p><code>minbpe</code> ships with a test text: the Wikipedia article on Taylor Swift, about 185,000 characters. Here are the first twenty merges the <code>BasicTokenizer</code> learns from it:</p>
+<div class="hl"><pre><span></span><code>merge 1/20: (101, 32) -&gt; 256 (b'e ') had 2981 occurrences
+merge 2/20: (44, 32) -&gt; 257 (b', ') had 2961 occurrences
+merge 3/20: (100, 32) -&gt; 258 (b'd ') had 2617 occurrences
+merge 4/20: (46, 32) -&gt; 259 (b'. ') had 2560 occurrences
+merge 5/20: (114, 32) -&gt; 260 (b'r ') had 2428 occurrences
+merge 6/20: (50, 48) -&gt; 261 (b'20') had 2365 occurrences
+merge 7/20: (115, 32) -&gt; 262 (b's ') had 2053 occurrences
+merge 8/20: (105, 110) -&gt; 263 (b'in') had 2006 occurrences
+merge 9/20: (111, 110) -&gt; 264 (b'on') had 1815 occurrences
+merge 10/20: (114, 105) -&gt; 265 (b'ri') had 1805 occurrences
+merge 11/20: (116, 32) -&gt; 266 (b't ') had 1802 occurrences
+merge 12/20: (116, 104) -&gt; 267 (b'th') had 1737 occurrences
+merge 13/20: (101, 258) -&gt; 268 (b'ed ') had 1736 occurrences
+merge 14/20: (257, 261) -&gt; 269 (b', 20') had 1705 occurrences
+merge 15/20: (97, 110) -&gt; 270 (b'an') had 1487 occurrences
+merge 16/20: (97, 114) -&gt; 271 (b'ar') had 1360 occurrences
+merge 17/20: (101, 260) -&gt; 272 (b'er ') had 1356 occurrences
+merge 18/20: (121, 32) -&gt; 273 (b'y ') had 1248 occurrences
+merge 19/20: (97, 108) -&gt; 274 (b'al') had 1164 occurrences
+merge 20/20: (267, 256) -&gt; 275 (b'the ') had 1142 occurrences
+</code></pre></div>
+
+<p>It is worth reading this list slowly. The first merge is "e" followed by a space, because English words very often end in "e". Commas and full stops followed by spaces come next. Token 261, "20", appears because a Wikipedia article is full of years like 2006 and 2014. Merges build on merges: token 268 is "e" plus token 258 ("d "), giving "ed ", and by merge 20 the tokenizer has assembled "the " out of "th" and "e ".</p>
+<p>Merge 14 is a warning sign. Token 269 is ", 20", a comma, a space and the start of a year, glued into one symbol because the text is full of dates like "June 13, 2008". It is a statistically sensible merge and a semantically silly one. The next chapter is about preventing exactly this.</p>
+<p>How much does this compress? The text is 185,768 bytes. After 20 merges it encodes to 147,440 tokens, a ratio of 1.26. After 256 merges it is 78,746 tokens, a ratio of 2.36. Either way, decoding the tokens gives back the original text exactly.</p>
+<h2>The tokenizer is a separate stage</h2>
+<p>Before going on to encoding and decoding, Karpathy draws a diagram to make one point very clearly: the tokenizer is a completely separate object from the language model. Nothing in this book touches the model itself.</p>
+<p>The tokenizer has its own training set of documents, which may be different from the model's. It is trained once, as a preprocessing step, using BPE. After that it is a translation layer with two directions: it encodes raw text (a sequence of code points) into tokens, and it decodes tokens back into text. Only then does the language model come in, as step two. In a typical large training run, the entire corpus is passed through the tokenizer once, the resulting token sequence is stored on disk, and the raw text can be thrown away. The model only ever reads tokens.</p>
+<p>Because the tokenizer has its own training data, the mix of that data matters. The more of some kind of text it sees, the more merges are spent on it, and the shorter that kind of text becomes in tokens. Put a lot of Japanese into the tokenizer's training set and Japanese text will tokenize into shorter sequences, which helps a model with a finite context. The same is true of code. Choosing the mixture of languages and code for the tokenizer is a design decision in its own right.</p>
+<h2>Decoding</h2>
+<p>Decoding is the easy direction. Look up the bytes for each id, join them, and decode the bytes as UTF-8:</p>
+<div class="hl"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ids</span><span class="p">):</span>
+    <span class="c1"># given ids (list of integers), return Python string</span>
+    <span class="n">text_bytes</span> <span class="o">=</span> <span class="sa">b</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vocab</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">)</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">text_bytes</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"replace"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">text</span>
+</code></pre></div>
+
+<p>One small trap in Karpathy's first version: building <code>vocab</code> by iterating over the <code>merges</code> dictionary relies on dictionaries remembering insertion order, which Python only guarantees from version 3.7.</p>
+<p>The <code>errors="replace"</code> matters too, and Karpathy invites the viewer to work out why before revealing it. Decoding the single token 97 gives "a", but decoding the single token 128 with strict UTF-8 raises an error:</p>
+<div class="hl"><pre><span></span><code><span class="nb">bytes</span><span class="p">([</span><span class="mi">128</span><span class="p">])</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="c1"># UnicodeDecodeError: 'utf-8' codec can't decode byte 0x80</span>
+<span class="c1">#   in position 0: invalid start byte</span>
+</code></pre></div>
+
+<p>In binary, 128 is <code>10000000</code>. UTF-8 multi-byte characters follow a strict pattern of leading bits, and a byte that starts with <code>10</code> is only allowed as the continuation of a character, never at the start of one. A language model can perfectly well emit such a token, and strict decoding would crash. This is also what OpenAI's released code does. With <code>errors="replace"</code> the invalid bytes become the Unicode replacement character, and if you ever see that character in a model's output, it means the model produced a sequence of tokens that was not valid UTF-8:</p>
+<div class="hl"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">decode</span><span class="p">([</span><span class="mi">128</span><span class="p">])))</span>
+<span class="c1"># '�'</span>
+</code></pre></div>
+
+<h2>Encoding</h2>
+<p>Encoding is the subtle direction. Given a new string, we have to apply the merges we learned, and we have to apply them in the order we learned them, because later merges are built out of earlier ones.</p>
+<div class="hl"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">encode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+    <span class="c1"># given a string text, return the token ids</span>
+    <span class="n">text_bytes</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="c1"># raw bytes</span>
+    <span class="n">ids</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">text_bytes</span><span class="p">)</span> <span class="c1"># list of integers in range 0..255</span>
+    <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="c1"># find the pair with the lowest merge index</span>
+        <span class="n">stats</span> <span class="o">=</span> <span class="n">get_stats</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span>
+        <span class="n">pair</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">stats</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">merges</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)))</span>
+        <span class="c1"># subtle: if there are no more merges available, the key will</span>
+        <span class="c1"># result in an inf for every single pair, and the min will be</span>
+        <span class="c1"># just the first pair in the list, arbitrarily</span>
+        <span class="c1"># we can detect this terminating case by a membership check</span>
+        <span class="k">if</span> <span class="n">pair</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">merges</span><span class="p">:</span>
+            <span class="k">break</span> <span class="c1"># nothing else can be merged anymore</span>
+        <span class="c1"># otherwise let's merge the best pair (lowest merge index)</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">merges</span><span class="p">[</span><span class="n">pair</span><span class="p">]</span>
+        <span class="n">ids</span> <span class="o">=</span> <span class="n">merge</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">pair</span><span class="p">,</span> <span class="n">idx</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ids</span>
+</code></pre></div>
+
+<p>At each step we look at all the adjacent pairs currently in the sequence and ask which of them was learned <em>earliest</em> during training, that is, which has the lowest merge id. We merge that one and repeat. When none of the pairs present appear in <code>merges</code> at all, every pair maps to infinity, <code>min</code> just returns whichever pair came first, and the membership check stops the loop.</p>
+<p>Karpathy points out a special case that this version handles and his first draft did not: a string of zero or one characters has no pairs at all, so <code>get_stats</code> returns an empty dictionary and <code>min</code> would fail. The <code>while len(ids) &gt;= 2</code> condition covers it.</p>
+<p>He also writes a couple of tests. Encoding a string and then decoding it should give back the same string, and it does, both on the text the tokenizer was trained on and on unseen validation text. The reverse is not true: not every sequence of tokens decodes to valid UTF-8, so decode followed by encode is not an identity.</p>
+<p>Running the 256-merge tokenizer on a short phrase shows the result:</p>
+<div class="hl"><pre><span></span><code><span class="n">ids</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"the year 2024"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">decode</span><span class="p">([</span><span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">])</span>
+
+<span class="c1"># [275, 121, 460, 260, 261, 497]</span>
+<span class="c1"># ['the ', 'y', 'ea', 'r ', '20', '24']</span>
+</code></pre></div>
+
+<p>The tokens are not words. They are whatever chunks happened to be frequent in the training text. That single observation explains a good share of the list of symptoms in Chapter 1: a model that sees "the year" as <code>the</code>, <code>y</code>, <code>ea</code>, <code>r</code> has no direct view of the letters it is being asked to spell or reverse.</p></section><section class="chapter" data-title="Splitting text before merging"><h1 id="ch-4">Splitting text before merging</h1>
+<p>The <code>BasicTokenizer</code> of the last chapter is a complete BPE tokenizer, and it is not what GPT uses. It runs directly on the whole text, so it happily merges across any boundary at all. We saw the result: a token for ", 20", glued together from punctuation, a space and digits. OpenAI's GPT-2 paper points out the same problem with a different example. Left alone, BPE learns many versions of a common word, such as "dog", "dog.", "dog!" and "dog?", spending vocabulary slots on combinations of a word and its punctuation instead of on new words.</p>
+<p>The fix introduced with GPT-2, and still in use in GPT-4, is a preprocessing stage. Before any merging, the text is split into chunks by a regular expression that separates letters, numbers, punctuation and whitespace. BPE then runs inside each chunk independently, so no merge can ever cross a category boundary.</p>
+<h2>The split patterns</h2>
+<p><code>minbpe</code> includes both of OpenAI's patterns, copied from the <code>tiktoken</code> library:</p>
+<div class="hl"><pre><span></span><code><span class="n">GPT2_SPLIT_PATTERN</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"""'(?:[sdmt]|ll|ve|re)| ?\p</span><span class="si">{L}</span><span class="s2">+| ?\p</span><span class="si">{N}</span><span class="s2">+| ?[^\s\p</span><span class="si">{L}</span><span class="s2">\p</span><span class="si">{N}</span><span class="s2">]+|\s+(?!\S)|\s+"""</span>
+<span class="n">GPT4_SPLIT_PATTERN</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"""'(?i:[sdmt]|ll|ve|re)|[^\r\n\p</span><span class="si">{L}</span><span class="s2">\p</span><span class="si">{N}</span><span class="s2">]?+\p</span><span class="si">{L}</span><span class="s2">+|\p</span><span class="si">{N}</span><span class="s2">{1,3}| ?[^\s\p</span><span class="si">{L}</span><span class="s2">\p</span><span class="si">{N}</span><span class="s2">]++[\r\n]*|\s*[\r\n]|\s+(?!\S)|\s+"""</span>
+</code></pre></div>
+
+<p>They need the third-party <code>regex</code> module rather than Python's built-in <code>re</code>, because they use Unicode classes: <code>\p{L}</code> matches any letter in any script, <code>\p{N}</code> any numeric character. Read the GPT-2 pattern as a list of alternatives, tried left to right:</p>
+<ul>
+<li><code>'(?:[sdmt]|ll|ve|re)</code>: common English contractions, such as 's, 't, 'll, 've and 're.</li>
+<li><code>?\p{L}+</code>: a run of letters, optionally with one space in front.</li>
+<li><code>?\p{N}+</code>: a run of numbers, optionally with a space in front.</li>
+<li><code>?[^\s\p{L}\p{N}]+</code>: a run of anything that is not whitespace, a letter or a number (punctuation, symbols), optionally with a space.</li>
+<li><code>\s+(?!\S)</code> and <code>\s+</code>: whitespace. The first form grabs a run of spaces but leaves the last one, so that it can attach to the following word as its leading space.</li>
+</ul>
+<p><code>re.findall</code> walks the string from left to right, and at each position tries the alternatives in order until one matches; the matches are collected into a list. On a plain sentence, the letter rule does all the work:</p>
+<div class="hl"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">GPT2_SPLIT_PATTERN</span><span class="p">,</span> <span class="s2">"Hello world how are you"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">GPT2_SPLIT_PATTERN</span><span class="p">,</span> <span class="s2">"Hello world123 how are you"</span><span class="p">))</span>
+<span class="c1"># ['Hello', ' world', ' how', ' are', ' you']</span>
+<span class="c1"># ['Hello', ' world', '123', ' how', ' are', ' you']</span>
+</code></pre></div>
+
+<p>"Hello" matches as a run of letters and stops at the space, because a space is not a letter. Then " world" matches as an optional space plus letters, and so on. Add digits and they come out as their own chunk, because the letter rule stops at the first digit and the number rule picks up from there.</p>
+<p>The important thing is what happens next. The tokenizer does not encode the string as a whole. It encodes each chunk independently and concatenates the results. Merges can therefore only happen inside a chunk, never across two. The "e" at the end of "Hello" and the space before "world" sit in different chunks and can never be merged into the "e plus space" token that topped the list in the last chapter. The regex is a blunt but effective way of saying which merges are not allowed to happen: none across letters, numbers, punctuation and whitespace.</p>
+<p>That leading space is also why the tokens in Chapter 1 were " is" and " the": the space belongs to the word after it.</p>
+<h2>Quirks in the pattern</h2>
+<p>Karpathy is not fond of the apostrophe rules. They are hardcoded for the plain ASCII apostrophe, so a typographic apostrophe behaves completely differently, and they only list lowercase letters:</p>
+<div class="hl"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">GPT2_SPLIT_PATTERN</span><span class="p">,</span> <span class="s2">"how's house"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">GPT2_SPLIT_PATTERN</span><span class="p">,</span> <span class="s2">"how’s house"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">GPT2_SPLIT_PATTERN</span><span class="p">,</span> <span class="s2">"HOW'S HOUSE"</span><span class="p">))</span>
+<span class="c1"># ['how', "'s", ' house']</span>
+<span class="c1"># ['how', '’', 's', ' house']</span>
+<span class="c1"># ['HOW', "'", 'S', ' HOUSE']</span>
+</code></pre></div>
+
+<p>OpenAI's own code has a comment admitting the pattern should have been case-insensitive. The rules are also specific to English; other languages that use apostrophes differently get tokenized inconsistently.</p>
+<p>Punctuation is caught by the rule for "anything that is not whitespace, a letter or a number", so a run like "!!!?" becomes its own chunk. The whitespace rule is the subtlest. <code>\s+(?!\S)</code> uses a negative lookahead to match a run of spaces up to, but not including, the last one. That last space is left behind so it can attach to the following word:</p>
+<div class="hl"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">GPT2_SPLIT_PATTERN</span><span class="p">,</span> <span class="s2">"Hello      you"</span><span class="p">))</span>
+<span class="c1"># ['Hello', '     ', ' you']</span>
+</code></pre></div>
+
+<p>" you" with a leading space is a very common token. Without this trick, extra spaces would change how the following word is tokenized; with it, the word always comes out as " you" and the surplus spaces are split off on their own. The GPT-2 tokenizer really likes the form "space followed by letters", and the pattern is built to keep producing it.</p>
+<p>On a snippet of Python the pattern splits often, at every change of category:</p>
+<div class="hl"><pre><span></span><code><span class="n">code</span> <span class="o">=</span> <span class="s1">'for i in range(1, 101):</span><span class="se">\n</span><span class="s1">    if i % 3 == 0:</span><span class="se">\n</span><span class="s1">        print("Fizz")'</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">GPT2_SPLIT_PATTERN</span><span class="p">,</span> <span class="n">code</span><span class="p">))</span>
+<span class="c1"># ['for', ' i', ' in', ' range', '(', '1', ',', ' 101', '):', '\n   ',</span>
+<span class="c1">#  ' if', ' i', ' %', ' 3', ' ==', ' 0', ':', '\n       ', ' print',</span>
+<span class="c1">#  '("', 'Fizz', '")']</span>
+</code></pre></div>
+
+<h2>What the pattern does not tell you</h2>
+<p>You might guess that OpenAI trained GPT-2's tokenizer by chunking text with this pattern and running BPE inside each chunk. That is not quite the whole story. Paste the Python snippet into the Tiktokenizer app and every one of those indentation spaces is still a separate token 220. If the tokenizer had simply been trained with BPE on these chunks, runs of spaces would surely have been merged. Some additional rule, never documented, kept them apart.</p>
+<p>We cannot check, because OpenAI never released the training code for the GPT-2 tokenizer. What they released is inference code: it takes the finished merges and applies them to new text. Whatever the training procedure was, it was more than "chunk it and run BPE".</p>
+<h2>tiktoken and the GPT-4 pattern</h2>
+<p>OpenAI's official tokenization library is <code>tiktoken</code>. Like the GPT-2 release, it is inference only: you can encode and decode with OpenAI's tokenizers, but you cannot train one. Encoding the same text with the GPT-2 and GPT-4 tokenizers shows the whitespace difference from Chapter 1 directly: under GPT-2 runs of spaces stay unmerged, under GPT-4 they merge.</p>
+<p>To run the tokenizers, <code>tiktoken</code> has to publish their definitions, and the file <code>tiktoken_ext/openai_public.py</code> contains them. The GPT-2 pattern there is written slightly differently from the one in OpenAI's original code but is equivalent, just faster to execute. The GPT-4 pattern, under the name <code>cl100k_base</code>, is genuinely different.</p>
+<h2>GPT-2 versus GPT-4</h2>
+<p>Karpathy declines to walk through the GPT-4 pattern symbol by symbol (he suggests stepping through it with the regex documentation and a chatbot), but its main changes are easy to see by running both on the same string:</p>
+<div class="hl"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">regex</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">re</span>
+<span class="n">s</span> <span class="o">=</span> <span class="s2">"HOW'S the year 2024 going?</span><span class="se">\n\n</span><span class="s2">    print(12345)"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">GPT2_SPLIT_PATTERN</span><span class="p">,</span> <span class="n">s</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">GPT4_SPLIT_PATTERN</span><span class="p">,</span> <span class="n">s</span><span class="p">))</span>
+</code></pre></div>
+
+<div class="hl"><pre><span></span><code>['HOW', "'", 'S', ' the', ' year', ' 2024', ' going', '?', '\n\n   ', ' print', '(', '12345', ')']
+['HOW', "'S", ' the', ' year', ' ', '202', '4', ' going', '?\n\n', '   ', ' print', '(', '123', '45', ')']
+</code></pre></div>
+
+<p>Three differences show up:</p>
+<ol>
+<li><strong>Case-insensitive contractions.</strong> GPT-2 only recognises lowercase contractions, so "HOW'S" splits into "HOW", "'" and "S". The <code>(?i:...)</code> in the GPT-4 pattern fixes that, and "'S" stays together.</li>
+<li><strong>Numbers in groups of at most three digits.</strong> <code>\p{N}{1,3}</code> means GPT-4 never merges more than three digits into one token. "2024" becomes "202" and "4", and "12345" becomes "123" and "45". This caps the strange, arbitrary number tokens we saw in Chapter 1, though it does not make them disappear.</li>
+<li><strong>Different whitespace handling.</strong> Newlines are kept with the punctuation before them, and runs of spaces are treated separately, which matters a great deal for code, where indentation is mostly spaces.</li>
+</ol>
+<p>As with GPT-2, none of these choices are documented. We get the pattern and have to infer the reasons. Along with the new pattern, the vocabulary grew from about 50,000 tokens to about 100,000.</p>
+<h2>The RegexTokenizer</h2>
+<p>Adding the split to the tokenizer is a small change. During training, the text is first cut into chunks, each chunk becomes its own list of bytes, and pair counts are added up across all chunks. Merges are applied inside each chunk:</p>
+<div class="hl"><pre><span></span><code><span class="n">text_chunks</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">compiled_pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+<span class="n">ids</span> <span class="o">=</span> <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">ch</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">))</span> <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">text_chunks</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_merges</span><span class="p">):</span>
+    <span class="n">stats</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">chunk_ids</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">:</span>
+        <span class="c1"># passing in stats will update it in place, adding up counts</span>
+        <span class="n">get_stats</span><span class="p">(</span><span class="n">chunk_ids</span><span class="p">,</span> <span class="n">stats</span><span class="p">)</span>
+    <span class="n">pair</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">stats</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">stats</span><span class="o">.</span><span class="n">get</span><span class="p">)</span>
+    <span class="n">idx</span> <span class="o">=</span> <span class="mi">256</span> <span class="o">+</span> <span class="n">i</span>
+    <span class="n">ids</span> <span class="o">=</span> <span class="p">[</span><span class="n">merge</span><span class="p">(</span><span class="n">chunk_ids</span><span class="p">,</span> <span class="n">pair</span><span class="p">,</span> <span class="n">idx</span><span class="p">)</span> <span class="k">for</span> <span class="n">chunk_ids</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">]</span>
+    <span class="n">merges</span><span class="p">[</span><span class="n">pair</span><span class="p">]</span> <span class="o">=</span> <span class="n">idx</span>
+    <span class="n">vocab</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">vocab</span><span class="p">[</span><span class="n">pair</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">+</span> <span class="n">vocab</span><span class="p">[</span><span class="n">pair</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
+</code></pre></div>
+
+<p>This is why <code>get_stats</code> took an optional <code>counts</code> argument. Encoding works the same way: split, encode every chunk with the procedure from the last chapter, and concatenate the results.</p>
+<p>Here are the first twenty merges of the <code>RegexTokenizer</code> on the same Taylor Swift article:</p>
+<div class="hl"><pre><span></span><code>merge 1/20: (101, 114) -&gt; 256 (b'er') had 2359 occurrences
+merge 2/20: (50, 48) -&gt; 257 (b'20') had 2187 occurrences
+merge 3/20: (111, 114) -&gt; 258 (b'or') had 2076 occurrences
+merge 4/20: (105, 110) -&gt; 259 (b'in') had 2006 occurrences
+merge 5/20: (101, 100) -&gt; 260 (b'ed') had 1876 occurrences
+merge 6/20: (32, 116) -&gt; 261 (b' t') had 1824 occurrences
+merge 7/20: (111, 110) -&gt; 262 (b'on') had 1815 occurrences
+merge 8/20: (104, 101) -&gt; 263 (b'he') had 1772 occurrences
+merge 9/20: (32, 83) -&gt; 264 (b' S') had 1633 occurrences
+merge 10/20: (97, 114) -&gt; 265 (b'ar') had 1519 occurrences
+merge 11/20: (97, 110) -&gt; 266 (b'an') had 1487 occurrences
+merge 12/20: (32, 65) -&gt; 267 (b' A') had 1335 occurrences
+merge 13/20: (261, 263) -&gt; 268 (b' the') had 1169 occurrences
+merge 14/20: (97, 108) -&gt; 269 (b'al') had 1164 occurrences
+merge 15/20: (114, 105) -&gt; 270 (b'ri') had 1156 occurrences
+merge 16/20: (118, 260) -&gt; 271 (b'ved') had 1104 occurrences
+merge 17/20: (115, 116) -&gt; 272 (b'st') had 1089 occurrences
+merge 18/20: (119, 105) -&gt; 273 (b'wi') had 1049 occurrences
+merge 19/20: (32, 82) -&gt; 274 (b' R') had 1045 occurrences
+merge 20/20: (257, 49) -&gt; 275 (b'201') had 981 occurrences
+</code></pre></div>
+
+<p>Compare this with the list in the previous chapter. The trailing-space tokens ("e ", "d ", ", ") are gone, because a space can now only attach to the <em>front</em> of a word. Instead we get " t", " S", " A" and " R", word beginnings, and " the" with its leading space. There is no ", 20" any more; numbers only merge with numbers, and "20" grows into "201". Every token stays within one category: letters, numbers, punctuation, or whitespace.</p>
+<h2>OpenAI's encoder.py</h2>
+<p>The last stop in this chapter is the file OpenAI released with GPT-2, <code>encoder.py</code>. Karpathy dislikes the name, since the file is a whole tokenizer that both encodes and decodes, but it is short and, with what we have built, readable.</p>
+<p>At the bottom it loads two files, <code>encoder.json</code> and <code>vocab.bpe</code>. Download and inspect them and they turn out to be exactly our two data structures under different names. Their <code>encoder</code> is our <code>vocab</code> (inverted: it maps strings to integers rather than integers to bytes), and their <code>vocab.bpe</code>, confusingly, holds our <code>merges</code>. Those two objects are all you need to represent a trained tokenizer.</p>
+<p>The one confusing extra is a <code>byte_encoder</code> and <code>byte_decoder</code>, a separate layer that runs before encoding and after decoding. Karpathy calls it a spurious implementation detail, not deep or interesting, and skips it. Ignoring that layer, the heart of the file is a function called <code>bpe</code>, and its loop is the same as ours: find the pair with the best rank among those present, merge it everywhere, and repeat until no known pair remains. The code is a little messy, but algorithmically it is identical to what we wrote in the last chapter.</p></section><section class="chapter" data-title="Special tokens"><h1 id="ch-5">Special tokens</h1>
+<p>So far every token has come from text: 256 raw bytes, plus whatever BPE merged on top of them. Real tokenizers also carry a handful of tokens that never come from text at all. They are inserted deliberately, to mark structure in the token stream.</p>
+<h2>The 50,257th token</h2>
+<p>GPT-2's <code>encoder.json</code> has 50,257 entries. That number is worth taking apart. There are 256 byte tokens, and OpenAI performed 50,000 merges, which accounts for 50,256. The last one, id 50256, is a special token called <code>&lt;|endoftext|&gt;</code>.</p>
+<p>It exists to separate documents. When the training data is prepared, each document is tokenized, and <code>&lt;|endoftext|&gt;</code> is placed between one document and the next. It tells the model that what follows is unrelated to what came before. The model is not told what this means in any built-in way; it has to learn from data that, after this token, the preceding context is no longer useful for predicting what comes next.</p>
+<p>You can see how it is handled in the Tiktokenizer app. Type the characters of <code>&lt;|endoftext|&gt;</code> one by one and, until the string is complete, they come out as ordinary tokens. The moment it is finished, the whole thing collapses into the single token 50256. That did not happen through BPE merges. The code that produces tokens has special-case logic that looks for registered special strings and swaps in their ids. That logic is absent from GPT-2's <code>encoder.py</code>, but the Rust implementation in <code>tiktoken</code> has plenty of it.</p>
+<h2>Tokens for conversations</h2>
+<p>Special tokens matter even more after pretraining. A chat model does not just need to know where documents end; it needs to know where each message in a conversation begins and ends, and who is speaking. Switch the Tiktokenizer app to the GPT-3.5-turbo encoding and its default example shows tokens such as <code>&lt;|im_start|&gt;</code> and <code>&lt;|im_end|&gt;</code> wrapped around each message.</p>
+<p><code>tiktoken</code> lets you extend a tokenizer with your own special tokens: start from <code>cl100k_base</code>, add any strings you like with new ids, and the library will swap them in when it sees them. In <code>openai_public.py</code> you can see what OpenAI registered. GPT-2 has only <code>&lt;|endoftext|&gt;</code>. GPT-4 keeps it and adds more:</p>
+<div class="hl"><pre><span></span><code><span class="n">GPT4_SPECIAL_TOKENS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'&lt;|endoftext|&gt;'</span><span class="p">:</span> <span class="mi">100257</span><span class="p">,</span>
+    <span class="s1">'&lt;|fim_prefix|&gt;'</span><span class="p">:</span> <span class="mi">100258</span><span class="p">,</span>
+    <span class="s1">'&lt;|fim_middle|&gt;'</span><span class="p">:</span> <span class="mi">100259</span><span class="p">,</span>
+    <span class="s1">'&lt;|fim_suffix|&gt;'</span><span class="p">:</span> <span class="mi">100260</span><span class="p">,</span>
+    <span class="s1">'&lt;|endofprompt|&gt;'</span><span class="p">:</span> <span class="mi">100276</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>FIM stands for "fill in the middle", an idea from a separate paper in which the model learns to write the text that belongs between a given prefix and suffix, which is useful for code completion. Karpathy leaves the details for another day.</p>
+<h2>Model surgery</h2>
+<p>Adding a special token to a tokenizer is easy. Adding it to a trained model takes what Karpathy calls a little model surgery. The new id needs a row in the embedding table, so the table grows by one row, typically initialised with small random numbers. And the model must be able to predict the new token, so the final projection layer, the one that produces a score for every token in the vocabulary, has to grow by one output as well. This is a very common operation, especially when a base model is fine-tuned into a chat model like ChatGPT.</p>
+<h2>Special tokens in minbpe</h2>
+<p>Special tokens get ids after the last merge. If you train a vocabulary of 32,768, the regular tokens use ids 0 to 32,767 and the first special token should be exactly 32,768.</p>
+<p>Special tokens are dangerous, and this is where the item in Chapter 1 about an LLM halting at <code>&lt;|endoftext|&gt;</code> comes from. If a tokenizer turns the <em>text</em> <code>&lt;|endoftext|&gt;</code> inside a user's message into the <em>special token</em>, an attacker can inject control signals simply by typing them. <code>tiktoken</code> and <code>minbpe</code> both make you declare your intent explicitly:</p>
+<div class="hl"><pre><span></span><code><span class="n">tokenizer</span><span class="o">.</span><span class="n">register_special_tokens</span><span class="p">({</span><span class="s2">"&lt;|endoftext|&gt;"</span><span class="p">:</span> <span class="mi">512</span><span class="p">})</span>
+
+<span class="n">tokenizer</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"&lt;|endoftext|&gt;hello world"</span><span class="p">,</span> <span class="n">allowed_special</span><span class="o">=</span><span class="s2">"all"</span><span class="p">)</span>
+<span class="c1"># [512, 263, 301, 111, 340, 258, 509]</span>
+
+<span class="n">tokenizer</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"&lt;|endoftext|&gt;hello world"</span><span class="p">,</span> <span class="n">allowed_special</span><span class="o">=</span><span class="s2">"none"</span><span class="p">)</span>
+<span class="c1"># [60, 124, 290, 100, 111, 279, 101, 120, 116, 124, 62, 263, 301, 111, 340, 258, 509]</span>
+</code></pre></div>
+
+<p>With <code>"all"</code>, the string becomes the single special token 512. With <code>"none"</code>, it is treated as ordinary characters and spelled out with eleven regular tokens. The default, <code>"none_raise"</code>, refuses to encode at all if a special token appears in the text, which is the safe choice and also the default in <code>tiktoken</code>.</p></section><section class="chapter" data-title="Build your own GPT-4 tokenizer"><h1 id="ch-6">Build your own GPT-4 tokenizer</h1>
+<p>At this point in the lecture Karpathy stops to say that the viewer now has everything needed to build a GPT-4 tokenizer. He did exactly that while preparing the lecture, and published the result as the <code>minbpe</code> repository, along with an exercise sheet that breaks the job into steps. Reading code is not the same as having written it, so the suggestion is to rebuild <code>minbpe</code> yourself, checking against the real thing at each stage and looking at the repository or its tests only when stuck. The steps below follow his exercise sheet.</p>
+<h2>Step 1: the BasicTokenizer</h2>
+<p>Write a <code>BasicTokenizer</code> class with three methods:</p>
+<div class="hl"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">train</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">encode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ids</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Train it on any text you like and look at the merged tokens. Do they look reasonable? A good default is the <code>tests/taylorswift.txt</code> file in the repository, which lets you compare your first merges with the list in Chapter 2.</p>
+<h2>Step 2: the RegexTokenizer</h2>
+<p>Convert your <code>BasicTokenizer</code> into a <code>RegexTokenizer</code> that takes a regex pattern and splits the text exactly as GPT-4 would. Process the parts separately as before, then concatenate the results. Retrain and compare the merges before and after. You should find that no token now crosses a category boundary: numbers, letters, punctuation, and runs of more than one whitespace character all stay apart. Use the GPT-4 pattern:</p>
+<div class="hl"><pre><span></span><code><span class="n">GPT4_SPLIT_PATTERN</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"""'(?i:[sdmt]|ll|ve|re)|[^\r\n\p</span><span class="si">{L}</span><span class="s2">\p</span><span class="si">{N}</span><span class="s2">]?+\p</span><span class="si">{L}</span><span class="s2">+|\p</span><span class="si">{N}</span><span class="s2">{1,3}| ?[^\s\p</span><span class="si">{L}</span><span class="s2">\p</span><span class="si">{N}</span><span class="s2">]++[\r\n]*|\s*[\r\n]|\s+(?!\S)|\s+"""</span>
+</code></pre></div>
+
+<h2>Step 3: match tiktoken</h2>
+<p>Load the merges from the GPT-4 tokenizer and show that your tokenizer produces identical results to <code>tiktoken</code>, in both directions:</p>
+<div class="hl"><pre><span></span><code><span class="c1"># match this</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tiktoken</span>
+<span class="n">enc</span> <span class="o">=</span> <span class="n">tiktoken</span><span class="o">.</span><span class="n">get_encoding</span><span class="p">(</span><span class="s2">"cl100k_base"</span><span class="p">)</span> <span class="c1"># this is the GPT-4 tokenizer</span>
+<span class="n">ids</span> <span class="o">=</span> <span class="n">enc</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"hello world!!!? (안녕하세요!) lol123 😉"</span><span class="p">)</span>
+<span class="n">text</span> <span class="o">=</span> <span class="n">enc</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span> <span class="c1"># get the same text back</span>
+</code></pre></div>
+
+<p>You will run into the two issues described at the end of this chapter. First, the raw merges are not stored directly; you can read the ranks from <code>enc._mergeable_ranks</code> and recover the merges with a function like <code>recover_merges</code>. Second, GPT-4 permutes its raw bytes, and you can recover that permutation as</p>
+<div class="hl"><pre><span></span><code><span class="n">byte_shuffle</span> <span class="o">=</span> <span class="p">{</span><span class="n">i</span><span class="p">:</span> <span class="n">enc</span><span class="o">.</span><span class="n">_mergeable_ranks</span><span class="p">[</span><span class="nb">bytes</span><span class="p">([</span><span class="n">i</span><span class="p">])]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">256</span><span class="p">)}</span>
+</code></pre></div>
+
+<p>and apply it in both <code>encode</code> and <code>decode</code>.</p>
+<h2>Step 4: special tokens</h2>
+<p>This step is optional, and in Karpathy's words "irritating, not obviously useful". Add the ability to handle special tokens, so that you match <code>tiktoken</code> even when they are present:</p>
+<div class="hl"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">tiktoken</span>
+<span class="n">enc</span> <span class="o">=</span> <span class="n">tiktoken</span><span class="o">.</span><span class="n">get_encoding</span><span class="p">(</span><span class="s2">"cl100k_base"</span><span class="p">)</span>
+<span class="n">ids</span> <span class="o">=</span> <span class="n">enc</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"&lt;|endoftext|&gt;hello world"</span><span class="p">,</span> <span class="n">allowed_special</span><span class="o">=</span><span class="s2">"all"</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Without <code>allowed_special</code>, <code>tiktoken</code> raises an error, and so should you.</p>
+<h2>Step 5: beyond OpenAI</h2>
+<p>If you have made it this far, you understand LLM tokenization better than most people who use it. You are not quite done, because Llama, Mistral and many other models use SentencePiece, which runs BPE on Unicode code points instead of UTF-8 bytes (Chapter 7). The stretch goal is to rewrite your BPE to work on code points and match the Llama 2 tokenizer.</p>
+<h2>Your merges versus GPT-4's</h2>
+<p>Once you can train, you can compare your vocabulary with OpenAI's. The <code>minbpe</code> README does this side by side. On one side are GPT-4's merges in the order they were learned, starting after the 256 raw bytes. The very first merge GPT-4 performed was two spaces into a single token, id 256. On the other side are the merges <code>minbpe</code> learns from its test text, the Wikipedia article on Taylor Swift, chosen (Karpathy explains) because it is one of the longest articles on Wikipedia.</p>
+<p>The two lists look broadly alike, because they come from the same algorithm. Both merge "i" and "n" into "in" early on, and both soon produce " t" (a space then "t"), though at slightly different points. The differences come from the training data. GPT-4 spends early merges on whitespace, which suggests to Karpathy that its tokenizer's training set contained a lot of Python code, while a Wikipedia article has little of that. Train on your own data and you will get something similar, shaped by what you trained on.</p>
+<h2>Matching GPT-4 exactly</h2>
+<p>With the GPT-4 split pattern and GPT-4's merges, the <code>RegexTokenizer</code> reproduces GPT-4's tokenizer from the <code>tiktoken</code> library token for token:</p>
+<div class="hl"><pre><span></span><code><span class="n">text</span> <span class="o">=</span> <span class="s2">"hello123!!!? (안녕하세요!) 😉"</span>
+
+<span class="c1"># tiktoken</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tiktoken</span>
+<span class="n">enc</span> <span class="o">=</span> <span class="n">tiktoken</span><span class="o">.</span><span class="n">get_encoding</span><span class="p">(</span><span class="s2">"cl100k_base"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">enc</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+<span class="c1"># [15339, 4513, 12340, 30, 320, 31495, 230, 75265, 243, 92245, 16715, 57037]</span>
+
+<span class="c1"># ours</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">minbpe</span><span class="w"> </span><span class="kn">import</span> <span class="n">GPT4Tokenizer</span>
+<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">GPT4Tokenizer</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+<span class="c1"># [15339, 4513, 12340, 30, 320, 31495, 230, 75265, 243, 92245, 16715, 57037]</span>
+</code></pre></div>
+
+<p>Getting there requires two pieces of archaeology, both handled in <code>minbpe/gpt4.py</code>.</p>
+<p><strong>Recovering the merges.</strong> <code>tiktoken</code> does not store merges as pairs. It stores <code>mergeable_ranks</code>: every token's final bytes and its rank. To get back the pairs, <code>recover_merges</code> runs a small BPE over each token's bytes, using only merges of lower rank, until exactly two parts remain. Those two parts are the parents.</p>
+<div class="hl"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">recover_merges</span><span class="p">(</span><span class="n">mergeable_ranks</span><span class="p">):</span>
+    <span class="n">merges</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">token</span><span class="p">,</span> <span class="n">rank</span> <span class="ow">in</span> <span class="n">mergeable_ranks</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">token</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">continue</span> <span class="c1"># skip raw bytes</span>
+        <span class="n">pair</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">bpe</span><span class="p">(</span><span class="n">mergeable_ranks</span><span class="p">,</span> <span class="n">token</span><span class="p">,</span> <span class="n">max_rank</span><span class="o">=</span><span class="n">rank</span><span class="p">))</span>
+        <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">pair</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span>
+        <span class="c1"># recover the integer ranks of the pair</span>
+        <span class="n">ix0</span> <span class="o">=</span> <span class="n">mergeable_ranks</span><span class="p">[</span><span class="n">pair</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+        <span class="n">ix1</span> <span class="o">=</span> <span class="n">mergeable_ranks</span><span class="p">[</span><span class="n">pair</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
+        <span class="n">merges</span><span class="p">[(</span><span class="n">ix0</span><span class="p">,</span> <span class="n">ix1</span><span class="p">)]</span> <span class="o">=</span> <span class="n">rank</span>
+    <span class="k">return</span> <span class="n">merges</span>
+</code></pre></div>
+
+<p><strong>The byte shuffle.</strong> For reasons that are probably historical, GPT-4's tokenizer does not map byte <em>i</em> to token <em>i</em>. The first 256 entries of its ranks are a permutation of the bytes. <code>GPT4Tokenizer</code> recovers it and applies it on the way in and undoes it on the way out:</p>
+<div class="hl"><pre><span></span><code><span class="bp">self</span><span class="o">.</span><span class="n">byte_shuffle</span> <span class="o">=</span> <span class="p">{</span><span class="n">i</span><span class="p">:</span> <span class="n">mergeable_ranks</span><span class="p">[</span><span class="nb">bytes</span><span class="p">([</span><span class="n">i</span><span class="p">])]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">256</span><span class="p">)}</span>
+<span class="bp">self</span><span class="o">.</span><span class="n">inverse_byte_shuffle</span> <span class="o">=</span> <span class="p">{</span><span class="n">v</span><span class="p">:</span> <span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">byte_shuffle</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+</code></pre></div>
+
+<p>Neither detail is deep. Both are the kind of thing that makes tokenization "gnarly": small, undocumented decisions, frozen into a model forever because changing them would change every token it has ever seen.</p>
+<h2>Checking your work</h2>
+<p><code>minbpe</code> has a test suite under <code>tests/</code>, run with <code>pytest</code>. It is the quickest way to find out whether your encode and decode are truly inverses of each other, and whether your GPT-4 tokenizer really matches <code>tiktoken</code> on awkward inputs, such as emoji, Korean text, and strings that contain special tokens.</p></section><section class="chapter" data-title="SentencePiece and Llama 2"><h1 id="ch-7">SentencePiece and Llama 2</h1>
+<p><code>tiktoken</code> is not the only tokenizer library in wide use. The other one you will meet constantly is Google's SentencePiece, which is behind the Llama and Mistral families among many others. Unlike <code>tiktoken</code>, it can both train and run a tokenizer, and it is efficient at both. It supports several training algorithms, and one of them is the byte pair encoding we have been building.</p>
+<h2>The order of operations</h2>
+<p>The big difference is subtle enough that Karpathy says it is easiest to understand by example, but it can be stated in a sentence. <code>tiktoken</code> first encodes code points to UTF-8 bytes and then merges bytes. SentencePiece merges <strong>code points</strong> directly.</p>
+<p>It looks at the code points that appear in its training set and runs BPE on those. Code points that are too rare, as judged by a hyperparameter called <code>character_coverage</code>, do not get tokens of their own. When one of them turns up, there are two possibilities. Either it maps to a special unknown token, <code>&lt;unk&gt;</code>, or, if the <code>byte_fallback</code> option is on, it is encoded as UTF-8 and each of its bytes is represented by a special byte token. So SentencePiece is BPE on code points with a fallback to bytes for rare characters. Karpathy finds the <code>tiktoken</code> approach significantly cleaner.</p>
+<h2>A toy tokenizer</h2>
+<p>To make this concrete, train a tiny SentencePiece model. It wants its input in a file, so we write a few sentences of text into <code>toy.txt</code>.</p>
+<p>The first surprise is the number of options. SentencePiece has been around for a long time, tries to handle a great many use cases, and has accumulated some historical baggage along the way; many of its options are irrelevant to BPE (<code>shrinking_factor</code>, for example, belongs to a different algorithm). Karpathy's approach was to open the tokenizer model file that Meta released with Llama 2, read all of the options they used from it, and copy the relevant ones, so that his toy tokenizer is trained as close as possible to the way Llama 2's was.</p>
+<div class="hl"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sentencepiece</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">spm</span>
+
+<span class="n">options</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
+  <span class="c1"># input spec</span>
+  <span class="nb">input</span><span class="o">=</span><span class="s2">"toy.txt"</span><span class="p">,</span>
+  <span class="n">input_format</span><span class="o">=</span><span class="s2">"text"</span><span class="p">,</span>
+  <span class="c1"># output spec</span>
+  <span class="n">model_prefix</span><span class="o">=</span><span class="s2">"tok400"</span><span class="p">,</span>
+  <span class="c1"># algorithm spec</span>
+  <span class="n">model_type</span><span class="o">=</span><span class="s2">"bpe"</span><span class="p">,</span>
+  <span class="n">vocab_size</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span>
+  <span class="c1"># normalization</span>
+  <span class="n">normalization_rule_name</span><span class="o">=</span><span class="s2">"identity"</span><span class="p">,</span>
+  <span class="n">remove_extra_whitespaces</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+  <span class="n">input_sentence_size</span><span class="o">=</span><span class="mi">200000000</span><span class="p">,</span>
+  <span class="n">max_sentence_length</span><span class="o">=</span><span class="mi">4192</span><span class="p">,</span>
+  <span class="n">seed_sentencepiece_size</span><span class="o">=</span><span class="mi">1000000</span><span class="p">,</span>
+  <span class="n">shuffle_input_sentence</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+  <span class="c1"># rare word treatment</span>
+  <span class="n">character_coverage</span><span class="o">=</span><span class="mf">0.99995</span><span class="p">,</span>
+  <span class="n">byte_fallback</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+  <span class="c1"># merge rules</span>
+  <span class="n">split_digits</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+  <span class="n">split_by_unicode_script</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+  <span class="n">split_by_whitespace</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+  <span class="n">split_by_number</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+  <span class="n">max_sentencepiece_length</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+  <span class="n">add_dummy_prefix</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+  <span class="n">allow_whitespace_only_pieces</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+  <span class="c1"># special tokens</span>
+  <span class="n">unk_id</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+  <span class="n">bos_id</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+  <span class="n">eos_id</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+  <span class="n">pad_id</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span>
+  <span class="n">num_threads</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">cpu_count</span><span class="p">(),</span>
+<span class="p">)</span>
+<span class="n">spm</span><span class="o">.</span><span class="n">SentencePieceTrainer</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="o">**</span><span class="n">options</span><span class="p">)</span>
+</code></pre></div>
+
+<p>A few groups of options deserve comment.</p>
+<p><strong>Normalization.</strong> Before large language models, it was common in natural language processing to normalize text: lowercase it, collapse repeated whitespace, and so on. For language models the preference, and certainly Karpathy's as a deep learning person, is not to touch the data at all. Most of these settings are there to switch normalization off.</p>
+<p><strong>Sentences.</strong> SentencePiece thinks of its training data as a collection of independent sentences, with a maximum length, a number to sample, and shuffling. Karpathy finds this an odd fit for language models. Raw data is a stream of text, and it is genuinely hard to say what a sentence is, let alone in every language. He would rather treat a file as one long stream of bytes.</p>
+<p><strong>Splitting rules.</strong> Options such as <code>split_digits</code> and <code>split_by_whitespace</code> play roughly the role that the regex pattern plays in <code>tiktoken</code>: they keep certain categories from merging with each other.</p>
+<p><strong>Special tokens.</strong> SentencePiece hardcodes an unknown token, a beginning-of-sentence token, an end-of-sentence token and a padding token. As far as Karpathy can tell, the unknown token must exist. Here padding is switched off by giving it id -1.</p>
+<h2>Reading the vocabulary</h2>
+<p>Training writes <code>tok400.model</code> and <code>tok400.vocab</code>. Load the model and list its vocabulary in order:</p>
+<div class="hl"><pre><span></span><code><span class="n">sp</span> <span class="o">=</span> <span class="n">spm</span><span class="o">.</span><span class="n">SentencePieceProcessor</span><span class="p">()</span>
+<span class="n">sp</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"tok400.model"</span><span class="p">)</span>
+<span class="n">vocab</span> <span class="o">=</span> <span class="p">[[</span><span class="n">sp</span><span class="o">.</span><span class="n">id_to_piece</span><span class="p">(</span><span class="n">idx</span><span class="p">),</span> <span class="n">idx</span><span class="p">]</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">get_piece_size</span><span class="p">())]</span>
+</code></pre></div>
+
+<p>The order is instructive. First come the special tokens, then the 256 byte tokens (present because byte fallback is on), then the merged pieces, and finally the individual code points seen in training:</p>
+<div class="hl"><pre><span></span><code>[['&lt;unk&gt;', 0], ['&lt;s&gt;', 1], ['&lt;/s&gt;', 2], ['&lt;0x00&gt;', 3], ['&lt;0x01&gt;', 4], ...
+ ['&lt;0xFE&gt;', 257], ['&lt;0xFF&gt;', 258], ['en', 259], ['▁t', 260], ['ce', 261], ...
+ ['P', 394], ['S', 395], ['z', 396], ['v', 397], ['(', 398], [')', 399]]
+</code></pre></div>
+
+<p>The merges section lists only the parent pieces, not the pairs they came from. The code-point section contains every character in the training text, except any too rare to pass <code>character_coverage</code>, which would be dropped.</p>
+<h2>Byte fallback in action</h2>
+<p>Now encode a string that includes characters the tokenizer has never seen, such as Korean:</p>
+<div class="hl"><pre><span></span><code><span class="n">ids</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"hello 안녕하세요"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">sp</span><span class="o">.</span><span class="n">id_to_piece</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">])</span>
+<span class="c1"># [370, 386, 371, 352, 377, 370, 239, 152, 139, 238, 136, 152, ...]</span>
+<span class="c1"># ['▁', 'h', 'e', 'll', 'o', '▁', '&lt;0xEC&gt;', '&lt;0x95&gt;', '&lt;0x88&gt;',</span>
+<span class="c1">#  '&lt;0xEB&gt;', '&lt;0x85&gt;', '&lt;0x95&gt;', ...]</span>
+</code></pre></div>
+
+<p>The Korean characters were not in the training text, so they have no code-point tokens. Because byte fallback is on, SentencePiece encodes them as UTF-8 and emits one byte token per byte. The ids are the byte values shifted up by three, since the three special tokens occupy ids 0 to 2.</p>
+<p>Retrain with <code>byte_fallback=False</code> and two things change. The byte tokens vanish from the vocabulary, freeing room for more merges. And the Korean text is no longer representable:</p>
+<div class="hl"><pre><span></span><code>[370, 244, 343, 370, 0]
+['▁', 'he', 'llo', '▁', '&lt;unk&gt;']
+</code></pre></div>
+
+<p>The whole unfamiliar word has become token 0, <code>&lt;unk&gt;</code>. That is a poor thing to feed a language model: every rare string, whatever it was, collapses into the same token. Llama 2 uses byte fallback, which Karpathy considers the right call.</p>
+<h2>The dummy prefix</h2>
+<p>Notice also that spaces appear as "▁", a bold underscore-like character. Karpathy is not sure why SentencePiece displays whitespace this way, but the more interesting question is why there is a "▁" in front of "hello" at all, when the input started with "h".</p>
+<p>The answer is the option <code>add_dummy_prefix=True</code>. Recall from Chapter 1 that, in <code>tiktoken</code>, "world" at the start of a text and " world" after a space are different tokens with different ids, and the model has to learn that they mean the same thing. The dummy prefix is an attempt to reduce that problem. As a preprocessing step, SentencePiece adds a space to the start of the text, so that a word at the beginning looks the same as a word in the middle. Llama 2 has this option switched on.</p>
+<h2>Verdict</h2>
+<p>Karpathy's summary is mixed. SentencePiece is widely used in industry because it is efficient and can both train and encode. But it carries historical baggage and concepts he finds confusing and potentially hazardous, such as the notion of a sentence and its maximum length. The mandatory unknown token and the way byte fallback is bolted on strike him as inelegant. And the documentation is thin: understanding it took him a lot of experimenting and visualising. Still, if you want to train your own tokenizer today, it is a capable tool, and copying Meta's Llama 2 settings is a sensible starting point.</p></section><section class="chapter" data-title="Choosing the vocabulary size"><h1 id="ch-8">Choosing the vocabulary size</h1>
+<p>As the lecture starts to wind down, Karpathy returns to a question that has come up several times: how large should the vocabulary be? To answer it he goes back to the GPT model built in his previous lecture and looks for every place where the vocabulary size appears.</p>
+<h2>Where vocabulary size lives in a Transformer</h2>
+<p>In that small model the vocabulary size was about 65, one entry per character. Search the code for <code>vocab_size</code> and it turns out to matter in only two places.</p>
+<p>The first is the <strong>token embedding table</strong> at the input: a two-dimensional array with one row per token, each row a trainable vector whose length is the model's embedding dimension. Every extra token adds a row.</p>
+<p>The second is the <strong>language modelling head</strong> at the output: the final linear layer that turns the Transformer's last hidden state into logits, one score per possible next token, which the softmax turns into probabilities. Every extra token adds one more output, which means one more dot product at every position.</p>
+<p>Everything in between, the attention and feed-forward layers that make up most of the model, does not care how big the vocabulary is.</p>
+<h2>Why not make it huge</h2>
+<p>If more tokens compress text better, why not use a million? Karpathy gives several reasons.</p>
+<ul>
+<li><strong>Compute.</strong> The embedding table and, more importantly, the output layer grow linearly with the vocabulary. The final layer becomes more expensive with every token.</li>
+<li><strong>Undertraining.</strong> With a very large vocabulary each individual token appears more rarely in the training data. Its embedding row and output weights get fewer updates, and may end up poorly trained simply because the token does not come up often enough.</li>
+<li><strong>Too much per token.</strong> Larger vocabularies make sequences shorter, which is good: the model can attend over more text. But each token then stands for a larger chunk of text, and there is a worry that too much information is being squeezed into a single position, more than one forward pass of the Transformer can properly process. Put another way, the model gets less "time to think" per character.</li>
+</ul>
+<p>In the end it is an empirical hyperparameter. In state-of-the-art models today it tends to fall in the high tens of thousands, up to around 100,000.</p>
+<h2>Adding tokens to a trained model</h2>
+<p>A related, and common, question is how to extend the vocabulary of a model that has already been trained. Fine-tuning a base model into a chat assistant like ChatGPT introduces many new special tokens for the structure of conversations and the metadata around them. People also add tokens for tools, such as using a browser. The temptation to add tokens for all kinds of new functionality is strong.</p>
+<p>It is entirely possible, and it is the model surgery described in Chapter 5: add rows to the embedding table, initialised with small random numbers, and extend the output layer's weights so the model can produce probabilities for the new tokens. Both are simple resizing operations. A common recipe is to freeze the base model and train only the new parameters, though you are free to choose which parts to freeze and which to train.</p>
+<h2>Learning new tokens: gist tokens</h2>
+<p>Adding tokens opens up a whole design space beyond special markers, and Karpathy gives one example. A paper on learning to compress prompts with "gist tokens" starts from a practical problem: some applications rely on very long prompts, which are slow and expensive because the model must process them and attend over them every time.</p>
+<p>The idea is to introduce a few new tokens and train only their embeddings, keeping the whole model frozen. They are trained by distillation, so that the model given the new tokens behaves the same as the model given the long prompt. At test time you drop the long prompt and use the gist tokens in its place, with almost the same performance. It belongs to the family of parameter-efficient fine-tuning methods, but here nothing in the model is trained, not even small adapter weights; the only parameters being learned are token embeddings.</p>
+<h2>Tokens for images, video and audio</h2>
+<p>The last topic in this part of the lecture is multimodality. There is a great deal of interest in Transformers that take not only text but images, video and audio as input, and that can produce them as output. One might expect this to demand a fundamentally different architecture.</p>
+<p>The direction people seem to be converging on is the opposite: keep the Transformer and tokenize the other modalities, then treat everything as if it were text tokens. An image can be cut into pieces and mapped to integers, which become its tokens. These can be hard tokens, forced to be discrete integers, or soft tokens that are not discrete but are pushed through a bottleneck, as in an autoencoder. OpenAI's Sora, which impressed a great many people, describes the same idea: where language models have text tokens, Sora has visual patches. Videos are chunked into tokens with their own vocabulary, which can then be processed by autoregressive models as discrete tokens, or by diffusion models as soft ones.</p>
+<p>All of this is active research and outside the scope of the lecture, but the takeaway is that tokenization is not only a text problem. It is the general question of how to turn the world into something a Transformer can consume.</p></section><section class="chapter" data-title="The quirks, explained"><h1 id="ch-9">The quirks, explained</h1>
+<p>With the algorithm understood, the lecture returns to the list of symptoms from Chapter 1 and takes them one at a time. Most of them now explain themselves.</p>
+<h2>Spelling and string manipulation</h2>
+<p>Some tokens are long. Browsing the GPT-4 vocabulary, Karpathy finds that ".DefaultCellStyle" is a single token, a lot of characters crammed into one integer. If the model sees the whole thing as one atom, it has no direct view of its letters, so he suspects it will be bad at questions about its spelling.</p>
+<p>It is. Asked how many letters "l" there are in ".DefaultCellStyle", GPT-4 answers three. The correct answer is four. Asked to reverse the string, it gives a jumble.</p>
+<p>Then he tries a different approach. First, he asks, print every character separated by spaces; then reverse that list. This time both steps come out right. Once the string has been written out as individual characters, each one becomes its own token, and reversing a list of tokens is something the model can do. The task was never beyond it. The tokenization was hiding the letters.</p>
+<h2>Non-English languages</h2>
+<p>Part of the gap is that models see less non-English data during training. But the tokenizer is also trained on less of it, so other languages get shorter, less efficient chunks. "Hello how are you" is 5 tokens; its Korean translation is 15, a threefold blow-up. Even "안녕하세요", the everyday Korean greeting, takes three tokens where English "hello" takes one. Everything is stretched out and diffuse, and that is part of why models do worse in these languages.</p>
+<h2>Arithmetic</h2>
+<p>Addition, done by hand, is an algorithm over individual digits: add the ones, carry, add the tens, and so on. A model needs to refer to specific digits to do it. But numbers are tokenized according to whatever happened to merge during tokenizer training. A blog post titled "Integer tokenization is insane" maps this out systematically for GPT-2. Four-digit numbers are sometimes a single token, and otherwise split as 1 and 3 digits, 2 and 2, or 3 and 1, in an essentially arbitrary pattern. That the model can do arithmetic at all through this is remarkable, but it is a real headwind. It is one reason Meta's Llama 2 tokenizer splits every number into individual digits (the <code>split_digits</code> option from Chapter 7).</p>
+<h2>GPT-2 and Python</h2>
+<p>Partly this is the model, its data and its size. But partly, as we saw in Chapter 1, it is tokenization: under GPT-2 every space of indentation is its own token, so Python code is extremely wasteful of context. Karpathy calls this almost a tokenization bug in GPT-2, and GPT-4's tokenizer fixed it.</p>
+<h2>Halting at end-of-text</h2>
+<p>Ask GPT-4 to print the string <code>&lt;|endoftext|&gt;</code> and something goes wrong. It asks which string you mean, behaves as if it cannot see it, and when told explicitly what the string is, simply does not print it. Karpathy does not know what OpenAI does under the hood, but one plausible explanation is that somewhere the user's text is being encoded with special tokens allowed, so the characters are turned into the real special token instead of being spelled out. User input is attacker-controlled text and should never be parsed for special tokens. Whatever the cause, knowing about special tokens gives you an attack surface: if you want to confuse a model, try feeding it special tokens and see what breaks.</p>
+<h2>The trailing whitespace warning</h2>
+<p>This one Karpathy describes as a lot of fun. In the OpenAI playground, using a completion model (closer to a base model than a chat model: it simply continues the token sequence), give it "Here's a tagline for an ice cream shop" and it completes happily. Add a space at the end of the prompt and the playground warns that the text ends in a trailing space, which causes worse performance due to how the API splits text into tokens.</p>
+<p>Here is why. Imagine a tagline following that sentence in some document on the internet. In GPT's tokenizers a space is usually the <em>prefix</em> of the next word, so the first word of the tagline would be a token like " Oh", with its space included. When the prompt ends without a space, the model can sample exactly that token. When the prompt ends with a space, that space becomes its own token, 220, sitting at the end of the sequence. Now the model is in a situation it has almost never seen in training: a lone space token where it would normally have produced a space-plus-word token. The first token of the answer has effectively been split in two, the input is out of distribution, and arbitrary bad things can happen.</p>
+<p>The same thing happens with long tokens. ".DefaultCellStyle" is a single token, so the model has essentially never seen ".DefaultCellSty" without the "le". Give it that partial string to complete and it immediately predicts the end of the sequence, producing nothing; the playground reports that the completion began with a stop sequence. Try again and the completion gets flagged as possibly violating usage policies. The model is far off its training distribution and does not know what to do. Karpathy calls this the problem of partial tokens.</p>
+<p>There is evidence that OpenAI knows. Search the Rust source of <code>tiktoken</code> for "unstable" and you find a good deal of undocumented code for handling "unstable tokens". What a completion API really ought to do with a prompt that ends mid-token is not append the next whole token, but search over continuations of characters that would be likely if the text were re-tokenized. It is a hairy topic, and one Karpathy says might deserve a video of its own.</p>
+<h2>SolidGoldMagikarp</h2>
+<p>Karpathy saves his favourite for last. It comes from a blog post that has become famous among people who work on language models. Its author clustered the tokens of GPT's embedding table and found a cluster of very strange ones, such as " SolidGoldMagikarp", " StreamerBot" and similar strings that look like nothing a normal vocabulary should contain.</p>
+<p>The plot thickens when you ask the model about them. A harmless request, such as asking it to repeat the string "SolidGoldMagikarp" back, produces broken behaviour: evasion ("I can't hear you"), hallucinated answers, odd humour, even insults directed at the user. Including these strings in a prompt makes the model go haywire, sometimes in ways that break its usual safety behaviour.</p>
+<p>The explanation, though Karpathy notes it has not been definitively established, comes back to the tokenizer being a separate stage with its own training data. SolidGoldMagikarp is a Reddit username. If the tokenizer's training data included a lot of Reddit text in which this user was mentioned often, the string would be merged into a single dedicated token, one of GPT-2's 50,000. If the language model's own training data did not include that Reddit text, the token would never appear in it. Its row in the embedding table would be initialised randomly at the start of training and then never updated, because a token that never occurs never takes part in a forward or backward pass.</p>
+<p>Karpathy compares it to unallocated memory in a C program. At test time, using the token plucks out an untrained row of the embedding table and feeds it to the Transformer, and the result is undefined behaviour. Every token in that strange cluster is a candidate for the same effect, because they are all, for the model, completely out of distribution.</p>
+<h2>YAML versus JSON</h2>
+<p>The last point is more practical. Different formats, representations and languages have different token efficiency. Karpathy's example is the same structured data written as JSON and as YAML: 116 tokens in JSON, 99 in YAML. In a world where you pay per token, both in money and in context length, it is worth preferring the denser format, and more generally worth measuring. His advice is to spend time in the Tiktokenizer app comparing the token cost of different formats and settings.</p></section><section class="chapter" data-title="Final recommendations"><h1 id="ch-10">Final recommendations</h1>
+<p>Karpathy ends the lecture where he began: tokenization is tedious, irritating, and his least favourite stage of working with language models. But it should not be brushed off. It is full of sharp edges, security problems and safety problems, up to and including feeding the equivalent of unallocated memory into a model. It is worth understanding. And, he adds, eternal glory goes to whoever manages to get rid of it.</p>
+<p>Until then, his practical advice comes in three parts.</p>
+<p><strong>If you can reuse GPT-4's tokenizer, do.</strong> If your application can use the GPT-4 vocabulary, use it, and use <code>tiktoken</code> to run it, since it is an efficient and pleasant library for inference. He likes the byte-level BPE approach that <code>tiktoken</code> and OpenAI use.</p>
+<p><strong>If you must train your own vocabulary today, use SentencePiece with BPE, carefully.</strong> He is not a fan: he dislikes its byte fallback, he dislikes that it runs BPE on code points rather than bytes, and it has a great many settings that are easy to miscalibrate, for example cropping your sentences because of a parameter you did not fully understand. Copy Meta's Llama 2 settings exactly, or spend real time with the hyperparameters and the source code to be sure they are right. Even configured correctly, he considers the algorithm inferior to the byte-level approach.</p>
+<p><strong>What we really want is <code>tiktoken</code> with training code.</strong> That does not exist yet. <code>minbpe</code> is an implementation of the idea, but it is written in Python and is not yet efficient. Perhaps the best plan, if you need to train a vocabulary, is to wait for <code>minbpe</code> to become as efficient as possible, which he hopes to work on.</p>
+<p>He mentions there may one day be an even more detailed, even drier, follow-up. For now, the lecture stops here, and so does this book. The appendix that follows contains the complete <code>minbpe</code> source code that the chapters have been quoting.</p></section><section class="appendix" data-title="The minbpe source code"><h1 id="ch-11">The minbpe source code</h1>
+<p>The complete code for the two tokenizers built in this book, as published in the <code>minbpe</code> repository. It is reproduced under the MIT License.</p>
+<h2>minbpe/base.py</h2>
+<div class="hl"><pre><span></span><code><span class="sd">"""</span>
+<span class="sd">Contains the base Tokenizer class and a few common helper functions.</span>
+<span class="sd">The base class also contains the (common) save/load functionality.</span>
+<span class="sd">It would be possible to be a lot more strict about the interface and</span>
+<span class="sd">e.g. isolating all regex/pattern parts to the RegexTokenizer, but</span>
+<span class="sd">some concessions are made for simplicity.</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">unicodedata</span>
+
+<span class="c1"># -----------------------------------------------------------------------------</span>
+<span class="c1"># a few helper functions useful for both BasicTokenizer and RegexTokenizer</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_stats</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">counts</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Given a list of integers, return a dictionary of counts of consecutive pairs</span>
+<span class="sd">    Example: [1, 2, 3, 1, 2] -&gt; {(1, 2): 2, (2, 3): 1, (3, 1): 1}</span>
+<span class="sd">    Optionally allows to update an existing dictionary of counts</span>
+<span class="sd">    """</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="p">{}</span> <span class="k">if</span> <span class="n">counts</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">counts</span>
+    <span class="k">for</span> <span class="n">pair</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">ids</span><span class="p">[</span><span class="mi">1</span><span class="p">:]):</span> <span class="c1"># iterate consecutive elements</span>
+        <span class="n">counts</span><span class="p">[</span><span class="n">pair</span><span class="p">]</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pair</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">counts</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">merge</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">pair</span><span class="p">,</span> <span class="n">idx</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    In the list of integers (ids), replace all consecutive occurrences</span>
+<span class="sd">    of pair with the new integer token idx</span>
+<span class="sd">    Example: ids=[1, 2, 3, 1, 2], pair=(1, 2), idx=4 -&gt; [4, 3, 4]</span>
+<span class="sd">    """</span>
+    <span class="n">newids</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">):</span>
+        <span class="c1"># if not at the very last position AND the pair matches, replace it</span>
+        <span class="k">if</span> <span class="n">ids</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="n">pair</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">and</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">ids</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">pair</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+            <span class="n">newids</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span>
+            <span class="n">i</span> <span class="o">+=</span> <span class="mi">2</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">newids</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ids</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+            <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">newids</span>
+
+<span class="c1"># first two helper functions...</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">replace_control_characters</span><span class="p">(</span><span class="n">s</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="c1"># we don't want to print control characters</span>
+    <span class="c1"># which distort the output (e.g. \n or much worse)</span>
+    <span class="c1"># https://stackoverflow.com/questions/4324790/removing-control-characters-from-a-string-in-python/19016117#19016117</span>
+    <span class="c1"># http://www.unicode.org/reports/tr44/#GC_Values_Table</span>
+    <span class="n">chars</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">s</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">category</span><span class="p">(</span><span class="n">ch</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"C"</span><span class="p">:</span>
+            <span class="n">chars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ch</span><span class="p">)</span> <span class="c1"># this character is ok</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">chars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\\</span><span class="s2">u</span><span class="si">{</span><span class="nb">ord</span><span class="p">(</span><span class="n">ch</span><span class="p">)</span><span class="si">:</span><span class="s2">04x</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="c1"># escape</span>
+    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chars</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">render_token</span><span class="p">(</span><span class="n">t</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="c1"># pretty print a token, escaping control characters</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">'utf-8'</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s1">'replace'</span><span class="p">)</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">replace_control_characters</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">s</span>
+
+<span class="c1"># -----------------------------------------------------------------------------</span>
+<span class="c1"># the base Tokenizer class</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Tokenizer</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Base class for Tokenizers"""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># default: vocab size of 256 (all bytes), no merges, no patterns</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">merges</span> <span class="o">=</span> <span class="p">{}</span> <span class="c1"># (int, int) -&gt; int</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pattern</span> <span class="o">=</span> <span class="s2">""</span> <span class="c1"># str</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">special_tokens</span> <span class="o">=</span> <span class="p">{}</span> <span class="c1"># str -&gt; int, e.g. {'&lt;|endoftext|&gt;': 100257}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vocab</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_vocab</span><span class="p">()</span> <span class="c1"># int -&gt; bytes</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">train</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="c1"># Tokenizer can train a vocabulary of size vocab_size from text</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">encode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+        <span class="c1"># Tokenizer can encode a string into a list of integers</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ids</span><span class="p">):</span>
+        <span class="c1"># Tokenizer can decode a list of integers into a string</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_build_vocab</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># vocab is simply and deterministically derived from merges</span>
+        <span class="n">vocab</span> <span class="o">=</span> <span class="p">{</span><span class="n">idx</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">([</span><span class="n">idx</span><span class="p">])</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">256</span><span class="p">)}</span>
+        <span class="k">for</span> <span class="p">(</span><span class="n">p0</span><span class="p">,</span> <span class="n">p1</span><span class="p">),</span> <span class="n">idx</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">merges</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">vocab</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">vocab</span><span class="p">[</span><span class="n">p0</span><span class="p">]</span> <span class="o">+</span> <span class="n">vocab</span><span class="p">[</span><span class="n">p1</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">special</span><span class="p">,</span> <span class="n">idx</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">special_tokens</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">vocab</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">special</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">vocab</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_prefix</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Saves two files: file_prefix.vocab and file_prefix.model</span>
+<span class="sd">        This is inspired (but not equivalent to!) sentencepiece's model saving:</span>
+<span class="sd">        - model file is the critical one, intended for load()</span>
+<span class="sd">        - vocab file is just a pretty printed version for human inspection only</span>
+<span class="sd">        """</span>
+        <span class="c1"># write the model: to be used in load() later</span>
+        <span class="n">model_file</span> <span class="o">=</span> <span class="n">file_prefix</span> <span class="o">+</span> <span class="s2">".model"</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">model_file</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="c1"># write the version, pattern and merges, that's all that's needed</span>
+            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"minbpe v1</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">pattern</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+            <span class="c1"># write the special tokens, first the number of them, then each one</span>
+            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">special_tokens</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">special</span><span class="p">,</span> <span class="n">idx</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">special_tokens</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">special</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+            <span class="c1"># the merges dict</span>
+            <span class="k">for</span> <span class="n">idx1</span><span class="p">,</span> <span class="n">idx2</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">merges</span><span class="p">:</span>
+                <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">idx1</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">idx2</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="c1"># write the vocab: for the human to look at</span>
+        <span class="n">vocab_file</span> <span class="o">=</span> <span class="n">file_prefix</span> <span class="o">+</span> <span class="s2">".vocab"</span>
+        <span class="n">inverted_merges</span> <span class="o">=</span> <span class="p">{</span><span class="n">idx</span><span class="p">:</span> <span class="n">pair</span> <span class="k">for</span> <span class="n">pair</span><span class="p">,</span> <span class="n">idx</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">merges</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">vocab_file</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">token</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">vocab</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="c1"># note: many tokens may be partial utf-8 sequences</span>
+                <span class="c1"># and cannot be decoded into valid strings. Here we're using</span>
+                <span class="c1"># errors='replace' to replace them with the replacement char �.</span>
+                <span class="c1"># this also means that we couldn't possibly use .vocab in load()</span>
+                <span class="c1"># because decoding in this way is a lossy operation!</span>
+                <span class="n">s</span> <span class="o">=</span> <span class="n">render_token</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+                <span class="c1"># find the children of this token, if any</span>
+                <span class="k">if</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">inverted_merges</span><span class="p">:</span>
+                    <span class="c1"># if this token has children, render it nicely as a merge</span>
+                    <span class="n">idx0</span><span class="p">,</span> <span class="n">idx1</span> <span class="o">=</span> <span class="n">inverted_merges</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+                    <span class="n">s0</span> <span class="o">=</span> <span class="n">render_token</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vocab</span><span class="p">[</span><span class="n">idx0</span><span class="p">])</span>
+                    <span class="n">s1</span> <span class="o">=</span> <span class="n">render_token</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vocab</span><span class="p">[</span><span class="n">idx1</span><span class="p">])</span>
+                    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">s0</span><span class="si">}</span><span class="s2">][</span><span class="si">{</span><span class="n">s1</span><span class="si">}</span><span class="s2">] -&gt; [</span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="c1"># otherwise this is leaf token, just print it</span>
+                    <span class="c1"># (this should just be the first 256 tokens, the bytes)</span>
+                    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model_file</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Inverse of save() but only for the model file"""</span>
+        <span class="k">assert</span> <span class="n">model_file</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">".model"</span><span class="p">)</span>
+        <span class="c1"># read the model file</span>
+        <span class="n">merges</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">special_tokens</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="mi">256</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">model_file</span><span class="p">,</span> <span class="s1">'r'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="c1"># read the version</span>
+            <span class="n">version</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="k">assert</span> <span class="n">version</span> <span class="o">==</span> <span class="s2">"minbpe v1"</span>
+            <span class="c1"># read the pattern</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">pattern</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="c1"># read the special tokens</span>
+            <span class="n">num_special</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+            <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_special</span><span class="p">):</span>
+                <span class="n">special</span><span class="p">,</span> <span class="n">special_idx</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+                <span class="n">special_tokens</span><span class="p">[</span><span class="n">special</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">special_idx</span><span class="p">)</span>
+            <span class="c1"># read the merges</span>
+            <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+                <span class="n">idx1</span><span class="p">,</span> <span class="n">idx2</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+                <span class="n">merges</span><span class="p">[(</span><span class="n">idx1</span><span class="p">,</span> <span class="n">idx2</span><span class="p">)]</span> <span class="o">=</span> <span class="n">idx</span>
+                <span class="n">idx</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">merges</span> <span class="o">=</span> <span class="n">merges</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">special_tokens</span> <span class="o">=</span> <span class="n">special_tokens</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vocab</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_vocab</span><span class="p">()</span>
+</code></pre></div>
+
+<h2>minbpe/basic.py</h2>
+<div class="hl"><pre><span></span><code><span class="sd">"""</span>
+<span class="sd">Minimal (byte-level) Byte Pair Encoding tokenizer.</span>
+
+<span class="sd">Algorithmically follows along the GPT tokenizer:</span>
+<span class="sd">https://github.com/openai/gpt-2/blob/master/src/encoder.py</span>
+
+<span class="sd">But:</span>
+<span class="sd">- Does not handle the regular expression splitting pattern.</span>
+<span class="sd">- Does not handle any special tokens.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tokenizer</span><span class="p">,</span> <span class="n">get_stats</span><span class="p">,</span> <span class="n">merge</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">BasicTokenizer</span><span class="p">(</span><span class="n">Tokenizer</span><span class="p">):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">train</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="n">vocab_size</span> <span class="o">&gt;=</span> <span class="mi">256</span>
+        <span class="n">num_merges</span> <span class="o">=</span> <span class="n">vocab_size</span> <span class="o">-</span> <span class="mi">256</span>
+
+        <span class="c1"># input text preprocessing</span>
+        <span class="n">text_bytes</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="c1"># raw bytes</span>
+        <span class="n">ids</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">text_bytes</span><span class="p">)</span> <span class="c1"># list of integers in range 0..255</span>
+
+        <span class="c1"># iteratively merge the most common pairs to create new tokens</span>
+        <span class="n">merges</span> <span class="o">=</span> <span class="p">{}</span> <span class="c1"># (int, int) -&gt; int</span>
+        <span class="n">vocab</span> <span class="o">=</span> <span class="p">{</span><span class="n">idx</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">([</span><span class="n">idx</span><span class="p">])</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">256</span><span class="p">)}</span> <span class="c1"># int -&gt; bytes</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_merges</span><span class="p">):</span>
+            <span class="c1"># count up the number of times every consecutive pair appears</span>
+            <span class="n">stats</span> <span class="o">=</span> <span class="n">get_stats</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span>
+            <span class="c1"># find the pair with the highest count</span>
+            <span class="n">pair</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">stats</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">stats</span><span class="o">.</span><span class="n">get</span><span class="p">)</span>
+            <span class="c1"># mint a new token: assign it the next available id</span>
+            <span class="n">idx</span> <span class="o">=</span> <span class="mi">256</span> <span class="o">+</span> <span class="n">i</span>
+            <span class="c1"># replace all occurrences of pair in ids with idx</span>
+            <span class="n">ids</span> <span class="o">=</span> <span class="n">merge</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">pair</span><span class="p">,</span> <span class="n">idx</span><span class="p">)</span>
+            <span class="c1"># save the merge</span>
+            <span class="n">merges</span><span class="p">[</span><span class="n">pair</span><span class="p">]</span> <span class="o">=</span> <span class="n">idx</span>
+            <span class="n">vocab</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">vocab</span><span class="p">[</span><span class="n">pair</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">+</span> <span class="n">vocab</span><span class="p">[</span><span class="n">pair</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
+            <span class="c1"># prints</span>
+            <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"merge </span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">num_merges</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">pair</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">vocab</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="si">}</span><span class="s2">) had </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="n">pair</span><span class="p">]</span><span class="si">}</span><span class="s2"> occurrences"</span><span class="p">)</span>
+
+        <span class="c1"># save class variables</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">merges</span> <span class="o">=</span> <span class="n">merges</span> <span class="c1"># used in encode()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vocab</span> <span class="o">=</span> <span class="n">vocab</span>   <span class="c1"># used in decode()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ids</span><span class="p">):</span>
+        <span class="c1"># given ids (list of integers), return Python string</span>
+        <span class="n">text_bytes</span> <span class="o">=</span> <span class="sa">b</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vocab</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">)</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">text_bytes</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"replace"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">text</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">encode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+        <span class="c1"># given a string text, return the token ids</span>
+        <span class="n">text_bytes</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="c1"># raw bytes</span>
+        <span class="n">ids</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">text_bytes</span><span class="p">)</span> <span class="c1"># list of integers in range 0..255</span>
+        <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="c1"># find the pair with the lowest merge index</span>
+            <span class="n">stats</span> <span class="o">=</span> <span class="n">get_stats</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span>
+            <span class="n">pair</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">stats</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">merges</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)))</span>
+            <span class="c1"># subtle: if there are no more merges available, the key will</span>
+            <span class="c1"># result in an inf for every single pair, and the min will be</span>
+            <span class="c1"># just the first pair in the list, arbitrarily</span>
+            <span class="c1"># we can detect this terminating case by a membership check</span>
+            <span class="k">if</span> <span class="n">pair</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">merges</span><span class="p">:</span>
+                <span class="k">break</span> <span class="c1"># nothing else can be merged anymore</span>
+            <span class="c1"># otherwise let's merge the best pair (lowest merge index)</span>
+            <span class="n">idx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">merges</span><span class="p">[</span><span class="n">pair</span><span class="p">]</span>
+            <span class="n">ids</span> <span class="o">=</span> <span class="n">merge</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">pair</span><span class="p">,</span> <span class="n">idx</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">ids</span>
+</code></pre></div>
+
+<h2>minbpe/regex.py</h2>
+<div class="hl"><pre><span></span><code><span class="sd">"""</span>
+<span class="sd">Minimal (byte-level) Byte Pair Encoding tokenizer.</span>
+
+<span class="sd">Algorithmically follows along the GPT tokenizer:</span>
+<span class="sd">https://github.com/openai/gpt-2/blob/master/src/encoder.py</span>
+
+<span class="sd">Unlike BasicTokenizer:</span>
+<span class="sd">- RegexTokenizer handles an optional regex splitting pattern.</span>
+<span class="sd">- RegexTokenizer handles optional special tokens.</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">regex</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tokenizer</span><span class="p">,</span> <span class="n">get_stats</span><span class="p">,</span> <span class="n">merge</span>
+
+
+<span class="c1"># the main GPT text split patterns, see</span>
+<span class="c1"># https://github.com/openai/tiktoken/blob/main/tiktoken_ext/openai_public.py</span>
+<span class="n">GPT2_SPLIT_PATTERN</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"""'(?:[sdmt]|ll|ve|re)| ?\p</span><span class="si">{L}</span><span class="s2">+| ?\p</span><span class="si">{N}</span><span class="s2">+| ?[^\s\p</span><span class="si">{L}</span><span class="s2">\p</span><span class="si">{N}</span><span class="s2">]+|\s+(?!\S)|\s+"""</span>
+<span class="n">GPT4_SPLIT_PATTERN</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"""'(?i:[sdmt]|ll|ve|re)|[^\r\n\p</span><span class="si">{L}</span><span class="s2">\p</span><span class="si">{N}</span><span class="s2">]?+\p</span><span class="si">{L}</span><span class="s2">+|\p</span><span class="si">{N}</span><span class="s2">{1,3}| ?[^\s\p</span><span class="si">{L}</span><span class="s2">\p</span><span class="si">{N}</span><span class="s2">]++[\r\n]*|\s*[\r\n]|\s+(?!\S)|\s+"""</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">RegexTokenizer</span><span class="p">(</span><span class="n">Tokenizer</span><span class="p">):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pattern</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        - pattern: optional string to override the default (GPT-4 split pattern)</span>
+<span class="sd">        - special_tokens: str -&gt; int dictionary of special tokens</span>
+<span class="sd">          example: {'&lt;|endoftext|&gt;': 100257}</span>
+<span class="sd">        """</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pattern</span> <span class="o">=</span> <span class="n">GPT4_SPLIT_PATTERN</span> <span class="k">if</span> <span class="n">pattern</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">pattern</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">compiled_pattern</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pattern</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">special_tokens</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">inverse_special_tokens</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">train</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="n">vocab_size</span> <span class="o">&gt;=</span> <span class="mi">256</span>
+        <span class="n">num_merges</span> <span class="o">=</span> <span class="n">vocab_size</span> <span class="o">-</span> <span class="mi">256</span>
+
+        <span class="c1"># split the text up into text chunks</span>
+        <span class="n">text_chunks</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">compiled_pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+
+        <span class="c1"># input text preprocessing</span>
+        <span class="n">ids</span> <span class="o">=</span> <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">ch</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">))</span> <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">text_chunks</span><span class="p">]</span>
+
+        <span class="c1"># iteratively merge the most common pairs to create new tokens</span>
+        <span class="n">merges</span> <span class="o">=</span> <span class="p">{}</span> <span class="c1"># (int, int) -&gt; int</span>
+        <span class="n">vocab</span> <span class="o">=</span> <span class="p">{</span><span class="n">idx</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">([</span><span class="n">idx</span><span class="p">])</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">256</span><span class="p">)}</span> <span class="c1"># idx -&gt; bytes</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_merges</span><span class="p">):</span>
+            <span class="c1"># count the number of times every consecutive pair appears</span>
+            <span class="n">stats</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="k">for</span> <span class="n">chunk_ids</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">:</span>
+                <span class="c1"># passing in stats will update it in place, adding up counts</span>
+                <span class="n">get_stats</span><span class="p">(</span><span class="n">chunk_ids</span><span class="p">,</span> <span class="n">stats</span><span class="p">)</span>
+            <span class="c1"># find the pair with the highest count</span>
+            <span class="n">pair</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">stats</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">stats</span><span class="o">.</span><span class="n">get</span><span class="p">)</span>
+            <span class="c1"># mint a new token: assign it the next available id</span>
+            <span class="n">idx</span> <span class="o">=</span> <span class="mi">256</span> <span class="o">+</span> <span class="n">i</span>
+            <span class="c1"># replace all occurrences of pair in ids with idx</span>
+            <span class="n">ids</span> <span class="o">=</span> <span class="p">[</span><span class="n">merge</span><span class="p">(</span><span class="n">chunk_ids</span><span class="p">,</span> <span class="n">pair</span><span class="p">,</span> <span class="n">idx</span><span class="p">)</span> <span class="k">for</span> <span class="n">chunk_ids</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">]</span>
+            <span class="c1"># save the merge</span>
+            <span class="n">merges</span><span class="p">[</span><span class="n">pair</span><span class="p">]</span> <span class="o">=</span> <span class="n">idx</span>
+            <span class="n">vocab</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">vocab</span><span class="p">[</span><span class="n">pair</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">+</span> <span class="n">vocab</span><span class="p">[</span><span class="n">pair</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
+            <span class="c1"># prints</span>
+            <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"merge </span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">num_merges</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">pair</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">vocab</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="si">}</span><span class="s2">) had </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="n">pair</span><span class="p">]</span><span class="si">}</span><span class="s2"> occurrences"</span><span class="p">)</span>
+
+        <span class="c1"># save class variables</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">merges</span> <span class="o">=</span> <span class="n">merges</span> <span class="c1"># used in encode()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vocab</span> <span class="o">=</span> <span class="n">vocab</span>   <span class="c1"># used in decode()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">register_special_tokens</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">special_tokens</span><span class="p">):</span>
+        <span class="c1"># special_tokens is a dictionary of str -&gt; int</span>
+        <span class="c1"># example: {"&lt;|endoftext|&gt;": 100257}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">special_tokens</span> <span class="o">=</span> <span class="n">special_tokens</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">inverse_special_tokens</span> <span class="o">=</span> <span class="p">{</span><span class="n">v</span><span class="p">:</span> <span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">special_tokens</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ids</span><span class="p">):</span>
+        <span class="c1"># given ids (list of integers), return Python string</span>
+        <span class="n">part_bytes</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">idx</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">vocab</span><span class="p">:</span>
+                <span class="n">part_bytes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vocab</span><span class="p">[</span><span class="n">idx</span><span class="p">])</span>
+            <span class="k">elif</span> <span class="n">idx</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">inverse_special_tokens</span><span class="p">:</span>
+                <span class="n">part_bytes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inverse_special_tokens</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"invalid token id: </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">text_bytes</span> <span class="o">=</span> <span class="sa">b</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">part_bytes</span><span class="p">)</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">text_bytes</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"replace"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">text</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_encode_chunk</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text_bytes</span><span class="p">):</span>
+        <span class="c1"># return the token ids</span>
+        <span class="c1"># let's begin. first, convert all bytes to integers in range 0..255</span>
+        <span class="n">ids</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">text_bytes</span><span class="p">)</span>
+        <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="c1"># find the pair with the lowest merge index</span>
+            <span class="n">stats</span> <span class="o">=</span> <span class="n">get_stats</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span>
+            <span class="n">pair</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">stats</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">merges</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)))</span>
+            <span class="c1"># subtle: if there are no more merges available, the key will</span>
+            <span class="c1"># result in an inf for every single pair, and the min will be</span>
+            <span class="c1"># just the first pair in the list, arbitrarily</span>
+            <span class="c1"># we can detect this terminating case by a membership check</span>
+            <span class="k">if</span> <span class="n">pair</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">merges</span><span class="p">:</span>
+                <span class="k">break</span> <span class="c1"># nothing else can be merged anymore</span>
+            <span class="c1"># otherwise let's merge the best pair (lowest merge index)</span>
+            <span class="n">idx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">merges</span><span class="p">[</span><span class="n">pair</span><span class="p">]</span>
+            <span class="n">ids</span> <span class="o">=</span> <span class="n">merge</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">pair</span><span class="p">,</span> <span class="n">idx</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">ids</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">encode_ordinary</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Encoding that ignores any special tokens."""</span>
+        <span class="c1"># split text into chunks of text by categories defined in regex pattern</span>
+        <span class="n">text_chunks</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">compiled_pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+        <span class="c1"># all chunks of text are encoded separately, then results are joined</span>
+        <span class="n">ids</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">text_chunks</span><span class="p">:</span>
+            <span class="n">chunk_bytes</span> <span class="o">=</span> <span class="n">chunk</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="c1"># raw bytes</span>
+            <span class="n">chunk_ids</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_encode_chunk</span><span class="p">(</span><span class="n">chunk_bytes</span><span class="p">)</span>
+            <span class="n">ids</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">chunk_ids</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">ids</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">encode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">allowed_special</span><span class="o">=</span><span class="s2">"none_raise"</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Unlike encode_ordinary, this function handles special tokens.</span>
+<span class="sd">        allowed_special: can be "all"|"none"|"none_raise" or a custom set of special tokens</span>
+<span class="sd">        if none_raise, then an error is raised if any special token is encountered in text</span>
+<span class="sd">        this is the default tiktoken behavior right now as well</span>
+<span class="sd">        any other behavior is either annoying, or a major footgun</span>
+<span class="sd">        """</span>
+        <span class="c1"># decode the user desire w.r.t. handling of special tokens</span>
+        <span class="n">special</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">allowed_special</span> <span class="o">==</span> <span class="s2">"all"</span><span class="p">:</span>
+            <span class="n">special</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">special_tokens</span>
+        <span class="k">elif</span> <span class="n">allowed_special</span> <span class="o">==</span> <span class="s2">"none"</span><span class="p">:</span>
+            <span class="n">special</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">elif</span> <span class="n">allowed_special</span> <span class="o">==</span> <span class="s2">"none_raise"</span><span class="p">:</span>
+            <span class="n">special</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">token</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">text</span> <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">special_tokens</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">allowed_special</span><span class="p">,</span> <span class="nb">set</span><span class="p">):</span>
+            <span class="n">special</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">special_tokens</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">allowed_special</span><span class="p">}</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"allowed_special=</span><span class="si">{</span><span class="n">allowed_special</span><span class="si">}</span><span class="s2"> not understood"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">special</span><span class="p">:</span>
+            <span class="c1"># shortcut: if no special tokens, just use the ordinary encoding</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">encode_ordinary</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+        <span class="c1"># otherwise, we have to be careful with potential special tokens in text</span>
+        <span class="c1"># we handle special tokens by splitting the text</span>
+        <span class="c1"># based on the occurrence of any exact match with any of the special tokens</span>
+        <span class="c1"># we can use re.split for this. note that surrounding the pattern with ()</span>
+        <span class="c1"># makes it into a capturing group, so the special tokens will be included</span>
+        <span class="n">special_pattern</span> <span class="o">=</span> <span class="s2">"("</span> <span class="o">+</span> <span class="s2">"|"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">special</span><span class="p">)</span> <span class="o">+</span> <span class="s2">")"</span>
+        <span class="n">special_chunks</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">special_pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+        <span class="c1"># now all the special characters are separated from the rest of the text</span>
+        <span class="c1"># all chunks of text are encoded separately, then results are joined</span>
+        <span class="n">ids</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">special_chunks</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">special</span><span class="p">:</span>
+                <span class="c1"># this is a special token, encode it separately as a special case</span>
+                <span class="n">ids</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">special</span><span class="p">[</span><span class="n">part</span><span class="p">])</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># this is an ordinary sequence, encode it normally</span>
+                <span class="n">ids</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">encode_ordinary</span><span class="p">(</span><span class="n">part</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">ids</span>
+</code></pre></div>
+
+<h2>License</h2>
+<div class="hl"><pre><span></span><code>MIT License
+
+Copyright (c) 2024 Andrej
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</code></pre></div></section>
+</body></html>

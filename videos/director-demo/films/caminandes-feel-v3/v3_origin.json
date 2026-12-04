@@ -1,0 +1,63 @@
+{
+ "share": {
+  "eye": {
+   "clips": 426,
+   "clip_share": 0.955,
+   "energy_share": 0.875
+  },
+  "hand": {
+   "clips": 20,
+   "clip_share": 0.045,
+   "energy_share": 0.125
+  }
+ },
+ "hand_kept": {
+  "e09": "small hop",
+  "e10": "hop landing",
+  "e11": "head shake, ears flap",
+  "e12": "lip smack",
+  "e13": "electric hum and ticking",
+  "e14": "head shake and stamp",
+  "e18": "lands sitting in dust",
+  "e20": "annoyed grumble",
+  "e23": "thrown onto its back, thud",
+  "e25": "drops, dust",
+  "e27": "ENORMOUS SHOCK, x-ray flash, white-out",
+  "e29": "LAUNCH blast puff",
+  "e31": "star twinkle ting",
+  "e38": "small spark"
+ },
+ "hand_covered": {
+  "e05": "small hoof steps on sand",
+  "e06": "grazes: grass rustle on each tug, sniffs, a tear as the head lifts with a stalk",
+  "e39": "small foot shuffles: settling at the tuft, bracing on the tear",
+  "e07": "chewing close up, one crunch per jaw cycle, swallow, head whips away",
+  "e08": "hoof steps along the wire fence",
+  "e40": "steps along the fence after the hop",
+  "e41": "determined snort with the head shake",
+  "e15": "gallops off right",
+  "e16": "gallops in toward the fence",
+  "e17": "FIRST SHOCK, big blue flash",
+  "e42": "gets up from the dust and walks off",
+  "e19": "spark snaps on nose",
+  "e21": "runs in fast from left",
+  "e22": "SECOND SHOCK, lightning arc",
+  "e24": "THIRD SHOCK, arc lifts it",
+  "e26": "body dragging on sand, crawling under fence",
+  "e43": "paws scrabble and push in the sand",
+  "e44": "strained breath, then panting",
+  "e28": "continuous huge arcing",
+  "e30": "smoke trail rising and receding",
+  "e32": "CRASH into dirt, dust cloud",
+  "e33": "charred head lifts",
+  "e46": "dazed head wobble, ears flap",
+  "e34": "scrambles to its feet",
+  "e35": "wobbles to the bush",
+  "e47": "eager open mouth, quick breath in",
+  "e36": "BUSH BURSTS INTO FLAME",
+  "e37": "burnt bush crumbles, ash",
+  "e48": "sits down hard, thump",
+  "e49": "small sigh as it slumps"
+ },
+ "eye_items_sounded": 106
+}

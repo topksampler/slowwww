@@ -1,0 +1,186 @@
+<title>C++ Mental Model Check</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Kalam:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a single notebook column on graph paper; each question is a card pinned to the page, code in a margin-ruled block. */
+:root {
+  --paper: #f6f3ec; --grid: #e3ddd0; --ink: #1d1c1a; --quiet: #6f695e; --card: #fffdf8;
+  --key: #2f4c9c; --good: #2e7d4f; --warn: #b5832a; --bad: #c2412d; --pen: #a3245e; --hl: #f6e27a;
+  --line: #d8d0c0;
+  --f-title: "Caveat Brush", "Kalam", cursive; --f-hand: "Kalam", "Comic Sans MS", cursive;
+  --f-body: "Atkinson Hyperlegible", system-ui, sans-serif; --f-code: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #15171a; --grid: #23272c; --ink: #ecebe6; --quiet: #9d9a92; --card: #1d2024;
+  --key: #8fb0ff; --good: #6fd39a; --warn: #e6b45c; --bad: #ff8a75; --pen: #f08bb8; --hl: #5c5220; --line: #33373d; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #15171a; --grid: #23272c; --ink: #ecebe6; --quiet: #9d9a92; --card: #1d2024;
+  --key: #8fb0ff; --good: #6fd39a; --warn: #e6b45c; --bad: #ff8a75; --pen: #f08bb8; --hl: #5c5220; --line: #33373d; color-scheme: dark }
+body { background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px; }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 32px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; }
+header h1 { font-family: var(--f-title); font-weight: 400; font-size: clamp(40px, 8vw, 64px); line-height: 1; margin: 0; text-wrap: balance; }
+header p { margin: 10px 0 0; max-width: 62ch; }
+.hl { background: linear-gradient(transparent 55%, var(--hl) 55%); padding: 0 2px; }
+.grid1d { font-family: var(--f-code); font-size: 13px; color: var(--quiet); display: flex; gap: 0; margin-top: 14px; overflow-x: auto; }
+.grid1d span { border: 1.5px solid var(--ink); border-right: none; padding: 4px 8px; background: var(--card); color: var(--ink); }
+.grid1d span:last-child { border-right: 1.5px solid var(--ink); }
+.grid1d span.p { color: var(--key); font-weight: 600; }
+.legend { font-family: var(--f-hand); color: var(--pen); font-size: 15px; margin-top: 4px; }
+.section-label { font-family: var(--f-hand); font-weight: 700; color: var(--quiet); letter-spacing: .04em; font-size: 15px; margin: 18px 0 -8px; }
+.q { background: var(--card); border: 1.5px solid var(--line); border-radius: 4px; padding: 18px 18px 16px; display: grid; gap: 12px; min-width: 0; }
+.q .num { font-family: var(--f-hand); color: var(--pen); font-size: 15px; }
+.q h2 { font-size: 17px; margin: 0; font-weight: 700; text-wrap: balance; }
+pre { margin: 0; font-family: var(--f-code); font-size: 13.5px; background: var(--paper); border-left: 3px solid var(--key); padding: 10px 12px; overflow-x: auto; line-height: 1.5; }
+.opts { display: grid; gap: 6px; }
+.opt { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 4px; cursor: pointer; min-width: 0; }
+.opt:hover { border-color: var(--quiet); }
+.opt input { margin-top: 4px; accent-color: var(--key); }
+.opt code, .q code { font-family: var(--f-code); font-size: 13.5px; }
+.conf { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 14px; color: var(--quiet); }
+.conf label { display: inline-flex; gap: 6px; align-items: center; padding: 4px 10px; border: 1.5px dashed var(--line); border-radius: 999px; cursor: pointer; color: var(--ink); }
+.conf input { accent-color: var(--pen); }
+.conf label:has(input:checked) { border-style: solid; border-color: var(--pen); }
+.opt:has(input:checked) { border-color: var(--key); }
+.reveal { font-size: 14.5px; border-top: 1.5px dashed var(--line); padding-top: 10px; }
+.reveal b.ok { color: var(--good); } .reveal b.no { color: var(--bad); }
+.opt.right { border-color: var(--good); } .opt.wrong { border-color: var(--bad); }
+.about { display: grid; gap: 14px; }
+.field { display: grid; gap: 6px; }
+.field label { font-weight: 700; font-size: 15px; }
+input[type=text], textarea, select { font: inherit; color: var(--ink); background: var(--paper); border: 1.5px solid var(--line); border-radius: 4px; padding: 8px 10px; width: 100%; box-sizing: border-box; }
+textarea { min-height: 76px; resize: vertical; }
+.scale { display: flex; flex-wrap: wrap; gap: 6px; }
+.scale label { display: inline-flex; gap: 6px; align-items: center; border: 1.5px solid var(--line); border-radius: 4px; padding: 6px 10px; cursor: pointer; font-size: 14px; }
+.scale label:has(input:checked) { border-color: var(--key); }
+:focus-visible { outline: 2.5px solid var(--key); outline-offset: 2px; }
+.bar { position: sticky; bottom: 0; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.bar-inner { background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px; padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; box-shadow: 0 6px 0 var(--grid); }
+.progress { font-family: var(--f-hand); font-size: 16px; }
+button { font: inherit; font-weight: 700; color: var(--paper); background: var(--ink); border: none; border-radius: 4px; padding: 10px 18px; cursor: pointer; }
+button.secondary { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+button:disabled { opacity: .5; cursor: default; }
+.status { font-size: 14px; color: var(--quiet); width: 100%; }
+.status.ok { color: var(--good); } .status.err { color: var(--bad); }
+.score { font-family: var(--f-title); font-size: 34px; }
+@media (prefers-reduced-motion: no-preference) { .reveal { animation: in .35s ease-out; } @keyframes in { from { transform: translateY(-4px); } to { transform: none; } } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Where's your C++ head at?</h1>
+    <p>Twenty quick questions, about ten minutes. There's no pass mark. The course uses your answers to skip what you know and slow down where it's shaky, so <span class="hl">"no idea" is a perfectly good answer</span>. Pick what you think, then say how sure you are. Answers and explanations show up after you submit.</p>
+    <div class="grid1d" aria-hidden="true"><span>0x00</span><span>0x01</span><span>0x02</span><span>0x03</span><span class="p">0x04</span><span>0x05</span><span>0x06</span><span>0x07</span><span>0x08</span><span>...</span></div>
+    <div class="legend">your starting point: memory is a 1-D row of bytes. Everything below lives somewhere on that row.</div>
+  </header>
+  <div id="qs"></div>
+  <div class="section-label">About you</div>
+  <section class="q about" aria-label="About you">
+    <div class="field"><label for="lang">Which language do you know best? Anything else you've used?</label><input type="text" id="lang" placeholder="e.g. Python mostly, some JavaScript"></div>
+    <div class="field"><span style="font-weight:700;font-size:15px" id="handl">Writing code by hand, no AI: how comfortable are you today?</span>
+      <div class="scale" role="radiogroup" aria-labelledby="handl">
+        <label><input type="radio" name="hand" value="1" id="hand1">1, rusty</label>
+        <label><input type="radio" name="hand" value="2" id="hand2">2</label>
+        <label><input type="radio" name="hand" value="3" id="hand3">3, okay</label>
+        <label><input type="radio" name="hand" value="4" id="hand4">4</label>
+        <label><input type="radio" name="hand" value="5" id="hand5">5, fluent</label>
+      </div></div>
+    <div class="field"><label for="when">When is the interview, and do you know its format (live coding, C++ trivia, system design, CUDA)?</label><input type="text" id="when" placeholder="e.g. in 3 weeks, two coding rounds plus a C++ deep dive"></div>
+    <div class="field"><label for="hours">How much time a day can you watch and practise?</label><input type="text" id="hours" placeholder="e.g. 2 hours on weekdays, more on weekends"></div>
+    <div class="field"><label for="notes">Anything that has confused you before, or that you want covered for sure?</label><textarea id="notes" placeholder="e.g. I never got why std::move doesn't move anything"></textarea></div>
+  </section>
+  <div class="bar"><div class="bar-inner">
+    <span class="progress" id="progress">0 of 20 answered</span>
+    <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" id="copy" type="button">Copy answers</button><button id="submit" type="button">Submit</button></span>
+    <span class="status" id="status" role="status" aria-live="polite"></span>
+  </div></div>
+</div>
+
+<script>
+const Q = [
+ {s:"Warm-up", t:"In Python, what does this print?", code:"a = [1, 2]\nb = a\nb.append(3)\nprint(a)", o:["[1, 2]","[1, 2, 3]","an error"], a:1, ex:"b is a second name for the same list. In C++ terms, both names hold the same address. C++ defaults to the opposite: copies."},
+ {s:"Values, references, pointers", t:"After this runs, what is x?", code:"int x = 5;\nint y = x;\ny = 7;", o:["5","7","undefined"], a:0, ex:"int y = x copies the value. C++ is value-semantic by default: y is a separate box on the byte row."},
+ {t:"After this runs, what is x?", code:"int x = 5;\nint& r = x;\nr = 7;", o:["5","7","it doesn't compile"], a:1, ex:"A reference is another name for the same bytes. Writing through r writes x."},
+ {t:"What is p, physically?", code:"int x = 5;\nint* p = &x;", o:["a copy of 5","the address of x: a number saying where x's bytes start","a special object that owns x"], a:1, ex:"A pointer is just an index into the byte row. *p means: go to that index and read an int."},
+ {t:"On a typical 64-bit machine, what is sizeof(S)?", code:"struct S {\n  char c;   // 1 byte\n  int  i;   // 4 bytes\n};", o:["5","8","16"], a:1, ex:"The int must start at a multiple of 4, so 3 padding bytes go after c: 1 + 3 + 4 = 8. Layout is real and you can see it."},
+ {s:"Stack, heap, lifetime", t:"Where do the 1000 ints live?", code:"void f() {\n  std::vector<int> v(1000);\n}", o:["all on the stack, inside v","on the heap; v itself (a few pointers) is on the stack","in a global area"], a:1, ex:"v is a small handle (pointer, size, capacity: 24 bytes) on the stack. The 4000 bytes of ints are on the heap."},
+ {t:"What's wrong here?", code:"int& f() {\n  int a = 1;\n  return a;\n}", o:["nothing","it returns a reference to a local that is destroyed: undefined behaviour","it returns a copy of a"], a:1, ex:"a's bytes are reused once f returns. The reference dangles. This is the classic lifetime bug."},
+ {t:"When does a local object's destructor run?", code:"void g() {\n  std::ofstream file(\"log.txt\");\n  risky();   // might throw\n}", o:["only if you call close()","when the garbage collector runs","when g's scope ends, even if risky() throws"], a:2, ex:"That's RAII: cleanup is tied to scope. There's no garbage collector. Lifetime is decided by structure."},
+ {s:"Ownership and moves", t:"What happens to a's million ints?", code:"std::vector<int> a(1'000'000);\nstd::vector<int> b = std::move(a);", o:["they are copied into b","b takes a's heap buffer pointer; nothing is copied; a is left valid but (in practice) empty","both a and b now point to the same buffer"], a:1, ex:"A move hands over the heap buffer's address and empties the source. std::move itself moves nothing: it only casts, allowing the move."},
+ {t:"Can you copy a std::unique_ptr?", code:"auto p = std::make_unique<int>(42);\nauto q = p;   // ?", o:["yes","no, only move it: there must be exactly one owner","yes, but both then own it"], a:1, ex:"unique_ptr encodes single ownership in the type. q = std::move(p) compiles, and p becomes null."},
+ {s:"Objects and classes", t:"What does this print?", code:"struct A { virtual void f() { std::cout << \"A\"; } };\nstruct B : A { void f() override { std::cout << \"B\"; } };\n\nA* p = new B;\np->f();", o:["A","B","AB"], a:1, ex:"A virtual call looks up the function at run time through a hidden pointer (the vtable pointer) stored at the start of the object."},
+ {t:"Same classes. Now what does this print?", code:"B b;\nA a = b;   // copy into an A\na.f();", o:["A","B","it doesn't compile"], a:0, ex:"Slicing: only the A-sized part of b is copied into a, and a really is an A. Polymorphism needs a pointer or reference."},
+ {t:"When is code for std::vector<float> generated?", code:"template <typename T>\nstruct vector { /* ... */ };\n\nstd::vector<float> v;", o:["at run time, when v is created","at compile time, once for each type you use","it's shared code that works on any type at run time"], a:1, ex:"Templates are stamped out per type at compile time. That's why they're fast, and why their errors are long."},
+ {s:"Memory hierarchy", t:"Summing 10 million ints: which is faster, and why?", code:"std::vector<int> v;   // 10M ints\nstd::list<int>   l;   // 10M ints", o:["about the same: both are O(n)","the list, because insertion is O(1)","the vector, often 10x+: contiguous bytes stream through cache lines, list nodes are scattered"], a:2, ex:"Big-O hides the memory hierarchy. A cache line is 64 bytes, so the vector gets 16 ints per fetch, plus the prefetcher."},
+ {t:"For a big 2-D array, which loop is faster?", code:"int m[4096][4096];\n// (a) for i, for j: sum += m[i][j];\n// (b) for j, for i: sum += m[i][j];", o:["(a)","(b)","same"], a:0, ex:"C++ stores rows contiguously (row-major). (a) walks the byte row in order; (b) jumps 16 KB each step."},
+ {s:"Cores and threads", t:"Two threads each run this a million times on a shared plain int counter. The final value is...", code:"counter++;   // int counter = 0, shared", o:["always 2,000,000","possibly less than 2,000,000: this is a data race (undefined behaviour)","always 1,000,000"], a:1, ex:"++ is load, add, store. Two cores interleave and lose updates. Fix it with std::atomic<int> or a mutex."},
+ {t:"Two threads each increment their OWN counter, but the counters sit next to each other in memory. What can happen?", code:"struct { int a; int b; } c;   // thread 1: c.a++   thread 2: c.b++", o:["nothing special","it's a data race","it runs much slower than expected, because both live in one 64-byte cache line that cores keep stealing"], a:2, ex:"False sharing: correct but slow. Padding them onto separate cache lines (alignas(64)) fixes it."},
+ {s:"GPUs", t:"In CUDA, what is a warp?", code:"kernel<<<blocks, 256>>>(data);", o:["one GPU core","a group of 32 threads that execute the same instruction together","a block of shared memory"], a:1, ex:"GPUs run thousands of threads, but in lockstep groups of 32. If branches inside a warp disagree, both paths run."},
+ {s:"Building programs", t:"\"undefined reference to foo()\" from the linker means...", code:"// main.cpp\nvoid foo();\nint main() { foo(); }", o:["foo was declared but no compiled file defines it (or it wasn't linked)","foo has a syntax error","foo was defined twice"], a:0, ex:"Compiling turns each .cpp into an object file separately; linking stitches the names together. A declaration is a promise someone else must keep."},
+ {t:"Which one can't change the int it points to?", code:"const int* p1 = &x;\nint* const p2 = &x;", o:["p1","p2","both"], a:0, ex:"Read it right to left: p1 is a pointer to const int (the int is read-only). p2 is a const pointer to int (the pointer can't be re-aimed)."}
+];
+const CONF = [["knew","I knew it"],["guess","Guessing"],["none","No idea"]];
+const root = document.getElementById('qs');
+let html = '';
+Q.forEach((q, i) => {
+  if (q.s) html += `<div class="section-label">${q.s}</div>`;
+  html += `<section class="q" id="q${i}" aria-labelledby="h${i}"><div class="num">${String(i + 1).padStart(2, '0')} / 20</div><h2 id="h${i}">${q.t}</h2>` +
+    (q.code ? `<pre><code></code></pre>` : '') +
+    `<div class="opts" role="radiogroup" aria-labelledby="h${i}">` + q.o.map((o, k) => `<label class="opt" id="o${i}_${k}"><input type="radio" name="a${i}" value="${k}" id="a${i}_${k}"><span></span></label>`).join('') + `</div>` +
+    `<div class="conf"><span>How sure?</span>` + CONF.map(([v, l]) => `<label><input type="radio" name="c${i}" value="${v}" id="c${i}_${v}">${l}</label>`).join('') + `</div>` +
+    `<div class="reveal" hidden></div></section>`;
+});
+root.innerHTML = html;
+Q.forEach((q, i) => { const sec = document.getElementById('q' + i); if (q.code) sec.querySelector('pre code').textContent = q.code;
+  sec.querySelectorAll('.opt span').forEach((s, k) => s.textContent = q.o[k]); });
+
+const val = n => { const e = document.querySelector(`input[name="${n}"]:checked`); return e ? e.value : null; };
+function collect() {
+  return { answers: Q.map((q, i) => ({ q: i + 1, topic: (Q.slice(0, i + 1).reverse().find(x => x.s) || {}).s, pick: val('a' + i) == null ? null : +val('a' + i), correct: val('a' + i) == null ? null : +val('a' + i) === q.a, confidence: val('c' + i) })),
+    about: { language: lang.value, hand_coding: val('hand') ? +val('hand') : null, interview: when.value, time_per_day: hours.value, notes: notes.value }, at: new Date().toISOString() };
+}
+const KEY = 'cpp-quiz-draft';
+function save() { try { localStorage.setItem(KEY, JSON.stringify(collect())); } catch (e) {} }
+function restore() { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!d) return;
+  d.answers.forEach((a, i) => { if (a.pick != null) { const e = document.getElementById(`a${i}_${a.pick}`); if (e) e.checked = true; } if (a.confidence) { const e = document.getElementById(`c${i}_${a.confidence}`); if (e) e.checked = true; } });
+  lang.value = d.about.language || ''; when.value = d.about.interview || ''; hours.value = d.about.time_per_day || ''; notes.value = d.about.notes || '';
+  if (d.about.hand_coding) { const e = document.getElementById('hand' + d.about.hand_coding); if (e) e.checked = true; } } catch (e) {} }
+const progress = document.getElementById('progress'), status = document.getElementById('status');
+function update() { const n = Q.filter((q, i) => val('a' + i) != null || val('c' + i) === 'none').length; progress.textContent = `${n} of 20 answered`; save(); }
+document.addEventListener('change', update); document.addEventListener('input', save);
+restore(); update();
+
+function reveal(data) {
+  let right = 0;
+  Q.forEach((q, i) => { const a = data.answers[i], sec = document.getElementById('q' + i), r = sec.querySelector('.reveal');
+    sec.querySelectorAll('.opt').forEach((o, k) => { o.classList.toggle('right', k === q.a); o.classList.toggle('wrong', a.pick === k && k !== q.a); });
+    if (a.correct) right++;
+    r.hidden = false; r.innerHTML = '';
+    const b = document.createElement('b'); b.className = a.correct ? 'ok' : 'no'; b.textContent = a.pick == null ? 'Skipped. ' : a.correct ? 'Right. ' : 'Not quite. ';
+    r.append(b, document.createTextNode(q.ex)); });
+  return right;
+}
+let db = null, user = null;
+(async () => { try { db = await claude.use('db'); user = await claude.use('user'); } catch (e) {} })();
+document.getElementById('submit').addEventListener('click', async ev => {
+  const btn = ev.currentTarget, data = collect(); btn.disabled = true; status.className = 'status'; status.textContent = 'Saving...';
+  const right = reveal(data);
+  try {
+    if (!db) throw new Error('no-db');
+    const id = user ? await user.id() : 'anon';
+    await db.doc('responses/' + id).set(data);
+    status.className = 'status ok'; status.textContent = `Saved. ${right} of 20 right, and your course is now being shaped around these answers. Explanations are under each question.`;
+  } catch (e) {
+    status.className = 'status err'; status.textContent = `${right} of 20 right. These answers couldn't be saved from this view. Use "Copy answers" and paste them into the chat instead.`;
+  }
+  btn.disabled = false;
+});
+document.getElementById('copy').addEventListener('click', async () => {
+  const txt = JSON.stringify(collect());
+  try { await navigator.clipboard.writeText(txt); status.className = 'status ok'; status.textContent = 'Copied. Paste it into the chat.'; }
+  catch (e) { const ta = document.getElementById('notes'); status.className = 'status'; status.textContent = 'Copy was blocked here. Select the answers text below and copy it by hand.';
+    let pre = document.getElementById('dump'); if (!pre) { pre = document.createElement('pre'); pre.id = 'dump'; document.querySelector('.bar-inner').append(pre); } pre.textContent = txt; }
+});
+</script>

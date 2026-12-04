@@ -1,0 +1,23 @@
+TASTE  v2  [judged in 30-37 s only]
+  effects /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/feel/out_v2/stems/effects.wav
+  music   /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/feel/out_v2/stems/music.wav
+  eye /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/feel/eye_v4.json  names /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/feel/names.json
+
+overpowering  (2026-11-11: "orchestra is too overpowering")  -> PASS
+    music audible 13.9% of the film (< 35%); carried stretches 3 (<= 3): 2.3-10.0, 33.9-36.3, 66.3-73.6
+    loudest music around the 0 strong, confident big-class eye hits (): -200.0 dBFS (< -60)
+
+rocket  ("there was a rocket ... and nothing happened")  0/1 strong sounding eye hits have an onset within 100 ms on their own layer  -> FAIL
+     33.125 impact head_shake str  5.51  MISSING (on bus 800-6000 Hz)
+
+eating  ("the eating bit wasn't covered properly")  1 cyclic eating mouth spans (named chew/graze/lick)  -> FAIL
+    s021   28.04-  32.17 close chew   0/11 cycles with an onset (0%, on the part stem) FAIL
+    level measured on: effects bus
+    chew: only at close scale, close/wide not judged
+
+multiple_actions  ("wherever there are multiple actions, like walking and eating, it picked one")  0 overlaps of two parts with different classes  -> PASS
+
+nothing_dropped  ("between 0:30-0:37 eating isn't covered")  uncovered 2.7 s of 2.7 s of sounding eye activity = 100.0% (< 5%)  -> FAIL
+    uncovered: 30.0-32.2, 32.9-33.4
+
+VERDICT overpowering PASS, rocket FAIL, eating FAIL, multiple_actions PASS, nothing_dropped FAIL

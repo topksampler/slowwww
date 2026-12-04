@@ -1,0 +1,173 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Kalam;font-weight:400;src:url(fonts/Kalam-400.woff2)}
+@font-face{font-family:Kalam;font-weight:700;src:url(fonts/Kalam-700.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(fonts/Inter-800.woff2)}
+html,body{margin:0;background:#000;overflow:hidden}
+svg{display:block}
+</style>
+<script src="lib/rough.js"></script>
+</head><body>
+<svg id="s" width="1280" height="720" viewBox="0 0 1280 720"><g id="cam"></g></svg>
+<script>
+const W='#f4f4f0', G='#7be08a', S='#f47c7c', Y='#f2d64b', B='#8f8cf2', M='#e65ad8', D='#8a8a8a';
+const svg=document.getElementById('s'), cam=document.getElementById('cam'), rc=rough.svg(svg);
+const NS='http://www.w3.org/2000/svg';
+const HAND='Kalam, "WenQuanYi Zen Hei"';
+let T, starts=[], els=[], scene=[], camKeys=[];
+function at(b,f,d,fn,sfx){scene.push({b,f,d,fn,sfx});}
+function camAt(b,f,x,y,z,move=1.3){camKeys.push({b,f,x,y,z,move});}
+const R=(o={})=>Object.assign({roughness:1.2,bowing:1.1,strokeWidth:2.4},o);
+const txt=(x,y,s,o={})=>()=>{const t=document.createElementNS(NS,'text');
+  t.setAttribute('x',x);t.setAttribute('y',y);t.textContent=s;
+  t.setAttribute('fill',o.c||W);t.setAttribute('font-family',o.font||HAND);
+  t.setAttribute('font-weight',o.w||400);t.setAttribute('font-size',o.size||32);
+  t.setAttribute('text-anchor',o.a||'start');return {node:t,kind:'text'};};
+const rect=(x,y,w,h,c,sw=2.4)=>()=>({node:rc.rectangle(x,y,w,h,R({stroke:c,strokeWidth:sw})),kind:'path'});
+const ell=(cx,cy,w,h,c,sw=3)=>()=>({node:rc.ellipse(cx,cy,w,h,R({stroke:c,strokeWidth:sw,roughness:1.5})),kind:'path'});
+const circ=(cx,cy,d,c,sw=2.4)=>()=>({node:rc.circle(cx,cy,d,R({stroke:c,strokeWidth:sw,roughness:0.9})),kind:'path'});
+const line=(x1,y1,x2,y2,c,sw=2)=>()=>({node:rc.line(x1,y1,x2,y2,R({stroke:c,strokeWidth:sw,roughness:0.8})),kind:'path'});
+const path=(d,c,sw=2.6)=>()=>({node:rc.path(d,R({stroke:c,strokeWidth:sw,roughness:0.9})),kind:'path'});
+function head(g,x2,y2,a,c,sw,L){for(const s of[-1,1])g.appendChild(rc.line(x2,y2,x2-L*Math.cos(a+s*0.5),y2-L*Math.sin(a+s*0.5),R({stroke:c,strokeWidth:sw,roughness:0.7})));}
+const arrow=(x1,y1,x2,y2,c,sw=2.6)=>()=>{const g=document.createElementNS(NS,'g');
+  g.appendChild(rc.line(x1,y1,x2,y2,R({stroke:c,strokeWidth:sw,roughness:1})));
+  head(g,x2,y2,Math.atan2(y2-y1,x2-x1),c,sw,14+sw*2);return {node:g,kind:'path'};};
+const loop=(cx,cy,r,c)=>()=>{const g=document.createElementNS(NS,'g');const a0=-2.6,a1=2.0;
+  g.appendChild(rc.arc(cx,cy,2*r,2*r,a0,a1,false,R({stroke:c,strokeWidth:3,roughness:0.9})));
+  const x2=cx+r*Math.cos(a1),y2=cy+r*Math.sin(a1);head(g,x2,y2,a1+Math.PI/2,c,3,18);return {node:g,kind:'path'};};
+// document icon
+const doc=(x,y,w,h,lines)=>()=>{const g=document.createElementNS(NS,'g');
+  g.appendChild(rc.rectangle(x,y,w,h,R({stroke:W,strokeWidth:2.2,fill:'#000',fillStyle:'solid'})));
+  for(let i=0;i<lines;i++)g.appendChild(rc.line(x+20,y+40+i*30,x+w-20-(i%3)*30,y+40+i*30,R({stroke:D,strokeWidth:2,roughness:0.6})));
+  return {node:g,kind:'path'};};
+
+// ================= SCENE =================
+// beat 0: pile of text
+camAt(0,0,430,510,1.0,0);
+at(0,0.02,1.0,txt(430,270,'tokenizer',{font:'Inter',w:800,size:72,a:'middle'}),'write');
+at(0,0.16,0.7,txt(430,312,'where every language model starts',{c:D,size:26,a:'middle'}),'write');
+for(let i=0;i<5;i++)at(0,0.5+i*0.07,0.5,doc(260+i*18,370+i*14,210,250,i==4?6:0),'sketch');
+at(0,0.86,0.6,txt(480,720,'a pile of text',{c:B,size:34,a:'middle'}),'write');
+at(0,0.9,0.6,txt(480,758,'books, web pages, code',{c:D,size:22,a:'middle'}),'write');
+// beat 1: bytes
+camAt(1,0,1170,580,1.0);
+at(1,0.02,0.6,arrow(560,520,700,440,Y),'sketch');
+at(1,0.06,0.5,txt(600,455,'utf-8',{c:Y,size:24}),'write');
+const chars=[['h',760,['104'],[722]],['é',1010,['195','169'],[930,1012]],['안',1300,['236','149','136'],[1180,1262,1344]]];
+chars.forEach(([ch,cx,bs,xs],i)=>{const f=0.14+i*0.15;
+  at(1,f,0.4,txt(cx,390,ch,{size:70,a:'middle'}),'write');
+  at(1,f+0.05,0.35,arrow(cx,410,cx,478,W,2.2),'sketch');
+  bs.forEach((b,j)=>{at(1,f+0.08+j*0.04,0.35,rect(xs[j],492,76,56,G,2.4),'sketch');
+    at(1,f+0.1+j*0.04,0.3,txt(xs[j]+38,530,b,{c:G,size:28,w:700,a:'middle'}),'tap');});
+  at(1,f+0.18,0.4,txt(xs[0]+(bs.length*82-6)/2,590,['1 byte','2 bytes','3 bytes'][i],{c:B,size:24,a:'middle'}),'write');});
+at(1,0.74,0.5,path('M 700 625 Q 1060 650 1440 625',D,1.8),'sketch');
+at(1,0.78,0.7,txt(1070,690,'every byte is a number from 0 to 255',{c:Y,size:30,a:'middle'}),'write');
+// beat 2: count pairs
+camAt(2,0,2200,500,1.0);
+const row='this_that_then'.split(''), BX=1760, BY=300, BW=56, BS=62;
+const cx=k=>BX+k*BS+BW/2;
+at(2,0.0,0.5,txt(BX,276,'bytes, shown as letters',{c:B,size:24}),'write');
+row.forEach((c,k)=>{at(2,0.03+k*0.018,0.3,rect(BX+k*BS,BY,BW,60,W,1.8),'sketch');at(2,0.04+k*0.018,0.25,txt(cx(k),BY+42,c,{size:34,a:'middle'}),'tap');});
+for(let k=0;k<13;k++)at(2,0.32+k*0.022,0.25,path(`M ${cx(k)} 372 Q ${cx(k)+31} 388 ${cx(k+1)} 372`,D,1.6),'sketch');
+[0,5,10].forEach((k,i)=>at(2,0.62+i*0.05,0.4,rect(BX+k*BS-5,BY-6,BS+BW+10,72,M,3),'sketch'));
+at(2,0.45,0.5,txt(1800,452,'count every pair',{c:Y,size:28}),'write');
+[['th','3',M],['hi','1',W],['is','1',W]].forEach(([p,n,c],i)=>at(2,0.52+i*0.05,0.35,txt(1810,505+i*46,p+'   '+n,{c,size:32,w:c==M?700:400}),'tap'));
+[['s_','1'],['_t','2'],['at','1']].forEach(([p,n],i)=>at(2,0.6+i*0.05,0.35,txt(1990,505+i*46,p+'   '+n,{size:32}),'tap'));
+at(2,0.82,0.5,ell(1850,494,140,62,M,3),'sketch');
+// beat 3: new token into vocabulary
+camAt(3,0,2700,560,0.95);
+at(3,0.02,0.6,txt(3110,222,'vocabulary',{font:'Inter',w:800,size:40,a:'middle'}),'write');
+at(3,0.06,0.6,rect(2860,244,500,640,W,2.4),'sketch');
+at(3,0.12,0.4,txt(2890,302,'0 - 255',{size:30}),'write');
+at(3,0.15,0.4,txt(3070,302,'one per byte',{c:D,size:26}),'write');
+at(3,0.18,0.3,line(2880,322,3340,322,D,1.6),'sketch');
+at(3,0.3,0.6,arrow(2650,340,2855,372,Y,2.8),'swoosh');
+at(3,0.48,0.4,txt(2890,382,'256',{size:30}),'write');
+at(3,0.52,0.5,txt(3070,382,'t + h = th',{c:M,size:32,w:700}),'write');
+[0,5,10].forEach((k,i)=>at(3,0.66+i*0.06,0.3,txt(cx(k)+31,414,'256',{c:G,size:24,w:700,a:'middle'}),'tap'));
+at(3,0.86,0.5,txt(2300,452,'a brand new token',{c:G,size:28}),'write');
+// beat 4: again and again
+camAt(4,0,2620,660,0.88);
+at(4,0.02,0.8,loop(2380,760,105,Y),'swoosh');
+at(4,0.12,0.4,txt(2380,770,'repeat',{c:Y,size:30,a:'middle'}),'write');
+at(4,0.2,0.4,txt(2890,452,'257',{size:30}),'write');
+at(4,0.22,0.4,txt(3070,452,'_ + th = _th',{c:M,size:30}),'write');
+at(4,0.36,0.4,txt(2890,522,'258',{size:30}),'write');
+at(4,0.38,0.4,txt(3070,522,'th + e = the',{c:M,size:30}),'write');
+at(4,0.5,0.3,txt(3110,590,'. . .',{size:34,a:'middle'}),'tap');
+at(4,0.6,0.5,txt(2890,660,'50,255',{size:30}),'write');
+at(4,0.66,0.5,txt(2380,950,'x 50,000 merges',{c:S,size:44,w:700,a:'middle'}),'write');
+at(4,0.78,0.5,txt(2380,992,'that is what GPT-2 did',{c:D,size:24,a:'middle'}),'write');
+// beat 5: the tokenizer
+camAt(5,0,1950,680,0.37,1.6);
+at(5,0.22,1.2,path('M 640 1060 L 640 1110 L 3420 1110 L 3420 1060',M,6),'sketch');
+at(5,0.3,0.5,line(2030,1110,2030,1160,M,6),'sketch');
+at(5,0.4,0.9,txt(2030,1290,'the tokenizer',{font:'Inter',w:800,size:110,a:'middle'}),'write');
+at(5,0.55,1.0,txt(2030,1380,'vocabulary + merge rules, applied in order',{c:B,size:60,a:'middle'}),'write');
+// beat 6: new text to the network
+camAt(6,0,1020,1760,0.8,1.6);
+camAt(6,0.42,1700,1760,0.8,1.6);
+camAt(6,0.7,2460,1760,0.8,1.8);
+at(6,0.0,0.6,txt(440,1775,'hello world',{size:56,a:'middle'}),'write');
+at(6,0.08,0.4,arrow(620,1760,800,1760,Y,3),'sketch');
+at(6,0.12,0.5,rect(820,1690,260,130,G,3),'sketch');
+at(6,0.16,0.5,txt(950,1770,'tokenizer',{font:'Inter',w:800,size:36,c:G,a:'middle'}),'write');
+at(6,0.24,0.4,arrow(1100,1760,1230,1760,Y,3),'sketch');
+at(6,0.28,0.4,rect(1250,1705,170,90,G,2.6),'sketch');
+at(6,0.3,0.3,txt(1335,1764,'hello',{c:G,size:40,w:700,a:'middle'}),'tap');
+at(6,0.33,0.4,rect(1440,1705,210,90,G,2.6),'sketch');
+at(6,0.35,0.3,txt(1545,1764,'_world',{c:G,size:40,w:700,a:'middle'}),'tap');
+at(6,0.4,0.3,arrow(1335,1800,1335,1850,W,2.2),'sketch');
+at(6,0.42,0.3,arrow(1545,1800,1545,1850,W,2.2),'sketch');
+at(6,0.44,0.4,txt(1335,1900,'15339',{size:40,a:'middle'}),'tap');
+at(6,0.46,0.4,txt(1545,1900,'1917',{size:40,a:'middle'}),'tap');
+at(6,0.5,0.5,txt(1440,1950,'GPT-4 token IDs',{c:D,size:24,a:'middle'}),'write');
+at(6,0.55,0.5,arrow(1680,1880,1940,1780,Y,3),'swoosh');
+const LX=[2000,2200,2400,2600], LN=[3,5,5,3];
+const nodes=LX.map((x,l)=>[...Array(LN[l])].map((_,i)=>[x,1760+(i-(LN[l]-1)/2)*88]));
+let e=0;for(let l=0;l<3;l++)for(const a of nodes[l])for(const b of nodes[l+1]){at(6,0.6+(l*0.06)+(e%25)*0.002,0.35,line(a[0],a[1],b[0],b[1],'#6d6d6d',1.4),e%6?null:'sketch');e++;}
+nodes.forEach((L,l)=>L.forEach(([x,y],i)=>at(6,0.58+l*0.06+i*0.01,0.3,circ(x,y,34,l==0?S:W,2.6),i?null:'tap')));
+at(6,0.8,0.6,txt(2300,1490,'neural network',{c:B,size:34,a:'middle'}),'write');
+at(6,0.84,0.4,arrow(2640,1760,2780,1760,Y,3),'sketch');
+at(6,0.88,0.4,rect(2800,1710,230,100,W,2.6),'sketch');
+at(6,0.9,0.4,txt(2915,1772,'next token',{size:34,a:'middle'}),'write');
+at(6,0.93,0.5,txt(2000,1960,'only numbers go in',{c:S,size:30,a:'middle'}),'write');
+// beat 7: punchline
+camAt(7,0,1860,1120,0.33,1.8);
+at(7,0.35,0.9,ell(1040,370,780,170,S,7),'sketch');
+at(7,0.45,0.9,ell(2300,1760,820,560,S,7),'sketch');
+at(7,0.62,1.0,txt(3180,1500,'it never saw',{c:S,size:110,a:'middle'}),'write');
+at(7,0.72,1.0,txt(3180,1620,'the letters',{c:S,size:110,a:'middle'}),'write');
+
+// ================= ENGINE =================
+const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+function build(timing){T=timing;let acc=0;starts=T.map(b=>{const s=acc;acc+=b.dur;return s;});
+  for(const it of scene){const e=it.fn();cam.appendChild(e.node);
+    e.t0=starts[it.b]+it.f*T[it.b].dur;e.d=it.d;e.sfx=it.sfx;
+    if(e.kind==='path'){e.paths=[...e.node.querySelectorAll('path')].map(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L+' '+L;p.style.strokeDashoffset=L;return [p,L];});
+      e.node.querySelectorAll('path[fill]:not([fill="none"])').forEach(p=>{if(p.getAttribute('fill')!=='none'){p.style.strokeDasharray='';p.style.opacity=0;e.fills=(e.fills||[]).concat(p);}});}
+    else{const bb=e.node.getBBox();const id='c'+els.length;
+      const cp=document.createElementNS(NS,'clipPath');cp.id=id;const r=document.createElementNS(NS,'rect');
+      r.setAttribute('x',bb.x-6);r.setAttribute('y',bb.y-20);r.setAttribute('height',bb.height+40);r.setAttribute('width',0);
+      cp.appendChild(r);cam.appendChild(cp);e.node.setAttribute('clip-path',`url(#${id})`);e.clip=r;e.w=bb.width+12;}
+    els.push(e);}
+  camKeys.forEach(k=>k.t=starts[k.b]+k.f*T[k.b].dur);
+  return acc;}
+function camAtTime(t){let k=camKeys[0];let prev=k;
+  for(const c of camKeys){if(c.t<=t){prev=k;k=c;}}
+  // interpolate from prev to k during k.move seconds after k.t
+  let i=camKeys.indexOf(k), p0=i>0?camKeys[i-1]:k, p=k.move?Math.min(1,(t-k.t)/k.move):1;p=ease(Math.max(0,p));
+  const lz=Math.log(p0.z)+(Math.log(k.z)-Math.log(p0.z))*p;
+  return [p0.x+(k.x-p0.x)*p,p0.y+(k.y-p0.y)*p,Math.exp(lz)];}
+function setTime(t){const [x,y,z]=camAtTime(t);
+  cam.setAttribute('transform',`translate(${640-x*z},${360-y*z}) scale(${z})`);
+  for(const e of els){const p=Math.max(0,Math.min(1,(t-e.t0)/e.d));
+    const q=p<1?1-Math.pow(1-p,2):1;
+    if(e.paths)for(const[pa,L]of e.paths){if(pa.style.opacity==='0'&&e.fills&&e.fills.includes(pa))continue;pa.style.strokeDashoffset=L*(1-q);}
+    if(e.fills)e.fills.forEach(f=>f.style.opacity=p>0?1:0);
+    if(e.clip)e.clip.setAttribute('width',e.w*q);}}
+function events(){return els.filter(e=>e.sfx).map(e=>({t:e.t0,d:e.d,k:e.sfx}))
+  .concat(camKeys.filter(k=>k.move&&k.t>0).map(k=>({t:k.t,d:k.move,k:'cam'})));}
+window.build=build;window.setTime=setTime;window.events=events;
+</script></body></html>

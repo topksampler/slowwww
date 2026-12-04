@@ -1,0 +1,212 @@
+{
+ "s00w00": {
+  "calm": 0.214,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.073,
+  "drop": false
+ },
+ "s00w01": {
+  "calm": 0.258,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.202,
+  "drop": false
+ },
+ "s00w02": {
+  "calm": 0.238,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.168,
+  "drop": false
+ },
+ "s00w03": {
+  "calm": 0.198,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.038,
+  "drop": false
+ },
+ "s01w00": {
+  "calm": 0.186,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.129,
+  "drop": false
+ },
+ "s01w01": {
+  "calm": 0.219,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.135,
+  "drop": false
+ },
+ "s01w02": {
+  "calm": 0.202,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.128,
+  "drop": false
+ },
+ "s01w03": {
+  "calm": 0.329,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.189,
+  "drop": false
+ },
+ "s01w04": {
+  "calm": 0.201,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.12,
+  "drop": false
+ },
+ "s02w00": {
+  "calm": 0.245,
+  "worst": "loud drums and percussion",
+  "worst_sim": -0.011,
+  "drop": false
+ },
+ "s02w01": {
+  "calm": 0.221,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.11,
+  "drop": false
+ },
+ "s02w02": {
+  "calm": 0.223,
+  "worst": "a person singing",
+  "worst_sim": -0.08,
+  "drop": false
+ },
+ "s02w03": {
+  "calm": 0.298,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.083,
+  "drop": false
+ },
+ "s03w00": {
+  "calm": 0.302,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.131,
+  "drop": false
+ },
+ "s03w01": {
+  "calm": 0.208,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.105,
+  "drop": false
+ },
+ "s03w02": {
+  "calm": 0.242,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.135,
+  "drop": false
+ },
+ "s03w03": {
+  "calm": 0.359,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.148,
+  "drop": false
+ },
+ "s03w04": {
+  "calm": 0.211,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.06,
+  "drop": false
+ },
+ "s04w00": {
+  "calm": 0.232,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.055,
+  "drop": false
+ },
+ "s04w01": {
+  "calm": 0.287,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.154,
+  "drop": false
+ },
+ "s04w02": {
+  "calm": 0.27,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.129,
+  "drop": false
+ },
+ "s04w03": {
+  "calm": 0.22,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.003,
+  "drop": false
+ },
+ "s04w04": {
+  "calm": 0.248,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.005,
+  "drop": false
+ },
+ "s04w05": {
+  "calm": 0.283,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.069,
+  "drop": false
+ },
+ "s05w00": {
+  "calm": 0.244,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.073,
+  "drop": false
+ },
+ "s05w01": {
+  "calm": 0.273,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.162,
+  "drop": false
+ },
+ "s05w02": {
+  "calm": 0.178,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.103,
+  "drop": false
+ },
+ "s05w03": {
+  "calm": 0.226,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.035,
+  "drop": false
+ },
+ "s06w00": {
+  "calm": 0.215,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.022,
+  "drop": false
+ },
+ "s06w01": {
+  "calm": 0.222,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.084,
+  "drop": false
+ },
+ "s07w00": {
+  "calm": 0.213,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.044,
+  "drop": false
+ },
+ "s07w01": {
+  "calm": 0.294,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.111,
+  "drop": false
+ },
+ "s08w00": {
+  "calm": 0.203,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.098,
+  "drop": false
+ },
+ "s08w01": {
+  "calm": 0.322,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.114,
+  "drop": false
+ },
+ "s08w02": {
+  "calm": 0.328,
+  "worst": "loud drums and percussion",
+  "worst_sim": 0.123,
+  "drop": false
+ }
+}

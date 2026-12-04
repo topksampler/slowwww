@@ -1,0 +1,83 @@
+JUDGE  design4
+  effects bus: /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/feel/design4/stems/effects.wav
+  music bus:   /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/feel/design4/stems/music.wav
+  master:      /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/feel/design4/master.wav
+
+1. DEBTS  17/18 owed hits paid within 80 ms  -> FAIL
+    e09 t= 22.167 w1 small hop                              paid (+3 ms)
+    e10 t= 22.417 w1 hop landing                            paid (-2 ms)
+    e11 t= 26.000 w1 head shake, ears flap                  paid (+0 ms)
+    e14 t= 45.000 w1 head shake and stamp                   paid (+0 ms)
+    e17 t= 50.000 w3 FIRST SHOCK, big blue flash            paid (+0 ms)
+    e18 t= 50.208 w2 lands sitting in dust                  paid (+2 ms)
+    e19 t= 54.667 w2 spark snaps on nose                    paid (-2 ms)
+    e22 t= 62.167 w3 SECOND SHOCK, lightning arc            paid (-2 ms)
+    e23 t= 62.542 w2 thrown onto its back, thud             paid (-2 ms)
+    e24 t= 64.417 w3 THIRD SHOCK, arc lifts it              paid (-2 ms)
+    e25 t= 65.417 w2 drops, dust                            paid (-2 ms)
+    e27 t= 87.375 w3 ENORMOUS SHOCK, x-ray flash, white-out paid (+0 ms)
+    e29 t= 95.583 w3 LAUNCH blast puff                      paid (+2 ms)
+    e31 t= 97.500 w1 star twinkle ting                      paid (+5 ms)
+    e32 t=101.583 w3 CRASH into dirt, dust cloud            paid (+2 ms)
+    e33 t=103.292 w1 charred head lifts                     MISSING
+    e36 t=110.542 w3 BUSH BURSTS INTO FLAME                 paid (-2 ms)
+    e38 t=116.000 w1 small spark                            paid (+0 ms)
+
+2. SYNC  corr(effects envelope, motion+flash) unshifted 0.304, audio shifted 0.5 s 0.255, 1.0 s 0.221  (pass: unshifted highest by 0.05)  -> FAIL
+
+3. RESTRAINT  -> FAIL
+    music audible (> -45 dBFS, 0.4 s) 19.1% of the film (pass < 35%)
+    moments carried by music (audible > half the moment): 5 (pass <= 3): 18.4-21.5, 21.5-26.0, 107.4-110.5, 116.0-116.5, 116.5-118.8
+    music-led moments in the intent: 3
+    loudest music in the windows -0.6..+1.5 s around the 7 weight-3 hits: -41.7 dBFS (pass: nil, < -60)
+    effects-led frames where music is audible and not 12 dB under effects: 113 of 682 (pass 0)
+
+4. SILENCE KEPT (level under -40 dBFS in silence-led moments, first 0.25 s grace for tails)  -> PASS
+       0.00-   1.90 silence                            max  -52.6 dBFS, min  -53.7,  -52.1 LUFS  ok
+      26.60-  33.75 close stare, eyes narrow           max  -44.6 dBFS, min  -53.2,  -45.8 LUFS  ok
+      58.00-  61.40 quiet anticipation                 max  -47.8 dBFS, min  -54.1,  -45.0 LUFS  ok
+      74.90-  76.90 silence                            max  -52.9 dBFS, min  -54.0,  -52.1 LUFS  ok
+      85.90-  87.38 tail fur rises, tension            max  -50.0 dBFS, min  -55.1,  -45.0 LUFS  ok
+      88.40-  92.20 space: the joke is the silence     max  -52.0 dBFS, min  -56.4,  -42.4 LUFS  ok
+      97.60- 101.48 dark sky, wait for it              max  -56.7 dBFS, min  -60.7,  -42.8 LUFS  ok
+     114.60- 116.00 dejected sit                       max  -45.6 dBFS, min  -51.6,  -45.2 LUFS  ok
+
+5. LOUDNESS  integrated -18.72 LUFS (target -18 +-1), true peak -1.30 dBTP (< -1), loudness range 20.2 LU (> 10), clipped samples 0  -> PASS
+
+6. RUNS COVERED
+  (a) effects K-weighted level over air, 1.0 s windows (run length if shorter, min 0.4 s), 50 ms hop: >= 6 dB for >= 60% of the run  -> FAIL (13 fail: e05, e06, e39, e08, e40, e12, e16, e42, e20, e26, e43, e35, e49)
+    e05    6.00-  12.00 feet   small hoof steps on sand                 effects-air median   -0.7 dB, >= 6 dB in   5.0% FAIL
+    e06   12.00-  14.40 mouth  grazes: grass rustle on each tug, sniffs effects-air median   +4.9 dB, >= 6 dB in  31.0% FAIL
+    e39   12.10-  14.40 feet   small foot shuffles: settling at the tuf effects-air median   +4.2 dB, >= 6 dB in  25.9% FAIL
+    e07   14.50-  18.40 mouth  chewing close up, one crunch per jaw cyc effects-air median  +14.3 dB, >= 6 dB in 100.0% ok
+    e08   18.50-  21.50 feet   hoof steps along the wire fence          effects-air median   +0.6 dB, >= 6 dB in   0.0% FAIL
+    e40   22.75-  25.25 feet   steps along the fence after the hop      effects-air median   -3.1 dB, >= 6 dB in   0.0% FAIL
+    e12   37.00-  38.50 mouth  lip smack                                effects-air median   +1.6 dB, >= 6 dB in   0.0% FAIL
+    e13   41.00-  42.40 object electric hum and ticking                 effects-air median  +23.5 dB, >= 6 dB in 100.0% ok
+    e41   45.10-  45.50 mouth  determined snort with the head shake     effects-air median  +11.8 dB, >= 6 dB in 100.0% ok
+    e15   46.00-  47.30 feet   gallops off right                        effects-air median   +6.9 dB, >= 6 dB in 100.0% ok
+    e16   47.60-  49.80 feet   gallops in toward the fence              effects-air median   +5.7 dB, >= 6 dB in  32.0% FAIL
+    e42   52.30-  53.60 feet   gets up from the dust and walks off      effects-air median   +0.2 dB, >= 6 dB in   0.0% FAIL
+    e20   55.00-  58.00 mouth  annoyed grumble                          effects-air median   +5.9 dB, >= 6 dB in  43.9% FAIL
+    e21   61.40-  62.00 feet   runs in fast from left                   effects-air median   +9.8 dB, >= 6 dB in 100.0% ok
+    e26   77.00-  85.90 body   body dragging on sand, crawling under fe effects-air median  -17.7 dB, >= 6 dB in  18.2% FAIL
+    e43   81.60-  85.55 feet   paws scrabble and push in the sand       effects-air median   +1.1 dB, >= 6 dB in  36.7% FAIL
+    e44   83.80-  85.85 mouth  strained breath, then panting            effects-air median   +9.4 dB, >= 6 dB in 100.0% ok
+    e28   92.20-  95.50 object continuous huge arcing                   effects-air median  +14.4 dB, >= 6 dB in 100.0% ok
+    e30   95.80-  97.40 object smoke trail rising and receding          effects-air median  +20.3 dB, >= 6 dB in 100.0% ok
+    e46  104.75- 105.30 body   dazed head wobble, ears flap             effects-air median   +8.2 dB, >= 6 dB in 100.0% ok
+    e34  106.00- 107.40 feet   scrambles to its feet                    effects-air median   +8.1 dB, >= 6 dB in  66.7% ok
+    e35  107.50- 110.00 feet   wobbles to the bush                      effects-air median   -1.0 dB, >= 6 dB in   0.0% FAIL
+    e47  109.40- 110.35 mouth  eager open mouth, quick breath in        effects-air median  +13.5 dB, >= 6 dB in 100.0% ok
+    e37  111.00- 112.50 object burnt bush crumbles, ash                 effects-air median  +11.6 dB, >= 6 dB in 100.0% ok
+    e48  111.10- 111.40 body   sits down hard, thump                    effects-air median  +17.7 dB, >= 6 dB in 100.0% ok
+    e49  111.95- 112.70 mouth  small sigh as it slumps                  effects-air median   -0.8 dB, >= 6 dB in   0.0% FAIL
+  (b) runs with a measured motion curve: >= 80% of cycles have an effects onset within 60 ms  -> PASS
+    e06 graze: measured head tugs: 5/5 with an effects onset within 60 ms (100%) ok   12.38:+0ms 12.83:+2ms 13.21:+2ms 13.71:+2ms 14.04:-2ms
+    e07 chew: measured jaw cycles: 7/7 with an effects onset within 60 ms (100%) ok   14.92:-2ms 15.58:+2ms 15.92:-2ms 16.33:+2ms 16.96:+2ms 17.25:+0ms 17.58:+2ms
+  (c) two parts active at once (1 stretch(es) measured, per-part stems): each part layer present and tied to its own motion  -> PASS
+    12.1-14.4 mouth layer corr with own motion +0.315, with feet motion +0.056  ok
+    12.1-14.4 feet  layer corr with own motion +0.833, with mouth motion +0.181  ok
+    42.5-45.0 standing at the fence: weight shifts, head bobs: not two parts active (active fractions {'mouth': 0.25, 'feet': 0.03}), not judged
+
+VERDICT debts FAIL, sync FAIL, restraint FAIL, silence PASS, loudness PASS, runs_a FAIL, runs_b_e06 PASS, runs_b_e07 PASS, runs_b PASS, runs_c PASS

@@ -1,0 +1,19 @@
+1
+00:00:00,110 --> 00:00:03,099
+This is gated DeltaNet. By the end,
+
+2
+00:00:03,089 --> 00:00:04,799
+you'll see how a model can forget
+
+3
+00:00:04,650 --> 00:00:05,260
+on purpose.
+
+4
+00:00:06,703 --> 00:00:09,434
+So, what does it do? It fixes
+
+5
+00:00:09,283 --> 00:00:11,653
+the mistake, only the mistake.

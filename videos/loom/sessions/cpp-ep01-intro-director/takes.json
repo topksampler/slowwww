@@ -1,0 +1,1855 @@
+{
+ "meta": {
+  "directed-1": {
+   "engine": "higgs",
+   "voice": "en_man",
+   "words": "spoken",
+   "seed": 11,
+   "temperature": 0.8
+  },
+  "newvoice-1": {
+   "engine": "higgs",
+   "voice": "described",
+   "words": "spoken",
+   "seed": 11,
+   "temperature": 0.8
+  },
+  "directed-2": {
+   "engine": "higgs",
+   "voice": "en_man",
+   "words": "spoken",
+   "seed": 23,
+   "temperature": 0.8
+  },
+  "newvoice-2": {
+   "engine": "higgs",
+   "voice": "described",
+   "words": "spoken",
+   "seed": 23,
+   "temperature": 0.8
+  },
+  "directed-3": {
+   "engine": "higgs",
+   "voice": "en_man",
+   "words": "spoken",
+   "seed": 37,
+   "temperature": 1.0
+  },
+  "newvoice-3": {
+   "engine": "higgs",
+   "voice": "described",
+   "words": "spoken",
+   "seed": 37,
+   "temperature": 1.0
+  },
+  "directed-scriptwords": {
+   "engine": "higgs",
+   "voice": "en_man",
+   "words": "script",
+   "seed": 11,
+   "temperature": 0.8
+  },
+  "orpheus-leo": {
+   "engine": "orpheus",
+   "voice": "leo",
+   "words": "spoken"
+  },
+  "orpheus-dan": {
+   "engine": "orpheus",
+   "voice": "dan",
+   "words": "spoken"
+  },
+  "orpheus-zac": {
+   "engine": "orpheus",
+   "voice": "zac",
+   "words": "spoken"
+  }
+ },
+ "takes": {
+  "directed-1": {
+   "i-cold-open": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/directed-1__i-cold-open.wav",
+    "dur": 20.52,
+    "words_kept": 1.0,
+    "heard": "four lines. So I make a pointer P to a new int on the heap, holding 5. Then a second pointer Q, and I set Q equal to P. So now two pointers hold the same address. Then I delete P, and the int goes back. Then I delete Q, and the program dies.",
+    "m": {
+     "f0_hz": 123.51994868323044,
+     "range_st": 14.052343535823844,
+     "rate_wps": 4.2360933094078455,
+     "rate_sd": 0.7907278525439909,
+     "pause_med": 0.620000000000001,
+     "pause_sd": 0.28394052585395807,
+     "pauses_per_10s": 4.385964912280702,
+     "same_fall": 0.8,
+     "end_sd": 1.600496648933386,
+     "phrase_level_sd": 2.0864124088715257,
+     "words_per_phrase": 5.4,
+     "gaps": [
+      1.26,
+      0.36,
+      0.8,
+      0.62,
+      0.6,
+      1.0,
+      0.36,
+      0.92,
+      0.56
+     ],
+     "ends": [
+      -5.2,
+      -4.6,
+      -4.7,
+      -0.9,
+      -3.2,
+      -6.3,
+      -1.5,
+      -4.9,
+      -3.2,
+      -4.7
+     ]
+    },
+    "variety": 1.89
+   },
+   "i-cold-open-unique": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/directed-1__i-cold-open-unique.wav",
+    "dur": 19.32,
+    "words_kept": 0.935,
+    "heard": "Now the same idea, but with a unique pointer. I try to copy it into a second unique pointer queue, and this time it doesn't even compile. The compiler refuses to let two owners exist. That's not C++ being difficult. That's C++ saving you.",
+    "m": {
+     "f0_hz": 124.72951858761307,
+     "range_st": 14.214306304555581,
+     "rate_wps": 3.007518796992481,
+     "rate_sd": 0.6364312455110197,
+     "pause_med": 0.7799999999999985,
+     "pause_sd": 0.2848196310337867,
+     "pauses_per_10s": 3.1055900621118013,
+     "same_fall": 0.7142857142857143,
+     "end_sd": 1.9530035950773459,
+     "phrase_level_sd": 1.231392039157465,
+     "words_per_phrase": 6.285714285714286,
+     "gaps": [
+      0.5,
+      0.94,
+      0.54,
+      1.02,
+      1.28,
+      0.62
+     ],
+     "ends": [
+      -4.9,
+      -4.9,
+      -1.3,
+      -2.0,
+      -5.2,
+      -4.8,
+      -7.5
+     ]
+    },
+    "variety": 1.39
+   },
+   "i-map": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/directed-1__i-map.wav",
+    "dur": 16.44,
+    "words_kept": 1.0,
+    "heard": "Here's the road, raw new, and delete, and the three bugs they cause, then destructors, which clean up for you, then unique pointer, then move, then the rule of zero, and a sneaky one about vector that interviewers love.",
+    "m": {
+     "f0_hz": 130.67895718119033,
+     "range_st": 12.805984174078308,
+     "rate_wps": 3.6585365853658525,
+     "rate_sd": 1.08927396965012,
+     "pause_med": 0.6600000000000001,
+     "pause_sd": 0.0922690644090074,
+     "pauses_per_10s": 5.474452554744525,
+     "same_fall": 0.4,
+     "end_sd": 3.153186563970509,
+     "phrase_level_sd": 1.6209542078930894,
+     "words_per_phrase": 3.9,
+     "gaps": [
+      0.74,
+      0.44,
+      0.66,
+      0.6,
+      0.66,
+      0.52,
+      0.66,
+      0.6,
+      0.74
+     ],
+     "ends": [
+      -0.7,
+      2.6,
+      3.1,
+      -3.7,
+      -6.2,
+      -4.2,
+      0.1,
+      -4.9,
+      0.3,
+      1.8
+     ]
+    },
+    "variety": 2.43
+   },
+   "i-name-it": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/directed-1__i-name-it.wav",
+    "dur": 12.0,
+    "words_kept": 0.963,
+    "heard": "Last time we answered three questions about bites. Where are they? How many? And how long do they live? Today is the fourth one. Who owns them?",
+    "m": {
+     "f0_hz": 128.97418548283318,
+     "range_st": 13.31383159655362,
+     "rate_wps": 4.6765734265734284,
+     "rate_sd": 0.9806617663727807,
+     "pause_med": 0.6999999999999993,
+     "pause_sd": 0.39285620779109537,
+     "pauses_per_10s": 4.166666666666667,
+     "same_fall": 0.6666666666666666,
+     "end_sd": 3.6025919582419546,
+     "phrase_level_sd": 1.0733951220452762,
+     "words_per_phrase": 4.5,
+     "gaps": [
+      1.56,
+      0.54,
+      0.7,
+      1.26,
+      0.68
+     ],
+     "ends": [
+      -7.5,
+      0.7,
+      -2.3,
+      -6.8,
+      -8.7,
+      -9.2
+     ]
+    },
+    "variety": 2.31
+   },
+   "i-promise": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/directed-1__i-promise.wav",
+    "dur": 12.2,
+    "words_kept": 0.97,
+    "heard": "By the end, you'll look at any line of C++ and point at the one object responsible for giving those bytes back. And you'll know why moving is cheap, and copying isn't.",
+    "m": {
+     "f0_hz": 131.79339978926222,
+     "range_st": 10.869568241378499,
+     "rate_wps": 3.432465923172243,
+     "rate_sd": 0.6392387953666708,
+     "pause_med": 0.76,
+     "pause_sd": 0.3374413529291671,
+     "pauses_per_10s": 2.459016393442623,
+     "same_fall": 0.5,
+     "end_sd": 4.746748409826584,
+     "phrase_level_sd": 0.40107563833130755,
+     "words_per_phrase": 8.0,
+     "gaps": [
+      0.76,
+      1.26,
+      0.44
+     ],
+     "ends": [
+      -0.7,
+      -10.3,
+      0.9,
+      -8.1
+     ]
+    },
+    "variety": 1.97
+   }
+  },
+  "directed-2": {
+   "i-cold-open": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/directed-2__i-cold-open.wav",
+    "dur": 19.6,
+    "words_kept": 1.0,
+    "heard": "4 lines. So I make a pointer P to a new int on the heap, holding 5, then a second pointer Q. And I set Q equal to P. So now two pointers hold the same address. Then I delete P and the int goes back. Then I delete Q and the program dies.",
+    "m": {
+     "f0_hz": 124.33936387306932,
+     "range_st": 17.163826650079056,
+     "rate_wps": 3.6513196828026984,
+     "rate_sd": 0.6917722606228701,
+     "pause_med": 0.5599999999999987,
+     "pause_sd": 0.2833329331729868,
+     "pauses_per_10s": 3.571428571428571,
+     "same_fall": 0.5,
+     "end_sd": 6.947030165179438,
+     "phrase_level_sd": 2.0024119110300975,
+     "words_per_phrase": 6.75,
+     "gaps": [
+      1.24,
+      0.36,
+      0.52,
+      0.56,
+      0.48,
+      0.9,
+      0.82
+     ],
+     "ends": [
+      -13.7,
+      -1.3,
+      0.9,
+      5.5,
+      -8.8,
+      6.2,
+      -9.2,
+      -8.4
+     ]
+    },
+    "variety": 3.44
+   },
+   "i-cold-open-unique": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/directed-2__i-cold-open-unique.wav",
+    "dur": 17.56,
+    "words_kept": 0.935,
+    "heard": "Now the same idea, but with a unique pointer, I try to copy it into a second unique pointer queue, and this time, it doesn't even compile. The compiler refuses to let two owners exist. That's not C++ being difficult, that's C++ saving you.",
+    "m": {
+     "f0_hz": 127.20100420037355,
+     "range_st": 15.870319197979637,
+     "rate_wps": 3.245302851136512,
+     "rate_sd": 0.6986152091230887,
+     "pause_med": 0.5,
+     "pause_sd": 0.1665986255670082,
+     "pauses_per_10s": 3.986332574031891,
+     "same_fall": 0.5,
+     "end_sd": 4.195449647032935,
+     "phrase_level_sd": 1.0594849501813033,
+     "words_per_phrase": 5.5,
+     "gaps": [
+      0.4,
+      0.58,
+      0.42,
+      0.36,
+      0.78,
+      0.8,
+      0.5
+     ],
+     "ends": [
+      -3.1,
+      1.4,
+      -2.8,
+      -4.5,
+      1.6,
+      -1.3,
+      -8.6,
+      -11.2
+     ]
+    },
+    "variety": 2.11
+   },
+   "i-map": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/directed-2__i-map.wav",
+    "dur": 12.64,
+    "words_kept": 1.0,
+    "heard": "Here's the road, raw new and delete, and the three bugs they cause. Then destructors, which clean up for you. Then unique pointer, then move, then the rule of zero, and a sneaky one about vector that interviewers love.",
+    "m": {
+     "f0_hz": 129.32749388684687,
+     "range_st": 14.451059650276207,
+     "rate_wps": 4.219367588932806,
+     "rate_sd": 1.0894750448601263,
+     "pause_med": 0.3800000000000008,
+     "pause_sd": 0.13474086997201828,
+     "pauses_per_10s": 5.537974683544303,
+     "same_fall": 0.625,
+     "end_sd": 3.0983977361898383,
+     "phrase_level_sd": 1.6508471099141897,
+     "words_per_phrase": 4.875,
+     "gaps": [
+      0.6,
+      0.38,
+      0.74,
+      0.36,
+      0.38,
+      0.38,
+      0.44
+     ],
+     "ends": [
+      -9.0,
+      -1.4,
+      -6.6,
+      -7.8,
+      -1.4,
+      -5.2,
+      0.1,
+      -5.1
+     ]
+    },
+    "variety": 2.42
+   },
+   "i-name-it": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/directed-2__i-name-it.wav",
+    "dur": 9.24,
+    "words_kept": 0.963,
+    "heard": "Last time we answered three questions about bites. Where are they how many and how long do they live? Today is the fourth one who owns them?",
+    "m": {
+     "f0_hz": 127.93597282710441,
+     "range_st": 14.225742339152278,
+     "rate_wps": 3.6363636363636345,
+     "rate_sd": 0.4494311426465981,
+     "pause_med": 0.71,
+     "pause_sd": 0.04999999999999982,
+     "pauses_per_10s": 2.1645021645021645,
+     "same_fall": 1.0,
+     "end_sd": 0.11770192370840593,
+     "phrase_level_sd": 0.6467717294187215,
+     "words_per_phrase": 9.0,
+     "gaps": [
+      0.76,
+      0.66
+     ],
+     "ends": [
+      -8.2,
+      -8.2,
+      -8.4
+     ]
+    },
+    "variety": -0.13
+   },
+   "i-promise": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/directed-2__i-promise.wav",
+    "dur": 9.8,
+    "words_kept": 0.97,
+    "heard": "By the end, you'll look at any line of C++ and point at the one object responsible for giving those bytes back. And you'll know why moving is cheap, and copying isn't.",
+    "m": {
+     "f0_hz": 128.87077028416363,
+     "range_st": 11.31557699552468,
+     "rate_wps": 3.536977491961415,
+     "rate_sd": 0.8782032795104019,
+     "pause_med": 0.4600000000000004,
+     "pause_sd": 0.14000000000000012,
+     "pauses_per_10s": 2.0408163265306123,
+     "same_fall": 0.6666666666666666,
+     "end_sd": 2.5157586466832043,
+     "phrase_level_sd": 1.495975232310632,
+     "words_per_phrase": 10.666666666666666,
+     "gaps": [
+      0.6,
+      0.32
+     ],
+     "ends": [
+      -7.0,
+      -1.5,
+      -6.5
+     ]
+    },
+    "variety": 1.89
+   }
+  },
+  "directed-3": {
+   "i-cold-open": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/directed-3__i-cold-open.wav",
+    "dur": 19.56,
+    "words_kept": 1.0,
+    "heard": "4 lines, so I make a pointer P to a new int on the heap holding 5, then a second pointer Q and I set Q equal to P, so now two pointers hold the same address. Then I delete P and the int goes back, then I delete Q and the program dies.",
+    "m": {
+     "f0_hz": 127.82179622908252,
+     "range_st": 16.44282705460364,
+     "rate_wps": 3.1574872815748725,
+     "rate_sd": 0.534805144883947,
+     "pause_med": 0.5199999999999996,
+     "pause_sd": 0.1422111106770489,
+     "pauses_per_10s": 2.556237218813906,
+     "same_fall": 0.6666666666666666,
+     "end_sd": 3.2185511668729228,
+     "phrase_level_sd": 2.559512007863541,
+     "words_per_phrase": 9.0,
+     "gaps": [
+      0.64,
+      0.4,
+      0.46,
+      0.8,
+      0.52
+     ],
+     "ends": [
+      0.2,
+      -6.8,
+      -5.8,
+      -5.4,
+      -9.5,
+      -1.6
+     ]
+    },
+    "variety": 2.23
+   },
+   "i-cold-open-unique": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/directed-3__i-cold-open-unique.wav",
+    "dur": 18.24,
+    "words_kept": 0.957,
+    "heard": "Now the same idea, but with a unique pointer. I try to copy it into a second unique pointer, Q, and this time, it doesn't even compile. The compiler refuses to let two owners exist. That's not C++ being difficult. That's C++ saving you.",
+    "m": {
+     "f0_hz": 156.78852761590136,
+     "range_st": 16.132029423456363,
+     "rate_wps": 3.1782106782106787,
+     "rate_sd": 0.6801001299565986,
+     "pause_med": 0.5,
+     "pause_sd": 0.08698658900466572,
+     "pauses_per_10s": 3.2894736842105265,
+     "same_fall": 0.5,
+     "end_sd": 6.333016482597454,
+     "phrase_level_sd": 1.1544963265875945,
+     "words_per_phrase": 6.285714285714286,
+     "gaps": [
+      0.5,
+      0.4,
+      0.36,
+      0.6,
+      0.58,
+      0.5
+     ],
+     "ends": [
+      5.7,
+      -7.1,
+      1.6,
+      1.7,
+      -8.7,
+      -11.5
+     ]
+    },
+    "variety": 2.51
+   },
+   "i-map": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/directed-3__i-map.wav",
+    "dur": 13.84,
+    "words_kept": 1.0,
+    "heard": "Here's the road, raw new and delete and the three bugs they cause, then destructors which clean up for you, then unique pointer, then move, then the rule of zero and a sneaky one about vector that interviewers love.",
+    "m": {
+     "f0_hz": 121.67202320988902,
+     "range_st": 13.372218053841566,
+     "rate_wps": 3.381642512077294,
+     "rate_sd": 0.37277179578105624,
+     "pause_med": 0.45999999999999996,
+     "pause_sd": 0.15066519173319345,
+     "pauses_per_10s": 2.8901734104046244,
+     "same_fall": 0.6,
+     "end_sd": 1.9332763818477754,
+     "phrase_level_sd": 1.4394330655356304,
+     "words_per_phrase": 7.8,
+     "gaps": [
+      0.64,
+      0.6,
+      0.32,
+      0.32
+     ],
+     "ends": [
+      -3.9,
+      -1.8,
+      -5.1,
+      -7.1,
+      -2.3
+     ]
+    },
+    "variety": 1.3
+   },
+   "i-name-it": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/directed-3__i-name-it.wav",
+    "dur": 11.16,
+    "words_kept": 0.963,
+    "heard": "Last time we answered three questions about Bites. Where are they, how many, and how long do they live? Today is the fourth one who owns them.",
+    "m": {
+     "f0_hz": 128.10046002393764,
+     "range_st": 12.360504581341685,
+     "rate_wps": 3.3267457180500664,
+     "rate_sd": 0.5631368588249045,
+     "pause_med": 0.6400000000000001,
+     "pause_sd": 0.0928559218478943,
+     "pauses_per_10s": 2.6881720430107525,
+     "same_fall": 0.5,
+     "end_sd": 5.761790443577065,
+     "phrase_level_sd": 1.8895390333097826,
+     "words_per_phrase": 6.75,
+     "gaps": [
+      0.64,
+      0.48,
+      0.7
+     ],
+     "ends": [
+      -7.0,
+      2.1,
+      2.8,
+      -10.5
+     ]
+    },
+    "variety": 2.59
+   },
+   "i-promise": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/directed-3__i-promise.wav",
+    "dur": 10.68,
+    "words_kept": 0.97,
+    "heard": "By the end, you'll look at any line of C++ and point at the one object responsible for giving those bytes back. And you'll know why moving is cheap and copying isn't.",
+    "m": {
+     "f0_hz": 127.0892586344745,
+     "range_st": 12.85729378572388,
+     "rate_wps": 3.091675266597867,
+     "rate_sd": 0.3138974888200896,
+     "pause_med": 0.41999999999999993,
+     "pause_sd": 0.0,
+     "pauses_per_10s": 0.9363295880149813,
+     "same_fall": 0.5,
+     "end_sd": 2.9043868368846724,
+     "phrase_level_sd": 2.141439702607647,
+     "words_per_phrase": 16.0,
+     "gaps": [
+      0.42
+     ],
+     "ends": [
+      -0.6,
+      -6.4
+     ]
+    },
+    "variety": 1.61
+   }
+  },
+  "directed-scriptwords": {
+   "i-cold-open": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/directed-scriptwords__i-cold-open.wav",
+    "dur": 21.52,
+    "words_kept": 1.0,
+    "heard": "four lines. I make a pointer P to a new int on the heap, holding 5. Then a second pointer Q, and I set Q equal to P. Now two pointers hold the same address. Then I delete P. The int goes back. Then I delete Q, and the program dies.",
+    "m": {
+     "f0_hz": 128.11529207774055,
+     "range_st": 16.698765904597067,
+     "rate_wps": 3.7735849056603694,
+     "rate_sd": 0.6588411828721272,
+     "pause_med": 0.7600000000000007,
+     "pause_sd": 0.25078626357916817,
+     "pauses_per_10s": 3.717472118959108,
+     "same_fall": 1.0,
+     "end_sd": 1.1948592214139582,
+     "phrase_level_sd": 2.0244206395620785,
+     "words_per_phrase": 5.666666666666667,
+     "gaps": [
+      1.12,
+      0.48,
+      0.56,
+      1.2,
+      0.66,
+      0.86,
+      0.96,
+      0.62
+     ],
+     "ends": [
+      -7.9,
+      -7.2,
+      -6.6,
+      -6.7,
+      -9.1,
+      -8.9,
+      -10.0,
+      -7.1,
+      -6.6
+     ]
+    },
+    "variety": 1.3
+   },
+   "i-cold-open-unique": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/directed-scriptwords__i-cold-open-unique.wav",
+    "dur": 18.96,
+    "words_kept": 0.932,
+    "heard": "Now the same idea. With a unique pointer, I try to copy it into a second unique pointer queue. This time it doesn't even compile. The compiler refuses to let two owners exist. That's not C++ being difficult. That's C++ saving you.",
+    "m": {
+     "f0_hz": 134.26612374014925,
+     "range_st": 15.691515866304998,
+     "rate_wps": 3.333333333333333,
+     "rate_sd": 0.7271103129293809,
+     "pause_med": 0.96,
+     "pause_sd": 0.2423954528359715,
+     "pauses_per_10s": 3.1645569620253164,
+     "same_fall": 0.8571428571428571,
+     "end_sd": 2.4400976228852587,
+     "phrase_level_sd": 0.9223135272577941,
+     "words_per_phrase": 6.0,
+     "gaps": [
+      0.5,
+      0.84,
+      1.08,
+      0.66,
+      1.16,
+      1.08
+     ],
+     "ends": [
+      -3.6,
+      -0.8,
+      -5.1,
+      -5.5,
+      -4.7,
+      -6.3,
+      -9.5
+     ]
+    },
+    "variety": 1.19
+   },
+   "i-map": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/directed-scriptwords__i-map.wav",
+    "dur": 13.84,
+    "words_kept": 1.0,
+    "heard": "Here's the road. Raw new, and delete, and the three bugs they cause. Then destructors, which clean up for you. Then unique pointer, then move, then the rule of zero, and a sneaky one about vector that interviewers love.",
+    "m": {
+     "f0_hz": 131.5492216858285,
+     "range_st": 15.135041305295639,
+     "rate_wps": 4.081632653061224,
+     "rate_sd": 1.0529153354061005,
+     "pause_med": 0.4299999999999997,
+     "pause_sd": 0.15524174696260007,
+     "pauses_per_10s": 5.780346820809249,
+     "same_fall": 0.6666666666666666,
+     "end_sd": 5.196025146055907,
+     "phrase_level_sd": 2.1415635088532357,
+     "words_per_phrase": 4.333333333333333,
+     "gaps": [
+      0.68,
+      0.32,
+      0.78,
+      0.32,
+      0.48,
+      0.42,
+      0.4,
+      0.44
+     ],
+     "ends": [
+      -8.4,
+      0.8,
+      -7.1,
+      -7.9,
+      -13.6,
+      -3.5,
+      3.6,
+      0.9,
+      -5.9
+     ]
+    },
+    "variety": 3.12
+   },
+   "i-name-it": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/directed-scriptwords__i-name-it.wav",
+    "dur": 10.64,
+    "words_kept": 0.963,
+    "heard": "Last time we answered three questions about bites. Where are they, how many, and how long do they live? Today is the fourth one. Who owns them?",
+    "m": {
+     "f0_hz": 131.58763532180308,
+     "range_st": 15.838064199990312,
+     "rate_wps": 4.237288135593218,
+     "rate_sd": 0.7824412496914127,
+     "pause_med": 0.8599999999999997,
+     "pause_sd": 0.24351591323771826,
+     "pauses_per_10s": 3.7593984962406015,
+     "same_fall": 0.8,
+     "end_sd": 3.668826321080451,
+     "phrase_level_sd": 1.9319127312343398,
+     "words_per_phrase": 5.4,
+     "gaps": [
+      0.94,
+      0.4,
+      1.04,
+      0.78
+     ],
+     "ends": [
+      -7.6,
+      -1.9,
+      -5.9,
+      -9.9,
+      -12.8
+     ]
+    },
+    "variety": 2.15
+   },
+   "i-promise": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/directed-scriptwords__i-promise.wav",
+    "dur": 10.4,
+    "words_kept": 0.97,
+    "heard": "By the end, you'll look at any line of C++ and point at the one object responsible for giving those bytes back. And you'll know why moving is cheap, and copying isn't.",
+    "m": {
+     "f0_hz": 129.01990622215186,
+     "range_st": 11.841884092241832,
+     "rate_wps": 3.4917996453900706,
+     "rate_sd": 0.054299645390070816,
+     "pause_med": 0.6600000000000001,
+     "pause_sd": 0.0,
+     "pauses_per_10s": 0.9615384615384615,
+     "same_fall": 1.0,
+     "end_sd": 0.22095414499452914,
+     "phrase_level_sd": 0.7386447599508714,
+     "words_per_phrase": 16.0,
+     "gaps": [
+      0.66
+     ],
+     "ends": [
+      -7.6,
+      -7.2
+     ]
+    },
+    "variety": -0.52
+   }
+  },
+  "newvoice-1": {
+   "i-cold-open": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/newvoice-1__i-cold-open.wav",
+    "dur": 19.92,
+    "words_kept": 1.0,
+    "heard": "four lines. So I make a pointer P to a new int on the heap, holding 5. Then a second pointer Q, and I set Q equal to P. So now two pointers hold the same address. Then I delete P, and the int goes back. Then I delete Q, and the program dies.",
+    "m": {
+     "f0_hz": 95.77263991186855,
+     "range_st": 10.695620599480206,
+     "rate_wps": 3.9021739130434785,
+     "rate_sd": 0.630351062047333,
+     "pause_med": 0.5999999999999979,
+     "pause_sd": 0.16540261391936345,
+     "pauses_per_10s": 4.518072289156626,
+     "same_fall": 0.7,
+     "end_sd": 1.8875175597551455,
+     "phrase_level_sd": 1.4016902194697418,
+     "words_per_phrase": 5.4,
+     "gaps": [
+      0.68,
+      0.46,
+      0.94,
+      0.56,
+      0.54,
+      0.82,
+      0.5,
+      0.88,
+      0.6
+     ],
+     "ends": [
+      -4.6,
+      -5.5,
+      -4.4,
+      -2.7,
+      -5.6,
+      -4.1,
+      0.3,
+      -5.6,
+      -1.4,
+      -5.0
+     ]
+    },
+    "variety": 1.38
+   },
+   "i-cold-open-unique": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/newvoice-1__i-cold-open-unique.wav",
+    "dur": 17.28,
+    "words_kept": 0.935,
+    "heard": "Now, the same idea, but with a unique pointer. I try to copy it into a second unique pointer queue, and this time it doesn't even compile. The compiler refuses to let two owners exist. That's not C++ being difficult. That's C++ saving you.",
+    "m": {
+     "f0_hz": 94.16259281838619,
+     "range_st": 9.253744686774539,
+     "rate_wps": 3.1496062992125995,
+     "rate_sd": 0.7046649540915196,
+     "pause_med": 0.6200000000000001,
+     "pause_sd": 0.11357816691600536,
+     "pauses_per_10s": 3.472222222222222,
+     "same_fall": 0.7142857142857143,
+     "end_sd": 1.2331710182770494,
+     "phrase_level_sd": 0.5506753753558641,
+     "words_per_phrase": 6.285714285714286,
+     "gaps": [
+      0.46,
+      0.84,
+      0.58,
+      0.6,
+      0.66,
+      0.64
+     ],
+     "ends": [
+      -3.2,
+      -1.4,
+      -3.6,
+      -3.6,
+      -5.1,
+      -5.2,
+      -2.7
+     ]
+    },
+    "variety": 0.76
+   },
+   "i-map": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/newvoice-1__i-map.wav",
+    "dur": 16.44,
+    "words_kept": 1.0,
+    "heard": "Here's the road. Raw new, and delete, and the three bugs they cause. Then destructors, which clean up for you. Then unique pointer, then move, then the rule of zero, and a sneaky one about vector that interviewers love.",
+    "m": {
+     "f0_hz": 91.35313210160344,
+     "range_st": 8.148957678385967,
+     "rate_wps": 3.583642063265888,
+     "rate_sd": 1.0499018868884218,
+     "pause_med": 0.6400000000000006,
+     "pause_sd": 0.11195237082497764,
+     "pauses_per_10s": 5.474452554744525,
+     "same_fall": 0.5,
+     "end_sd": 1.8299805873935688,
+     "phrase_level_sd": 0.9661274558634873,
+     "words_per_phrase": 3.9,
+     "gaps": [
+      0.86,
+      0.6,
+      0.68,
+      0.88,
+      0.56,
+      0.64,
+      0.56,
+      0.62,
+      0.66
+     ],
+     "ends": [
+      -5.6,
+      -1.4,
+      -1.7,
+      -4.6,
+      -5.3,
+      -4.9,
+      -1.6,
+      -3.7,
+      -0.1,
+      -2.2
+     ]
+    },
+    "variety": 1.67
+   },
+   "i-name-it": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/newvoice-1__i-name-it.wav",
+    "dur": 10.08,
+    "words_kept": 0.963,
+    "heard": "Last time we answered three questions about bites. Where are they? How many? And how long do they live? Today is the fourth one. Who owns them?",
+    "m": {
+     "f0_hz": 96.20936420910738,
+     "range_st": 6.47931131226937,
+     "rate_wps": 4.411764705882353,
+     "rate_sd": 0.8311834959197492,
+     "pause_med": 0.6799999999999997,
+     "pause_sd": 0.10851727973000434,
+     "pauses_per_10s": 4.9603174603174605,
+     "same_fall": 0.5,
+     "end_sd": 1.8486792327172004,
+     "phrase_level_sd": 1.0197466540605697,
+     "words_per_phrase": 4.5,
+     "gaps": [
+      0.68,
+      0.44,
+      0.68,
+      0.68,
+      0.48
+     ],
+     "ends": [
+      -5.1,
+      -0.5,
+      -1.5,
+      -4.3,
+      -2.4,
+      -5.3
+     ]
+    },
+    "variety": 1.46
+   },
+   "i-promise": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/newvoice-1__i-promise.wav",
+    "dur": 10.44,
+    "words_kept": 0.97,
+    "heard": "By the end, you'll look at any line of C++ and point at the one object responsible for giving those bytes back. And you'll know why moving is cheap. And copying isn't.",
+    "m": {
+     "f0_hz": 94.18579007559816,
+     "range_st": 7.288585708138032,
+     "rate_wps": 3.6065573770491803,
+     "rate_sd": 0.7221176167658445,
+     "pause_med": 0.6699999999999999,
+     "pause_sd": 0.009999999999999787,
+     "pauses_per_10s": 1.9157088122605366,
+     "same_fall": 1.0,
+     "end_sd": 0.9197828893145301,
+     "phrase_level_sd": 0.9210927688612589,
+     "words_per_phrase": 10.666666666666666,
+     "gaps": [
+      0.66,
+      0.68
+     ],
+     "ends": [
+      -6.2,
+      -5.1,
+      -4.0
+     ]
+    },
+    "variety": 0.43
+   }
+  },
+  "newvoice-2": {
+   "i-cold-open": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/newvoice-2__i-cold-open.wav",
+    "dur": 19.08,
+    "words_kept": 0.944,
+    "heard": "four lines. So I make a pointer P to a new end on a heap, holding 5. Then a second pointer Q, and I set Q equal to P, so now two pointers hold the same address. Then I delete P, and the end goes back. Then I delete Q, and the program dies.",
+    "m": {
+     "f0_hz": 126.96184189305148,
+     "range_st": 13.049724635272185,
+     "rate_wps": 4.31034482758621,
+     "rate_sd": 0.8275736046174409,
+     "pause_med": 0.61,
+     "pause_sd": 0.2435159132377186,
+     "pauses_per_10s": 4.1928721174004195,
+     "same_fall": 0.3333333333333333,
+     "end_sd": 3.2293029175891292,
+     "phrase_level_sd": 1.5761385286835436,
+     "words_per_phrase": 6.0,
+     "gaps": [
+      0.68,
+      0.54,
+      0.76,
+      0.4,
+      0.82,
+      0.32,
+      1.12,
+      0.48
+     ],
+     "ends": [
+      -7.1,
+      0.6,
+      -3.8,
+      1.4,
+      4.2,
+      0.8,
+      -2.6,
+      -3.7,
+      -2.2
+     ]
+    },
+    "variety": 2.49
+   },
+   "i-cold-open-unique": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/newvoice-2__i-cold-open-unique.wav",
+    "dur": 18.36,
+    "words_kept": 0.935,
+    "heard": "Now, the same idea, but with a unique pointer. I try to copy it into a second unique pointer queue, and this time, it doesn't even compile. The compiler refuses to let two owners exist. That's not C++ being difficult. That's C++ saving you.",
+    "m": {
+     "f0_hz": 124.88986095092072,
+     "range_st": 12.623922285630844,
+     "rate_wps": 3.2520325203252045,
+     "rate_sd": 0.6473066323838718,
+     "pause_med": 0.7400000000000004,
+     "pause_sd": 0.1610037956764447,
+     "pauses_per_10s": 3.2679738562091503,
+     "same_fall": 0.2857142857142857,
+     "end_sd": 3.19777008984579,
+     "phrase_level_sd": 1.0917551471302904,
+     "words_per_phrase": 6.285714285714286,
+     "gaps": [
+      0.7,
+      0.62,
+      0.36,
+      0.82,
+      0.82,
+      0.78
+     ],
+     "ends": [
+      -0.8,
+      -1.3,
+      2.6,
+      -2.2,
+      -2.2,
+      -6.6,
+      -7.4
+     ]
+    },
+    "variety": 1.92
+   },
+   "i-map": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/newvoice-2__i-map.wav",
+    "dur": 13.52,
+    "words_kept": 1.0,
+    "heard": "Here's the road, raw new and delete, and the three bugs they cause. Then destructors, which clean up for you. Then unique pointer, then move. Then the rule of zero. And a sneaky one about vector that interviewers love.",
+    "m": {
+     "f0_hz": 111.83749822849927,
+     "range_st": 9.961347991278272,
+     "rate_wps": 4.205607476635513,
+     "rate_sd": 0.9603201965630005,
+     "pause_med": 0.6000000000000001,
+     "pause_sd": 0.11474609652039015,
+     "pauses_per_10s": 4.437869822485207,
+     "same_fall": 0.5714285714285714,
+     "end_sd": 2.4568163669477108,
+     "phrase_level_sd": 1.0066483257883276,
+     "words_per_phrase": 5.571428571428571,
+     "gaps": [
+      0.7,
+      0.48,
+      0.8,
+      0.62,
+      0.48,
+      0.58
+     ],
+     "ends": [
+      -3.6,
+      -1.8,
+      -6.5,
+      -8.3,
+      -4.8,
+      -1.2,
+      -1.9
+     ]
+    },
+    "variety": 1.7
+   },
+   "i-name-it": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/newvoice-2__i-name-it.wav",
+    "dur": 10.52,
+    "words_kept": 0.963,
+    "heard": "Last time we answered three questions about Bites. Where are they? How many? And how long do they live? Today is the fourth one who owns them",
+    "m": {
+     "f0_hz": 117.91566857129085,
+     "range_st": 13.505684325872839,
+     "rate_wps": 4.0,
+     "rate_sd": 1.2028093604386938,
+     "pause_med": 0.6899999999999997,
+     "pause_sd": 0.2628212320190285,
+     "pauses_per_10s": 3.802281368821293,
+     "same_fall": 1.0,
+     "end_sd": 1.2285310685800648,
+     "phrase_level_sd": 1.1353379239695502,
+     "words_per_phrase": 5.4,
+     "gaps": [
+      0.78,
+      0.3,
+      0.6,
+      1.02
+     ],
+     "ends": [
+      -7.7,
+      -5.9,
+      -5.1,
+      -3.9,
+      -5.3
+     ]
+    },
+    "variety": 1.46
+   },
+   "i-promise": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/newvoice-2__i-promise.wav",
+    "dur": 10.24,
+    "words_kept": 0.97,
+    "heard": "By the end, you'll look at any line of C++ and point at the one object responsible for giving those bytes back. And you'll know why moving is cheap, and copying isn't.",
+    "m": {
+     "f0_hz": 122.00752070183725,
+     "range_st": 10.42107083341582,
+     "rate_wps": 3.5304347826086957,
+     "rate_sd": 0.88581698301566,
+     "pause_med": 0.4399999999999995,
+     "pause_sd": 0.15173075568988073,
+     "pauses_per_10s": 2.9296875,
+     "same_fall": 0.75,
+     "end_sd": 1.757577023473806,
+     "phrase_level_sd": 1.2024818735844696,
+     "words_per_phrase": 8.0,
+     "gaps": [
+      0.4,
+      0.74,
+      0.44
+     ],
+     "ends": [
+      -4.5,
+      -6.9,
+      -2.4,
+      -6.2
+     ]
+    },
+    "variety": 1.52
+   }
+  },
+  "newvoice-3": {
+   "i-cold-open": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/newvoice-3__i-cold-open.wav",
+    "dur": 17.24,
+    "words_kept": 1.0,
+    "heard": "four lines, so I make a pointer P to a new int on the heap, holding 5, then a second pointer Q, and I set Q equal to P, so now two pointers hold the same address. Then I delete P, and the int goes back, then I delete Q, and the program dies.",
+    "m": {
+     "f0_hz": 120.55789885599515,
+     "range_st": 13.643773614808755,
+     "rate_wps": 3.8126361655773393,
+     "rate_sd": 0.5028651336248663,
+     "pause_med": 0.44000000000000006,
+     "pause_sd": 0.08349508112115685,
+     "pauses_per_10s": 4.060324825986079,
+     "same_fall": 0.5,
+     "end_sd": 4.076502149906765,
+     "phrase_level_sd": 2.1011707096814085,
+     "words_per_phrase": 6.75,
+     "gaps": [
+      0.44,
+      0.46,
+      0.42,
+      0.6,
+      0.32,
+      0.48,
+      0.36
+     ],
+     "ends": [
+      -9.5,
+      -4.2,
+      -1.8,
+      -5.6,
+      -2.9,
+      -4.4,
+      5.8,
+      -2.0
+     ]
+    },
+    "variety": 2.26
+   },
+   "i-cold-open-unique": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/newvoice-3__i-cold-open-unique.wav",
+    "dur": 17.72,
+    "words_kept": 0.935,
+    "heard": "Now the same idea, but with a unique pointer. I try to copy it into a second unique pointer queue, and this time it doesn't even compile. The compiler refuses to let two owners exist. That's not C++ being difficult, that's C++ saving you.",
+    "m": {
+     "f0_hz": 113.8867961481966,
+     "range_st": 13.694733685268636,
+     "rate_wps": 3.126520681265207,
+     "rate_sd": 0.803821733652479,
+     "pause_med": 0.48,
+     "pause_sd": 0.1515783625719714,
+     "pauses_per_10s": 2.8216704288939054,
+     "same_fall": 0.3333333333333333,
+     "end_sd": 2.8329367513801604,
+     "phrase_level_sd": 1.7965307318274546,
+     "words_per_phrase": 7.333333333333333,
+     "gaps": [
+      0.48,
+      0.36,
+      0.74,
+      0.68,
+      0.4
+     ],
+     "ends": [
+      -1.0,
+      0.1,
+      2.1,
+      -6.9,
+      -2.0,
+      -3.2
+     ]
+    },
+    "variety": 2.39
+   },
+   "i-map": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/newvoice-3__i-map.wav",
+    "dur": 14.68,
+    "words_kept": 1.0,
+    "heard": "Here's the road, raw, new, and delete, and the three bugs they cause, then destructors which clean up for you, then unique pointer, then move, then the rule of zero, and a sneaky one about vector that interviewers love.",
+    "m": {
+     "f0_hz": 118.47459606014479,
+     "range_st": 14.075725243044726,
+     "rate_wps": 3.524137931034483,
+     "rate_sd": 0.8858495309441063,
+     "pause_med": 0.45999999999999996,
+     "pause_sd": 0.0958740670603573,
+     "pauses_per_10s": 4.768392370572207,
+     "same_fall": 0.5,
+     "end_sd": 4.195885675780055,
+     "phrase_level_sd": 1.642618988252513,
+     "words_per_phrase": 4.875,
+     "gaps": [
+      0.7,
+      0.46,
+      0.5,
+      0.38,
+      0.42,
+      0.44,
+      0.48
+     ],
+     "ends": [
+      -6.4,
+      -1.4,
+      -4.5,
+      -8.1,
+      3.1,
+      -5.4,
+      -0.1,
+      4.1
+     ]
+    },
+    "variety": 2.46
+   },
+   "i-name-it": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/newvoice-3__i-name-it.wav",
+    "dur": 10.68,
+    "words_kept": 0.963,
+    "heard": "Last time we answered three questions about bites. Where are they, how many, and how long do they live? Today is the fourth one. Who owns them?",
+    "m": {
+     "f0_hz": 117.64880944766172,
+     "range_st": 15.914803759384508,
+     "rate_wps": 3.4722222222222214,
+     "rate_sd": 1.0556363222158132,
+     "pause_med": 0.54,
+     "pause_sd": 0.13076696830622014,
+     "pauses_per_10s": 3.7453183520599254,
+     "same_fall": 0.8,
+     "end_sd": 2.6658749267573234,
+     "phrase_level_sd": 1.6727847044589732,
+     "words_per_phrase": 5.4,
+     "gaps": [
+      0.74,
+      0.38,
+      0.58,
+      0.5
+     ],
+     "ends": [
+      -5.8,
+      -2.7,
+      -5.5,
+      -8.9,
+      -10.1
+     ]
+    },
+    "variety": 2.0
+   },
+   "i-promise": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/newvoice-3__i-promise.wav",
+    "dur": 10.76,
+    "words_kept": 0.97,
+    "heard": "By the end, you'll look at any line of C++ and point at the one object responsible for giving those bytes back, and you'll know why moving is cheap and copying isn't.",
+    "m": {
+     "f0_hz": 118.14686727347335,
+     "range_st": 12.272728347412638,
+     "rate_wps": 3.17005242463958,
+     "rate_sd": 0.1938619484491051,
+     "pause_med": 0.54,
+     "pause_sd": 0.0,
+     "pauses_per_10s": 0.929368029739777,
+     "same_fall": 0.5,
+     "end_sd": 2.902240500836951,
+     "phrase_level_sd": 0.01337884809071932,
+     "words_per_phrase": 16.0,
+     "gaps": [
+      0.54
+     ],
+     "ends": [
+      1.5,
+      -4.3
+     ]
+    },
+    "variety": 0.43
+   }
+  },
+  "orpheus-dan": {
+   "i-cold-open": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/orpheus-dan__i-cold-open.wav",
+    "dur": 18.778,
+    "words_kept": 1.0,
+    "heard": "Four lines, so I make a pointer P to a new int on the heap, holding 5. Then a second pointer Q, and I set Q equal to P. So now two pointers hold the same address. Then I delete P and the int goes back. Then I delete Q and the program dies.",
+    "m": {
+     "f0_hz": 132.7955537019295,
+     "range_st": 18.164300800001858,
+     "rate_wps": 3.3300162170131236,
+     "rate_sd": 0.4871673096993973,
+     "pause_med": 0.46000000000000085,
+     "pause_sd": 0.11865917579353041,
+     "pauses_per_10s": 2.662690382362339,
+     "same_fall": 0.8333333333333334,
+     "end_sd": 6.14179471404852,
+     "phrase_level_sd": 4.329597416614298,
+     "words_per_phrase": 9.0,
+     "gaps": [
+      0.44,
+      0.54,
+      0.3,
+      0.66,
+      0.46
+     ],
+     "ends": [
+      -20.2,
+      -10.0,
+      -4.8,
+      -0.3,
+      -6.8,
+      -6.3
+     ]
+    },
+    "variety": 3.61
+   },
+   "i-cold-open-unique": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/orpheus-dan__i-cold-open-unique.wav",
+    "dur": 17.5743125,
+    "words_kept": 0.935,
+    "heard": "Now the same idea, but with a unique pointer. I try to copy it into a second unique pointer queue and this time it doesn't even compile. The compiler refuses to let two owners exist. That's not C++ being difficult. That's C++ saving you.",
+    "m": {
+     "f0_hz": 154.66811475910754,
+     "range_st": 17.77730432259181,
+     "rate_wps": 3.014184397163121,
+     "rate_sd": 0.724317872639064,
+     "pause_med": 0.54,
+     "pause_sd": 0.09748846085563156,
+     "pauses_per_10s": 2.845061506673447,
+     "same_fall": 0.8333333333333334,
+     "end_sd": 4.677046923755184,
+     "phrase_level_sd": 1.5681777554992848,
+     "words_per_phrase": 7.333333333333333,
+     "gaps": [
+      0.36,
+      0.54,
+      0.62,
+      0.62,
+      0.48
+     ],
+     "ends": [
+      -10.7,
+      -10.9,
+      -2.0,
+      -3.6,
+      -9.2,
+      -15.8
+     ]
+    },
+    "variety": 2.02
+   },
+   "i-map": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/orpheus-dan__i-map.wav",
+    "dur": 15.644625,
+    "words_kept": 0.974,
+    "heard": "Here's the road, rule new and delete, and the three bugs they cause, then destructors, which clean up for you, then unique pointer, then move, then the rule of zero, and a sneaky one about vector that interviewers love.",
+    "m": {
+     "f0_hz": 155.52680365999169,
+     "range_st": 19.005434830934703,
+     "rate_wps": 3.485576923076926,
+     "rate_sd": 0.7463535575143659,
+     "pause_med": 0.4800000000000004,
+     "pause_sd": 0.08398250546685174,
+     "pauses_per_10s": 4.474380178495809,
+     "same_fall": 0.75,
+     "end_sd": 4.417119690161199,
+     "phrase_level_sd": 4.194885834422033,
+     "words_per_phrase": 4.875,
+     "gaps": [
+      0.6,
+      0.5,
+      0.34,
+      0.46,
+      0.36,
+      0.48,
+      0.52
+     ],
+     "ends": [
+      -5.3,
+      -5.4,
+      -10.3,
+      -13.0,
+      -12.5,
+      -9.5,
+      -2.9,
+      0.2
+     ]
+    },
+    "variety": 3.37
+   },
+   "i-name-it": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/orpheus-dan__i-name-it.wav",
+    "dur": 9.50425,
+    "words_kept": 0.963,
+    "heard": "Last time we answered three questions about bites. Where are they? How many? And how long do they live? Today is the fourth one. Who owns them?",
+    "m": {
+     "f0_hz": 146.1480730278825,
+     "range_st": 17.26406253957959,
+     "rate_wps": 3.5462776659959756,
+     "rate_sd": 1.050043530547656,
+     "pause_med": 0.45999999999999996,
+     "pause_sd": 0.13695092389449448,
+     "pauses_per_10s": 3.1564826261935446,
+     "same_fall": 1.0,
+     "end_sd": 3.439245359995737,
+     "phrase_level_sd": 1.9677721345470476,
+     "words_per_phrase": 6.75,
+     "gaps": [
+      0.74,
+      0.44,
+      0.46
+     ],
+     "ends": [
+      -4.3,
+      -8.6,
+      -3.3,
+      -11.9
+     ]
+    },
+    "variety": 2.19
+   },
+   "i-promise": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/orpheus-dan__i-promise.wav",
+    "dur": 12.228,
+    "words_kept": 0.955,
+    "heard": "By the end, you'll look at any line of C++ and point at the one object responsible for giving those bytes back, and you'll know why a moving is cheap and copying isn't.",
+    "m": {
+     "f0_hz": 131.27168945862735,
+     "range_st": 16.30756471777044,
+     "rate_wps": 3.5744954916273075,
+     "rate_sd": 0.8372692142550446,
+     "pause_med": 0.45999999999999985,
+     "pause_sd": 0.0,
+     "pauses_per_10s": 0.8177952240758914,
+     "same_fall": 1.0,
+     "end_sd": 1.1275211102981437,
+     "phrase_level_sd": 0.12100529781308511,
+     "words_per_phrase": 16.5,
+     "gaps": [
+      0.46
+     ],
+     "ends": [
+      -8.5,
+      -10.7
+     ]
+    },
+    "variety": 0.18
+   }
+  },
+  "orpheus-leo": {
+   "i-cold-open": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/orpheus-leo__i-cold-open.wav",
+    "dur": 15.67625,
+    "words_kept": 1.0,
+    "heard": "4 lines, so I make a pointer P to a new int on the heap, holding 5. Then a second pointer Q and I set Q equal to P, so now two pointers hold the same address. Then I delete P and the int goes back. Then I delete Q and the program dies.",
+    "m": {
+     "f0_hz": 120.83983263561898,
+     "range_st": 17.160548123153795,
+     "rate_wps": 4.109589041095891,
+     "rate_sd": 0.6412842548271787,
+     "pause_med": 0.4200000000000004,
+     "pause_sd": 0.07023769168568515,
+     "pauses_per_10s": 3.827445977194801,
+     "same_fall": 0.7142857142857143,
+     "end_sd": 2.7346983501141415,
+     "phrase_level_sd": 0.9843482760067104,
+     "words_per_phrase": 7.714285714285714,
+     "gaps": [
+      0.5,
+      0.38,
+      0.44,
+      0.4,
+      0.56,
+      0.36
+     ],
+     "ends": [
+      -9.4,
+      -2.1,
+      -6.7,
+      -1.3,
+      -6.9,
+      -7.6,
+      -5.1
+     ]
+    },
+    "variety": 1.27
+   },
+   "i-cold-open-unique": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/orpheus-leo__i-cold-open-unique.wav",
+    "dur": 14.966625,
+    "words_kept": 0.935,
+    "heard": "Now the same idea, but with a unique pointer. I try to copy it into a second unique pointer queue, and this time it doesn't even compile. The compiler refuses to let two owners exist. That's not C++ being difficult, that's C++ saving you.",
+    "m": {
+     "f0_hz": 121.42814674231963,
+     "range_st": 16.93113682542463,
+     "rate_wps": 3.486881041625567,
+     "rate_sd": 0.6867790499396894,
+     "pause_med": 0.43999999999999995,
+     "pause_sd": 0.06499230723708731,
+     "pauses_per_10s": 3.3407665388823466,
+     "same_fall": 0.8333333333333334,
+     "end_sd": 2.446593407128943,
+     "phrase_level_sd": 2.011747162994554,
+     "words_per_phrase": 7.333333333333333,
+     "gaps": [
+      0.44,
+      0.42,
+      0.54,
+      0.54,
+      0.38
+     ],
+     "ends": [
+      -4.5,
+      -2.0,
+      -7.3,
+      -8.4,
+      -4.0,
+      -8.6
+     ]
+    },
+    "variety": 1.62
+   },
+   "i-map": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/orpheus-leo__i-map.wav",
+    "dur": 13.6850625,
+    "words_kept": 1.0,
+    "heard": "Here's the road, raw, new, and delete, and the three bugs they cause, then destructors, which clean up for you, then unique pointer, then move, then the rule of zero, and a sneaky one about vector that interviewers love.",
+    "m": {
+     "f0_hz": 117.35314590648771,
+     "range_st": 15.859150584327605,
+     "rate_wps": 4.147727272727275,
+     "rate_sd": 1.1022461945344997,
+     "pause_med": 0.46000000000000085,
+     "pause_sd": 0.09249379460707784,
+     "pauses_per_10s": 5.115066153333242,
+     "same_fall": 0.5,
+     "end_sd": 6.2463362580541135,
+     "phrase_level_sd": 1.4902140338248195,
+     "words_per_phrase": 4.875,
+     "gaps": [
+      0.6,
+      0.56,
+      0.46,
+      0.4,
+      0.46,
+      0.3,
+      0.5
+     ],
+     "ends": [
+      -8.3,
+      -2.6,
+      -3.9,
+      -12.0,
+      -4.0,
+      0.0,
+      9.4,
+      3.7
+     ]
+    },
+    "variety": 3.11
+   },
+   "i-name-it": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/orpheus-leo__i-name-it.wav",
+    "dur": 8.3560625,
+    "words_kept": 0.963,
+    "heard": "Last time we answered three questions about fights. Where are they? How many? And how long do they live? Today is the fourth one. Who owns them?",
+    "m": {
+     "f0_hz": 153.2595118534779,
+     "range_st": 15.202687439701274,
+     "rate_wps": 5.0,
+     "rate_sd": 0.9595414718154217,
+     "pause_med": 0.45999999999999996,
+     "pause_sd": 0.07874007874011812,
+     "pauses_per_10s": 4.786943611300178,
+     "same_fall": 0.4,
+     "end_sd": 6.014812700254136,
+     "phrase_level_sd": 2.395432971575364,
+     "words_per_phrase": 5.4,
+     "gaps": [
+      0.5,
+      0.52,
+      0.42,
+      0.32
+     ],
+     "ends": [
+      -1.6,
+      0.4,
+      6.0,
+      -12.2,
+      -4.5
+     ]
+    },
+    "variety": 3.43
+   },
+   "i-promise": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/orpheus-leo__i-promise.wav",
+    "dur": 10.7273125,
+    "words_kept": 0.97,
+    "heard": "By the end, you'll look at any line of C++ and point at the one object responsible for giving those bytes back. And you'll know why moving is cheap, and copying isn't.",
+    "m": {
+     "f0_hz": 143.07692588077353,
+     "range_st": 16.127287644261262,
+     "rate_wps": 3.179190751445087,
+     "rate_sd": 0.8624729175226531,
+     "pause_med": 0.5100000000000007,
+     "pause_sd": 0.04999999999999982,
+     "pauses_per_10s": 1.8643998671615094,
+     "same_fall": 0.6666666666666666,
+     "end_sd": 3.214344757533598,
+     "phrase_level_sd": 4.547988341713701,
+     "words_per_phrase": 10.666666666666666,
+     "gaps": [
+      0.56,
+      0.46
+     ],
+     "ends": [
+      -8.9,
+      -1.2,
+      -3.5
+     ]
+    },
+    "variety": 3.37
+   }
+  },
+  "orpheus-zac": {
+   "i-cold-open": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/orpheus-zac__i-cold-open.wav",
+    "dur": 21.2764375,
+    "words_kept": 1.0,
+    "heard": "four lines, so I make a pointer P to a new int on the heap, holding 5, then a second pointer Q, and I set Q equal to P, so now two pointers hold the same address. Then I delete P, and the int goes back. Then I delete Q, and the program dies.",
+    "m": {
+     "f0_hz": 122.66172661250663,
+     "range_st": 12.112901568551882,
+     "rate_wps": 3.6160880925718555,
+     "rate_sd": 0.5936882034742397,
+     "pause_med": 0.6600000000000001,
+     "pause_sd": 0.2114500203620492,
+     "pauses_per_10s": 4.23003146085899,
+     "same_fall": 0.3,
+     "end_sd": 2.8538900973457704,
+     "phrase_level_sd": 1.8049201340225542,
+     "words_per_phrase": 5.4,
+     "gaps": [
+      0.94,
+      0.7,
+      0.66,
+      0.48,
+      0.48,
+      0.78,
+      0.58,
+      1.16,
+      0.58
+     ],
+     "ends": [
+      -1.3,
+      -1.2,
+      -2.4,
+      -4.0,
+      -4.4,
+      -1.7,
+      3.9,
+      -3.5,
+      4.3,
+      -1.8
+     ]
+    },
+    "variety": 2.23
+   },
+   "i-cold-open-unique": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/orpheus-zac__i-cold-open-unique.wav",
+    "dur": 15.7960625,
+    "words_kept": 0.935,
+    "heard": "Now the same idea, but with a unique pointer. I try to copy it into a second unique pointer queue, and this time it doesn't even compile. The compiler refuses to let two owners exist. That's not C++ being difficult. That's C++ saving you.",
+    "m": {
+     "f0_hz": 128.1147454293636,
+     "range_st": 12.571065876716894,
+     "rate_wps": 3.6353944562899794,
+     "rate_sd": 1.0028320393927652,
+     "pause_med": 0.5800000000000001,
+     "pause_sd": 0.09715966241192879,
+     "pauses_per_10s": 3.16534579424461,
+     "same_fall": 0.5,
+     "end_sd": 1.908787770967847,
+     "phrase_level_sd": 0.913084208515554,
+     "words_per_phrase": 7.333333333333333,
+     "gaps": [
+      0.58,
+      0.58,
+      0.68,
+      0.72,
+      0.44
+     ],
+     "ends": [
+      -1.9,
+      -3.0,
+      -0.4,
+      -5.3,
+      -6.0,
+      -4.2
+     ]
+    },
+    "variety": 1.6
+   },
+   "i-map": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/orpheus-zac__i-map.wav",
+    "dur": 14.78925,
+    "words_kept": 0.974,
+    "heard": "Here's the road, raw, new, and elite, and the three bugs they cause, then destructors which clean up for you, then unique pointer, then move, then the rule of zero, and a sneaky one about vector that interviewers love.",
+    "m": {
+     "f0_hz": 122.66007973536492,
+     "range_st": 12.937329599085931,
+     "rate_wps": 3.846153846153846,
+     "rate_sd": 1.1007347825430023,
+     "pause_med": 0.6599999999999997,
+     "pause_sd": 0.15628336378488378,
+     "pauses_per_10s": 4.7331676724647975,
+     "same_fall": 0.25,
+     "end_sd": 3.0992650315545265,
+     "phrase_level_sd": 2.0287256244666816,
+     "words_per_phrase": 4.875,
+     "gaps": [
+      0.86,
+      0.36,
+      0.66,
+      0.48,
+      0.62,
+      0.76,
+      0.7
+     ],
+     "ends": [
+      -3.3,
+      -0.1,
+      -3.2,
+      -2.9,
+      3.2,
+      6.0,
+      -0.7,
+      -0.4
+     ]
+    },
+    "variety": 2.88
+   },
+   "i-name-it": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/orpheus-zac__i-name-it.wav",
+    "dur": 10.587,
+    "words_kept": 0.963,
+    "heard": "Last time we answered three questions about bites. Where are they? How many and how long do they live? Today is the fourth one, who owns them?",
+    "m": {
+     "f0_hz": 130.25800412755547,
+     "range_st": 11.792150019275567,
+     "rate_wps": 4.411764705882355,
+     "rate_sd": 0.8553152903075084,
+     "pause_med": 0.6000000000000005,
+     "pause_sd": 0.22863726730347333,
+     "pauses_per_10s": 3.778218569944271,
+     "same_fall": 0.6,
+     "end_sd": 6.257997739475478,
+     "phrase_level_sd": 1.4289421845198096,
+     "words_per_phrase": 5.4,
+     "gaps": [
+      1.0,
+      0.48,
+      0.72,
+      0.42
+     ],
+     "ends": [
+      -5.4,
+      4.0,
+      4.5,
+      -4.8,
+      -12.0
+     ]
+    },
+    "variety": 2.92
+   },
+   "i-promise": {
+    "file": "/tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/cast/takes/orpheus-zac__i-promise.wav",
+    "dur": 11.043625,
+    "words_kept": 0.909,
+    "heard": "By the end, you'll look at any line of C++ and coin it the one object responsible for giving those bytes back. And you'll know why moving is cheap, and copying isn't.",
+    "m": {
+     "f0_hz": 137.93706847449832,
+     "range_st": 10.12151052165598,
+     "rate_wps": 3.2350352112676073,
+     "rate_sd": 0.676877115274593,
+     "pause_med": 0.54,
+     "pause_sd": 0.018856180831641284,
+     "pauses_per_10s": 2.7164993378532865,
+     "same_fall": 0.25,
+     "end_sd": 3.8955539325945514,
+     "phrase_level_sd": 2.626162191588551,
+     "words_per_phrase": 8.0,
+     "gaps": [
+      0.54,
+      0.54,
+      0.5
+     ],
+     "ends": [
+      4.7,
+      -4.8,
+      2.9,
+      -2.8
+     ]
+    },
+    "variety": 2.75
+   }
+  }
+ }
+}

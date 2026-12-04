@@ -1,0 +1,37 @@
+{
+ "_note": "DRY RUN: hand-made from ep01-gated-deltanet facts.json/learning.json for 9 sections to show the format. Research fills every section for a real run.",
+ "sections": {
+  "S1.s1":   {"concepts": ["credits"], "note": "title, authors, affiliations"},
+  "S1.s2":   {"concepts": ["quadratic-cost", "linear-attn", "decay-gate", "delta-rule", "gated-delta", "complementarity", "results", "hybrids"]},
+  "S1.s5":   {"concepts": ["delta-rule", "beta", "online-regression", "only-along-k"]},
+  "S1.s6":   {"concepts": ["gated-delta", "decay-gate", "complementarity"]},
+  "S1.s8":   {"concepts": ["chunkwise-training", "wy-repr"]},
+  "S1.s14.1": {"concepts": [], "out_of_scope": "reference list"},
+  "S2.s2":   {"concepts": ["softmax-attn", "kv-cache", "linear-attn", "matrix-memory", "read-sq"], "note": "same ground as S1.s4 (Mamba2 as linear attention), cross-checked: notation agrees once S is transposed"},
+  "S2.s3":   {"concepts": ["collision", "capacity", "orthogonal-recall"]},
+  "S3.s9":   {"concepts": ["wy-repr"]}
+ },
+ "concepts": {
+  "credits":          {"name": "who made it", "status": "out-of-scope", "reason": "attribution goes in sources.txt / end credits, never in the narration (02-writer.md, no source-talk)", "facts": ["F01", "F02", "F04"]},
+  "softmax-attn":     {"name": "softmax attention", "status": "reminded", "step": "softmax-attn", "facts": ["F05"]},
+  "kv-cache":         {"name": "KV cache", "status": "taught", "step": "kv-cache", "facts": ["F07", "E06"]},
+  "quadratic-cost":   {"name": "quadratic cost with length", "status": "taught", "step": "quadratic-cost", "facts": ["F06", "F07", "E07"]},
+  "linear-attn":      {"name": "linear attention as a matrix memory", "status": "taught", "step": "linear-attn", "facts": ["F09", "F07"]},
+  "matrix-memory":    {"name": "matrix memory S, write = add v k^T", "status": "taught", "step": "matrix-memory", "facts": ["F08"]},
+  "read-sq":          {"name": "read by S q", "status": "taught", "step": "read-sq", "facts": ["F08", "E01"]},
+  "orthogonal-recall": {"name": "orthogonal keys recall perfectly", "status": "taught", "step": "orthogonal-recall", "facts": ["F11", "E01"]},
+  "collision":        {"name": "memory collision", "status": "taught", "step": "collision", "facts": ["F10", "F11", "F12", "E01"]},
+  "capacity":         {"name": "at most d orthogonal keys", "status": "taught", "step": "capacity", "facts": ["F10", "F11", "E08"]},
+  "delta-rule":       {"name": "delta rule", "status": "taught", "step": "delta-rule", "facts": ["F16", "F17", "E02"]},
+  "beta":             {"name": "writing strength beta", "status": "taught", "step": "beta", "facts": ["F16", "F18", "E02"]},
+  "only-along-k":     {"name": "the edit touches only the key direction", "status": "taught", "step": "only-along-k", "facts": ["F22", "E03", "E05"]},
+  "online-regression": {"name": "delta rule = one gradient step", "status": "taught", "step": "online-regression", "facts": ["F19", "F20", "E03", "E09"]},
+  "decay-gate":       {"name": "decay gate alpha", "status": "taught", "step": "decay-gate", "facts": ["F13", "F15", "E04"]},
+  "gated-delta":      {"name": "gated delta rule", "status": "taught", "step": "gated-delta", "facts": ["F26", "F27", "F28", "E05", "E09"]},
+  "complementarity":  {"name": "why gate + delta beat either alone", "status": "taught", "step": "complementarity", "facts": ["F28", "F37"]},
+  "results":          {"name": "results", "status": "taught", "step": "results", "facts": ["F35", "F36", "F38"]},
+  "hybrids":          {"name": "hybrid models", "status": "taught", "step": "hybrids", "facts": ["F34", "F38"]},
+  "chunkwise-training": {"name": "chunkwise parallel training", "status": "taught", "step": "chunkwise-training", "facts": []},
+  "wy-repr":          {"name": "WY representation / UT transform", "status": "assumed-known", "why": "EXAMPLE ONLY: a real run would teach it in a later 'how it trains fast' part"}
+ }
+}

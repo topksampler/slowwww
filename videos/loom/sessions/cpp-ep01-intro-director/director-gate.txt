@@ -1,0 +1,6 @@
+PASS  measure proves itself: accents                       fails when every turning point is moved 0.5 s   (want must fail)
+PASS  accents land on their words                          sting +4 ms, +162 dB; drop +2 ms, +21 dB; lift +1 ms, +9 dB; lift +10 ms, +8 dB; lift +19 ms, +6 dB   (want each within 45 ms of its word and at least 3 dB above what came before)
+PASS  held notes stop at the drop ('the program dies')     -55 dB before, -180 dB after   (want playing before, silent after)
+PASS  themes enter in a breath, not on a word              7 of 7 entries   (want at least 7 in 10)
+PASS  every desk plays only notes its instrument has       all   (want none out of range)
+PASS  the feeling changes the music                        i-cold-open: phrygian 86 bpm; i-cold-open-unique: major 74 bpm; i-name-it: dorian 80 bpm; i-promise: major 86 bpm; i-map: major 80 bpm   (want mode or tempo differs between beats)

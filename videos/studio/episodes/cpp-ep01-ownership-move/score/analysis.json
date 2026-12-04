@@ -1,0 +1,720 @@
+{
+ "beats": [
+  {
+   "id": "i-cold-open",
+   "role": "hook",
+   "tension": 0.85,
+   "music": "full"
+  },
+  {
+   "id": "i-cold-open-unique",
+   "role": "reveal",
+   "tension": 0.75,
+   "music": "full"
+  },
+  {
+   "id": "i-name-it",
+   "role": "name",
+   "tension": 0.5,
+   "music": "full"
+  },
+  {
+   "id": "i-promise",
+   "role": "promise",
+   "tension": 0.45,
+   "music": "full"
+  },
+  {
+   "id": "i-map",
+   "role": "map",
+   "tension": 0.5,
+   "music": "full"
+  },
+  {
+   "id": "c1-owner",
+   "role": "explain",
+   "tension": 0.4,
+   "music": "full"
+  },
+  {
+   "id": "c1-three-bugs",
+   "role": "explain",
+   "tension": 0.45,
+   "music": "full"
+  },
+  {
+   "id": "c1-leak-code",
+   "role": "code-read",
+   "tension": 0.35,
+   "music": "pad"
+  },
+  {
+   "id": "c1-leak-run",
+   "role": "error",
+   "tension": 0.55,
+   "music": "full"
+  },
+  {
+   "id": "c1-uaf-code",
+   "role": "code-read",
+   "tension": 0.35,
+   "music": "pad"
+  },
+  {
+   "id": "c1-uaf-run",
+   "role": "error",
+   "tension": 0.65,
+   "music": "full"
+  },
+  {
+   "id": "c1-double-free",
+   "role": "error",
+   "tension": 0.55,
+   "music": "full"
+  },
+  {
+   "id": "c1-the-question",
+   "role": "reveal",
+   "tension": 0.6,
+   "music": "full"
+  },
+  {
+   "id": "c2-destructor",
+   "role": "explain",
+   "tension": 0.5,
+   "music": "full"
+  },
+  {
+   "id": "c2-widget-code",
+   "role": "code-read",
+   "tension": 0.35,
+   "music": "pad"
+  },
+  {
+   "id": "c2-predict",
+   "role": "predict",
+   "tension": 0.8,
+   "music": "full"
+  },
+  {
+   "id": "c2-run",
+   "role": "run",
+   "tension": 0.55,
+   "music": "full"
+  },
+  {
+   "id": "c2-frame",
+   "role": "explain",
+   "tension": 0.5,
+   "music": "full"
+  },
+  {
+   "id": "c2-raii",
+   "role": "reveal",
+   "tension": 0.65,
+   "music": "full"
+  },
+  {
+   "id": "c3-unique-intro",
+   "role": "explain",
+   "tension": 0.5,
+   "music": "full"
+  },
+  {
+   "id": "c3-sizeof-predict",
+   "role": "predict",
+   "tension": 0.8,
+   "music": "full"
+  },
+  {
+   "id": "c3-sizeof-run",
+   "role": "reveal",
+   "tension": 0.7,
+   "music": "full"
+  },
+  {
+   "id": "c3-no-copy",
+   "role": "error",
+   "tension": 0.65,
+   "music": "full"
+  },
+  {
+   "id": "c3-read-error",
+   "role": "explain",
+   "tension": 0.45,
+   "music": "full"
+  },
+  {
+   "id": "c3-move-code",
+   "role": "code-read",
+   "tension": 0.35,
+   "music": "pad"
+  },
+  {
+   "id": "c3-move-run",
+   "role": "run",
+   "tension": 0.65,
+   "music": "full"
+  },
+  {
+   "id": "c3-who-deletes",
+   "role": "reveal",
+   "tension": 0.7,
+   "music": "out"
+  },
+  {
+   "id": "c4-what-move",
+   "role": "predict",
+   "tension": 0.8,
+   "music": "full"
+  },
+  {
+   "id": "c4-cast-code",
+   "role": "code-read",
+   "tension": 0.35,
+   "music": "pad"
+  },
+  {
+   "id": "c4-cast-run",
+   "role": "run",
+   "tension": 0.6,
+   "music": "full"
+  },
+  {
+   "id": "c4-steal",
+   "role": "explain",
+   "tension": 0.55,
+   "music": "full"
+  },
+  {
+   "id": "c4-steal-why",
+   "role": "explain",
+   "tension": 0.5,
+   "music": "full"
+  },
+  {
+   "id": "c4-copy-vs-move-code",
+   "role": "code-read",
+   "tension": 0.35,
+   "music": "pad"
+  },
+  {
+   "id": "c4-copy-vs-move-run",
+   "role": "run",
+   "tension": 0.65,
+   "music": "full"
+  },
+  {
+   "id": "c4-moved-from",
+   "role": "explain",
+   "tension": 0.5,
+   "music": "full"
+  },
+  {
+   "id": "c4-return",
+   "role": "reveal",
+   "tension": 0.7,
+   "music": "full"
+  },
+  {
+   "id": "c5-buffer-code",
+   "role": "code-read",
+   "tension": 0.35,
+   "music": "pad"
+  },
+  {
+   "id": "c5-predict",
+   "role": "predict",
+   "tension": 0.8,
+   "music": "full"
+  },
+  {
+   "id": "c5-run",
+   "role": "error",
+   "tension": 0.75,
+   "music": "full"
+  },
+  {
+   "id": "c5-rule-three",
+   "role": "explain",
+   "tension": 0.5,
+   "music": "full"
+  },
+  {
+   "id": "c5-rule-zero",
+   "role": "reveal",
+   "tension": 0.7,
+   "music": "full"
+  },
+  {
+   "id": "c5-takeaway",
+   "role": "recap",
+   "tension": 0.6,
+   "music": "full"
+  },
+  {
+   "id": "c6-setup",
+   "role": "predict",
+   "tension": 0.7,
+   "music": "full"
+  },
+  {
+   "id": "c6-code",
+   "role": "code-read",
+   "tension": 0.35,
+   "music": "pad"
+  },
+  {
+   "id": "c6-run",
+   "role": "run",
+   "tension": 0.7,
+   "music": "full"
+  },
+  {
+   "id": "c6-why",
+   "role": "explain",
+   "tension": 0.55,
+   "music": "full"
+  },
+  {
+   "id": "c7-shared",
+   "role": "explain",
+   "tension": 0.45,
+   "music": "full"
+  },
+  {
+   "id": "c7-run",
+   "role": "run",
+   "tension": 0.65,
+   "music": "full"
+  },
+  {
+   "id": "c7-default",
+   "role": "explain",
+   "tension": 0.5,
+   "music": "full"
+  },
+  {
+   "id": "p-four",
+   "role": "recap",
+   "tension": 0.6,
+   "music": "full"
+  },
+  {
+   "id": "p-replay",
+   "role": "recap",
+   "tension": 0.7,
+   "music": "full"
+  },
+  {
+   "id": "p-checklist",
+   "role": "recap",
+   "tension": 0.55,
+   "music": "full"
+  },
+  {
+   "id": "p-answer",
+   "role": "recap",
+   "tension": 0.6,
+   "music": "full"
+  },
+  {
+   "id": "p-teaser",
+   "role": "teaser",
+   "tension": 0.6,
+   "music": "full"
+  }
+ ],
+ "sections": [
+  {
+   "from": "i-cold-open",
+   "mood": "playful curious light building tension",
+   "energy": 0.55
+  },
+  {
+   "from": "c1-owner",
+   "mood": "careful dry ticking uneasy pulse",
+   "energy": 0.45
+  },
+  {
+   "from": "c2-destructor",
+   "mood": "warm mechanical orderly gently rising",
+   "energy": 0.5
+  },
+  {
+   "from": "c3-unique-intro",
+   "mood": "bright precise protective confident motion",
+   "energy": 0.6
+  },
+  {
+   "from": "c4-what-move",
+   "mood": "curious nimble playful accelerating energy",
+   "energy": 0.65
+  },
+  {
+   "from": "c5-buffer-code",
+   "mood": "cautionary tense then relieved clean",
+   "energy": 0.6
+  },
+  {
+   "from": "c6-setup",
+   "mood": "sneaky energetic punchy resolving lift",
+   "energy": 0.7
+  },
+  {
+   "from": "c7-shared",
+   "mood": "steady thoughtful slightly heavier calm",
+   "energy": 0.5
+  },
+  {
+   "from": "p-four",
+   "mood": "proud warm settling hinting forward",
+   "energy": 0.55
+  }
+ ],
+ "spots": [
+  {
+   "beat": "i-cold-open",
+   "sound": "fault",
+   "word": "dies",
+   "nth": 1,
+   "why": "real abort/crash shown"
+  },
+  {
+   "beat": "i-cold-open-unique",
+   "sound": "fault",
+   "word": "compile",
+   "nth": 1,
+   "why": "real compiler error shown"
+  },
+  {
+   "beat": "i-name-it",
+   "sound": "place",
+   "word": "fourth",
+   "nth": 1,
+   "why": "fourth question card unlocks"
+  },
+  {
+   "beat": "i-map",
+   "sound": "place",
+   "word": "road",
+   "nth": 1,
+   "why": "road map appears"
+  },
+  {
+   "beat": "c1-owner",
+   "sound": "turn",
+   "word": "First",
+   "nth": 1,
+   "why": "new chapter starts"
+  },
+  {
+   "beat": "c1-leak-code",
+   "sound": "place",
+   "word": "box",
+   "nth": 1,
+   "why": "second heap box appears"
+  },
+  {
+   "beat": "c1-leak-run",
+   "sound": "run",
+   "word": "prints",
+   "nth": 1,
+   "why": "real program output shown"
+  },
+  {
+   "beat": "c1-leak-run",
+   "sound": "fault",
+   "word": "detected",
+   "nth": 1,
+   "why": "ASan leak error shown"
+  },
+  {
+   "beat": "c1-uaf-run",
+   "sound": "run",
+   "word": "prints",
+   "nth": 1,
+   "why": "real program output shown"
+  },
+  {
+   "beat": "c1-uaf-run",
+   "sound": "fault",
+   "word": "free",
+   "nth": 1,
+   "why": "ASan use-after-free error shown"
+  },
+  {
+   "beat": "c1-double-free",
+   "sound": "fault",
+   "word": "Aborted",
+   "nth": 1,
+   "why": "real abort shown"
+  },
+  {
+   "beat": "c1-the-question",
+   "sound": "recap",
+   "word": "own",
+   "nth": 1,
+   "why": "three bugs join under ownership idea"
+  },
+  {
+   "beat": "c2-destructor",
+   "sound": "turn",
+   "word": "The",
+   "nth": 1,
+   "why": "new chapter starts"
+  },
+  {
+   "beat": "c2-predict",
+   "sound": "ask",
+   "word": "three",
+   "nth": 1,
+   "why": "viewer predicts which dies first"
+  },
+  {
+   "beat": "c2-run",
+   "sound": "run",
+   "word": "terminal",
+   "nth": 1,
+   "why": "terminal output shown"
+  },
+  {
+   "beat": "c2-run",
+   "sound": "land",
+   "word": "three",
+   "nth": 2,
+   "why": "answer lands: three dies first"
+  },
+  {
+   "beat": "c2-raii",
+   "sound": "recap",
+   "word": "object",
+   "nth": 1,
+   "why": "RAII idea clicks together"
+  },
+  {
+   "beat": "c3-unique-intro",
+   "sound": "turn",
+   "word": "A",
+   "nth": 1,
+   "why": "new chapter starts"
+  },
+  {
+   "beat": "c3-unique-intro",
+   "sound": "place",
+   "word": "box",
+   "nth": 1,
+   "why": "unique_ptr and heap box appear"
+  },
+  {
+   "beat": "c3-sizeof-predict",
+   "sound": "ask",
+   "word": "stack",
+   "nth": 1,
+   "why": "viewer predicts size on stack"
+  },
+  {
+   "beat": "c3-sizeof-run",
+   "sound": "run",
+   "word": "run",
+   "nth": 1,
+   "why": "real output shown"
+  },
+  {
+   "beat": "c3-sizeof-run",
+   "sound": "land",
+   "word": "Eight",
+   "nth": 1,
+   "why": "answer lands: eight bytes"
+  },
+  {
+   "beat": "c3-no-copy",
+   "sound": "fault",
+   "word": "deleted",
+   "nth": 1,
+   "why": "real compiler error shown"
+  },
+  {
+   "beat": "c3-move-run",
+   "sound": "run",
+   "word": "holds",
+   "nth": 1,
+   "why": "printed pointer values narrated"
+  },
+  {
+   "beat": "c3-who-deletes",
+   "sound": "recap",
+   "word": "q",
+   "nth": 1,
+   "why": "ownership after move clicks"
+  },
+  {
+   "beat": "c4-what-move",
+   "sound": "turn",
+   "word": "Now",
+   "nth": 1,
+   "why": "new chapter starts"
+  },
+  {
+   "beat": "c4-what-move",
+   "sound": "ask",
+   "word": "do",
+   "nth": 1,
+   "why": "viewer predicts what move does"
+  },
+  {
+   "beat": "c4-what-move",
+   "sound": "land",
+   "word": "Nothing",
+   "nth": 1,
+   "why": "answer lands: it does nothing"
+  },
+  {
+   "beat": "c4-cast-run",
+   "sound": "run",
+   "word": "size",
+   "nth": 1,
+   "why": "terminal output value shown"
+  },
+  {
+   "beat": "c4-copy-vs-move-run",
+   "sound": "run",
+   "word": "buffer",
+   "nth": 1,
+   "why": "printed buffer addresses shown"
+  },
+  {
+   "beat": "c4-return",
+   "sound": "recap",
+   "word": "cheap",
+   "nth": 1,
+   "why": "return-by-value payoff clicks"
+  },
+  {
+   "beat": "c5-buffer-code",
+   "sound": "turn",
+   "word": "Now",
+   "nth": 1,
+   "why": "new chapter starts"
+  },
+  {
+   "beat": "c5-predict",
+   "sound": "ask",
+   "word": "do",
+   "nth": 1,
+   "why": "viewer predicts what copy does"
+  },
+  {
+   "beat": "c5-run",
+   "sound": "land",
+   "word": "copies",
+   "nth": 1,
+   "why": "answer lands: compiler copies members"
+  },
+  {
+   "beat": "c5-run",
+   "sound": "fault",
+   "word": "Aborted",
+   "nth": 1,
+   "why": "double-free abort shown"
+  },
+  {
+   "beat": "c5-rule-zero",
+   "sound": "recap",
+   "word": "zero",
+   "nth": 1,
+   "why": "rule-of-zero payoff clicks"
+  },
+  {
+   "beat": "c5-takeaway",
+   "sound": "recap",
+   "word": "habit",
+   "nth": 1,
+   "why": "recap of ownership habit"
+  },
+  {
+   "beat": "c6-setup",
+   "sound": "turn",
+   "word": "Last",
+   "nth": 1,
+   "why": "new chapter starts"
+  },
+  {
+   "beat": "c6-setup",
+   "sound": "ask",
+   "word": "them",
+   "nth": 2,
+   "why": "viewer predicts copy or move"
+  },
+  {
+   "beat": "c6-run",
+   "sound": "run",
+   "word": "Slow",
+   "nth": 1,
+   "why": "real output shown"
+  },
+  {
+   "beat": "c6-run",
+   "sound": "land",
+   "word": "move",
+   "nth": 1,
+   "why": "answer lands: Fast moves"
+  },
+  {
+   "beat": "c6-why",
+   "sound": "recap",
+   "word": "promise",
+   "nth": 1,
+   "why": "noexcept reason clicks"
+  },
+  {
+   "beat": "c7-shared",
+   "sound": "turn",
+   "word": "Sometimes",
+   "nth": 1,
+   "why": "new chapter starts"
+  },
+  {
+   "beat": "c7-run",
+   "sound": "run",
+   "word": "count",
+   "nth": 1,
+   "why": "shared count output narrated"
+  },
+  {
+   "beat": "p-four",
+   "sound": "turn",
+   "word": "So",
+   "nth": 1,
+   "why": "recap section starts"
+  },
+  {
+   "beat": "p-four",
+   "sound": "recap",
+   "word": "owns",
+   "nth": 1,
+   "why": "fourth question recap"
+  },
+  {
+   "beat": "p-replay",
+   "sound": "recap",
+   "word": "destructor",
+   "nth": 1,
+   "why": "cold-open payoff clicks"
+  },
+  {
+   "beat": "p-checklist",
+   "sound": "recap",
+   "word": "checks",
+   "nth": 1,
+   "why": "interview checklist recap"
+  },
+  {
+   "beat": "p-answer",
+   "sound": "recap",
+   "word": "four",
+   "nth": 1,
+   "why": "all four questions settle"
+  }
+ ]
+}

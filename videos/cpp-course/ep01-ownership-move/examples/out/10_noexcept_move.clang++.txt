@@ -1,0 +1,8 @@
+$ clang++ -std=c++20 -O0 10_noexcept_move.cpp -o 10_noexcept_move && ./10_noexcept_move
+Slow: grow from 2 to 4
+  copy
+  copy
+Fast: grow from 2 to 4
+  move
+  move
+[exit 0]

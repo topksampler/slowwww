@@ -1,0 +1,146 @@
+{
+ "added": [
+  {
+   "id": "e39",
+   "t0": 12.1,
+   "t1": 14.4,
+   "part": "feet",
+   "sound": "small foot shuffles: settling at the tuft, bracing on the tear",
+   "weight": 1,
+   "kind": "run",
+   "evidence": "local feet box (x .30-.42, y .72-.86): 11.6 at 12.17, 15.4 at 12.33, 9.5 at 14.17 against ~1 while planted 12.9-14.0; frames 12.0-12.33 last steps, 14.0-14.33 hind legs shift"
+  },
+  {
+   "id": "e40",
+   "t0": 22.75,
+   "t1": 25.25,
+   "part": "feet",
+   "sound": "steps along the fence after the hop",
+   "weight": 1,
+   "kind": "run",
+   "evidence": "feet active 19.08-25.21 (box thirds, over threshold), e08 ends 21.5 and the hop events are hits at 22.17/22.42; frames 22.75-25.75 stepping"
+  },
+  {
+   "id": "e41",
+   "t0": 45.1,
+   "t1": 45.5,
+   "part": "mouth",
+   "sound": "determined snort with the head shake",
+   "weight": 1,
+   "kind": "run",
+   "evidence": "head local motion active 44.79-45.58; frames 45.1-45.4 mouth wide open, head down"
+  },
+  {
+   "id": "e42",
+   "t0": 52.3,
+   "t1": 53.6,
+   "part": "feet",
+   "sound": "gets up from the dust and walks off",
+   "weight": 1,
+   "kind": "run",
+   "evidence": "feet active 52.29-53.46 (box thirds); frames 52.5-53.5 stands and walks; ends 1.07 s before the w2 hit e19"
+  },
+  {
+   "id": "e43",
+   "t0": 81.6,
+   "t1": 85.55,
+   "part": "feet",
+   "sound": "paws scrabble and push in the sand",
+   "weight": 1,
+   "kind": "run",
+   "evidence": "feet active 81.63-82.08, 82.83-84.42, 84.96-85.54 (box thirds); frames 83.7-84.5 pushes up on its legs"
+  },
+  {
+   "id": "e44",
+   "t0": 83.8,
+   "t1": 85.85,
+   "part": "mouth",
+   "sound": "strained breath, then panting",
+   "weight": 1,
+   "kind": "run",
+   "evidence": "head active 83.83-85.58 (box thirds, local 84.33-85.88); frames 84.3 head up, 85.5 grin; story: 85.5 panting grin; ends before the 85.9 silence"
+  },
+  {
+   "id": "e46",
+   "t0": 104.75,
+   "t1": 105.3,
+   "part": "body",
+   "sound": "dazed head wobble, ears flap",
+   "weight": 1,
+   "kind": "run",
+   "evidence": "head 104.79-105.29 and feet 104.75-105.17 active (box thirds); frames 104.6-105.3 head lolls while sitting"
+  },
+  {
+   "id": "e47",
+   "t0": 109.4,
+   "t1": 110.35,
+   "part": "mouth",
+   "sound": "eager open mouth, quick breath in",
+   "weight": 1,
+   "kind": "run",
+   "evidence": "brief: 109.4-110.3 the charred llama opens its mouth eagerly at the bush; frames 109.33 mouth open"
+  },
+  {
+   "id": "e48",
+   "t0": 111.1,
+   "t1": 111.4,
+   "part": "body",
+   "sound": "sits down hard, thump",
+   "weight": 1,
+   "kind": "run",
+   "evidence": "feet active 110.46-111.13 (box thirds); frames 110.5-111.0 rears back, 111.13 sitting"
+  },
+  {
+   "id": "e49",
+   "t0": 111.95,
+   "t1": 112.7,
+   "part": "mouth",
+   "sound": "small sigh as it slumps",
+   "weight": 1,
+   "kind": "run",
+   "evidence": "feet/box active 111.92-112.33 (box thirds), a slump; no visible mouth motion, so kept low (8 dB under the crumble)"
+  }
+ ],
+ "rejected": [
+  {
+   "t": "18.5-21.5",
+   "part": "mouth",
+   "why": "still chewing not visible at this scale; head motion 18.58-19.33 is the walking bob (local head motion 0 after 19.0)"
+  },
+  {
+   "t": "42.7-43.5",
+   "part": "feet",
+   "why": "box-thirds detector fired, but the fixed feet box reads 0.2-0.4 (planted) against 15 when stepping: the head bob moved the box"
+  },
+  {
+   "t": "58.7-60.0",
+   "part": "feet",
+   "why": "walks off left, measured, but the intent makes 58.0-61.4 a silence-led moment (the mixer mutes effects there); planner decision"
+  },
+  {
+   "t": "66.8-73.4",
+   "part": "feet/head",
+   "why": "lying defeated, frames still apart from blinks; detector noise on a small figure; music-led moment"
+  },
+  {
+   "t": "28.8-30.7, 32.8-33.4",
+   "part": "head",
+   "why": "close stare in a silence-led moment (eyes only)"
+  },
+  {
+   "t": "107.4-109.3",
+   "part": "mouth",
+   "why": "panting not seen: mouth closed in the frames while it wobbles (the head motion is the walk)"
+  },
+  {
+   "t": "77-83",
+   "part": "object",
+   "why": "grass brushing: the crawl is under low tufts but no separate motion; the drag layer already carries grit"
+  },
+  {
+   "t": "115.46-115.88",
+   "part": "head",
+   "why": "silence-led moment 114.6-116.0"
+  }
+ ]
+}

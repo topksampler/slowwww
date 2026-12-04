@@ -1,0 +1,885 @@
+{
+ "payoff": "Gated DeltaNet's memory is a matrix that is edited, not just added to: the delta rule overwrites what a key used to mean, and the gate alpha decides how much to forget. Erase-then-write, plus forgetting, in one update (paper Eq. 10).",
+ "concepts": [
+  {
+   "id": "vectors-dot",
+   "name": "vectors and dot product as overlap",
+   "needs": [],
+   "facts": [],
+   "one_line": "A dot product measures how much two arrows point the same way; 0 means perpendicular."
+  },
+  {
+   "id": "matvec",
+   "name": "matrix-vector product",
+   "needs": [
+    "vectors-dot"
+   ],
+   "facts": [],
+   "one_line": "A matrix turns an input vector into an output vector, one row-dot at a time."
+  },
+  {
+   "id": "gradient-step",
+   "name": "one gradient-descent step",
+   "needs": [
+    "vectors-dot"
+   ],
+   "facts": [],
+   "one_line": "Nudge parameters against the slope of an error; step size = learning rate."
+  },
+  {
+   "id": "qkv",
+   "name": "query, key, value vectors",
+   "needs": [
+    "vectors-dot"
+   ],
+   "facts": [
+    "F05"
+   ],
+   "one_line": "Each token emits a query (what am I looking for), a key (what I am about) and a value (what I hand over)."
+  },
+  {
+   "id": "softmax-attn",
+   "name": "softmax attention",
+   "needs": [
+    "qkv",
+    "vectors-dot"
+   ],
+   "facts": [
+    "F05"
+   ],
+   "one_line": "Each new token scores its query against every past key, softmaxes the scores and averages the values."
+  },
+  {
+   "id": "kv-cache",
+   "name": "KV cache",
+   "needs": [
+    "softmax-attn"
+   ],
+   "facts": [
+    "F07",
+    "E06"
+   ],
+   "one_line": "To generate, attention keeps every past key and value; the pile grows by one card per token."
+  },
+  {
+   "id": "quadratic-cost",
+   "name": "quadratic cost with length",
+   "needs": [
+    "softmax-attn",
+    "kv-cache"
+   ],
+   "facts": [
+    "F06",
+    "F07",
+    "E07"
+   ],
+   "one_line": "Token t compares with t keys, so L tokens cost L(L+1)/2 scores; doubling length ~quadruples work, and the cache grows without bound."
+  },
+  {
+   "id": "fixed-state",
+   "name": "fixed-size state (recurrent memory)",
+   "needs": [
+    "kv-cache"
+   ],
+   "facts": [
+    "F07",
+    "E06"
+   ],
+   "one_line": "Instead of a growing pile, carry one fixed-size object forward and update it each token."
+  },
+  {
+   "id": "outer-product",
+   "name": "outer product v k^T",
+   "needs": [
+    "vectors-dot",
+    "matvec"
+   ],
+   "facts": [
+    "F08"
+   ],
+   "one_line": "A column times a row gives a grid; reading that grid with k returns v scaled by k.k."
+  },
+  {
+   "id": "matrix-memory",
+   "name": "matrix memory S: write by adding v k^T",
+   "needs": [
+    "outer-product",
+    "fixed-state"
+   ],
+   "facts": [
+    "F08"
+   ],
+   "one_line": "S is a d_v x d_k grid; each token writes by adding its own outer product v_t k_t^T."
+  },
+  {
+   "id": "read-sq",
+   "name": "read by S q",
+   "needs": [
+    "matrix-memory",
+    "matvec"
+   ],
+   "facts": [
+    "F08",
+    "E01"
+   ],
+   "one_line": "Multiply the memory by the query; a query equal to a stored key returns that key's value."
+  },
+  {
+   "id": "linear-attn",
+   "name": "linear attention = attention without softmax, regrouped",
+   "needs": [
+    "softmax-attn",
+    "matrix-memory",
+    "read-sq"
+   ],
+   "facts": [
+    "F09",
+    "F07"
+   ],
+   "one_line": "Drop the softmax and sum_i v_i(k_i^T q) = (sum_i v_i k_i^T) q: the whole cache folds into S."
+  },
+  {
+   "id": "l2-keys",
+   "name": "unit-length keys",
+   "needs": [
+    "vectors-dot"
+   ],
+   "facts": [
+    "F23"
+   ],
+   "one_line": "Keys and queries are L2-normalised, so they can be drawn as unit arrows."
+  },
+  {
+   "id": "orthogonal-recall",
+   "name": "orthogonal keys recall perfectly",
+   "needs": [
+    "read-sq",
+    "vectors-dot",
+    "l2-keys"
+   ],
+   "facts": [
+    "F11",
+    "E01"
+   ],
+   "one_line": "If stored keys are perpendicular, reading one key ignores all the others."
+  },
+  {
+   "id": "collision",
+   "name": "memory collision (retrieval error)",
+   "needs": [
+    "orthogonal-recall"
+   ],
+   "facts": [
+    "F10",
+    "F11",
+    "F12",
+    "E01"
+   ],
+   "one_line": "S k_j = v_j + sum_{i!=j}(k_i^T k_j) v_i: overlapping keys leak each other's values."
+  },
+  {
+   "id": "capacity",
+   "name": "capacity bounded by dimension",
+   "needs": [
+    "collision"
+   ],
+   "facts": [
+    "F10",
+    "F11",
+    "E08"
+   ],
+   "one_line": "d dimensions hold at most d perpendicular keys; past that, collisions are unavoidable."
+  },
+  {
+   "id": "prediction",
+   "name": "the memory's own prediction S k_t (v_old)",
+   "needs": [
+    "read-sq"
+   ],
+   "facts": [
+    "F16",
+    "F19",
+    "E02"
+   ],
+   "one_line": "Before writing, read what the memory currently says for this key."
+  },
+  {
+   "id": "error",
+   "name": "error v_t - S k_t",
+   "needs": [
+    "prediction"
+   ],
+   "facts": [
+    "F19",
+    "E02"
+   ],
+   "one_line": "The gap between what should be stored and what is stored."
+  },
+  {
+   "id": "delta-rule",
+   "name": "delta rule: erase-then-write",
+   "needs": [
+    "error",
+    "matrix-memory",
+    "beta"
+   ],
+   "facts": [
+    "F16",
+    "F17",
+    "E02"
+   ],
+   "one_line": "S_t = S_{t-1}(I - beta k k^T) + beta v k^T: remove the old value along k, write the new one."
+  },
+  {
+   "id": "beta",
+   "name": "writing strength beta_t",
+   "needs": [
+    "error"
+   ],
+   "facts": [
+    "F16",
+    "F18",
+    "E02"
+   ],
+   "one_line": "beta=0 keeps the memory, beta=1 replaces the old value, in between blends."
+  },
+  {
+   "id": "only-along-k",
+   "name": "edit only along the key direction",
+   "needs": [
+    "delta-rule",
+    "orthogonal-recall"
+   ],
+   "facts": [
+    "F22",
+    "E03",
+    "E05"
+   ],
+   "one_line": "(I - beta k k^T) squashes the k direction and leaves every perpendicular direction untouched."
+  },
+  {
+   "id": "online-regression",
+   "name": "delta rule = one SGD step on ||S k - v||^2 (fast weights)",
+   "needs": [
+    "delta-rule",
+    "gradient-step"
+   ],
+   "facts": [
+    "F19",
+    "F20",
+    "E03",
+    "E09"
+   ],
+   "one_line": "Each token, the state takes one gradient step on its own read error, learning rate beta; model weights stay frozen."
+  },
+  {
+   "id": "delta-weakness",
+   "name": "delta rule cannot clear fast",
+   "needs": [
+    "delta-rule",
+    "capacity"
+   ],
+   "facts": [
+    "F25",
+    "E03"
+   ],
+   "one_line": "It fixes one key per step; it cannot sweep out stale memories at a context switch."
+  },
+  {
+   "id": "decay-gate",
+   "name": "decay gate alpha_t (Mamba2)",
+   "needs": [
+    "matrix-memory"
+   ],
+   "facts": [
+    "F13",
+    "F15",
+    "E04"
+   ],
+   "one_line": "S_t = alpha_t S_{t-1} + v_t k_t^T: fade the whole memory by a data-dependent factor in (0,1)."
+  },
+  {
+   "id": "uniform-forgetting",
+   "name": "alpha forgets everything equally",
+   "needs": [
+    "decay-gate"
+   ],
+   "facts": [
+    "F14",
+    "E04"
+   ],
+   "one_line": "One scalar shrinks every stored pair by the same amount; it cannot single out one memory."
+  },
+  {
+   "id": "gated-delta",
+   "name": "gated delta rule (Eq. 10)",
+   "needs": [
+    "delta-rule",
+    "decay-gate",
+    "delta-weakness",
+    "uniform-forgetting"
+   ],
+   "facts": [
+    "F26",
+    "F27",
+    "F28",
+    "E05",
+    "E09"
+   ],
+   "one_line": "S_t = S_{t-1}(alpha_t(I - beta_t k_t k_t^T)) + beta_t v_t k_t^T: fade, then erase-then-write."
+  },
+  {
+   "id": "complementarity",
+   "name": "gate and delta rule are complementary (S-NIAH)",
+   "needs": [
+    "gated-delta"
+   ],
+   "facts": [
+    "F28",
+    "F37"
+   ],
+   "one_line": "Delta wins retention, gating wins filtering, the gated delta rule does well at both."
+  },
+  {
+   "id": "results",
+   "name": "honest results at 1.3B",
+   "needs": [
+    "gated-delta"
+   ],
+   "facts": [
+    "F35",
+    "F36",
+    "F38"
+   ],
+   "one_line": "Best pure-recurrent average; small gain over Mamba2; still behind attention on real-world recall."
+  },
+  {
+   "id": "hybrids",
+   "name": "hybrids with sliding-window attention",
+   "needs": [
+    "results",
+    "softmax-attn"
+   ],
+   "facts": [
+    "F34",
+    "F38"
+   ],
+   "one_line": "Add a few short-window attention layers: H1/H2 beat Transformer++ on recall."
+  },
+  {
+   "id": "credits",
+   "name": "credits",
+   "needs": [],
+   "facts": [
+    "F01",
+    "F02",
+    "F04"
+   ],
+   "one_line": "Yang, Kautz, Hatamizadeh, ICLR 2025; DeltaNet Explained blog by Songlin Yang."
+  },
+  {
+   "id": "history",
+   "name": "the delta rule is old",
+   "needs": [
+    "delta-rule"
+   ],
+   "facts": [
+    "F24"
+   ],
+   "one_line": "Widrow et al. 1960; Schlag et al. 2021 as a linear transformer; made fast by Yang et al. 2024."
+  }
+ ],
+ "viewer": {
+  "profile": "Smart second-year engineering student who has watched 3Blue1Brown/Karpathy on transformers: fluent with vectors and matrices, holds attention as a picture, not as costs or algebra; not a researcher.",
+  "known": [
+   "vectors as arrows",
+   "dot product as similarity/overlap; zero means perpendicular",
+   "matrix-vector product",
+   "matrix as a grid of numbers",
+   "vector addition and subtraction",
+   "attention at the picture level: query compared with keys, softmax weights, weighted average of values",
+   "tokens are processed one after another when generating text",
+   "gradient descent as 'step downhill on an error' (from neural-net videos)",
+   "big-O as 'how cost grows'"
+  ],
+  "shaky": [
+   "outer product v k^T (has seen it, cannot picture it)",
+   "what a 'state' or hidden state is (recurrent memory carried across tokens)",
+   "why quadratic cost matters in practice (KV cache memory and per-token latency, not just training FLOPs)",
+   "KV cache (heard the term)",
+   "orthogonality as 'no interference' rather than just 'dot product zero'",
+   "unit-normalised vectors",
+   "what a learning rate does"
+  ],
+  "unknown": [
+   "linear attention and the associativity regrouping",
+   "matrix memory S (write v k^T, read S q)",
+   "memory collisions and the capacity bound",
+   "delta rule (predict, compare, correct)",
+   "writing strength beta",
+   "projection I - beta k k^T acting only along k",
+   "test-time regression / fast weights",
+   "Mamba2 and data-dependent decay gating",
+   "gated delta rule",
+   "S-NIAH benchmarks",
+   "sliding-window attention and hybrid stacks",
+   "chunkwise parallel training, WY/UT, kernels"
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Why attention slows down",
+   "question": "Why does attention get slower and hungrier with every word?",
+   "concepts": [
+    "softmax-attn",
+    "kv-cache",
+    "quadratic-cost",
+    "fixed-state"
+   ],
+   "cost_s": 67
+  },
+  {
+   "n": 2,
+   "title": "A matrix as a memory",
+   "question": "What can a fixed-size memory look like?",
+   "concepts": [
+    "outer-product",
+    "matrix-memory",
+    "read-sq",
+    "linear-attn",
+    "l2-keys"
+   ],
+   "cost_s": 83
+  },
+  {
+   "n": 3,
+   "title": "Memories collide",
+   "question": "Why does just adding memories blur them?",
+   "concepts": [
+    "orthogonal-recall",
+    "collision",
+    "capacity"
+   ],
+   "cost_s": 65
+  },
+  {
+   "n": 4,
+   "title": "Erase, then write",
+   "question": "How can a memory fix what a key means instead of piling on?",
+   "concepts": [
+    "prediction",
+    "error",
+    "beta",
+    "delta-rule",
+    "only-along-k",
+    "online-regression"
+   ],
+   "cost_s": 88
+  },
+  {
+   "n": 5,
+   "title": "Learning to forget",
+   "question": "How do you clear a full memory without wiping the good parts?",
+   "concepts": [
+    "delta-weakness",
+    "decay-gate",
+    "uniform-forgetting",
+    "gated-delta"
+   ],
+   "cost_s": 85
+  },
+  {
+   "n": 6,
+   "title": "Does it work?",
+   "question": "Do the two knobs together actually beat either alone, and is attention obsolete?",
+   "concepts": [
+    "complementarity",
+    "results",
+    "hybrids",
+    "gated-delta",
+    "history",
+    "credits"
+   ],
+   "cost_s": 80
+  }
+ ],
+ "path": [
+  {
+   "chapter": 1,
+   "concept": "softmax-attn",
+   "treatment": "remind",
+   "bridge": "Known from 3B1B/Karpathy. One shot: newest token's query (ink) draws pencil lines to every earlier key (blue) and pulls a weighted blend of values (green). Shown, not explained.",
+   "aha": "",
+   "cost_s": 12
+  },
+  {
+   "chapter": 1,
+   "concept": "kv-cache",
+   "treatment": "teach",
+   "bridge": "A stack of index cards on the notebook page: each token adds one blue key card and one green value card. To answer, the new token must flip through the whole stack. Builds on the remind just shown.",
+   "aha": "",
+   "cost_s": 15
+  },
+  {
+   "chapter": 1,
+   "concept": "quadratic-cost",
+   "treatment": "teach",
+   "bridge": "Graph paper does the counting: a staircase triangle of cells, row t has t cells (one per comparison). Double the side and the triangle's area quadruples (E07: 1000 tokens -> 500,500 scores, 2000 -> 2,001,000). Why it matters in practice: the card stack (E06, labelled hypothetical 24-layer fp16 model) is 768 MiB at 4K tokens, 24,576 MiB at 128K.",
+   "aha": "The triangle quadruples while the sentence only doubled.",
+   "cost_s": 25
+  },
+  {
+   "chapter": 1,
+   "concept": "fixed-state",
+   "treatment": "teach",
+   "bridge": "Beside the growing stack, draw one fixed box of grid cells that never grows (E06: 36 MiB at every length). Bridge: a notebook page you keep rewriting vs a pile of pages you keep adding. This poses the episode question: what goes in the box, and how do you update it?",
+   "aha": "",
+   "cost_s": 15
+  },
+  {
+   "chapter": 2,
+   "concept": "outer-product",
+   "treatment": "remind",
+   "bridge": "Shaky for this viewer, so 8 s shown: green column v times blue row k fills a grid cell-by-cell (each cell = v_i * k_j), with colour stripes that keep both parents visible.",
+   "aha": "",
+   "cost_s": 10
+  },
+  {
+   "chapter": 2,
+   "concept": "matrix-memory",
+   "treatment": "teach",
+   "bridge": "Bridge: layering tracing paper. Each token's v k^T grid is laid on top of the page and added cell by cell; the page S stays the same size. Use E01's 2x2 toy: write (k1,v1), then (k2,v2), S fills in to [[3,1],[1,4]].",
+   "aha": "",
+   "cost_s": 22
+  },
+  {
+   "chapter": 2,
+   "concept": "read-sq",
+   "treatment": "teach",
+   "bridge": "Bridge: matrix-vector product (known). Feed k1 in, the grid hands back [3,1] = v1. Reading is just asking the page a question with a key-shaped query.",
+   "aha": "The page returns exactly the value you stored under that key.",
+   "cost_s": 18
+  },
+  {
+   "chapter": 2,
+   "concept": "linear-attn",
+   "treatment": "teach",
+   "bridge": "Bridge from the softmax-attention picture of ch1: erase the softmax, then slide the parentheses: sum_i v_i (k_i^T q) = (sum_i v_i k_i^T) q. Animate the card stack collapsing into the S grid. Paper notation S_t = S_{t-1} + v_t k_t^T, o_t = S_t q_t (labelled: no normalisation or feature map).",
+   "aha": "The growing pile of cards folds into one fixed-size grid: same reads, constant memory (O(d^2) not O(Ld)).",
+   "cost_s": 30
+  },
+  {
+   "chapter": 2,
+   "concept": "l2-keys",
+   "treatment": "use",
+   "bridge": "No explanation: keys are simply drawn as unit arrows from here on; one small label 'keys normalised to length 1'.",
+   "aha": "",
+   "cost_s": 3
+  },
+  {
+   "chapter": 3,
+   "concept": "orthogonal-recall",
+   "treatment": "teach",
+   "bridge": "Bridge: dot product as overlap/shadow (known). Two blue key arrows at 90 degrees cast no shadow on each other; reading k1 returns [3,1] cleanly (E01 orthogonal).",
+   "aha": "",
+   "cost_s": 15
+  },
+  {
+   "chapter": 3,
+   "concept": "collision",
+   "treatment": "teach",
+   "bridge": "Tilt k2 to 0.6 overlap with k1: the shadow of k2 on k1 drags a 0.6-scaled copy of v2 into the read. Read k1 gives [3.6,3.4] instead of [3,1]; red error [0.6,2.4] = 0.6 * v2 (E01). Show F11 formula built from the picture, error term in red.",
+   "aha": "",
+   "cost_s": 25
+  },
+  {
+   "chapter": 3,
+   "concept": "capacity",
+   "treatment": "teach",
+   "bridge": "Same arrows on graph paper: in 2D you can draw only two perpendicular arrows. Try a third at 0, 60, 120 degrees (E08): every read comes back as a mixture. Real models have d in the hundreds, but they read millions of tokens.",
+   "aha": "You cannot fit more perpendicular arrows than dimensions: 'The enemy of memory is not time; it's other memories.' (Eagleman, via Yang's blog).",
+   "cost_s": 25
+  },
+  {
+   "chapter": 4,
+   "concept": "prediction",
+   "treatment": "teach",
+   "bridge": "Bridge: before writing in pen, check what the page already says. Read S k with the key you are about to write: that is v_old, the memory's own prediction. E02: S k1 = [3,1].",
+   "aha": "",
+   "cost_s": 12
+  },
+  {
+   "chapter": 4,
+   "concept": "error",
+   "treatment": "teach",
+   "bridge": "Bridge: vector subtraction as an arrow from guess to target (known). New value for k1 is [0,2]; red arrow from [3,1] to [0,2] = [-3,1].",
+   "aha": "",
+   "cost_s": 10
+  },
+  {
+   "chapter": 4,
+   "concept": "beta",
+   "treatment": "teach",
+   "bridge": "An ochre dial on the margin. beta=0: nothing changes; beta=1: full replace; beta=0.5: halfway, [1.5,1.5] (E02). Bridge: a step size / how firmly you press the pencil.",
+   "aha": "",
+   "cost_s": 12
+  },
+  {
+   "chapter": 4,
+   "concept": "delta-rule",
+   "treatment": "teach",
+   "bridge": "Erase-then-write: subtract the old value along k, add the new. Side by side with plain adding from ch2: linear attention reads [3,3] (blur), delta rule with beta=1 reads [0,2] (E02). Then reveal the paper's equation S_t = S_{t-1}(I - beta_t k_t k_t^T) + beta_t v_t k_t^T, colour-linked.",
+   "aha": "The memory corrects only the difference between what it thought and what is true: [3,3] blur becomes a clean [0,2].",
+   "cost_s": 25
+  },
+  {
+   "chapter": 4,
+   "concept": "only-along-k",
+   "treatment": "teach",
+   "bridge": "Grid deformation on graph paper: (I - k k^T) flattens the paper along the blue k direction and leaves the perpendicular direction exactly in place (eigenvalues 0 and 1, E03). With orthogonal keys, k2's value [1,4] survives the edit untouched (E05 alpha=1).",
+   "aha": "",
+   "cost_s": 13
+  },
+  {
+   "chapter": 4,
+   "concept": "online-regression",
+   "treatment": "teach",
+   "bridge": "Bridge: one gradient-descent step (known from neural-net videos). Loss = 1/2||S k - v||^2, learning rate beta; the slope is exactly the red error times k. Predict, compare, correct = one step of online regression on the memory itself. Two boxes on screen: 'S: changes every token', 'model weights: frozen'.",
+   "aha": "The same equation, read again, is gradient descent: the memory is learning while it reads.",
+   "cost_s": 16
+  },
+  {
+   "chapter": 5,
+   "concept": "delta-weakness",
+   "treatment": "teach",
+   "bridge": "Bridge from ch3 capacity: the page is full of half-relevant notes and the topic switches. The delta rule edits one key per token, so clearing a full page takes many steps; and with overlapping keys a fix still disturbs neighbours (E03: k1 read moves from [3,1] to [2.52,3.04]).",
+   "aha": "",
+   "cost_s": 15
+  },
+  {
+   "chapter": 5,
+   "concept": "decay-gate",
+   "treatment": "teach",
+   "bridge": "Bridge: pencil fading. A violet alpha multiplies the whole grid every token; alpha is chosen from the input each step. E04: at alpha=0.9 a stored 3.0 is ~1.05 after 10 steps (0.9^10 = 0.35); at 0.5 it halves each step. Paper's simplified Mamba2 form S_t = alpha_t S_{t-1} + v_t k_t^T.",
+   "aha": "",
+   "cost_s": 20
+  },
+  {
+   "chapter": 5,
+   "concept": "uniform-forgetting",
+   "treatment": "teach",
+   "bridge": "Same fading on two stored memories: one step at alpha=0.5 halves both, [1.5,0.5] and [0.5,2] (E04). The gate is a dimmer switch for the whole room, not for one lamp.",
+   "aha": "",
+   "cost_s": 12
+  },
+  {
+   "chapter": 5,
+   "concept": "gated-delta",
+   "treatment": "teach",
+   "bridge": "Put the violet dial in front of the delta rule: S_t = S_{t-1}(alpha_t(I - beta_t k_t k_t^T)) + beta_t v_t k_t^T. Run E05 with three alpha settings on the same page: alpha=1 rewrites k1 to [0,2] and leaves k2 at [1,4]; alpha=0.5 rewrites k1 and halves k2; alpha=0 wipes the page then writes k1.",
+   "aha": "One update, two dials: alpha decides how much of the page to fade, beta and k decide which line to rewrite. Erase-then-write, plus forgetting.",
+   "cost_s": 38
+  },
+  {
+   "chapter": 6,
+   "concept": "complementarity",
+   "treatment": "teach",
+   "bridge": "Bridge: two parents, each good at one test. S-NIAH as 'find the needle' (paper F37): S-NIAH-1 at 8K, DeltaNet 98.8, Mamba2 30.4, Gated DeltaNet 91.8; S-NIAH-2 at 4K, DeltaNet 18.6, Mamba2 56.2, Gated DeltaNet 92.2. Two small bar charts, labelled 1.3B models.",
+   "aha": "Each parent wins one test and fails the other; the child does well on both.",
+   "cost_s": 25
+  },
+  {
+   "chapter": 6,
+   "concept": "results",
+   "treatment": "teach",
+   "bridge": "Honest note, bars labelled '1.3B params, 100B tokens, same data': commonsense avg 55.32 vs Mamba2 54.89 (small gain); real-world recall avg 30.6 vs Transformer++ 37.0 (still behind attention).",
+   "aha": "",
+   "cost_s": 18
+  },
+  {
+   "chapter": 6,
+   "concept": "hybrids",
+   "treatment": "teach",
+   "bridge": "Bridge back to ch1's card stack, but only the last 2K cards (sliding window attention) interleaved with Gated DeltaNet layers: H1 39.0, H2 40.1 recall avg, above Transformer++ 37.0.",
+   "aha": "",
+   "cost_s": 15
+  },
+  {
+   "chapter": 6,
+   "concept": "gated-delta",
+   "treatment": "remind",
+   "bridge": "Recap zoom-out of the whole notebook map: card stack -> grid -> collisions -> erase-then-write -> fade -> one equation. Answers the opening question.",
+   "aha": "",
+   "cost_s": 12
+  },
+  {
+   "chapter": 6,
+   "concept": "history",
+   "treatment": "use",
+   "bridge": "One margin note: delta rule, Widrow et al. 1960; DeltaNet: Schlag et al. 2021; Yang et al. 2024.",
+   "aha": "",
+   "cost_s": 5
+  },
+  {
+   "chapter": 6,
+   "concept": "credits",
+   "treatment": "use",
+   "bridge": "On-screen credit: Songlin Yang, Jan Kautz, Ali Hatamizadeh, ICLR 2025; DeltaNet Explained blog series.",
+   "aha": "",
+   "cost_s": 5
+  }
+ ],
+ "total_cost_s": 468,
+ "cut": [
+  {
+   "concept": "chunkwise parallel training algorithm",
+   "why": "True and the reason it trains fast (F31), but needs block-matrix algebra the payoff never uses; at most one sentence 'and it trains efficiently on GPUs'."
+  },
+  {
+   "concept": "WY representation and UT transform",
+   "why": "Implementation algebra for products of (I - beta k k^T); invisible to the payoff."
+  },
+  {
+   "concept": "Householder matrix naming / generalized Householder transitions",
+   "why": "A name for a picture we already draw (squash along k); the term adds jargon without insight."
+  },
+  {
+   "concept": "FLA/Triton kernels, throughput numbers (Fig. 3)",
+   "why": "Engineering detail; absolute throughput values are NOT VERIFIED."
+  },
+  {
+   "concept": "exact alpha parameterization (A_log, dt_bias, softplus, g = log alpha)",
+   "why": "Saying 'alpha is learned from the input, between 0 and 1' is enough; exact formula is not in the sources (open question)."
+  },
+  {
+   "concept": "feature maps and normalisation in linear attention",
+   "why": "The paper's form drops them; explaining them detours from the matrix-memory picture."
+  },
+  {
+   "concept": "1/sqrt(d_k) query scaling",
+   "why": "A code detail (F30) absent from the paper equations; irrelevant to erase/forget."
+  },
+  {
+   "concept": "linear attention as a gradient step on a linear loss (F21)",
+   "why": "Elegant but a second derivation; the ch2 vs ch4 side-by-side ([3,3] vs [0,2]) already shows 'add' vs 'correct'."
+  },
+  {
+   "concept": "SGD-with-weight-decay objective (Table 1, F29)",
+   "why": "The decay gate is taught as fading; the Frobenius objective adds an equation without a new idea."
+  },
+  {
+   "concept": "Longhorn, TTT, Titans, DeltaProduct comparisons",
+   "why": "Related-work landscape; this viewer needs one model, not the family tree."
+  },
+  {
+   "concept": "block design: short conv, SiLU, output gate, SwiGLU, head-dim ablation (F32, F33, F42)",
+   "why": "Architecture plumbing around the token mixer; does not change the memory story."
+  },
+  {
+   "concept": "negative eigenvalues (allow_neg_eigval, beta in (0,2))",
+   "why": "An extension beyond the paper's beta in (0,1); would muddy the beta dial."
+  },
+  {
+   "concept": "length extrapolation, LongBench, hybrid-order ablation (F39-F41)",
+   "why": "Mixed or low absolute numbers; S-NIAH + Table 3/4 already make the honest point in less time."
+  },
+  {
+   "concept": "adoption claims (Qwen3-Next, Qwen3.5, Olmo Hybrid, F43)",
+   "why": "Source is only the authors' README, NOT VERIFIED; at most a description-box mention, not on screen."
+  },
+  {
+   "concept": "state-size of the paper's own 1.3B models",
+   "why": "Not given in the paper; use only E06's labelled hypothetical config."
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "M1",
+   "belief": "A fixed-size memory just stores a compressed copy of everything it has seen.",
+   "where_it_bites": "capacity",
+   "fix": "Let the viewer try: a third arrow will not fit perpendicular in 2D (E08), and the reads visibly come back as mixtures. The picture fails, not a narrator's warning."
+  },
+  {
+   "id": "M2",
+   "belief": "The forget gate alpha lets Mamba2 forget specific, irrelevant memories.",
+   "where_it_bites": "uniform-forgetting",
+   "fix": "Fade two stored memories with one violet alpha: both halve together (E04, [1.5,0.5] and [0.5,2]). Then E05 alpha=1 vs alpha=0.5 shows the selective edit comes from the delta rule, not the gate."
+  },
+  {
+   "id": "M3",
+   "belief": "The delta rule rewrites the whole memory at every step, or is just a stronger write.",
+   "where_it_bites": "only-along-k",
+   "fix": "Grid deformation flattens only the blue k direction while the perpendicular arrow stays pinned in place; E05 alpha=1 leaves k2's value at [1,4]. Side-by-side with ch2's adding ([3,3] vs [0,2]) shows it writes the correction, not the raw value."
+  },
+  {
+   "id": "M4",
+   "belief": "'Gradient descent' in the delta rule means the model is being fine-tuned while you use it.",
+   "where_it_bites": "online-regression",
+   "fix": "Two labelled boxes on screen: 'S: changes every token' (animated) and 'model weights: frozen' (padlock, still). The loss drawn is about S's own read, ||S k - v||^2."
+  },
+  {
+   "id": "M5",
+   "belief": "Gated DeltaNet makes attention obsolete / beats Transformers at everything.",
+   "where_it_bites": "results",
+   "fix": "Show the real-world recall bar where Transformer++ (37.0) is above Gated DeltaNet (30.6), then the hybrid bars (39.0, 40.1) above both; the commonsense win (55.32 vs 52.25) is shown with its small margin over Mamba2 (54.89)."
+  },
+  {
+   "id": "M6",
+   "belief": "The delta rule is a brand-new trick invented for this paper.",
+   "where_it_bites": "history",
+   "fix": "A 5 s note beside the credits with dates: Widrow 1960, Schlag 2021, Yang 2024 (F24); the paper's contribution is adding the gate and making it trainable at scale."
+  }
+ ],
+ "checks": [
+  "Ch1: If a prompt goes from 2,000 to 4,000 tokens, roughly how much more query-key comparison work does attention do, and why?",
+  "Ch1: What grows with context length in attention that a fixed-size state avoids?",
+  "Ch2: With S = v1 k1^T + v2 k2^T and perpendicular unit keys, what does S k1 return?",
+  "Ch2: Why is linear attention's memory the same size at token 10 and token 100,000?",
+  "Ch3: Two unit keys overlap with dot product 0.6. What leaks into the read of k1?",
+  "Ch3: Why can't a 2-D key space hold three clean memories?",
+  "Ch4: Memory holds [3,1] for key k1 and the new value is [0,2]. What do plain adding and the delta rule (beta=1) each read back?",
+  "Ch4: In 'predict, compare, correct', what plays the prediction, the target and the learning rate?",
+  "Ch5: Why can't alpha alone forget one specific memory while keeping another?",
+  "Ch5: In the gated delta rule, what happens with alpha=1? With alpha=0?",
+  "Ch6: On which S-NIAH test does DeltaNet beat Mamba2, on which does Mamba2 win, and how does Gated DeltaNet do on both?",
+  "Ch6: Does pure Gated DeltaNet beat a Transformer on real-world recall in the paper? What does?"
+ ],
+ "aha_moments": [
+  {
+   "chapter": 2,
+   "at": "linear-attn",
+   "moment": "Regrouping parentheses folds the growing card stack into one fixed grid."
+  },
+  {
+   "chapter": 3,
+   "at": "capacity",
+   "moment": "Only as many perpendicular arrows as dimensions: the enemy of memory is other memories."
+  },
+  {
+   "chapter": 4,
+   "at": "delta-rule",
+   "moment": "The memory reads its own guess and writes only the red difference: blur [3,3] becomes clean [0,2]."
+  },
+  {
+   "chapter": 4,
+   "at": "online-regression",
+   "moment": "The same update is one gradient step: the memory learns while it reads."
+  },
+  {
+   "chapter": 5,
+   "at": "gated-delta",
+   "moment": "One equation, two dials: violet alpha fades the page, ochre beta along blue k rewrites one line (E05 three settings). This is the payoff."
+  },
+  {
+   "chapter": 6,
+   "at": "complementarity",
+   "moment": "Each parent wins one needle test; the child does well on both."
+  }
+ ],
+ "notes": [
+  "Ordering choice: delta rule (ch4) before the gate (ch5), so the payoff equation lands at the end of ch5 as the answer to 'how do you clear without wiping'; ch6 is evidence plus recap.",
+  "Every number in path comes from facts.json examples or tables; toy examples must be labelled TOY on screen.",
+  "Notation: paper orientation S in R^{d_v x d_k}, write v k^T, read S q."
+ ]
+}

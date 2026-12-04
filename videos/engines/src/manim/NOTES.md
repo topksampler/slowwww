@@ -1,0 +1,11 @@
+- Easy: MoveAlongPath for the steal (ptr value + arrow tail ride an arc a->b); always_redraw arrow re-routes itself every frame, so the arrow visibly swings from a to b while the heap buffer stays put.
+- Easy: ValueTracker + always_redraw counters (chars copied: 0, bytes copied 8/16/24), Indicate/Circumscribe/ShowPassingFlash for emphasis, GrowFromEdge for highlighters.
+- Timing: Manim counts frames with np.arange(0, run_time, 1/fps); I give every play/wait run_time=(n-0.5)/fps and track a frame clock, so each event starts on the first frame >= its word. Static waits need frozen_frame=False (the frozen path truncates frame counts).
+- Fought: no LaTeX, so no MathTex/DecimalNumber/Code-with-latex; everything is Text. Text font_size is not px (font_size 16 ~= 30 px at 1080p), so sizes had to be measured.
+- Fought: JetBrains Mono's '::' ligature (calt) breaks Text glyph indexing and disable_ligatures=True refuses it; built a GSUB-stripped copy "JetBrains Mono NoLig".
+- Fought: Newsreader woff2 registers as family "Newsreader 16pt 16pt"; plain "Newsreader" silently falls back.
+- Steal paths are hand-routed lanes (ptr left, cap/size right; size enters b from below); an in-scene audit samples the paths and asserts no flying value overlaps another or any label.
+- Fought: animations re-add mobjects on top (Indicate hid slot headers) -> explicit z_index everywhere.
+- Install: fonttools+brotli for woff2->ttf, fc-cache. No other issues.
+- Render: ~1m00-1m40 wall for 1000 frames at 1080p30 on 4 cores (-qh, Cairo renderer); low-q preview ~45 s.
+- Licence: Manim Community is MIT.

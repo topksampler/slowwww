@@ -1,0 +1,89 @@
+[
+  {
+    "chapter": 3,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.001004,
+    "faithful": 4,
+    "complete": 2,
+    "paper": 4,
+    "voice": 2,
+    "density": 4,
+    "unsupported_claims": [
+      "Take the sequence \"aaabdaaabac\" (the transcript never states this string; it comes from the README's Wikipedia example, not the lecture speech)"
+    ],
+    "worst_problem": "The chapter drops the opening of the transcript: the tokenization-free daydream, the paper on feeding raw bytes, and the reason raw bytes are impractical (attention becomes very expensive on long sequences). It just says \"we cannot yet feed raw byte streams\" with no explanation, and the speaker's conversational voice is replaced by a more formal rewrite."
+  },
+  {
+    "chapter": 4,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.000902,
+    "faithful": 2,
+    "complete": 4,
+    "paper": 3,
+    "voice": 2,
+    "density": 4,
+    "unsupported_claims": [
+      "text = \"...\"  # the first paragraph of the blog post, pasted as one long line / tokens = list(map(int, tokens)) \u2014 the lecturer never shows this code; the writer reconstructed it",
+      "def get_stats(ids): counts = {} ... counts[pair] = counts.get(pair, 0) + 1 \u2014 the transcript describes get_stats but gives no such code; the body is invented",
+      "top = sorted(((count, pair) for pair, count in stats.items()), reverse=True) \u2014 code not shown in transcript",
+      "print(chr(101), chr(32)) \u2014 the transcript says chr is used on the code point but gives no such print line",
+      "\"The sample text shows this pattern clearly, and it is the pair that the algorithm will merge first.\" \u2014 the transcript does not say the pair will be merged first or that the pattern is clearly shown",
+      "\"which is fine for our purposes\" \u2014 the lecturer does not say this",
+      "\"and that expansion is what we want to compress\" \u2014 added editorial framing not in the transcript"
+    ],
+    "worst_problem": "Multiple code blocks (get_stats body, the sorted list comprehension, the byte-to-int conversion, the chr print) are invented and presented as the lecturer's code, and the chapter adds unsupported claims about the algorithm's next step, while the speaker's voice and the lecture's sequence are largely rewritten into prose."
+  },
+  {
+    "chapter": 5,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.001406,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "The merge code block is a while-loop rewrite presented as the speaker's function. The transcript describes a left-to-right loop with a bounds check and a skip-by-two, but gives no such code.",
+      "The training-loop code block uses `tokens`, `get_stats`, and `ids = list(tokens)`, none of which appear in the transcript or companion files. The transcript only says the loop 'uses these functions'.",
+      "\"could only happen because the earlier tokens had already been created by previous merges\" is an inference the transcript does not state, though it is consistent with the speaker's point that new tokens are eligible for merging.",
+      "\"the trade-off between vocabulary size and sequence length is the central idea behind this training procedure\" is editorial framing the speaker did not make in these words.",
+      "\"that is the scale that large language models currently work with\" paraphrases the speaker's loose remark about reasonable vocabulary sizes and is stronger than what was said."
+    ],
+    "worst_problem": "Code blocks for merge and the training loop are reconstructed and partly reference undefined names (get_stats, tokens) while being presented as the speaker's implementation, so the reader is given code the lecture never showed."
+  },
+  {
+    "chapter": 6,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.001302,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "\"A byte that begins with a one must be followed by further bytes with specific prefixes, so a lone continuation-style byte like this cannot begin a valid character.\" The transcript only says a leading one must be followed by a one and then a zero, and it does not explain continuation-byte rules.",
+      "\"A token can be a fragment of a multi-byte character, and when we decode a sequence that splits such a character, the bytes are invalid on their own.\" This causal explanation is not stated in the transcript.",
+      "\"replaces each invalid byte\" with a replacement character. The transcript says replace substitutes a marker, not that it is applied per invalid byte.",
+      "The code blocks (vocab dict comprehension with bytes([idx]), the decode function using b\"\".join and errors=\"replace\") are reconstructions. The lecture describes the steps but never shows this code verbatim.",
+      "\"Python offers many other error handling options, and the full list is in the documentation.\" The transcript shows the full list on screen; the chapter's wording is a paraphrase that is not directly supported."
+    ],
+    "worst_problem": "The chapter presents reconstructed code blocks and an extended UTF-8 explanation as if they were the lecturer's content, adding detail the transcript does not supply, while the spoken asides and conversational flow are flattened into formal prose."
+  },
+  {
+    "chapter": 7,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.002104,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "The pattern also has special alternatives for apostrophes followed by common contractions, such as \"'s,\" \"'t,\" \"'re,\" \"'ve,\" \"'m,\" \"'ll,\" and \"'d.\"",
+      "At each position, the first alternative that matches is taken.",
+      "The rule is also specific to certain languages and may not carry over to others.",
+      "The file is named `encoder.py`"
+    ],
+    "worst_problem": "The chapter lists specific contraction suffixes that the transcript never enumerates, and it adds a regex-matching rule (first matching alternative wins) the speaker does not state. It also drops the speaker's spoken examples in places and rewrites his conversational voice into a more formal, summarized register."
+  }
+]

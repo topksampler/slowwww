@@ -1,0 +1,267 @@
+1
+00:00:00,000 --> 00:00:03,289
+Quick recap. Our memory is a page,
+
+2
+00:00:03,660 --> 00:00:06,610
+S. We write by adding v times
+
+3
+00:00:06,459 --> 00:00:10,070
+k transpose, and read by multiplying by
+
+4
+00:00:09,919 --> 00:00:13,030
+a key. But overlapping keys leak.
+
+5
+00:00:14,039 --> 00:00:17,729
+Now, a puzzle. Key one holds three
+
+6
+00:00:17,579 --> 00:00:21,109
+-one. Then the world changes, and key
+
+7
+00:00:20,960 --> 00:00:24,469
+one should mean zero -two. How do
+
+8
+00:00:24,320 --> 00:00:25,469
+we update the page?
+
+9
+00:00:26,921 --> 00:00:29,951
+The obvious move. Just add it. Read
+
+10
+00:00:29,801 --> 00:00:36,471
+it back... three -three. Neither fact. A
+
+11
+00:00:36,321 --> 00:00:36,711
+blur.
+
+12
+00:00:37,793 --> 00:00:39,803
+So here's the trick, and I love
+
+13
+00:00:39,653 --> 00:00:43,723
+it. Before writing, ask the page what
+
+14
+00:00:43,573 --> 00:00:46,823
+it already thinks. Read it with the
+
+15
+00:00:46,673 --> 00:00:47,603
+same key.
+
+16
+00:00:48,378 --> 00:00:52,328
+It says three -one. We wanted zero
+
+17
+00:00:52,177 --> 00:00:55,987
+-two. The gap between them is the
+
+18
+00:00:55,838 --> 00:00:58,147
+error minus three, plus one.
+
+19
+00:00:58,938 --> 00:01:03,368
+Now correct. Step from the guess, along
+
+20
+00:01:03,218 --> 00:01:07,868
+that red arrow. How far? A dial
+
+21
+00:01:07,718 --> 00:01:08,608
+called beta.
+
+22
+00:01:09,737 --> 00:01:13,487
+Beta goes from zero to one. It's
+
+23
+00:01:13,337 --> 00:01:15,087
+how hard we press the pencil.
+
+24
+00:01:15,834 --> 00:01:19,564
+So... what happens when beta is zero?
+
+25
+00:01:21,920 --> 00:01:26,790
+Nothing. We stay at the guess. At
+
+26
+00:01:26,640 --> 00:01:29,870
+one, we land exactly on zero -two.
+
+27
+00:01:30,540 --> 00:01:32,609
+At one half, we stop halfway.
+
+28
+00:01:33,512 --> 00:01:36,822
+Okay. This next line confused me the
+
+29
+00:01:36,671 --> 00:01:40,841
+first time, so let's go slowly. Here's
+
+30
+00:01:40,692 --> 00:01:42,062
+how the paper writes it.
+
+31
+00:01:42,584 --> 00:01:46,314
+The new page, S t, starts from
+
+32
+00:01:46,164 --> 00:01:49,074
+the old page, S t minus one.
+
+33
+00:01:49,760 --> 00:01:53,690
+Now this piece k times k transpose.
+
+34
+00:01:54,719 --> 00:01:56,530
+A little grid that only cares about
+
+35
+00:01:56,380 --> 00:01:58,230
+one direction, the keys.
+
+36
+00:01:59,288 --> 00:02:01,718
+Put beta in front, take it away
+
+37
+00:02:01,568 --> 00:02:05,078
+from the identity... and you get an
+
+38
+00:02:04,928 --> 00:02:08,818
+eraser. It wipes only along the key.
+
+39
+00:02:09,752 --> 00:02:14,861
+Then add beta, v, k transpose. That's
+
+40
+00:02:14,712 --> 00:02:17,362
+our write from before, the new value,
+
+41
+00:02:17,692 --> 00:02:19,742
+under the same key, at strength beta.
+
+42
+00:02:20,942 --> 00:02:25,992
+Erase then write. That is the delta
+
+43
+00:02:25,842 --> 00:02:26,292
+rule.
+
+44
+00:02:27,770 --> 00:02:31,840
+Let's run the numbers. Key one is
+
+45
+00:02:31,689 --> 00:02:36,420
+one, zero. So k times k transpose
+
+46
+00:02:36,270 --> 00:02:38,500
+is a single one, top left.
+
+47
+00:02:39,290 --> 00:02:41,960
+With beta at one, the eraser keeps
+
+48
+00:02:41,810 --> 00:02:45,700
+only the bottom right. So which column
+
+49
+00:02:45,550 --> 00:02:47,000
+of our page survives?
+
+50
+00:02:49,534 --> 00:02:53,224
+Multiply it out. Key one's column, three
+
+51
+00:02:53,074 --> 00:02:59,004
+-one... gone. And key two's column, one
+
+52
+00:02:58,854 --> 00:03:01,384
+-four? Completely untouched!
+
+53
+00:03:02,686 --> 00:03:07,136
+Now the write. Beta, times zero -two,
+
+54
+00:03:07,306 --> 00:03:09,936
+times key one, drops zero -two into
+
+55
+00:03:09,786 --> 00:03:10,836
+that empty column.
+
+56
+00:03:11,614 --> 00:03:17,764
+RAID with K1, 0, 2, exactly the
+
+57
+00:03:17,614 --> 00:03:21,484
+new fact, and key 2 still says
+
+58
+00:03:21,334 --> 00:03:22,344
+1, 4.
+
+59
+00:03:23,819 --> 00:03:27,909
+So, in one sentence, white what the
+
+60
+00:03:27,759 --> 00:03:31,090
+page believed along this key, then write
+
+61
+00:03:30,939 --> 00:03:33,349
+the new value, with strength beta.
+
+62
+00:03:34,651 --> 00:03:38,542
+And here's why that's surprising. Guess, compare,
+
+63
+00:03:39,171 --> 00:03:42,061
+step along the error. That's gradient descent.
+
+64
+00:03:42,991 --> 00:03:44,781
+Beta is the learning rate.
+
+65
+00:03:45,475 --> 00:03:48,006
+So the pages learning while it reads.
+
+66
+00:03:49,135 --> 00:03:52,846
+One tiny step per word. And that's
+
+67
+00:03:52,695 --> 00:03:53,665
+the whole trick. Okay.

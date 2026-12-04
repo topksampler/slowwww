@@ -1,0 +1,93 @@
+[
+  {
+    "chapter": 3,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.00085,
+    "faithful": 3,
+    "complete": 3,
+    "paper": 4,
+    "voice": 2,
+    "density": 4,
+    "unsupported_claims": [
+      "The table gives full sequence strings (\"aaabdaaabac\", \"ZabdZabac\", \"ZYdZYac\", \"XdXac\"), but the transcript only gives lengths and says the pairs are replaced; it never writes out the sequence.",
+      "\"Shorter sequences let the Transformer see more text within its context window.\" This is not stated in the transcript slice.",
+      "\"and that trade is exactly what we want\" adds an evaluative judgment the speaker does not make.",
+      "\"The new token is a minted symbol that stands for the pair it replaces.\" Mostly fine, but the chapter presents the Wikipedia reference as instructive without the transcript's framing."
+    ],
+    "worst_problem": "The table invents the intermediate sequence contents that the transcript never shows, presenting them as the actual data, and the chapter drops the opening motivation about feeding raw bytes into models and the attention cost that justifies compression."
+  },
+  {
+    "chapter": 4,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.000748,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "The code block defining get_stats (counts = {}; for pair in zip(ids, ids[1:]); counts.get(pair, 0) + 1) is presented as the speaker's code, but the transcript only describes the function in words and never shows this code.",
+      "The one-line sorted(((count, pair) for pair, count in stats.items()), reverse=True) snippet is presented as the speaker's code, but the transcript describes the sorting approach in words only.",
+      "\"The pair 'e ' is therefore the first candidate for merging, and the next step is to replace it with a new token.\" The transcript does not say this in this slice.",
+      "\"which is a plausible pattern in English text\" adds an evaluative claim the speaker did not make.",
+      "\"and that is the starting point for the compression we want to do\" frames the UTF-8 expansion as the setup for compression, which goes beyond what the speaker says here."
+    ],
+    "worst_problem": "The chapter presents reconstructed code (get_stats and a sorting one-liner) as if the speaker wrote and showed it, and it adds a forward-looking claim about merging the 'e ' pair that the transcript never makes."
+  },
+  {
+    "chapter": 5,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.001101,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "The merge function code block is a reconstruction; the transcript describes the logic but never shows this exact code.",
+      "The training loop code block (vocab_size, num_merges, ids = list(tokens), merges dictionary) is written out in full, though the transcript only describes it in prose.",
+      "The print message 'merging {pair} into a new token {idx}' is not stated in the transcript.",
+      "'the twentieth merge combined 25 and 259 into 275' repeats the transcript's '25 and 259', which is probably a transcription error for 256 and 259 and is presented as fact.",
+      "The chapter says 'The function returns the count for each pair', which the transcript does not state explicitly."
+    ],
+    "worst_problem": "The chapter adds full code listings for merge() and the training loop that the transcript only describes in prose, presenting reconstructed code as if it were the lecture's code, and it repeats the questionable '25 and 259' merge example as fact."
+  },
+  {
+    "chapter": 6,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.001125,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "The decode code block (vocab built with `{idx: bytes([idx]) for idx in range(256)}` and `b\"\".join(...)`) is presented as the lecture's code, but the transcript only describes the approach in words and never shows this literal code.",
+      "The comment `# \ufffd` under `print(decode([128]))` shows an output the transcript never displays; the lecturer only says the replacement character appears.",
+      "\"A byte beginning with a single one must be a continuation byte, and it cannot appear first.\" The transcript only says that one followed by zeros does not fit the UTF-8 rules, not this general claim.",
+      "\"The standard practice is to use errors=\\\"replace\\\"\" is close to the transcript, but the chapter adds the code-level framing that the transcript does not show.",
+      "\"It says that the byte 0x80 is an invalid start byte at position zero.\" The transcript reads the error as 0x8, so the chapter silently corrects the detail."
+    ],
+    "worst_problem": "The chapter presents code blocks and a printed output as if they were shown in the lecture, when the transcript only describes the approach verbally, so the code and output are partly invented."
+  },
+  {
+    "chapter": 7,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.002017,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "The chapter lists the contraction endings as 's, 't, 're, 've, 'm, 'll, or 'd'. The transcript only mentions apostrophe s and apostrophe t 'or any of these'.",
+      "The encode(text) code block with min over a lambda key and a merge(tokens, pair, idx) helper is not shown in the transcript. The transcript describes the logic but never presents this code.",
+      "The text says the pattern describes letters 'with the Unicode category for letters'. The transcript mentions the \\p{L} category only loosely as documentation found online.",
+      "The chapter says the file is 'encoder.py'. The transcript only says 'encoder dot py' with a transcription error, so the exact filename is inferred.",
+      "The chapter says 'tiktoken web app'. The transcript says 'Tik tokenizer'.",
+      "The sentence 'a merge that produces a token from 256 relies on the merge that created 256' garbles the transcript's example about a merge that relies on 256 being merged earlier.",
+      "The chapter refers to 'A real Python snippet' showing splitting, but it does not include the snippet or its output, so the claim about the output list is not verified in the text."
+    ],
+    "worst_problem": "The chapter adds an encode() code block and a specific list of contraction suffixes that the transcript never shows, so readers get code and details presented as from the lecture when they are the author's reconstruction."
+  }
+]

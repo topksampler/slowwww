@@ -1,0 +1,9 @@
+TASTE JUDGE, rule x version (feel/judge.py --taste; reads eye.json + names.json, never the hand events.json)
+rule              his verdict wanted            old    v1     v2     v3
+overpowering      old FAIL                      FAIL   FAIL   FAIL   FAIL   (v1-v3: music -42.7 dBFS within 1.5 s of the 33.12 head toss the namer called a shock)
+rocket            old FAIL                      FAIL   FAIL   FAIL   FAIL   (0/20, 9/20, 9/20, 17/20 strong sounding eye hits with an onset)
+eating            v1 FAIL, v2 pass at 14-18     FAIL   FAIL   FAIL   FAIL   (chew 14.7-17.3 close: 0/7, 3/7, 4/7, 7/7 cycles; v3 fails on the smoke trail named lick)
+multiple_actions  v1 FAIL, v2 pass at 12-18     FAIL   FAIL   FAIL   FAIL   (part-level fails in 30 overlaps: 29, 21, 29, 5)
+nothing_dropped   v2 FAIL (0:30-0:37)           FAIL   FAIL   FAIL   PASS   (uncovered activity: 100%, 38.5%, 61.2%, 2.1%)
+Reproduces his verdict: overpowering on old yes; rocket on old yes; eating on v1 yes, on v2 no; multiple_actions on v1 yes, on v2 no; nothing_dropped on v2 yes.
+Full per-item output: taste-old.txt, taste-v1.txt, taste-v2.txt, taste-v3.txt

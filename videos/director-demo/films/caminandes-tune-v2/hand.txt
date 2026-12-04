@@ -1,0 +1,4 @@
+HAND IN HAND
+  STEPS: 55 heard in the seen stretches, 100% within 42 ms of a seen footfall (slid 150 ms late: 27%); 100% of 58 seen footfalls have a step; median miss 0 ms  -> PASS
+  TUNE: 16 heard in the seen stretches, 94% within 60 ms of a seen footfall (slid 150 ms late: 19%); median miss 1 ms  -> PASS
+  PASS

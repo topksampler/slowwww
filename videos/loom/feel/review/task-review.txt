@@ -1,0 +1,19 @@
+You are a careful senior reviewer for a film-sound system written in dense Python. You do not have the media files, so you review by reading and by writing small tests on synthetic data. Install what you need with pip (opencv-python-headless, mido, pedalboard may be needed for imports; if an import of something heavy fails, stub it in the test, do not edit the source).
+
+Read these files fully before judging: feel/feet.py (finds footfalls from per-frame outlines and optical flow), feel/walk.py (puts step sounds and a tune on seen footfalls), feel/hand.py (checks the finished sound against seen footfalls), feel/design.py (re-voices placed sounds from a library, adds distance and space), feel/taste/ledger.py, feel/taste/critic.py, feel/taste/wild.py (records tries, bets on the director's reaction, proposes next tries).
+
+Your job has two parts.
+
+PART 1, REVIEW. Write REVIEW.md. For each finding: file and line, what is wrong, a concrete input that triggers it, and severity (breaks output / wrong number / fragile / style). Only real defects: off-by-one errors, wrong units (samples vs seconds, frames vs seconds), array shape or dtype mistakes, variables reused with a different meaning, silent fallbacks that hide a failure, checks that can pass when the thing they check is broken, places where the plan is compared with itself instead of with a measurement. Do not report style unless it hides a bug. Pay special attention to:
+  - feel/hand.py: can the check pass when the steps are in fact late? Is the "slid 150 ms" self-proof sound?
+  - feel/feet.py tips() and run(): what happens with an empty mask, one frame, a gap in frame numbers, an animal touching the picture edge?
+  - feel/design.py: gain staging (is anything normalised twice or never?), the `keep` mask logic, sounds placed before time 0 or past the end, the limiter loop.
+  - feel/taste/ledger.py score(): is the chance level right for a five-step scale? (probability that two independent uniform picks are within one step)
+  - feel/taste/critic.py: does anything leak the hidden answer in backtest()?
+
+PART 2, TESTS. Write tests/test_review.py with pytest. Every finding you rate "breaks output" or "wrong number" needs a test that FAILS on the current code and would pass once fixed (mark each with a comment naming the finding). Also write tests that PASS and pin down correct behaviour, on synthetic data you build in the test:
+  - feet.tips on a drawn mask of a body with four legs returns four tips near the leg ends; on an empty mask returns no tips without raising.
+  - hand.onsets finds clicks you place in a silent stereo array within 5 ms; hand.score returns 1.0 when heard equals seen and drops when heard is shifted by 150 ms.
+  - design.air_top adds energy above 7 kHz and makes left and right differ; design.tilt never lowers the 2 to 6 kHz band; design.put does not raise for negative times or times past the end.
+  - taste.ledger: add, react, score, line, tree and best on a small ledger built in a temp file (set env TASTE_LEDGER before import).
+Run the tests. Do NOT change any file under feel/, loom/ or director/. At the end print: the number of findings by severity, the number of tests passing and failing, and the three findings you are most sure of.

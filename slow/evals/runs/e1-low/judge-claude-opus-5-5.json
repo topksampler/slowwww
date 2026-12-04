@@ -1,0 +1,80 @@
+[
+  {
+    "chapter": 3,
+    "judge": "claude-opus-5-5",
+    "usd": 0.059296,
+    "faithful": 4,
+    "complete": 3,
+    "paper": 5,
+    "voice": 4,
+    "density": 4,
+    "unsupported_claims": [
+      "\"Shorter sequences let the Transformer see more text within its context window.\" (rationale not stated in this slice)",
+      "\"that trade is exactly what we want\" (editorial addition)",
+      "Table sequences such as \"aaabdaaabac\", \"ZabdZabac\", \"ZYdZYac\" are not spoken in the transcript, though the final string and the merges are supported by the README"
+    ],
+    "worst_problem": "The opening 'daydreaming: deleting tokenization' section is dropped entirely. It covered the paper proposing tokenization-free byte-level modeling with a hierarchical Transformer, the attention cost of very long sequences, and the speaker's caveat that the approach is not yet proven at scale."
+  },
+  {
+    "chapter": 4,
+    "judge": "claude-opus-5-5",
+    "usd": 0.016028,
+    "faithful": 4,
+    "complete": 5,
+    "paper": 4,
+    "voice": 4,
+    "density": 4,
+    "unsupported_claims": [
+      "\"and that is the starting point for the compression we want to do\"",
+      "\"which is a plausible pattern in English text\"",
+      "\"the next step is to replace it with a new token\" (not in this slice)"
+    ],
+    "worst_problem": "A few small editorial additions go beyond the transcript slice: the remark that this is \"the starting point for the compression\", the claim that \"e\" endings are \"plausible\" in English, and a preview of the next step. The reconstructed code is reasonable, but it is not shown verbatim in the transcript. It is a fair, minimal reconstruction."
+  },
+  {
+    "chapter": 5,
+    "judge": "claude-opus-5-5",
+    "usd": 0.030716,
+    "faithful": 4,
+    "complete": 5,
+    "paper": 5,
+    "voice": 4,
+    "density": 4,
+    "unsupported_claims": [
+      "print(f\"merging {pair} into a new token {idx}\") \u2014 exact print format and full loop code are reconstructed, not given in the transcript or companion files",
+      "the twentieth merge combined 25 and 259 into 275 \u2014 copies a transcript garble (the speaker almost certainly said 256), so the number is likely wrong"
+    ],
+    "worst_problem": "The loop and merge code are reconstructed from the spoken description rather than taken from a source. The chapter also repeats the probable mis-transcription \"25 and 259 into 275\" without correcting or flagging it, which weakens the point it illustrates, that newly minted tokens can merge again."
+  },
+  {
+    "chapter": 6,
+    "judge": "claude-opus-5-5",
+    "usd": 0.026444,
+    "faithful": 4,
+    "complete": 5,
+    "paper": 4,
+    "voice": 4,
+    "density": 5,
+    "unsupported_claims": [
+      "\"A byte beginning with a single one must be a continuation byte, and it cannot appear first.\" (the speaker only says it doesn't fit the rules; the continuation-byte explanation is added, and a byte starting 10 is the continuation case, so the phrasing is loosely accurate but not from the transcript)",
+      "Code listing details such as `b\"\".join(vocab[idx] for idx in ids)` are reconstructed rather than shown in the transcript or companion files"
+    ],
+    "worst_problem": "The chapter adds an explanation of continuation bytes that the speaker never gives, and the code listings are reconstructed rather than taken from a source. Both are plausible and mostly correct, but neither is backed by the transcript."
+  },
+  {
+    "chapter": 7,
+    "judge": "claude-opus-5-5",
+    "usd": 0.061276,
+    "faithful": 4,
+    "complete": 4,
+    "paper": 4,
+    "voice": 4,
+    "density": 4,
+    "unsupported_claims": [
+      "\"This holds for every string we try.\" (the speaker only says 'here it is the case and I think in general this is probably the case')",
+      "\"Without it, \\\"house\\\" splits one way and \\\"HOUSE\\\" splits another\" (the speaker's example is a contraction with an apostrophe; plain 'house' versus 'HOUSE' would not show the apostrophe split)",
+      "\"such as an apostrophe followed by \\\"s,\\\" \\\"t,\\\" \\\"re,\\\" \\\"ve,\\\" \\\"m,\\\" \\\"ll,\\\" or \\\"d,\\\"\" (the full list is not spoken in the transcript; it is only partly supported by the companion pattern)"
+    ],
+    "worst_problem": "The case-sensitivity example is garbled. 'house' vs 'HOUSE' drops the apostrophe contraction that the quirk is about, so a reader cannot see why the split differs. The chapter also states a stronger round-trip claim than the speaker makes, and it drops small concrete checks such as the 32 = space output and the five-element 'hello world how are you' list."
+  }
+]

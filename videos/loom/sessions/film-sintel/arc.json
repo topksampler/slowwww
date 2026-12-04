@@ -1,0 +1,83 @@
+{
+ "logline": "A lone hunter's guarded loneliness softens into tender companionship with a baby dragon, swells into shared joy and flight, then shatters into desperate loss when a giant dragon steals her friend away.",
+ "themes": [
+  {
+   "id": "sintel",
+   "stands_for": "Sintel's guarded, solitary resolve",
+   "character": "wary, scarred, quietly determined",
+   "contour": "falling",
+   "instrument": "solo cello",
+   "first_beat": "b00"
+  },
+  {
+   "id": "scales",
+   "stands_for": "the baby dragon Scales and the bond of care",
+   "character": "fragile, curious, trusting",
+   "contour": "arch",
+   "instrument": "piano",
+   "first_beat": "b10"
+  },
+  {
+   "id": "flight",
+   "stands_for": "freedom, play and growing trust",
+   "character": "buoyant, playful, soaring",
+   "contour": "rising",
+   "instrument": "flute",
+   "first_beat": "b17"
+  },
+  {
+   "id": "loss",
+   "stands_for": "the terror of separation and pursuit",
+   "character": "urgent, dark, desperate",
+   "contour": "falling",
+   "instrument": "horn",
+   "first_beat": "b29"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "c1",
+   "from_beat": "b00",
+   "feeling": "guarded intimacy in firelight",
+   "energy": 0.2,
+   "key_relation": "dark"
+  },
+  {
+   "id": "c2",
+   "from_beat": "b06",
+   "feeling": "bleak remembrance and resolve",
+   "energy": 0.35,
+   "key_relation": "far"
+  },
+  {
+   "id": "c3",
+   "from_beat": "b10",
+   "feeling": "tender discovery and care",
+   "energy": 0.45,
+   "key_relation": "bright"
+  },
+  {
+   "id": "c4",
+   "from_beat": "b17",
+   "feeling": "playful chase and growing trust",
+   "energy": 0.65,
+   "key_relation": "home"
+  },
+  {
+   "id": "c5",
+   "from_beat": "b21",
+   "feeling": "soaring joy and wonder",
+   "energy": 0.85,
+   "key_relation": "bright"
+  },
+  {
+   "id": "c6",
+   "from_beat": "b29",
+   "feeling": "desperate loss and pursuit",
+   "energy": 0.95,
+   "key_relation": "dark"
+  }
+ ],
+ "peak_beat": "b29",
+ "quietest_beat": "b04"
+}

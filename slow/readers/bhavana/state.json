@@ -1,0 +1,147 @@
+{
+  "issues": [
+    {
+      "no": 1,
+      "date": "2026-10-22",
+      "minutes": 24,
+      "pages": 16,
+      "sheets": [
+        4
+      ],
+      "pdf": "readers/bhavana/issues/2026-10-22-no001.pdf",
+      "print_pdf": "readers/bhavana/issues/2026-10-22-no001-print.pdf",
+      "book": "books/air-free-propulsion",
+      "title": "Air-free, at engine scale",
+      "part": 1,
+      "titles": [
+        "About this issue",
+        "A green flash",
+        "Hydrazine on a hot bed",
+        "Going green",
+        "Peroxide and the clean tank",
+        "Ppm in the xenon",
+        "Vacuum as a test condition"
+      ],
+      "whole": true
+    }
+  ],
+  "book": "books/air-free-propulsion",
+  "plan": [
+    {
+      "blocks": [
+        [
+          "00-about.md",
+          0
+        ],
+        [
+          "01-green-flash.md",
+          0
+        ],
+        [
+          "01-green-flash.md",
+          1
+        ],
+        [
+          "01-green-flash.md",
+          2
+        ],
+        [
+          "01-green-flash.md",
+          3
+        ],
+        [
+          "02-hydrazine.md",
+          0
+        ],
+        [
+          "02-hydrazine.md",
+          1
+        ],
+        [
+          "02-hydrazine.md",
+          2
+        ],
+        [
+          "02-hydrazine.md",
+          3
+        ],
+        [
+          "03-going-green.md",
+          0
+        ],
+        [
+          "03-going-green.md",
+          1
+        ],
+        [
+          "03-going-green.md",
+          2
+        ],
+        [
+          "03-going-green.md",
+          3
+        ],
+        [
+          "04-peroxide.md",
+          0
+        ],
+        [
+          "04-peroxide.md",
+          1
+        ],
+        [
+          "04-peroxide.md",
+          2
+        ],
+        [
+          "04-peroxide.md",
+          3
+        ],
+        [
+          "05-xenon-and-cathodes.md",
+          0
+        ],
+        [
+          "05-xenon-and-cathodes.md",
+          1
+        ],
+        [
+          "05-xenon-and-cathodes.md",
+          2
+        ],
+        [
+          "05-xenon-and-cathodes.md",
+          3
+        ],
+        [
+          "06-vacuum.md",
+          0
+        ],
+        [
+          "06-vacuum.md",
+          1
+        ],
+        [
+          "06-vacuum.md",
+          2
+        ],
+        [
+          "06-vacuum.md",
+          3
+        ]
+      ],
+      "minutes": 24,
+      "whole": true,
+      "titles": [
+        "About this issue",
+        "A green flash",
+        "Hydrazine on a hot bed",
+        "Going green",
+        "Peroxide and the clean tank",
+        "Ppm in the xenon",
+        "Vacuum as a test condition"
+      ]
+    }
+  ],
+  "next": 1
+}

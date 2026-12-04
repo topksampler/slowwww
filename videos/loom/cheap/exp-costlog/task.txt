@@ -1,0 +1,17 @@
+You are in a small Python project. The folder seed/ holds two example cost logs (JSON lines) written by different tools, so their fields differ.
+
+Write costlog.py (Python 3.11 standard library only) and tests/test_costlog.py (pytest). costlog.py is a running cost log for AI and cloud spend.
+
+1. Records. Each line of a log is one JSON object. Normalise every record to a dict with keys: day (YYYY-MM-DD string), model (string), usd (float), what (string), file (path it came from). Field rules:
+   - day: from "at" or "t" (take the first 10 characters). Missing -> "unknown".
+   - model: "model", missing -> "unknown".
+   - usd: "usd" as float. If "usd" is missing but "tokens" is a two-item list [input, output] and the model is in PRICES, compute it from PRICES. Otherwise 0.0.
+   - what: first present of "what", "agent", "note"; if both "agent" and "note" are present join them as "agent: note". Missing -> "".
+   - Skip blank lines. A line that is not valid JSON is skipped and counted as bad; never crash.
+2. PRICES: a module-level dict model -> (usd per million input tokens, usd per million output tokens). Include "deepseek-flash": (0.14, 0.28) and "deepseek-chat": (0.27, 1.10).
+3. scan(root) returns the list of normalised records from every file under root whose name matches costs*.jsonl or *cost*.jsonl or sample-*.jsonl, walking subfolders, sorted by (day, file, line number). It also returns the bad-line count: return (records, bad).
+4. add(path, model, usd, what, day=None): append one JSON line {"at": day or today, "model":..., "usd":..., "what":...} creating parent folders. usd must be >= 0, otherwise raise ValueError.
+5. summary(records) returns a dict: {"total": float, "by_model": {model: float}, "by_day": {day: float}, "count": int}, all money rounded to 4 decimals.
+6. CLI: `python costlog.py report ROOT` prints a plain text table: one line per model sorted by spend descending, formatted "model  $x.xxxx  n", then a line "TOTAL  $x.xxxx  n", then "bad lines: k" only if k > 0. `python costlog.py add PATH --model M --usd X --what W` appends. Exit code 0 on success, 2 on bad arguments.
+
+Tests: cover every rule above, including both seed files, a token-priced record, a bad line, an empty folder, a negative usd, and the CLI report output. Run pytest until all pass. Keep it short and readable. Do not edit seed/.

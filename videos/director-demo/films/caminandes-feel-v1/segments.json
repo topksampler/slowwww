@@ -1,0 +1,135 @@
+[
+ {
+  "id": "00",
+  "t0": 0.0,
+  "t1": 8.209,
+  "mp4": "seg/00.mp4",
+  "prompt": "small hoof steps on sand, light wind on an open dry plain"
+ },
+ {
+  "id": "01",
+  "t0": 8.209,
+  "t1": 14.5,
+  "mp4": "seg/01.mp4",
+  "prompt": "small hoof steps on sand, sniffs and grazes the ground, light wind on an open dry plain"
+ },
+ {
+  "id": "02",
+  "t0": 14.5,
+  "t1": 23.209,
+  "mp4": "seg/02.mp4",
+  "prompt": "chewing close up, hoof steps along the wire fence, small hop, hop landing, light wind on an open dry plain"
+ },
+ {
+  "id": "03",
+  "t0": 23.209,
+  "t1": 28.0,
+  "mp4": "seg/03.mp4",
+  "prompt": "head shake, ears flap, light wind on an open dry plain"
+ },
+ {
+  "id": "04",
+  "t0": 28.0,
+  "t1": 36.75,
+  "mp4": "seg/04.mp4",
+  "prompt": "light wind on an open dry plain"
+ },
+ {
+  "id": "05",
+  "t0": 36.75,
+  "t1": 42.5,
+  "mp4": "seg/05.mp4",
+  "prompt": "electric hum and ticking, lip smack, light wind on an open dry plain"
+ },
+ {
+  "id": "06",
+  "t0": 42.5,
+  "t1": 47.333,
+  "mp4": "seg/06.mp4",
+  "prompt": "gallops off right, head shake and stamp, light wind on an open dry plain"
+ },
+ {
+  "id": "07",
+  "t0": 47.333,
+  "t1": 54.75,
+  "mp4": "seg/07.mp4",
+  "prompt": "first shock, big blue flash, gallops in toward the fence, lands sitting in dust, spark snaps on nose, light wind on an open dry plain"
+ },
+ {
+  "id": "08",
+  "t0": 54.75,
+  "t1": 58.583,
+  "mp4": "seg/08.mp4",
+  "prompt": "annoyed grumble, light wind on an open dry plain"
+ },
+ {
+  "id": "09",
+  "t0": 58.583,
+  "t1": 66.75,
+  "mp4": "seg/09.mp4",
+  "prompt": "second shock, lightning arc, third shock, arc lifts it, runs in fast from left, thrown onto its back, thud, drops, dust, light wind on an open dry plain"
+ },
+ {
+  "id": "10",
+  "t0": 66.75,
+  "t1": 74.917,
+  "mp4": "seg/10.mp4",
+  "prompt": "light wind on an open dry plain"
+ },
+ {
+  "id": "11",
+  "t0": 74.917,
+  "t1": 76.917,
+  "mp4": "seg/11.mp4",
+  "prompt": "light wind on an open dry plain"
+ },
+ {
+  "id": "12",
+  "t0": 76.917,
+  "t1": 85.917,
+  "mp4": "seg/12.mp4",
+  "prompt": "body dragging on sand, crawling under fence, light wind on an open dry plain"
+ },
+ {
+  "id": "13",
+  "t0": 85.917,
+  "t1": 92.25,
+  "mp4": "seg/13.mp4",
+  "prompt": "enormous shock, x-ray flash, white-out, continuous huge arcing, light wind on an open dry plain, outer space, near silence, tiny far crackle, night crickets"
+ },
+ {
+  "id": "14",
+  "t0": 92.25,
+  "t1": 99.333,
+  "mp4": "seg/14.mp4",
+  "prompt": "continuous huge arcing, launch blast puff, smoke trail rising and receding, star twinkle ting, night crickets"
+ },
+ {
+  "id": "15",
+  "t0": 99.333,
+  "t1": 102.25,
+  "mp4": "seg/15.mp4",
+  "prompt": "crash into dirt, dust cloud, night crickets"
+ },
+ {
+  "id": "16",
+  "t0": 102.25,
+  "t1": 108.459,
+  "mp4": "seg/16.mp4",
+  "prompt": "charred head lifts, scrambles to its feet, wobbles to the bush, morning wind"
+ },
+ {
+  "id": "17",
+  "t0": 108.459,
+  "t1": 114.667,
+  "mp4": "seg/17.mp4",
+  "prompt": "bush bursts into flame, wobbles to the bush, burnt bush crumbles, ash, morning wind"
+ },
+ {
+  "id": "18",
+  "t0": 114.667,
+  "t1": 118.75,
+  "mp4": "seg/18.mp4",
+  "prompt": "small spark, morning wind"
+ }
+]

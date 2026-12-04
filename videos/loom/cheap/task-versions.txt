@@ -1,0 +1,40 @@
+You are working in a Python project for film sound. Read director/orchestra.py (DESKS table: name -> (preset, low midi, high midi, family, pan, depth); render(parts, dur, sf2, outdir, probe)) and feel/music.py (an example of building `parts`). A note is [start_seconds, duration_seconds, midi_pitch, velocity]. A part is {'desk': desk_name, 'notes': [...], 'expr': [[t, 0..1], ...] optional}.
+
+Write feel/versions.py and tests/test_versions.py. Purpose: render ONE musical phrase for a feeling at different numbers of instruments (1, 2, 3, 5, 8), so a listener can hear how the number of instruments alone changes the emotion. The melody must be identical across the versions of a feeling; version n uses the first n roles of that feeling's role list, so version n is a superset of version n-1.
+
+PHRASES. 4 bars of 4/4. Pitches are scale degrees (0 = key note, 7 = octave above, negative allowed). Melody notes are [bar, beat, dur_beats, degree].
+light: key D (midi 62), major scale [0,2,4,5,7,9,11], 112 bpm, chord roots per bar [0,4,3,0].
+  melody: bar0: [0,.5,4],[.5,.5,4],[1,.5,5],[1.5,.5,4],[2,1,2],[3,1,4]; bar1: [0,.5,4],[.5,.5,4],[1,.5,5],[1.5,.5,4],[2,1,1],[3,1,4]; bar2: [0,.5,5],[.5,.5,5],[1,.5,7],[1.5,.5,5],[2,1,4],[3,.5,2],[3.5,.5,1]; bar3: [0,1,2],[1,1,1],[2,2,0]   (written here as [beat,dur,degree] per bar)
+warm: key A (midi 57), major, 66 bpm, chord roots [0,3,1,0].
+  melody: bar0: [0,2,2],[2,2,4]; bar1: [0,3,5],[3,1,4]; bar2: [0,2,3],[2,1,2],[3,1,1]; bar3: [0,4,2]
+sad: key D (midi 62), natural minor [0,2,3,5,7,8,10], 56 bpm, chord roots [0,5,3,0].
+  melody: bar0: [0,2,4],[2,1,3],[3,1,2]; bar1: [0,3,2],[3,1,0]; bar2: [0,2,5],[2,1,4],[3,1,2]; bar3: [0,4,0]
+tense: key E (midi 64), natural minor, 96 bpm, chord roots [0,0,5,4].
+  melody: bar0: [0,.5,0],[.5,.5,1],[1,1,0],[2.5,.5,0],[3,.5,1],[3.5,.5,2]; bar1: [0,1,1],[1.5,.5,0],[2,2,0]; bar2: same as bar0 with every degree +2; bar3: [0,1,3],[1,1,2],[2,2,1]
+
+ROLES, in the order they are added (role number = how many instruments are playing when it joins):
+1 melody: the phrase as written.
+2 bass: the chord root. light: short notes on beats 0 and 2 of each bar. tense, sad, warm: one note held for the whole bar.
+3 pad: the chord's triad (degrees root, root+2, root+4) held for the whole bar, voiced close together inside midi 55..72.
+4 pulse: light: eighth-note arpeggio up through the triad tones; warm: quarter-note arpeggio through the triad tones; sad: a single soft chord tone on beats 0 and 2; tense: eighth-note ostinato on the chord root.
+5 double: the melody one octave higher (one octave lower if the desk cannot reach), velocity 12 lower than the melody.
+6 counter: per bar two half notes, the chord's third then its fifth, in the middle register.
+7 pad2: root and fifth held per bar, soft.
+8 accent: light: glock doubling the first melody note of each bar, as high as its range needs; warm: glock on the downbeat of bars 0 and 2 playing the melody note there, soft; sad: one soft timpani stroke on the chord root at the start of bars 0 and 3; tense: a timpani stroke on the chord root at beat 0 of every bar, plus bass_drum (midi 36) on bar 3 beat 2.
+DESKS per feeling, by role 1..8:
+light: clarinet, cellos_pizz, violas, harp, flute, bassoon, horns, glock
+warm: solo_cello, basses, violas, harp, solo_violin, clarinet, horns, glock
+sad: bassoon, basses, violas, piano, oboe, solo_cello, horns, timpani
+tense: violas, basses, cellos, cellos_pizz, violins1, bassoon, horns, timpani (+ bass_drum as an extra part of role 8)
+Velocities: melody 78, bass 64, pad 46, pulse 56, double 66, counter 54, pad2 40, accent 60. Sustained roles (pad, pad2, held bass, warm and sad melody) get an expr swell per bar from 0.45 to 0.75 and back.
+Every pitch must be moved by whole octaves into its desk's [low, high] range from DESKS (timpani and bass_drum ranges as given in DESKS). Leave 2.5 s of tail after the last bar.
+
+API:
+  FEELINGS = ['light', 'warm', 'sad', 'tense']; COUNTS = [1, 2, 3, 5, 8]
+  build(feeling, n) -> {'feeling', 'n', 'bpm', 'dur' (seconds incl. tail), 'roles': [role names used], 'parts': {part_name: {'desk','notes','expr'}}}
+  dump(path): write build() for every feeling and count to one JSON file.
+  render_all(sf2, probe_json_path, outdir): for every feeling and count, call director.orchestra.render on the parts into outdir/<feeling>-<n>/stems, mix the stems to stereo (pan each desk by DESKS pan * 0.6 using loom.dsp.pan, add 0.18 of loom.dsp.reverb(mix, room=.35, damping=.6, width=.8)), bring every mix to the same loudness (-20 LUFS with pyloudnorm, peak kept under -1 dBFS; the same loudness matters so only texture differs), and write outdir/<feeling>-<n>.wav at 48 kHz. Also write outdir/index.json listing feeling, n, roles, desks, file.
+  CLI: python -m feel.versions dump OUT.json | python -m feel.versions render SF2 PROBE OUTDIR
+You cannot run render_all here (there is no soundfont and no fluidsynth), so keep it simple and careful; do test everything else.
+
+TESTS (pytest, run them and fix until they pass): for every feeling and count: exactly the expected roles; the melody part's notes are identical for all counts of a feeling; parts of n are a superset of n-1 with identical notes; every pitch inside its desk range; no note starts before 0 or ends after dur; all velocities 1..127; deterministic output; bar length in seconds equals 4*60/bpm; the melody's first note of the light phrase is the fifth degree of D major (an A) in the clarinet's range. Run `python -m pytest -q` and `python -m feel.versions dump /tmp/v.json`, then print a short summary table (feeling, n, number of notes per part). Do not modify director/ or loom/.

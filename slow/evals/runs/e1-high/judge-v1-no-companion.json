@@ -1,0 +1,99 @@
+[
+  {
+    "chapter": 3,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.000831,
+    "faithful": 2,
+    "complete": 2,
+    "paper": 4,
+    "voice": 2,
+    "density": 4,
+    "unsupported_claims": [
+      "Take the sequence `aaabdaaabac`, which has 11 elements.",
+      "| 1 | aa | Z = aa | ZabdZabac | 9 | 5 |",
+      "| 2 | ab | Y = ab | ZYdZYac | 7 | 6 |",
+      "| 3 | ZY | X = ZY | XdXac | 5 | 7 |",
+      "The first new token gets the ID 256, the next gets 257, and so on.",
+      "The price is a vocabulary that has grown from four entries to seven. That trade is the whole point of the method: we can compress the sequence as far as we like by minting new vocabulary entries, and the vocabulary size becomes the knob we turn.",
+      "Those two capabilities, training and encoding and decoding, are what we build next. The counting-and-replacing loop shown above is the heart of the training step, and everything else is bookkeeping around it.",
+      "The initial vocabulary is the 256 possible byte values, so there is no need to invent the first 256 entries."
+    ],
+    "worst_problem": "The chapter presents invented intermediate sequences, a table of token states, and token IDs (256, 257) as if they came from the lecture, and it drops the transcript's motivation about feeding raw bytes and the cost of attention, while adding editorial claims like 'compress as far as we like' and 'everything else is bookkeeping'."
+  },
+  {
+    "chapter": 4,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.000437,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 2,
+    "density": 4,
+    "unsupported_claims": [
+      "The chapter says the original paragraph has length 533 code points and the UTF-8 encoding has 616 bytes, which is stated in the transcript but the chapter's code block uses a placeholder text; no real paragraph is shown.",
+      "The chapter says 'We find the same 20 occurrences, so the count is reliable' when the transcript only shows the search result visually ('if I just search 10132 then you see...'), not an explicit count.",
+      "The chapter says 'the function is called get_stats... uses zip' and provides code for get_stats, sorted_stats, and tokens conversion that the transcript only describes verbally; the exact code is reconstructed and not shown in the transcript.",
+      "The chapter claims 'This pair is the first candidate for a merge' and 'the pattern \"e followed by space\" appears again and again', which extends beyond the transcript's statements about many words ending in e."
+    ],
+    "worst_problem": "The chapter rewrites the speaker's conversational, on-screen narration into a polished essay and invents code listings (including a placeholder text, zip-based get_stats body, and sorted_stats line) that the transcript never shows, while also dropping the speaker's direct voice and the 'pause and try it' framing is only partly kept."
+  },
+  {
+    "chapter": 5,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.001202,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "\"By default `max` ranks the keys\" - the transcript only says you can pass a ranking function; it does not describe the default behaviour.",
+      "The `merge` function code block uses a `while` loop with an explicit index, which is a reconstruction; the transcript describes a sequential left-to-right scan but does not show this code.",
+      "The training-loop code block (vocab_size, num_merges, ids = list(tokens), print f-string, merges[pair] = idx) is not shown in the transcript; the transcript only describes the steps in prose.",
+      "The call to `get_stats(ids)` is used in the loop but never defined in the chapter, and the transcript does not name it in this form.",
+      "\"The merges dictionary now holds the mapping ... and that mapping is the trained tokenizer.\" - the transcript does not state this conclusion.",
+      "\"The twentieth merge, for example, combines a token that was created earlier with another token and produces 275\" - the transcript names the merge as 25 and 259 becoming 275, and the chapter's paraphrase is vaguer than the source."
+    ],
+    "worst_problem": "The chapter presents code blocks (the merge function, the training loop, and a get_stats call) as if they were shown in the lecture, and adds a conclusion about the merges dictionary being the trained tokenizer that the transcript never states."
+  },
+  {
+    "chapter": 6,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.000811,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 2,
+    "density": 4,
+    "unsupported_claims": [
+      "The chapter adds that 'Encoding and decoding are the two directions of that translation, and we will implement both' \u2014 the transcript only introduces encoding and decoding as the two arrows, not explicitly a plan to implement both here.",
+      "The chapter states the 'vocab' dictionary is built with 'vocab = {idx: bytes([idx]) for idx in range(256)}' and gives full code for decode, which the transcript only describes in prose and never shows as these exact lines.",
+      "The chapter says 'The reason this happens is that our tokens do not necessarily form valid UTF-8. We did not enforce the UTF-8 standard when we merged bytes' \u2014 the transcript says the solution 'doesn't exactly follow the utf8 standard' so this is a reasonable paraphrase but adds explanation.",
+      "The chapter says the continuation byte 'can only appear after the leading byte of a multi-byte character', a claim the transcript does not make; it only says one followed by zeros does not fit the rules.",
+      "The chapter says 'Python's documentation lists all of them', which the transcript does not state; the speaker says 'this is the full list' showing it on screen.",
+      "The chapter says 'Each merged token is the concatenation of the bytes of its two children' and 'each merge may depend on a token created by an earlier merge' \u2014 the dependency rationale is added and not in the transcript.",
+      "The chapter says 'This is why I think of the tokenizer as a single large preprocessing step', a framing the speaker did not say in those words.",
+      "The chapter says 'decoding the token 97 gives the letter a, which is what we expect, because 97 is the byte value of the letter a' \u2014 the transcript only says the output is letter A and gives no explanation."
+    ],
+    "worst_problem": "Voice is lost: the chapter rewrites the lecture into a tidy textbook with new code blocks, explanatory rationale about continuation bytes and dependency ordering, and a shift from the speaker's live, step-by-step exploration to polished prose, while some explanations are invented beyond the transcript."
+  },
+  {
+    "chapter": 7,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.001999,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "\"A merge that produces token 300, for example, can only happen after the merge that created token 256 has happened.\" The transcript mentions 256 only, not 300.",
+      "\"such as an apostrophe followed by \"s\", \"t\", \"re\", \"ve\", \"m\", \"ll\", or \"d\".\" The transcript only discusses 's and 't.",
+      "\"It uses `get_stats`, `merges`, and a `merge` helper that replaces every occurrence of a pair with a new token index, both of which come from earlier in the book.\" The transcript does not say the merge helper came from earlier in the book, and the encode code block is a reconstruction rather than the transcript's code.",
+      "\"The rules are also quite specific to English\" overstates the transcript, which only says the rules are probably language specific.",
+      "\"This rule is not described clearly anywhere.\" The transcript only says OpenAI is not clear about these extra rules.",
+      "\"When I ran this on a simple example, the result looked reasonable.\" The transcript shows a run, but the chapter's example output is not given there."
+    ],
+    "worst_problem": "The chapter adds details not in the transcript: an invented token 300 example, an expanded list of contraction suffixes, and a reconstructed encode code block with a merge helper attributed to earlier material, which undermines faithfulness."
+  }
+]

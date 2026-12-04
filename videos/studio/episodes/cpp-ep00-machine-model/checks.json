@@ -1,0 +1,27 @@
+[
+ {
+  "beat": 6,
+  "kind": "text-overlap",
+  "text": "035b | 35b"
+ },
+ {
+  "beat": 47,
+  "kind": "text-overlap",
+  "text": "warning: reference to local | warning: reference to local"
+ },
+ {
+  "beat": 47,
+  "kind": "text-overlap",
+  "text": "warning: reference to stack me | warning: reference to stack me"
+ },
+ {
+  "beat": 61,
+  "kind": "text-overlap",
+  "text": "WHO OWNS? | WHO OWNS?"
+ },
+ {
+  "beat": 61,
+  "kind": "text-overlap",
+  "text": "an owner | an owner"
+ }
+]

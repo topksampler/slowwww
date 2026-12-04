@@ -1,0 +1,8 @@
+Sources
+
+- Gated Delta Networks: Improving Mamba2 with Delta Rule (Songlin Yang, Jan Kautz, Ali Hatamizadeh, 2024). https://arxiv.org/abs/2412.06464
+- DeltaNet Explained (Part I) (Songlin Yang). https://sustcsonglin.github.io/blog/2024/deltanet-1/
+- DeltaNet Explained (Part II) (Songlin Yang). https://sustcsonglin.github.io/blog/2024/deltanet-2/
+- DeltaNet Explained (Part III) (Songlin Yang). https://sustcsonglin.github.io/blog/2024/deltanet-3/
+
+Every number in this video is quoted from these sources or computed from them (facts.json).

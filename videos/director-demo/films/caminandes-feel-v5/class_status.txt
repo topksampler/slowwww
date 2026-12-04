@@ -1,0 +1,22 @@
+class        made rej ok  library                        in v5
+arcing          6   3   3  3 beds                         1/1 sounds model
+breath          6   5   1  single unit -> synth           0/1 sounds model
+chew            9   6   3  3 units                        41/41 sounds model
+crickets        6   0   6  6 beds                         air bed model
+drag            6   0   6  6 beds, 30 units (scrape)      12/12 sounds model
+dust            6   1   5  9 units                        thud layer
+flame           9   9   0  none -> synth                  0/9 sounds model
+gallop          6   1   5  30 units                       not placed
+graze           6   5   1  single unit -> synth           0/4 sounds model
+grumble         6   0   6  11 units, 6 beds               not placed
+head_shake      6   6   0  none -> synth                  0/20 sounds model
+hum             6   1   5  5 beds                         1/1 sounds model
+launch          6   5   1  single unit -> synth           0/20 sounds model
+lick            6   5   1  single unit -> synth           not placed
+shock           9   5   4  4 units                        44/44 sounds model
+sniff           6   5   1  2 units                        4/4 sounds model
+steps           9   6   3  23 units                       65/65 sounds model
+thud            6   5   1  single unit -> synth           3/9 sounds model
+whoosh          6   6   0  none -> synth                  not placed
+wind            6   2   4  4 beds                         air bed model
+effects: {"effects_sounds": 239, "model_sounds": 171, "model_sound_share": 0.715, "model_energy_share": 0.514, "air_model_energy_share": 0.998}

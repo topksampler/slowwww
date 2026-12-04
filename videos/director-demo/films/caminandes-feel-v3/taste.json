@@ -1,0 +1,27 @@
+{
+ "about": "The user's notes, kept as rules that feel/judge.py --taste runs on any film from eye.json (what the eye saw) and names.json (what the naming model called it). No rule reads the hand events.json. Thresholds are the same for every film.",
+ "terms": {
+  "effects onset": "a 5 ms frame where the effects bus's 10 ms energy is 8 dB or more over the mean of the 0.3 s before, and above -60 dBFS (judge.onsets)",
+  "sounding class": "a naming-model class other than none",
+  "eating class": ["chew", "lick", "graze", "sniff"],
+  "big class": ["shock", "arcing", "thud", "launch", "flame"],
+  "strong hit": "an eye hit of kind flash, or an impact/burst whose change is at least 8x the median of the second before (eye.json strong: true)"
+ },
+ "rules": [
+  {"id": "overpowering", "date": "2026-11-11", "words": "orchestra is too overpowering",
+   "check": "music audible (> -45 dBFS in 0.4 s frames) less than 35% of the film; at most 3 stretches carried by music (audible runs over 2 s, gaps under 1 s joined); music under -60 dBFS from 0.6 s before to 1.5 s after every strong eye hit of a big class",
+   "params": {"audible_db": -45, "max_share": 0.35, "max_carried": 3, "carried_min_s": 2.0, "hit_window": [-0.6, 1.5], "hit_music_max_db": -60}},
+  {"id": "rocket", "date": "2026-11-11", "words": "there was a rocket ... and nothing happened",
+   "check": "every strong eye hit of a sounding class has an effects onset within 100 ms",
+   "params": {"tol_s": 0.1}},
+  {"id": "eating", "date": "2026-11-12", "words": "the eating bit wasn't covered properly",
+   "check": "every cyclic mouth span of an eating class has an effects onset within 80 ms of at least 80% of its cycles; and the effects level during close-up eating spans is at least 6 dB over the effects level during wide eating spans of the same class (not judged when a class appears at one scale only)",
+   "params": {"tol_s": 0.08, "min_frac": 0.8, "close_over_wide_db": 6}},
+  {"id": "multiple_actions", "date": "2026-11-12", "words": "wherever there are multiple actions, like walking and eating, it picked one",
+   "check": "where two spans of different parts and different sounding classes overlap for at least 0.4 s in one shot, each part has its own layer: at least half of that part's motion cycles (or onsets, if it has no cycles) inside the overlap have an effects onset within 80 ms",
+   "params": {"min_overlap_s": 0.4, "tol_s": 0.08, "min_frac": 0.5}},
+  {"id": "nothing_dropped", "date": "2026-11-12", "words": "between 0:30-0:37 eating isn't covered",
+   "check": "an activity span seen by the eye is never dropped because of the moment's lead. Silence-led now means no music and no large effects; the small sounds of what is visibly moving still play, quietly. Film-wide: of all seconds of eye-detected part activity with a sounding class, the seconds with no effects tied to them (0.5 s windows with neither an effects onset nor effects 6 dB over the air bed) are under 5%",
+   "params": {"win_s": 0.5, "over_air_db": 6, "max_uncovered_frac": 0.05}}
+ ]
+}

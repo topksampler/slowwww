@@ -1,0 +1,90 @@
+[
+  {
+    "chapter": 3,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.000938,
+    "faithful": 4,
+    "complete": 2,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "\"every new token we mint is a record of a merge we performed\" is an interpretive gloss the transcript does not state",
+      "\"The training step builds the vocabulary, and the encode and decode steps use it\" is a paraphrase that adds structure the speaker did not spell out"
+    ],
+    "worst_problem": "The chapter drops the opening section of the transcript on tokenization-free modeling: the raw-byte idea, the hierarchical Transformer paper, and the claim that viability is not yet proven at scale. That section is the motivation for the compression step, so the chapter starts without its reason, and the speaker's voice is largely replaced by a rewritten exposition."
+  },
+  {
+    "chapter": 4,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.000876,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "\"This tells us that a lot of words in this paragraph end with the letter e.\" The transcript says the pairs \"seem to end with e\", a hedged observation that the chapter states as fact.",
+      "\"The pair 'e ' appears so often that it is the first candidate for merging.\" The transcript does not say this pair is merged first.",
+      "\"The count tells us which pair is worth replacing, and the get_stats function gives us that count for any sequence of integers.\" This closing claim is not in the transcript.",
+      "The get_stats code block (counts.get(pair, 0) + 1) is a reconstruction. The transcript describes incrementing a count but shows no such code.",
+      "The top_pairs one-line sorted(...) expression is a reconstruction of the spoken steps, not code shown in the transcript."
+    ],
+    "worst_problem": "The chapter turns the speaker's hedged observation (\"seem to end with e\") into a firm claim about the paragraph, and adds code and closing claims the lecture never states."
+  },
+  {
+    "chapter": 5,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.001354,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "\"By default, max returns the largest key\" (the lecture only says max is called on the stats dictionary with a ranking function)",
+      "\"The compression ratio grows as we add more vocabulary elements, because each new merge can replace more pairs in the sequence\" (the lecture gives the trend but not this causal reason)",
+      "\"In other words, 20 merges were enough to shrink this text by about a quarter\" (a 1.27 ratio is about a 21% reduction, and the lecture does not say 'a quarter')",
+      "\"What remains is to use the learned merges to encode new text and to decode tokens back into text\" (a forward-looking claim about the next material, not in this transcript slice)",
+      "\"The 20th merge in this run combined a token that had been created earlier with another token\" (the lecture names the merge as 25 and 259 becoming 275, and the chapter drops the specifics)"
+    ],
+    "worst_problem": "The chapter adds causal explanations and a rounded claim ('about a quarter', 'because each new merge...') that the lecture does not make, and it drops the lecture's concrete 20th-merge example while rewriting the speaker's conversational steps into a more generic, less voiced prose."
+  },
+  {
+    "chapter": 6,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.001223,
+    "faithful": 4,
+    "complete": 4,
+    "paper": 3,
+    "voice": 4,
+    "density": 4,
+    "unsupported_claims": [
+      "The vocab-building code block (vocab = {idx: bytes([idx])...} and the merges loop) is never shown in the transcript, which only describes building vocab from raw bytes and merges.",
+      "The decode function code blocks are the writer's reconstruction; the transcript does not show this code.",
+      "The comment decode([128]) # '\\ufffd' asserts an output the transcript never shows.",
+      "\"Characters that need more than one byte have a specific envelope: the first byte signals how many bytes follow, and the continuation bytes have to start with a particular pattern\" expands beyond the transcript's brief mention of an envelope.",
+      "\"A leading byte that begins with a single one and then a zero is not valid under those rules\" is a paraphrase that goes beyond the transcript's 'one followed by all zeros' description.",
+      "\"The problem is not with the token itself but with the fact that not every sequence of bytes is valid UTF-8\" is an inference the transcript does not state directly."
+    ],
+    "worst_problem": "The opening says \"because a diagram helps here\" and refers to a diagram that is not in the text, a screen-dependent reference. The chapter also presents code blocks and an output comment that the transcript never shows, which are not clearly marked as the writer's own reconstruction."
+  },
+  {
+    "chapter": 7,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.002193,
+    "faithful": 4,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "The approach is also specific to English contractions, and it is not clear how well it applies to other languages that use apostrophes differently. (The transcript only says the patterns are 'quite language specific probably' and that it doesn't know about other languages' apostrophes.)",
+      "The approach I came up with works in three stages. (The transcript does not frame the method as three stages.)",
+      "A run of punctuation such as \"!?\" ends up in its own chunk. (The example is invented; the transcript only describes punctuation generally.)",
+      "The helper `merge` returns a new list where each occurrence of the pair has been replaced. (Transcript says the replacement is done inline and returns a new list; the name `merge` is an assumed helper.)",
+      "The code imports `regex` as `re`, which is a third-party package you can install with pip. (The transcript says 'pip install regex' in passing; the code and helper names are reconstructed.)"
+    ],
+    "worst_problem": "The encode function is shown twice, first in a version the chapter then immediately says is missing a special case, so the reader sees two near-identical code blocks with no clear statement of which is final, and the text drifts into unsupported framing (three stages, English-only contractions) while the speaker's conversational voice is largely replaced by formal exposition."
+  }
+]

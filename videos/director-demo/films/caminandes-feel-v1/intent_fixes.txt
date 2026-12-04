@@ -1,0 +1,16 @@
+override 64.32-65.62 -> effects: model had 65.42-74.90 silence
+override 88.40-92.20 -> silence: model had 88.38-92.20 air
+override 97.60-101.48 -> silence: model had 97.50-101.58 air
+music-led moment expected by the plan at 1.9-12.0 was missing (model had 1.90-6.00 air, 6.00-12.00 effects); set music
+music-led moment expected by the plan at 66.0-74.9 was missing (model had 65.62-74.90 silence); set music
+hit e11 at 26.0 sat in silence moment 26.0-33.75; gave it its own effects moment 26.00-26.60
+sliver 49.80-50.00 silence merged into effects
+sliver 50.00-50.21 effects merged into effects
+sliver 62.00-62.17 silence merged into effects
+sliver 65.62-66.00 silence merged into effects
+sliver 88.38-88.40 air merged into effects
+sliver 95.50-95.58 silence merged into effects
+sliver 95.58-95.80 effects merged into effects
+sliver 97.40-97.50 effects merged into effects
+sliver 97.50-97.60 air merged into effects
+sliver 101.48-101.58 air merged into effects

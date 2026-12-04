@@ -1,0 +1,573 @@
+{
+ "moments": [
+  {
+   "t0": 0,
+   "t1": 1.9,
+   "feel": "silence",
+   "lead": "silence",
+   "under": "",
+   "owed": [],
+   "leave": "all sound",
+   "turn": false
+  },
+  {
+   "t0": 1.9,
+   "t1": 6.0,
+   "feel": "dry open plain",
+   "lead": "air",
+   "under": "",
+   "owed": [
+    "e00"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 6.0,
+   "t1": 12.0,
+   "feel": "small steps on sand",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e05"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 12.0,
+   "t1": 14.4,
+   "feel": "sniffing, grazing",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e06"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 14.4,
+   "t1": 18.4,
+   "feel": "close chewing",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e07"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 18.4,
+   "t1": 21.5,
+   "feel": "hoof steps along wire",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e08"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 21.5,
+   "t1": 26.0,
+   "feel": "small hop and shake",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e09",
+    "e10",
+    "e11"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 26.0,
+   "t1": 33.75,
+   "feel": "close stare, eyes narrow",
+   "lead": "silence",
+   "under": "faint wind",
+   "owed": [],
+   "leave": "music, effects",
+   "turn": false
+  },
+  {
+   "t0": 33.75,
+   "t1": 36.7,
+   "feel": "bush is desirable",
+   "lead": "music",
+   "under": "soft warm tone",
+   "owed": [],
+   "leave": "effects",
+   "turn": false
+  },
+  {
+   "t0": 36.7,
+   "t1": 41.0,
+   "feel": "lip smack, anticipation",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e12"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 41.0,
+   "t1": 45.0,
+   "feel": "electric hum and ticking",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e13"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 45.0,
+   "t1": 46.0,
+   "feel": "head shake and stamp",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e14"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 46.0,
+   "t1": 47.3,
+   "feel": "gallops off right",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e15"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 47.3,
+   "t1": 49.8,
+   "feel": "gallops in toward fence",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e16"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 49.8,
+   "t1": 50.0,
+   "feel": "near silence before shock",
+   "lead": "silence",
+   "under": "",
+   "owed": [],
+   "leave": "all sound",
+   "turn": false
+  },
+  {
+   "t0": 50.0,
+   "t1": 50.2083,
+   "feel": "FIRST SHOCK, big blue flash",
+   "lead": "effects",
+   "under": "",
+   "owed": [
+    "e17"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 50.2083,
+   "t1": 54.6667,
+   "feel": "lands sitting in dust",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e18"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 54.6667,
+   "t1": 55.0,
+   "feel": "spark snaps on nose",
+   "lead": "effects",
+   "under": "",
+   "owed": [
+    "e19"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 55.0,
+   "t1": 58.0,
+   "feel": "annoyed grumble",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e20"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 58.0,
+   "t1": 61.4,
+   "feel": "quiet anticipation",
+   "lead": "silence",
+   "under": "faint wind",
+   "owed": [],
+   "leave": "music, effects",
+   "turn": false
+  },
+  {
+   "t0": 61.4,
+   "t1": 62.0,
+   "feel": "runs in fast from left",
+   "lead": "effects",
+   "under": "",
+   "owed": [
+    "e21"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 62.0,
+   "t1": 62.1667,
+   "feel": "near silence before second shock",
+   "lead": "silence",
+   "under": "",
+   "owed": [],
+   "leave": "all sound",
+   "turn": false
+  },
+  {
+   "t0": 62.1667,
+   "t1": 62.5417,
+   "feel": "SECOND SHOCK, lightning arc",
+   "lead": "effects",
+   "under": "",
+   "owed": [
+    "e22"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 62.5417,
+   "t1": 64.4167,
+   "feel": "thrown onto back, thud",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e23"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 64.4167,
+   "t1": 65.1167,
+   "feel": "THIRD SHOCK, arc lifts it",
+   "lead": "effects",
+   "under": "",
+   "owed": [
+    "e24"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 65.1167,
+   "t1": 65.4167,
+   "feel": "drops, dust",
+   "lead": "effects",
+   "under": "",
+   "owed": [
+    "e25"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 65.4167,
+   "t1": 74.9,
+   "feel": "defeated, blinks, idea forming",
+   "lead": "silence",
+   "under": "faint wind",
+   "owed": [],
+   "leave": "music, effects",
+   "turn": false
+  },
+  {
+   "t0": 74.9,
+   "t1": 76.9,
+   "feel": "silence",
+   "lead": "silence",
+   "under": "",
+   "owed": [],
+   "leave": "all sound",
+   "turn": false
+  },
+  {
+   "t0": 76.9,
+   "t1": 85.9,
+   "feel": "dragging, crawling under fence",
+   "lead": "effects",
+   "under": "light wind",
+   "owed": [
+    "e01",
+    "e26"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 85.9,
+   "t1": 87.375,
+   "feel": "tail fur rises, tension",
+   "lead": "silence",
+   "under": "faint wind",
+   "owed": [],
+   "leave": "music, effects",
+   "turn": false
+  },
+  {
+   "t0": 87.375,
+   "t1": 88.375,
+   "feel": "ENORMOUS SHOCK, white-out",
+   "lead": "effects",
+   "under": "",
+   "owed": [
+    "e27"
+   ],
+   "leave": "music",
+   "turn": true
+  },
+  {
+   "t0": 88.375,
+   "t1": 92.2,
+   "feel": "outer space, near silence",
+   "lead": "air",
+   "under": "",
+   "owed": [
+    "e02"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 92.2,
+   "t1": 95.5,
+   "feel": "continuous huge arcing",
+   "lead": "effects",
+   "under": "night crickets",
+   "owed": [
+    "e28",
+    "e03"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 95.5,
+   "t1": 95.5833,
+   "feel": "near silence before launch",
+   "lead": "silence",
+   "under": "",
+   "owed": [],
+   "leave": "all sound",
+   "turn": false
+  },
+  {
+   "t0": 95.5833,
+   "t1": 95.8,
+   "feel": "LAUNCH blast puff",
+   "lead": "effects",
+   "under": "",
+   "owed": [
+    "e29"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 95.8,
+   "t1": 97.4,
+   "feel": "smoke trail rising",
+   "lead": "effects",
+   "under": "night crickets",
+   "owed": [
+    "e30"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 97.4,
+   "t1": 97.5,
+   "feel": "star twinkle ting",
+   "lead": "effects",
+   "under": "",
+   "owed": [
+    "e31"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 97.5,
+   "t1": 101.5833,
+   "feel": "night fence, calm",
+   "lead": "air",
+   "under": "night crickets",
+   "owed": [
+    "e03"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 101.5833,
+   "t1": 102.0,
+   "feel": "CRASH into dirt",
+   "lead": "effects",
+   "under": "",
+   "owed": [
+    "e32"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 102.0,
+   "t1": 102.5,
+   "feel": "night turns to day",
+   "lead": "air",
+   "under": "",
+   "owed": [],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 102.5,
+   "t1": 103.2917,
+   "feel": "morning wind",
+   "lead": "air",
+   "under": "",
+   "owed": [
+    "e04"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 103.2917,
+   "t1": 106.0,
+   "feel": "charred head lifts",
+   "lead": "effects",
+   "under": "morning wind",
+   "owed": [
+    "e33"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 106.0,
+   "t1": 107.4,
+   "feel": "scrambles to feet",
+   "lead": "effects",
+   "under": "morning wind",
+   "owed": [
+    "e34"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 107.4,
+   "t1": 110.5417,
+   "feel": "wobbles to bush",
+   "lead": "effects",
+   "under": "morning wind",
+   "owed": [
+    "e35"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 110.5417,
+   "t1": 111.0,
+   "feel": "BUSH BURSTS INTO FLAME",
+   "lead": "effects",
+   "under": "",
+   "owed": [
+    "e36"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 111.0,
+   "t1": 114.6,
+   "feel": "burnt bush crumbles, ash",
+   "lead": "effects",
+   "under": "morning wind",
+   "owed": [
+    "e37"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 114.6,
+   "t1": 116.0,
+   "feel": "dejected sit",
+   "lead": "silence",
+   "under": "morning wind",
+   "owed": [],
+   "leave": "music, effects",
+   "turn": false
+  },
+  {
+   "t0": 116.0,
+   "t1": 116.5,
+   "feel": "small spark",
+   "lead": "effects",
+   "under": "morning wind",
+   "owed": [
+    "e38"
+   ],
+   "leave": "music",
+   "turn": false
+  },
+  {
+   "t0": 116.5,
+   "t1": 118.75,
+   "feel": "flinches, morning wind",
+   "lead": "air",
+   "under": "",
+   "owed": [
+    "e04"
+   ],
+   "leave": "music",
+   "turn": false
+  }
+ ],
+ "waived": []
+}

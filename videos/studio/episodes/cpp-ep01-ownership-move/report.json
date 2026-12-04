@@ -1,0 +1,35 @@
+{
+ "total": 793.7040000000001,
+ "beats": 54,
+ "issues": 4,
+ "minutes": 13.23,
+ "wpm": 141,
+ "sfx_low_pct": 0.0,
+ "sfx_high_pct": 0.01,
+ "sfx_peak_db": -48.8,
+ "sudden_rises": 0,
+ "genome": "marimba and pluck, Eb major, 95 bpm, brush + wood",
+ "checks": [
+  {
+   "beat": 2,
+   "kind": "text-overlap",
+   "text": "WHO OWNS? | WHO OWNS?"
+  },
+  {
+   "beat": 2,
+   "kind": "text-overlap",
+   "text": "an owner | today"
+  },
+  {
+   "beat": 49,
+   "kind": "text-overlap",
+   "text": "point at the ONE object that g | a raw pointer as the answer = "
+  },
+  {
+   "beat": 49,
+   "kind": "text-overlap",
+   "text": "and why moving is cheap, copyi | an object as the answer = its "
+  }
+ ],
+ "voice_flags": []
+}

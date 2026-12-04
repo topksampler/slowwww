@@ -1,0 +1,216 @@
+{
+ "chapter": "c4",
+ "title": "Erase, then write",
+ "viewer": {
+  "profile": "Smart second-year engineering student (episode brief). Has just watched c2 and c3: a 2x2 matrix S as a memory, written with v k^T and read with S q, and overlapping keys leaking into each other.",
+  "known": [
+   "vectors as arrows",
+   "vector subtraction as an arrow from one point to another",
+   "matrix-vector and matrix-matrix product",
+   "identity matrix",
+   "gradient descent as 'step downhill on an error'",
+   "from c2: S += v k^T, read S q, the toy page [[3,1],[1,4]]",
+   "from c3: overlapping keys leak"
+  ],
+  "shaky": [
+   "outer product k k^T as a matrix (seen v k^T only once)",
+   "what a learning rate does"
+  ],
+  "unknown": [
+   "delta rule",
+   "writing strength beta",
+   "projection I - beta k k^T acting only along k"
+  ]
+ },
+ "budget_s": 236,
+ "path": [
+  {
+   "id": "recap",
+   "concept": "matrix-memory + collision",
+   "treatment": "remind",
+   "weight": 1,
+   "why_weight": "A passing reminder: already taught in c2 and c3; one quick drawing reloads it. Kept (not cut) because the pilot must stand alone.",
+   "bridge": "The same 2x2 page S = [[3,1],[1,4]] from c2, with the two memo lines 'write: S += v k^T', 'read: S q', and a tiny leak doodle from c3.",
+   "representations": [
+    "picture",
+    "words"
+   ],
+   "aha": "",
+   "facts": [
+    "F08",
+    "E01",
+    "F11"
+   ],
+   "cost_s": 14,
+   "check": null
+  },
+  {
+   "id": "update-problem",
+   "concept": "same key, new value; adding blurs",
+   "treatment": "teach",
+   "weight": 2,
+   "why_weight": "Easy arithmetic ([3,1] + [0,2] = [3,3]) the viewer can do in their head; its job is to make the viewer want a fix.",
+   "bridge": "Vector addition (known): the blur is visible as a smudged [3,3].",
+   "representations": [
+    "words",
+    "numbers",
+    "picture (smudge)"
+   ],
+   "aha": "",
+   "facts": [
+    "E02",
+    "E10"
+   ],
+   "cost_s": 24,
+   "check": null
+  },
+  {
+   "id": "predict",
+   "concept": "prediction S k",
+   "treatment": "teach",
+   "weight": 3,
+   "why_weight": "The idea is simple (read before you write) but it is the conceptual move of the whole chapter: the memory is asked for its own guess.",
+   "bridge": "Reading S q from c2, done with the key you are about to write: 'check what the page already says before writing in pen'.",
+   "representations": [
+    "words",
+    "numbers (S k1 = [3,1])",
+    "highlighted heading"
+   ],
+   "aha": "",
+   "facts": [
+    "F19",
+    "E10"
+   ],
+   "cost_s": 11,
+   "check": null
+  },
+  {
+   "id": "error",
+   "concept": "error = target - prediction",
+   "treatment": "teach",
+   "weight": 3,
+   "why_weight": "Vector subtraction is known; the new part is calling the arrow the error and seeing it as a direction to step along.",
+   "bridge": "Arrow from guess [3,1] to target [0,2] on graph paper: [-3, 1].",
+   "representations": [
+    "picture (red arrow on a plot)",
+    "numbers",
+    "words"
+   ],
+   "aha": "",
+   "facts": [
+    "E02",
+    "F19",
+    "E10"
+   ],
+   "cost_s": 11,
+   "check": null
+  },
+  {
+   "id": "beta",
+   "concept": "writing strength beta",
+   "treatment": "teach",
+   "weight": 4,
+   "why_weight": "Unknown symbol that the equation uses twice; the viewer must own it before the equation arrives. Learning rate is shaky for this viewer.",
+   "bridge": "How hard you press the pencil; an ochre dial 0..1 moving a marker along the error arrow.",
+   "representations": [
+    "one huge symbol shot",
+    "dial picture",
+    "numbers (0 -> stay, 1 -> [0,2], 1/2 -> [1.5,1.5])",
+    "words"
+   ],
+   "aha": "beta = 0 does nothing at all.",
+   "facts": [
+    "F16",
+    "F18",
+    "E02"
+   ],
+   "cost_s": 35,
+   "check": {
+    "question": "What do you think happens when beta is zero?",
+    "pause_s": 2.3,
+    "answer": "Nothing: the marker stays on the guess."
+   }
+  },
+  {
+   "id": "delta-rule",
+   "concept": "delta rule equation S_t = S_{t-1}(I - beta_t k_t k_t^T) + beta_t v_t k_t^T",
+   "treatment": "teach",
+   "weight": 5,
+   "why_weight": "The hard heart of the video, and where the first draft lost Lalith: four symbols, a transpose, an identity and a bracket, read as one line. Each piece needs its own moment, and k k^T as a matrix is shaky for this viewer.",
+   "bridge": "Predict, compare, correct from the picture, re-said in the paper's notation; then the toy page from c2 run through every piece (E10): k k^T = [[1,0],[0,0]], eraser [[0,0],[0,1]], erased page [[0,1],[0,4]], write [[0,0],[2,0]], new page [[0,1],[2,4]], reads [0,2] and [1,4].",
+   "representations": [
+    "plain words (erase, then write)",
+    "equation built piece by piece in colour with labels",
+    "worked numbers, every intermediate",
+    "picture: the erased column and the surviving column",
+    "one-sentence recap"
+   ],
+   "aha": "Key one's column is wiped and refilled; key two's column is untouched. Erase, then write.",
+   "facts": [
+    "F16",
+    "F17",
+    "F22",
+    "E05",
+    "E10"
+   ],
+   "cost_s": 121,
+   "equation_on_screen_s": 134,
+   "check": {
+    "question": "Which column of our page do you think survives?",
+    "pause_s": 2.3,
+    "answer": "Key two's column, [1, 4]: the eraser only touches the key's direction."
+   }
+  },
+  {
+   "id": "online-regression",
+   "concept": "the delta rule is one gradient step",
+   "treatment": "teach",
+   "weight": 2,
+   "why_weight": "A reframing, not a new mechanism: gradient descent is known, and guess-compare-step maps straight onto it. One beat plus the payoff; the loss formula is cut.",
+   "bridge": "Gradient descent as a step downhill (known); beta is the learning rate (F19).",
+   "representations": [
+    "words",
+    "small downhill doodle"
+   ],
+   "aha": "The page is learning while it reads.",
+   "facts": [
+    "F19",
+    "F20"
+   ],
+   "cost_s": 21,
+   "check": null
+  }
+ ],
+ "cut": [
+  {
+   "concept": "grid-squash animation of (I - k k^T) and its eigenvalues",
+   "why": "the erased column vs surviving column in the toy numbers carries 'only along k' for this viewer with less load"
+  },
+  {
+   "concept": "loss formula 1/2 ||S k - v||^2",
+   "why": "the GD view is weight 2 here; naming 'gradient step, beta = learning rate' is enough for the payoff"
+  },
+  {
+   "concept": "paper's expanded form with v_old and v_new",
+   "why": "predict-compare-correct already says it in pictures; a second equation would double the load on the weight-5 step"
+  }
+ ],
+ "misconceptions": [
+  {
+   "belief": "The delta rule rewrites the whole memory every step (M3).",
+   "where_it_bites": "delta-rule",
+   "fix": "In the worked numbers key two's column [1, 4] survives untouched, with a margin note."
+  },
+  {
+   "belief": "beta is just a bigger or smaller write.",
+   "where_it_bites": "beta",
+   "fix": "beta scales both the erase and the write; at 1/2 the read lands halfway between old and new."
+  }
+ ],
+ "checks": [
+  "What does the page read back after plain adding, and why is that bad?",
+  "What happens when beta is zero? When it is one?",
+  "Which column of the page does the eraser touch, and which survives?"
+ ],
+ "voice": "silence written into the beats with [pause x] markers; target 130-140 wpm including silences"
+}

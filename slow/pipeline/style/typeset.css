@@ -1,0 +1,24 @@
+/* slowwww "Typeset" type: Newsreader (text and display cuts), IBM Plex Mono for labels and code,
+   Kalam for handwriting only. All SIL Open Font License, files in fonts/. */
+
+@font-face { font-family: "Newsreader Text"; src: url(fonts/NewsreaderText-Regular.ttf); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Newsreader Text"; src: url(fonts/NewsreaderText-Medium.ttf); font-weight: 500; font-style: normal; }
+@font-face { font-family: "Newsreader Text"; src: url(fonts/NewsreaderText-SemiBold.ttf); font-weight: 600 800; font-style: normal; }
+@font-face { font-family: "Newsreader Text"; src: url(fonts/NewsreaderText-Italic.ttf); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Newsreader Text"; src: url(fonts/NewsreaderText-MediumItalic.ttf); font-weight: 500 800; font-style: italic; }
+
+@font-face { font-family: "Newsreader Display"; src: url(fonts/NewsreaderDisplay-ExtraLight.ttf); font-weight: 200; font-style: normal; }
+@font-face { font-family: "Newsreader Display"; src: url(fonts/NewsreaderDisplay-Light.ttf); font-weight: 300; font-style: normal; }
+@font-face { font-family: "Newsreader Display"; src: url(fonts/NewsreaderDisplay-Regular.ttf); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Newsreader Display"; src: url(fonts/NewsreaderDisplay-Medium.ttf); font-weight: 500; font-style: normal; }
+@font-face { font-family: "Newsreader Display"; src: url(fonts/NewsreaderDisplay-SemiBold.ttf); font-weight: 600 800; font-style: normal; }
+@font-face { font-family: "Newsreader Display"; src: url(fonts/NewsreaderDisplay-LightItalic.ttf); font-weight: 200 300; font-style: italic; }
+@font-face { font-family: "Newsreader Display"; src: url(fonts/NewsreaderDisplay-Italic.ttf); font-weight: 400 800; font-style: italic; }
+
+@font-face { font-family: "IBM Plex Mono"; src: url(fonts/IBMPlexMono-Regular.ttf); font-weight: 400; font-style: normal; }
+@font-face { font-family: "IBM Plex Mono"; src: url(fonts/IBMPlexMono-Medium.ttf); font-weight: 500; font-style: normal; }
+@font-face { font-family: "IBM Plex Mono"; src: url(fonts/IBMPlexMono-SemiBold.ttf); font-weight: 600 800; font-style: normal; }
+@font-face { font-family: "IBM Plex Mono"; src: url(fonts/IBMPlexMono-Italic.ttf); font-weight: 400 800; font-style: italic; }
+
+@font-face { font-family: "Kalam"; src: url(fonts/Kalam-Regular.ttf); font-weight: 400; }
+@font-face { font-family: "Kalam"; src: url(fonts/Kalam-Bold.ttf); font-weight: 700; }

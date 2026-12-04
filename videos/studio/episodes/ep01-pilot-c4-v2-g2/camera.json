@@ -1,0 +1,17 @@
+{
+ "note": "pilot v2 camera: one key per layout frame (explicit x/y/z from the layout frames: close 1280x720 -> z 1.0, page 1600x900 -> z 0.8, wide 1760x990 -> z 0.727). The scene adds the zoom-through dive into S_{t-1} (n-dive) with camAt. Scale varies shot to shot: close cold open, page title, wide map, page recap, close card -> page fold-out, close hero beta, close question, wide bloom, z ~13 inside the old page, page wall, close thirds, wide map to end.",
+ "keys": [
+  {"beat": "i-cold", "frac": 0, "x": 640, "y": 360, "z": 1.0, "move": 0, "shot": "cold open, close"},
+  {"beat": "i-name", "frac": 0, "x": 2300, "y": 450, "z": 0.8, "move": 1.4, "shot": "title card"},
+  {"beat": "i-map", "frac": 0, "x": 4180, "y": 495, "z": 0.727, "move": 1.4, "shot": "map, wide"},
+  {"beat": "r-page", "frac": 0, "x": 800, "y": 1650, "z": 0.8, "move": 1.6, "shot": "recap page"},
+  {"beat": "f-card", "frac": 0, "x": 2240, "y": 1452, "z": 1.24, "move": 1.5, "shot": "closed card, close"},
+  {"beat": "f-predict", "frac": 0, "x": 2600, "y": 1650, "z": 0.8, "move": 1.3, "shot": "fold-out page"},
+  {"beat": "b-hero", "frac": 0, "x": 4240, "y": 1560, "z": 1.0, "move": 1.4, "shot": "one huge beta"},
+  {"beat": "b-question", "frac": 0, "x": 4240, "y": 2410, "z": 1.0, "move": 1.3, "shot": "question card"},
+  {"beat": "e-slow", "frac": 0, "x": 880, "y": 2895, "z": 0.727, "move": 1.7, "shot": "bloom, wide"},
+  {"beat": "w-wall", "frac": 0, "x": 2800, "y": 4050, "z": 0.8, "move": 1.8, "shot": "wall of memories"},
+  {"beat": "t-twist", "frac": 0, "x": 4440, "y": 3960, "z": 1.0, "move": 1.4, "shot": "thirds, close"},
+  {"beat": "o-next", "frac": 0, "x": 4180, "y": 495, "z": 0.727, "move": 1.8, "shot": "back to the map"}
+ ]
+}

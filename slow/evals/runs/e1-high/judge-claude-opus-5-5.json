@@ -1,0 +1,82 @@
+[
+  {
+    "chapter": 3,
+    "judge": "claude-opus-5-5",
+    "usd": 0.024904,
+    "faithful": 4,
+    "complete": 3,
+    "paper": 4,
+    "voice": 4,
+    "density": 4,
+    "unsupported_claims": [
+      "\"we can compress the sequence as far as we like by minting new vocabulary entries, and the vocabulary size becomes the knob we turn\"",
+      "\"The counting-and-replacing loop shown above is the heart of the training step, and everything else is bookkeeping around it.\"",
+      "\"so there is no need to invent the first 256 entries\""
+    ],
+    "worst_problem": "The chapter drops the whole 'daydreaming: deleting tokenization' segment. That segment covers the tokenization-free paper, its hierarchical Transformer that feeds in raw bytes, attention becoming expensive on long sequences, the quote 'establish the viability of tokenization free autoregressive sequence modeling at scale', and the speaker's caveat that this is not yet proven at scale. It also motivates why BPE compression is needed at all."
+  },
+  {
+    "chapter": 4,
+    "judge": "claude-opus-5-5",
+    "usd": 0.017684,
+    "faithful": 4,
+    "complete": 5,
+    "paper": 4,
+    "voice": 4,
+    "density": 4,
+    "unsupported_claims": [
+      "\"I use `zip`, which pairs each element with the one after it\" \u2014 transcript only says \"a pythonic way to iterate consecutive elements\", zip is not named",
+      "\"We find the same 20 occurrences, so the count is reliable\" \u2014 the speaker visually searched the printed text; the chapter turns this into a direct count over the token list",
+      "Code blocks (e.g. `list(map(int, tokens))`, `counts.get(pair, 0) + 1`) are reconstructions not shown in the transcript or companions"
+    ],
+    "worst_problem": "The code is reconstructed: the transcript describes the functions but never shows their source. The verification step is also turned into a precise programmatic count, while the speaker only searched the printed output visually and saw 20 matches."
+  },
+  {
+    "chapter": 5,
+    "judge": "claude-opus-5-5",
+    "usd": 0.032232,
+    "faithful": 4,
+    "complete": 5,
+    "paper": 5,
+    "voice": 4,
+    "density": 5,
+    "unsupported_claims": [
+      "print(f\"merging {pair} into a new token {idx}\") \u2014 the exact training-loop code and print format are reconstructed; the transcript only describes the loop",
+      "that mapping is the trained tokenizer \u2014 the speaker only says \"that's kind of like um the training of the tokenizer if you will\""
+    ],
+    "worst_problem": "The code blocks, especially the training loop, are reconstructions that the transcript only describes in words, and they are presented as if they were the lecture's exact code. The closing sentence also states the conclusion more firmly than the speaker did."
+  },
+  {
+    "chapter": 6,
+    "judge": "claude-opus-5-5",
+    "usd": 0.026496,
+    "faithful": 4,
+    "complete": 5,
+    "paper": 5,
+    "voice": 4,
+    "density": 4,
+    "unsupported_claims": [
+      "That bit pattern is the form of a continuation byte, which can only appear after the leading byte of a multi-byte character.",
+      "shorter sequences let more of the text fit inside that window",
+      "because each merge may depend on a token created by an earlier merge"
+    ],
+    "worst_problem": "It adds small technical explanations the speaker never gave, most notably that 0x80 is a continuation byte. The transcript only says it fits none of the rules and needs a one followed by a zero. These additions are correct, but they are unsupported. It also drops the speaker's informal reference to the diagram's two arrows, which is a fine choice for print."
+  },
+  {
+    "chapter": 7,
+    "judge": "claude-opus-5-5",
+    "usd": 0.063596,
+    "faithful": 4,
+    "complete": 4,
+    "paper": 4,
+    "voice": 4,
+    "density": 4,
+    "unsupported_claims": [
+      "\"A merge that produces token 300, for example, can only happen after the merge that created token 256 has happened.\" (the speaker points to an unnamed later merge; the number 300 is invented)",
+      "\"but \"HOUSE\" written with an uppercase apostrophe splits differently\" (the transcript is about uppercase letters after the apostrophe, not an uppercase apostrophe or the word HOUSE)",
+      "\"It does not add anything to the BPE algorithm itself. It simply limits what BPE is allowed to see.\" (editorial framing not in the transcript)",
+      "\"such as an apostrophe followed by \"s\", \"t\", \"re\", \"ve\", \"m\", \"ll\", or \"d\"\" (the transcript only names s and t; the list is plausible from the pattern but not stated)"
+    ],
+    "worst_problem": "The chapter drops the speaker's concrete motivation for the negative-lookahead whitespace rule: extra spaces are peeled off so the last space can still join ' you' as the common token. It also garbles the uppercase-contraction example into \"HOUSE written with an uppercase apostrophe\", which is confusing and inaccurate."
+  }
+]

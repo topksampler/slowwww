@@ -1,0 +1,89 @@
+/* slowwww daily issue: A5, Typeset. Loaded after typeset.css and book.css.
+   Page 1 is the cover (masthead), the last page is the back page with the card.
+   Notes pages pad the issue to a multiple of 4 so it folds into a stapled booklet. */
+
+@page {
+  size: 148mm 210mm;
+  margin: 16mm 14mm 17mm 17mm;
+  @bottom-center { content: counter(page); font: 7pt "IBM Plex Mono", monospace; letter-spacing: 0.1em; color: #6b6862; }
+}
+@page :left {
+  margin-left: 14mm; margin-right: 17mm;
+  @top-left { content: string(runleft); font: 6.8pt "IBM Plex Mono", monospace; letter-spacing: 0.12em; text-transform: uppercase; color: #6b6862; }
+}
+@page :right {
+  @top-right { content: string(runright); font: 6.8pt "IBM Plex Mono", monospace; letter-spacing: 0.12em; text-transform: uppercase; color: #6b6862; }
+}
+@page cover { margin: 13mm 13mm 14mm 15mm; @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
+@page notes { @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
+
+html { font-size: 10pt; line-height: 1.46; }
+h1 { font-size: 21pt; margin: 14mm 0 7mm; }
+pre { font-size: 7pt; }
+
+/* ------------------------------------------------------------ cover */
+.cover { page: cover; break-after: page; height: 183mm; position: relative; }
+.run { string-set: runleft attr(data-left), runright attr(data-right); height: 0; overflow: hidden; }
+.mh-top { display: flex; justify-content: space-between; font: 500 7pt "IBM Plex Mono", monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #3d3b37; }
+.mh-word { font: 500 52pt/0.9 "Newsreader Display", serif; letter-spacing: -0.045em; margin-top: 7mm; white-space: nowrap; }
+.mh-word .w2 { margin-left: 0.03em; font-weight: 400; }
+.mh-word .w3 { margin-left: 0.09em; font-weight: 300; }
+.mh-word .w4 { margin-left: 0.19em; font-weight: 200; }
+.mh-for { font: italic 13pt "Newsreader Display", serif; margin-top: 2.5mm; color: #3d3b37; }
+.mh-rule { border-top: 1.4pt solid #1C1B19; margin: 6mm 0 0; }
+.mh-rule2 { border-top: 0.4pt solid #1C1B19; margin: 0.9mm 0 0; }
+
+.mh-kicker { font: 500 6.8pt "IBM Plex Mono", monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #2F4C9C; margin-top: 9mm; }
+.mh-title { font: 400 25pt/1.02 "Newsreader Display", serif; letter-spacing: -0.02em; margin-top: 2.2mm; }
+.mh-sub { font: italic 10pt/1.35 "Newsreader Text", serif; color: #3d3b37; margin-top: 1.8mm; max-width: 95mm; }
+
+.mh-contents { margin-top: 7mm; padding: 0; list-style: none; font-size: 9.2pt; line-height: 1.3; }
+.mh-contents li { margin: 0 0 1.4mm; display: flex; }
+.mh-contents .n { font: 500 6.8pt/1.9 "IBM Plex Mono", monospace; color: #6b6862; width: 7mm; flex: none; letter-spacing: 0.06em; }
+.mh-contents a { flex: 1; }
+.mh-contents a::after { content: leader(" . ") target-counter(attr(href), page); font: 6.8pt "IBM Plex Mono", monospace; color: #6b6862; }
+.mh-contents li.short .n { color: #2F4C9C; }
+
+.mh-foot { position: absolute; left: 0; right: 0; bottom: 0; }
+.mh-mins { font: italic 10pt "Newsreader Text", serif; color: #3d3b37; }
+.mh-mins b { font: 500 6.8pt "IBM Plex Mono", monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #1C1B19; margin-right: 2mm; font-style: normal; }
+.mh-yesterday { font-size: 8.8pt; line-height: 1.38; color: #3d3b37; margin-top: 3mm; padding-top: 2.5mm; border-top: 0.4pt solid #bdb9b0; }
+.mh-yesterday b, .mh-errata b { font: 500 6.4pt "IBM Plex Mono", monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #6b6862; margin-right: 1.5mm; }
+.mh-note { font: 400 11pt/1.3 "Kalam", cursive; color: #2F4C9C; margin-top: 5mm; transform: rotate(-1.2deg); max-width: 92mm; }
+
+/* ------------------------------------------------------------ sections */
+section.chapter, section.front, section.short { break-before: page; }
+section.chapter { counter-increment: none; }
+section.chapter h1::before, section.short h1::before { content: attr(data-label); }
+section.short h1::before { display: block; font-size: 7.5pt; line-height: 1; color: #2F4C9C; margin-bottom: 1.1em; }
+section.front h1::before { content: none; }
+.endmark { text-align: right; margin-top: 4mm; font: 8pt "IBM Plex Mono", monospace; color: #6b6862; letter-spacing: 0.2em; }
+
+/* ------------------------------------------------------------ notes pages (padding) */
+.notes { page: notes; break-before: page; height: 176mm; }
+.notes .label { font-size: 6.8pt; color: #6b6862; }
+.notes .dots { height: 168mm; margin-top: 4mm;
+  background-image: radial-gradient(circle, #b9b5ac 0.42pt, transparent 0.5pt); background-size: 5mm 5mm; background-position: -2.5mm -2.5mm; }
+
+/* ------------------------------------------------------------ back page */
+.backpage { page: cover; break-before: page; height: 183mm; position: relative; font-size: 9pt; line-height: 1.4; }
+.backpage p { text-indent: 0; text-align: left; }
+.bp-h { font: 500 6.8pt "IBM Plex Mono", monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #6b6862; margin-bottom: 1.6mm; }
+.bp-tomorrow { font: 400 15pt/1.15 "Newsreader Display", serif; letter-spacing: -0.01em; }
+.bp-tomorrow-sub { font-style: italic; color: #3d3b37; margin-top: 1mm; }
+.bp-block { margin-bottom: 6mm; }
+.bp-errata li { margin-bottom: 1mm; }
+.bp-errata { padding-left: 1.1em; margin: 0; }
+
+.card { position: absolute; left: 0; right: 0; bottom: 0; }
+.cut { border-top: 0.8pt dashed #1C1B19; position: relative; margin-bottom: 4mm; }
+.cut span { position: absolute; right: 0; top: -2.4mm; background: #fff; padding-left: 2mm; font: 6.2pt "IBM Plex Mono", monospace; letter-spacing: 0.1em; text-transform: uppercase; color: #6b6862; }
+.card-head { display: flex; justify-content: space-between; font: 500 6.8pt "IBM Plex Mono", monospace; letter-spacing: 0.14em; text-transform: uppercase; }
+.card-hint { font: 400 9.5pt "Kalam", cursive; color: #2F4C9C; margin: 1.2mm 0 2.5mm; }
+.card table { width: 100%; margin: 0; font-size: 9pt; border-collapse: collapse; font-variant-numeric: lining-nums; }
+.card td { border: 0; padding: 1.6mm 0; }
+.card td.k { font: 500 6.4pt "IBM Plex Mono", monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #3d3b37; width: 21mm; }
+.card td.o { text-align: center; }
+.card .line td { border-bottom: 0.5pt solid #8f8b82; height: 6.5mm; padding: 0; vertical-align: bottom; }
+.card-send { font-size: 7.8pt; line-height: 1.35; color: #3d3b37; margin-top: 3mm; }
+.credit { font-size: 6.8pt; line-height: 1.35; color: #6b6862; margin-top: 2.5mm; }

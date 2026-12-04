@@ -1,0 +1,41 @@
+{
+ "title": "How a tokenizer is trained",
+ "voice": {
+  "name": "en-US-AndrewNeural",
+  "rate": "+4%"
+ },
+ "beats": [
+  {
+   "id": "pile",
+   "text": "Every language model starts with a tokenizer. And the tokenizer starts with a pile of text."
+  },
+  {
+   "id": "bytes",
+   "text": "First, the text becomes raw bytes. Every character turns into one to four numbers, each between zero and two fifty five."
+  },
+  {
+   "id": "pairs",
+   "text": "Then we count every pair of neighbouring bytes, and find the one that shows up the most."
+  },
+  {
+   "id": "newtoken",
+   "text": "That pair becomes a brand new token, and it gets written into the vocabulary."
+  },
+  {
+   "id": "repeat",
+   "text": "Then we do it again. And again. Tens of thousands of times."
+  },
+  {
+   "id": "tokenizer",
+   "text": "When we stop, we have two things: a vocabulary, and a rulebook of merges, applied in order. That is the tokenizer."
+  },
+  {
+   "id": "network",
+   "text": "Now, new text comes in, gets chopped into tokens, and each token becomes an ID. Those IDs are all the neural network ever sees."
+  },
+  {
+   "id": "punchline",
+   "text": "Which is why a model can be brilliant at language, and still trip over spelling. It never saw the letters."
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "logline": "A curious llama's quiet desert longing turns into giddy mischief, then a blinding shock, leaving him scorched and small against a bush forever out of reach.",
+ "themes": [
+  {
+   "id": "koro_curiosity",
+   "stands_for": "Koro the llama's innocent, wandering curiosity",
+   "character": "warm, playful, wide-eyed",
+   "contour": "circling",
+   "instrument": "clarinet",
+   "first_beat": "b01"
+  },
+  {
+   "id": "forbidden_bush",
+   "stands_for": "the green bush beyond the fence \u2014 the unreachable desire",
+   "character": "tender, distant, aching",
+   "contour": "arch",
+   "instrument": "solo violin",
+   "first_beat": "b04"
+  },
+  {
+   "id": "electric_danger",
+   "stands_for": "the electric fence and its hidden threat",
+   "character": "buzzing, sly, ominous",
+   "contour": "rising",
+   "instrument": "harp",
+   "first_beat": "b06"
+  },
+  {
+   "id": "cosmic_shock",
+   "stands_for": "the shock that echoes into space and back",
+   "character": "vast, absurd, awe-struck",
+   "contour": "valley",
+   "instrument": "horn",
+   "first_beat": "b10"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "c1",
+   "from_beat": "b00",
+   "feeling": "serene desolation",
+   "energy": 0.15,
+   "key_relation": "home"
+  },
+  {
+   "id": "c2",
+   "from_beat": "b01",
+   "feeling": "playful curiosity",
+   "energy": 0.4,
+   "key_relation": "bright"
+  },
+  {
+   "id": "c3",
+   "from_beat": "b04",
+   "feeling": "yearning wonder",
+   "energy": 0.3,
+   "key_relation": "far"
+  },
+  {
+   "id": "c4",
+   "from_beat": "b06",
+   "feeling": "sly tension",
+   "energy": 0.55,
+   "key_relation": "dark"
+  },
+  {
+   "id": "c5",
+   "from_beat": "b10",
+   "feeling": "cosmic absurdity",
+   "energy": 1.0,
+   "key_relation": "dark"
+  },
+  {
+   "id": "c6",
+   "from_beat": "b13",
+   "feeling": "scorched resignation",
+   "energy": 0.2,
+   "key_relation": "return"
+  }
+ ],
+ "peak_beat": "b11",
+ "quietest_beat": "b12"
+}

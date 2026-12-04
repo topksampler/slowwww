@@ -1,0 +1,230 @@
+{
+ "episode": "ep01-pilot-c4-v2-g1",
+ "total": 260.084,
+ "budget": {
+  "strong_max": 3,
+  "strong": 3,
+  "drops": 2,
+  "small_target": 10,
+  "small": 5,
+  "note_breaks": 2
+ },
+ "events": [
+  {
+   "kind": "note",
+   "beat": "i-name",
+   "offset": 0.286,
+   "t": 18.03,
+   "role": "establish",
+   "variant": "signature",
+   "gain": 0.5,
+   "degrees": [
+    1,
+    3
+   ]
+  },
+  {
+   "kind": "rest",
+   "beat": "i-name",
+   "offset": 4.256,
+   "t": 22.0,
+   "layer": "arp",
+   "dur": 2.01,
+   "why": "small break: the moving part skips a bar"
+  },
+  {
+   "kind": "rest",
+   "beat": "p-puzzle",
+   "offset": 2.005,
+   "t": 58.649,
+   "layer": "arp",
+   "dur": 2.34,
+   "why": "small break: the moving part skips a bar"
+  },
+  {
+   "kind": "drop",
+   "beat": "p-blur",
+   "offset": 6.7,
+   "t": 71.208,
+   "thin": 2.99,
+   "hold": 1.2,
+   "keep": "arp",
+   "new_layer": "mel",
+   "why": "prediction on 'p-blur': music thins, silence on the line, back with mel"
+  },
+  {
+   "kind": "visual",
+   "beat": "f-correct",
+   "offset": 1.603,
+   "t": 99.847,
+   "suggest": "an unexpected layout for this beat",
+   "why": "small break for the camera / art department (sound does nothing here)"
+  },
+  {
+   "kind": "note",
+   "beat": "b-answer",
+   "offset": 0.0,
+   "t": 119.6,
+   "role": "establish",
+   "variant": "signature",
+   "gain": 0.45,
+   "degrees": [
+    1,
+    3
+   ]
+  },
+  {
+   "kind": "rest",
+   "beat": "b-answer",
+   "offset": 4.259,
+   "t": 123.859,
+   "layer": "arp",
+   "dur": 2.83,
+   "why": "small break: the moving part skips a bar"
+  },
+  {
+   "kind": "drop",
+   "beat": "e-name",
+   "offset": 2.56,
+   "t": 168.972,
+   "thin": 3.05,
+   "hold": 1.2,
+   "keep": "arp",
+   "new_layer": "bass",
+   "why": "reveal on 'e-name': music thins, silence on the line, back with bass"
+  },
+  {
+   "kind": "note",
+   "beat": "e-name",
+   "offset": 3.81,
+   "t": 170.222,
+   "role": "break",
+   "variant": "with-return",
+   "gain": 0.6,
+   "degrees": [
+    1,
+    3
+   ]
+  },
+  {
+   "kind": "visual",
+   "beat": "n-erased",
+   "offset": 0.839,
+   "t": 195.347,
+   "suggest": "let the drawing land 0.2 s before the word",
+   "why": "small break for the camera / art department (sound does nothing here)"
+  },
+  {
+   "kind": "note",
+   "beat": "n-read",
+   "offset": 3.153,
+   "t": 214.097,
+   "role": "establish",
+   "variant": "signature",
+   "gain": 0.6,
+   "degrees": [
+    1,
+    3
+   ]
+  },
+  {
+   "kind": "note",
+   "beat": "w-spot",
+   "offset": 3.925,
+   "t": 229.885,
+   "role": "break",
+   "variant": "late-octave",
+   "gain": 0.5,
+   "degrees": [
+    1,
+    3
+   ]
+  },
+  {
+   "kind": "lift",
+   "beat": "t-payoff",
+   "offset": -0.25,
+   "t": 242.722,
+   "shape": "full",
+   "transpose": 0,
+   "why": "payoff: the biggest change of the episode"
+  },
+  {
+   "kind": "flourish",
+   "beat": "t-payoff",
+   "offset": 3.132,
+   "t": 246.104,
+   "gain": 0.42
+  }
+ ],
+ "guarded": [
+  "i-here",
+  "r-page",
+  "f-predict",
+  "f-compare",
+  "e-slow",
+  "e-old",
+  "e-kk",
+  "e-eraser",
+  "e-pen",
+  "n-dive",
+  "n-kk",
+  "n-eraser",
+  "n-question",
+  "n-pen",
+  "w-wall"
+ ],
+ "candidates": [
+  {
+   "beat": "i-name",
+   "kind": "reveal",
+   "score": 1.5
+  },
+  {
+   "beat": "p-blur",
+   "kind": "prediction",
+   "score": 2.0
+  },
+  {
+   "beat": "b-answer",
+   "kind": "prediction",
+   "score": 2.0
+  },
+  {
+   "beat": "e-name",
+   "kind": "reveal",
+   "score": 2.2
+  },
+  {
+   "beat": "n-erased",
+   "kind": "prediction",
+   "score": 2.0
+  },
+  {
+   "beat": "n-read",
+   "kind": "reveal",
+   "score": 2.2
+  },
+  {
+   "beat": "w-wall",
+   "kind": "scale",
+   "score": 1.0
+  },
+  {
+   "beat": "w-spot",
+   "kind": "reveal",
+   "score": 2.2
+  },
+  {
+   "beat": "t-twist",
+   "kind": "twist",
+   "score": 2.0
+  },
+  {
+   "beat": "t-payoff",
+   "kind": "reveal",
+   "score": 2.2
+  }
+ ],
+ "note": "times are recomputed by build.py from beat + offset, so a re-voiced episode keeps its breaks on the same words"
+}

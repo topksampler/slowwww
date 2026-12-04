@@ -1,0 +1,458 @@
+{
+ "b00": {
+  "id": "b00",
+  "emotion": "calm",
+  "toward": "curiosity",
+  "valence": 0.1,
+  "arousal": 0.1,
+  "tension": 0.05,
+  "function": "setup",
+  "feel": "The viewer settles into a wide, bright emptiness, waiting for something small to appear in it.",
+  "hits": [
+   {
+    "anchor": "cut1",
+    "kind": "hush",
+    "strength": 0.3,
+    "why": "title card gives way to desert",
+    "t": 1.917,
+    "quote": "cut1 at 1.9s"
+   }
+  ],
+  "music": {
+   "theme": "koro_curiosity",
+   "use": "hint",
+   "texture": "strings",
+   "dynamic": "pp",
+   "motion": "still",
+   "harmony": "open",
+   "note": "A thin, high string shimmer over a low pedal; leave air around the clarinet's first faint call."
+  },
+  "text": "",
+  "chapter": "c1",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: SEE: A person is sitting at a table with a glass of water in front of them. CHANGE: The person's posture has changed slightly, leaning forward more in the second frame. MOOD: Calm and contemplative, with soft lighting creating a serene atmosphere. / In the first frame, there is a rocky landscape with sparse vegetation under a bright sky. In the second frame, a small animal resembling a llama appears in the foreground, standing near the rocks. CHANGE: The second frame includes a small animal that was not present in the first frame. MOOD: The shot conveys a serene and slightly desolate atmosphere, enhanced by the bright lighting and the calm demeanor of the animal."
+ },
+ "b01": {
+  "id": "b01",
+  "emotion": "curiosity",
+  "toward": "playfulness",
+  "valence": 0.3,
+  "arousal": 0.25,
+  "tension": 0.05,
+  "function": "hook",
+  "feel": "The llama looks around and the viewer leans in with him, charmed by his wide-eyed alertness.",
+  "hits": [
+   {
+    "anchor": "move1",
+    "kind": "lift",
+    "strength": 0.35,
+    "why": "clarinet enters",
+    "t": 14.92,
+    "quote": "move1 at 14.9s"
+   }
+  ],
+  "music": {
+   "theme": "koro_curiosity",
+   "use": "state",
+   "texture": "solo",
+   "dynamic": "mp",
+   "motion": "flowing",
+   "harmony": "bright",
+   "note": "Clarinet states the curiosity theme alone, warm and slightly bouncy."
+  },
+  "text": "",
+  "chapter": "c2",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: SEE: A llama stands in a desert landscape, looking around with a curious expression. CHANGE: The llama's eyes appear more focused and alert in the second frame. MOOD: The shot conveys a sense of curiosity and anticipation under bright, natural lighting."
+ },
+ "b02": {
+  "id": "b02",
+  "emotion": "playfulness",
+  "toward": "curiosity",
+  "valence": 0.4,
+  "arousal": 0.35,
+  "tension": 0.1,
+  "function": "build",
+  "feel": "Goggles and a fence appear and the world feels like a toy adventure opening up.",
+  "hits": [],
+  "music": {
+   "theme": "koro_curiosity",
+   "use": "develop",
+   "texture": "chamber",
+   "dynamic": "mp",
+   "motion": "pulse",
+   "harmony": "bright",
+   "note": "Add plucked strings and a light bassoon counterline; keep it skipping, not grand."
+  },
+  "text": "",
+  "chapter": "c2",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In both frames, a llama with goggles is standing in a desert-like environment with mountains in the background. The second frame shows a wooden fence that was not present in the first frame. The mood is adventurous and slightly whimsical due to the llama's goggles and the open, expansive landscape."
+ },
+ "b03": {
+  "id": "b03",
+  "emotion": "mischief",
+  "toward": "curiosity",
+  "valence": 0.45,
+  "arousal": 0.4,
+  "tension": 0.1,
+  "function": "tease",
+  "feel": "The llama's mouth opens in a little reaction and the viewer smiles at his scheming charm.",
+  "hits": [],
+  "music": {
+   "theme": "koro_curiosity",
+   "use": "twist",
+   "texture": "winds",
+   "dynamic": "mp",
+   "motion": "pulse",
+   "harmony": "open",
+   "note": "Bend the theme's tail into a sly woodwind wink."
+  },
+  "text": "",
+  "chapter": "c2",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: A camel wearing goggles is standing in a desert landscape with mountains in the background. The second frame shows the camel with its mouth slightly open, as if it's speaking or reacting to something. Nothing. The mood is whimsical and adventurous, with a playful tone suggested by the camel's expression and the setting."
+ },
+ "b04": {
+  "id": "b04",
+  "emotion": "wonder",
+  "toward": "curiosity",
+  "valence": 0.35,
+  "arousal": 0.2,
+  "tension": 0.1,
+  "function": "question",
+  "feel": "The little green bush glows in the dry landscape and the viewer feels a soft, distant pull toward it.",
+  "hits": [
+   {
+    "anchor": "cut1",
+    "kind": "lift",
+    "strength": 0.4,
+    "why": "solo violin blooms",
+    "t": 36.75,
+    "quote": "cut1 at 36.8s"
+   }
+  ],
+  "music": {
+   "theme": "forbidden_bush",
+   "use": "state",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "flowing",
+   "harmony": "open",
+   "note": "Solo violin sings the bush theme, tender and far away; keep everything else out."
+  },
+  "text": "",
+  "chapter": "c3",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In both frames, a small plant with blue berries stands in a desert landscape under a clear sky. The second frame shows a slightly more detailed view of the plant's structure and the surrounding dry grass. The mood is serene and tranquil, with soft lighting that enhances the natural beauty of the scene. / SEE: A close-up of an animated dog with a large, expressive nose, looking upwards. CHANGE: The dog's mouth appears slightly more open in the second frame. MOOD: The shot conveys a sense of curiosity and wonder, enhanced by the bright lighting and the dog's engaging expression. / In both frames, a small plant with blue flowers stands in a desert landscape. The second frame shows the same plant but with slightly more detail visible in its structure. The mood is serene and tranquil, emphasized by the soft lighting and the stillness of the scene. / In both frames, a futuristic-looking device with a red light is positioned near a railing overlooking a desert landscape. The second frame shows no change from the first. The mood is serene and slightly mysterious, evoking a sense of isolation and anticipation."
+ },
+ "b05": {
+  "id": "b05",
+  "emotion": "curiosity",
+  "toward": "anticipation",
+  "valence": 0.25,
+  "arousal": 0.25,
+  "tension": 0.2,
+  "function": "build",
+  "feel": "The llama turns toward the fence and the viewer senses him measuring the distance.",
+  "hits": [],
+  "music": {
+   "theme": "koro_curiosity",
+   "use": "hint",
+   "texture": "chamber",
+   "dynamic": "p",
+   "motion": "pulse",
+   "harmony": "clouded",
+   "note": "Curiosity theme thins to a few notes while a low harp figure creeps underneath."
+  },
+  "text": "",
+  "chapter": "c3",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a llama stands alertly in a fenced area with mountains in the background. In the second frame, the same llama is now facing away from the camera, appearing to turn its head. CHANGE: The llama's position has changed slightly, turning its head towards the fence. MOOD: The shot conveys a calm and serene mood, enhanced by the soft lighting and the expansive mountainous backdrop."
+ },
+ "b06": {
+  "id": "b06",
+  "emotion": "unease",
+  "toward": "tension",
+  "valence": -0.1,
+  "arousal": 0.3,
+  "tension": 0.4,
+  "function": "turn",
+  "feel": "The wire fence sits between the llama and the bush and the air starts to feel charged.",
+  "hits": [
+   {
+    "anchor": "cut1",
+    "kind": "sting",
+    "strength": 0.4,
+    "why": "harp buzz enters",
+    "t": 53.667,
+    "quote": "cut1 at 53.7s"
+   }
+  ],
+  "music": {
+   "theme": "electric_danger",
+   "use": "state",
+   "texture": "chamber",
+   "dynamic": "mp",
+   "motion": "pulse",
+   "harmony": "suspended",
+   "note": "Harp harmonics and muted tremolo strings buzz a rising, sly figure; keep it quiet but electric."
+  },
+  "text": "",
+  "chapter": "c4",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, there is no character visible, only a fence and a mountainous landscape. In the second frame, a character resembling a llama appears, sitting on the ground near the fence. Nothing changes between the two frames; the character remains seated throughout. The mood is serene and contemplative, with soft lighting and a calm, open environment. / SEE: A llama stands behind a barbed wire fence, looking out with a curious expression. CHANGE: The llama's mouth is slightly open in the second frame. MOOD: The shot conveys a sense of curiosity and anticipation, with soft lighting that enhances the serene yet intriguing atmosphere."
+ },
+ "b07": {
+  "id": "b07",
+  "emotion": "tension",
+  "toward": "mischief",
+  "valence": 0.0,
+  "arousal": 0.35,
+  "tension": 0.45,
+  "function": "build",
+  "feel": "The llama peers through the wire and the viewer feels him daring himself closer.",
+  "hits": [],
+  "music": {
+   "theme": "electric_danger",
+   "use": "develop",
+   "texture": "chamber",
+   "dynamic": "mp",
+   "motion": "pulse",
+   "harmony": "clouded",
+   "note": "Danger figure tightens a semitone; a single clarinet note answers it nervously."
+  },
+  "text": "",
+  "chapter": "c4",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In both frames, a llama stands behind a wire fence, looking around with a curious expression. The second frame shows the llama's eyes slightly more open than in the first frame. The mood is calm and slightly whimsical, with soft lighting and the llama's gentle demeanor contributing to a relaxed atmosphere."
+ },
+ "b08": {
+  "id": "b08",
+  "emotion": "anticipation",
+  "toward": "tension",
+  "valence": 0.05,
+  "arousal": 0.3,
+  "tension": 0.5,
+  "function": "build",
+  "feel": "The llama lies down by the fence and the stillness feels like a held breath before a reach.",
+  "hits": [],
+  "music": {
+   "theme": "electric_danger",
+   "use": "hint",
+   "texture": "strings",
+   "dynamic": "p",
+   "motion": "still",
+   "harmony": "suspended",
+   "note": "Sustained tremolo strings, a faint harp pulse; almost nothing moves but the charge."
+  },
+  "text": "",
+  "chapter": "c4",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a llama stands alert near a fence with mountains in the background. In the second frame, the llama is lying down on the ground. Nothing. The mood is calm and serene, with a sense of tranquility conveyed by the clear sky and the stillness of the landscape."
+ },
+ "b09": {
+  "id": "b09",
+  "emotion": "tension",
+  "toward": "dread",
+  "valence": -0.2,
+  "arousal": 0.35,
+  "tension": 0.6,
+  "function": "build",
+  "feel": "Close-ups of fur and wire make the viewer feel the nearness of something about to go wrong.",
+  "hits": [],
+  "music": {
+   "theme": "electric_danger",
+   "use": "develop",
+   "texture": "chamber",
+   "dynamic": "mp",
+   "motion": "pulse",
+   "harmony": "clouded",
+   "note": "Harp figure accelerates slightly; low winds hold a dark pedal tone."
+  },
+  "text": "",
+  "chapter": "c4",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: SEE: A person is sitting at a table with a glass of water in front of them. CHANGE: The person's posture has changed slightly, leaning forward more in the second frame. MOOD: Calm and contemplative, with soft lighting creating a serene atmosphere. / In the first frame, there is no visible character or object on the ground; it appears to be an empty scene with a focus on the railing and the distant mountains. In the second frame, a fox is lying down on the ground near the railing, appearing relaxed or resting. Nothing changes between the two frames. The mood of the shot feels serene and calm, with soft lighting that enhances the peacefulness of the natural setting. / The image shows a close-up of an orange fur texture with a metal rod in the foreground. There is no change between the two frames; both show the same scene. The mood is warm and slightly abstract due to the close-up and the soft lighting. / In both frames, a camel is seen from behind, with its head turned slightly to the side, looking over a fence into a desert landscape. The second frame has a much brighter blue tint compared to the first, enhancing the overall color saturation. The mood is serene and somewhat surreal due to the stylized lighting and the close-up perspective, giving it an almost dreamlike quality."
+ },
+ "b10": {
+  "id": "b10",
+  "emotion": "dread",
+  "toward": "shock",
+  "valence": -0.3,
+  "arousal": 0.5,
+  "tension": 0.75,
+  "function": "turn",
+  "feel": "The sun flares over the Earth and the viewer feels the world tilting toward something enormous.",
+  "hits": [
+   {
+    "anchor": "move1",
+    "kind": "lift",
+    "strength": 0.6,
+    "why": "cosmic swell begins",
+    "t": 88.83,
+    "quote": "move1 at 88.8s"
+   }
+  ],
+  "music": {
+   "theme": "cosmic_shock",
+   "use": "hint",
+   "texture": "full",
+   "dynamic": "f",
+   "motion": "driving",
+   "harmony": "suspended",
+   "note": "Horns swell under a rising harp glissando; build to the edge and hold."
+  },
+  "text": "",
+  "chapter": "c5",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: The first frame shows Earth illuminated by a bright sun, while the second frame depicts the same scene with the sun appearing larger and more intense. Nothing. The mood is serene yet dynamic, with the increasing brightness of the sun suggesting an evolving celestial event."
+ },
+ "b11": {
+  "id": "b11",
+  "emotion": "shock",
+  "toward": "wonder",
+  "valence": -0.1,
+  "arousal": 0.95,
+  "tension": 0.9,
+  "function": "payoff",
+  "feel": "A glowing horse-like figure blazes blue and the viewer is blasted into absurd, awe-struck overload.",
+  "hits": [
+   {
+    "anchor": "cut",
+    "kind": "drop",
+    "strength": 1.0,
+    "why": "the shock hits",
+    "t": 92.25,
+    "quote": "cut at 92.2s"
+   }
+  ],
+  "music": {
+   "theme": "cosmic_shock",
+   "use": "state",
+   "texture": "full",
+   "dynamic": "ff",
+   "motion": "driving",
+   "harmony": "bright",
+   "note": "Full orchestra slam on the cut, horns blazing the cosmic theme, then a ringing, absurd silence."
+  },
+  "text": "",
+  "chapter": "c5",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a glowing, ethereal figure resembling a horse is seen with a bright blue aura, suggesting a magical or supernatural presence. In the second frame, the same figure appears more defined, with its head and body becoming clearer, indicating a progression in the scene. The difference between the two frames is that the figure becomes more solid and detailed in the second frame. The mood conveyed by the shot is mystical and otherworldly, enhanced by the glowing blue light and the dynamic, almost ghostly appearance of the figure."
+ },
+ "b12": {
+  "id": "b12",
+  "emotion": "relief",
+  "toward": "calm",
+  "valence": 0.0,
+  "arousal": 0.05,
+  "tension": 0.15,
+  "function": "release",
+  "feel": "The rocket vanishes into a starry sky and the viewer exhales into vast, empty quiet.",
+  "hits": [
+   {
+    "anchor": "cut",
+    "kind": "hush",
+    "strength": 0.5,
+    "why": "aftermath fade",
+    "t": 95.833,
+    "quote": "cut at 95.8s"
+   }
+  ],
+  "music": {
+   "theme": "cosmic_shock",
+   "use": "absent",
+   "texture": "silence",
+   "dynamic": "pp",
+   "motion": "still",
+   "harmony": "open",
+   "note": "Let the ringing die to near-silence; one distant high harmonic only."
+  },
+  "text": "",
+  "chapter": "c5",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a rocket is launching into space, leaving a trail of smoke behind it. In the second frame, the rocket has disappeared, leaving only the starry night sky. The second frame shows nothing different; the rocket is no longer visible. The mood is awe-inspiring and serene, with the vastness of space and the quiet beauty of the night sky evoking a sense of wonder and tranquility. / In both frames, a red security gate with a glowing red light is shown against a backdrop of mountains under a darkening sky. Nothing. The mood is tense and mysterious, enhanced by the dim lighting and the solitary gate."
+ },
+ "b13": {
+  "id": "b13",
+  "emotion": "resolve",
+  "toward": "warmth",
+  "valence": -0.15,
+  "arousal": 0.2,
+  "tension": 0.25,
+  "function": "reflect",
+  "feel": "The scorched llama rises behind the fence, small and stubborn, and the viewer feels a wry, tender ache.",
+  "hits": [
+   {
+    "anchor": "move2",
+    "kind": "land",
+    "strength": 0.4,
+    "why": "theme comes home",
+    "t": 110.67,
+    "quote": "move2 at 110.7s"
+   }
+  ],
+  "music": {
+   "theme": "koro_curiosity",
+   "use": "state",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "flowing",
+   "harmony": "resolving",
+   "note": "Clarinet returns, slower and a little bent, over a soft low string pad; end unresolved toward the bush."
+  },
+  "text": "",
+  "chapter": "c6",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In the first frame, a creature is lying on the ground behind a fence, seemingly resting or asleep. In the second frame, the same creature is now standing upright, appearing alert and possibly startled. The difference between the two frames is that the creature's posture has changed from lying down to standing up. The mood of the shot feels calm and serene in the first frame due to the creature's relaxed state, but becomes more tense and alert in the second frame as the creature stands up."
+ },
+ "b14": {
+  "id": "b14",
+  "emotion": "relief",
+  "toward": "calm",
+  "valence": -0.15,
+  "arousal": 0.15,
+  "tension": 0.1,
+  "function": "release",
+  "feel": "The storm has passed and Koro sits small and still in the soft desert light, and the viewer exhales with him.",
+  "hits": [
+   {
+    "anchor": "cut",
+    "kind": "hush",
+    "strength": 0.4,
+    "why": "shock drains away",
+    "t": 114.667,
+    "quote": "cut at 114.7s"
+   }
+  ],
+  "music": {
+   "theme": "koro_curiosity",
+   "use": "hint",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "still",
+   "harmony": "open",
+   "note": "A lone clarinet offers a broken, tender fragment of Koro's theme, unaccompanied, as if the tune itself is singed."
+  },
+  "text": "",
+  "chapter": "c6",
+  "effects": [],
+  "voice": {},
+  "seen": "SEEN: In both frames, a kangaroo-like creature is sitting on the ground near a fence in a desert landscape with mountains in the background. The second frame shows the creature with its mouth open, possibly speaking or reacting to something. Nothing. The mood is calm and serene, with soft lighting that enhances the peacefulness of the scene."
+ }
+}

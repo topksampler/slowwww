@@ -1,0 +1,50 @@
+TASTE  v3
+  effects /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/feel/out_v3/stems/effects.wav
+  music   /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/feel/out_v3/stems/music.wav
+  eye /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/feel/eye_v4.json  names /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/feel/names.json
+
+overpowering  (2026-11-11: "orchestra is too overpowering")  -> PASS
+    music audible 13.9% of the film (< 35%); carried stretches 3 (<= 3): 2.3-10.0, 33.9-36.3, 66.3-73.6
+    loudest music around the 8 strong, confident big-class eye hits (50.04 shock, 54.67 shock, 62.17 shock, 64.29 shock, 64.75 shock, 92.21 shock, 101.62 thud, 110.54 flame): -139.9 dBFS (at the hit 64.75) (< -60)
+
+rocket  ("there was a rocket ... and nothing happened")  6/14 strong sounding eye hits have an onset within 100 ms on their own layer  -> FAIL
+     18.167 burst  head_shake str  2.27  MISSING (on class stem)
+     33.125 impact head_shake str  5.51  MISSING (on class stem)
+     50.042 flash  shock      str  2.50  MISSING (on class stem)
+     54.667 flash  shock      str  1.55  ok (on class stem)
+     61.667 burst  launch     str  4.33  ok (on class stem)
+     62.167 flash  shock      str  2.45  MISSING (on class stem)
+     64.292 burst  shock      str  2.25  ok (on class stem)
+     64.750 flash  shock      str  2.89  ok (on class stem)
+     87.375 flash  hum        str  3.73  MISSING (on class stem)
+     88.125 flash  launch     str  4.30  MISSING (on class stem)
+     90.958 impact flame      str  3.65  MISSING (on class stem)
+     92.208 flash  shock      str  9.16  ok (on class stem)
+    101.625 impact thud       str  6.92  ok (on class stem)
+    110.542 flash  flame      str  2.39  MISSING (on class stem)
+
+eating  ("the eating bit wasn't covered properly")  6 cyclic eating mouth spans (named chew/graze/lick)  -> FAIL
+    s002   11.25-  12.62 wide  chew   1/3 cycles with an onset (33%, on the part stem) FAIL
+    s009   14.75-  18.42 close chew   8/10 cycles with an onset (80%, on the part stem) ok
+    s010   18.50-  20.29 wide  chew   0/4 cycles with an onset (0%, on the part stem) FAIL
+    s013   25.71-  27.21 wide  chew   1/3 cycles with an onset (33%, on the part stem) FAIL
+    s021   28.04-  32.17 close chew   1/11 cycles with an onset (9%, on the part stem) FAIL
+    s036   54.75-  56.88 close chew   1/3 cycles with an onset (33%, on the part stem) FAIL
+    level measured on: per-class stems
+    chew: close -105.5 vs wide -140.7 LUFS-ish, +35.2 dB ok (>= +6)
+
+multiple_actions  ("wherever there are multiple actions, like walking and eating, it picked one")  9 overlaps of two parts with different classes  -> FAIL
+      11.25-  12.62  mouth/chew 33% of 3 (part stem) FAIL;  feet/steps 100% of 4 (part stem) ok;
+      11.83-  12.58  mouth/chew 0% of 2 (part stem) FAIL;  body/steps 100% of 1 (part stem) ok;
+      19.50-  20.29  mouth/chew 0% of 2 (part stem) FAIL;  feet/steps 100% of 3 (part stem) ok;
+      18.75-  19.54  mouth/chew 0% of 1 (part stem) FAIL;  body/steps 100% of 2 (part stem) ok;
+      25.79-  26.29  mouth/chew 100% of 1 (part stem) ok;  feet/graze 100% of 1 (part stem) ok;
+      23.04-  23.79  feet/steps 100% of 2 (part stem) ok;  body/launch 0% of 2 (part stem) FAIL;
+      45.00-  47.33  mouth/head_shake 100% of 4 (part stem) ok;  feet/steps 0% of 6 (part stem) FAIL;
+      46.00-  47.33  feet/steps 0% of 4 (part stem) FAIL;  body/head_shake 67% of 3 (part stem) ok;
+     110.33- 110.83  mouth/flame 100% of 1 (part stem) ok;  feet/steps 100% of 1 (part stem) ok;
+
+nothing_dropped  ("between 0:30-0:37 eating isn't covered")  uncovered 10.7 s of 49.8 s of sounding eye activity = 21.5% (< 5%)  -> FAIL
+    uncovered: 18.5-18.8, 26.3-26.7, 28.0-30.0, 55.8-56.9, 61.8-63.2, 78.2-79.2, 84.5-85.9, 90.8-91.6, 102.9-103.4, 105.7-106.2, 107.0-107.9
+
+VERDICT overpowering PASS, rocket FAIL, eating FAIL, multiple_actions FAIL, nothing_dropped FAIL

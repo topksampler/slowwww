@@ -1,0 +1,82 @@
+{
+ "share": {
+  "eye": {
+   "clips": 233,
+   "clip_share": 0.975,
+   "energy_share": 0.968
+  },
+  "hand": {
+   "clips": 6,
+   "clip_share": 0.025,
+   "energy_share": 0.032
+  }
+ },
+ "hand_kept": {
+  "e12": {
+   "t0": 37.0,
+   "t1": 38.5,
+   "sound": "lip smack"
+  },
+  "e13": {
+   "t0": 41.0,
+   "t1": 42.4,
+   "sound": "electric hum and ticking"
+  },
+  "e25": {
+   "t0": 65.4167,
+   "t1": 65.4167,
+   "sound": "drops, dust"
+  }
+ },
+ "hand_covered": {
+  "e05": "small hoof steps on sand",
+  "e06": "grazes: grass rustle on each tug, sniffs, a tear as the head lifts with a stalk",
+  "e39": "small foot shuffles: settling at the tuft, bracing on the tear",
+  "e07": "chewing close up, one crunch per jaw cycle, swallow, head whips away",
+  "e08": "hoof steps along the wire fence",
+  "e09": "small hop",
+  "e10": "hop landing",
+  "e40": "steps along the fence after the hop",
+  "e11": "head shake, ears flap",
+  "e14": "head shake and stamp",
+  "e41": "determined snort with the head shake",
+  "e15": "gallops off right",
+  "e16": "gallops in toward the fence",
+  "e17": "FIRST SHOCK, big blue flash",
+  "e18": "lands sitting in dust",
+  "e42": "gets up from the dust and walks off",
+  "e19": "spark snaps on nose",
+  "e20": "annoyed grumble",
+  "e21": "runs in fast from left",
+  "e22": "SECOND SHOCK, lightning arc",
+  "e23": "thrown onto its back, thud",
+  "e24": "THIRD SHOCK, arc lifts it",
+  "e26": "body dragging on sand, crawling under fence",
+  "e43": "paws scrabble and push in the sand",
+  "e44": "strained breath, then panting",
+  "e27": "ENORMOUS SHOCK, x-ray flash, white-out",
+  "e28": "continuous huge arcing",
+  "e29": "LAUNCH blast puff",
+  "e30": "smoke trail rising and receding",
+  "e31": "star twinkle ting",
+  "e32": "CRASH into dirt, dust cloud",
+  "e33": "charred head lifts",
+  "e46": "dazed head wobble, ears flap",
+  "e34": "scrambles to its feet",
+  "e35": "wobbles to the bush",
+  "e47": "eager open mouth, quick breath in",
+  "e36": "BUSH BURSTS INTO FLAME",
+  "e37": "burnt bush crumbles, ash",
+  "e48": "sits down hard, thump",
+  "e49": "small sigh as it slumps",
+  "e38": "small spark"
+ },
+ "eye_items_sounded": 75,
+ "folded_hits": [
+  "h04 chew at 30.21 -> beat in span s021",
+  "h05 chew at 30.54 -> beat in span s021",
+  "h09 steps at 45.12 -> beat in span s026",
+  "h11 steps at 48.08 -> one-beat steps span of its own (no steps span within 1.0 s)",
+  "h13 steps at 52.62 -> beat in span s033"
+ ]
+}

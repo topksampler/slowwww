@@ -1,0 +1,24 @@
+# Python / tooling
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+*.log
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Large media and generated renders (kept in project files, not in git)
+*.mp4
+*.mov
+*.webm
+*.mp3
+*.wav
+*.m4a
+*.jpg
+uploads/

@@ -1,0 +1,90 @@
+[
+  {
+    "chapter": 3,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.001019,
+    "faithful": 4,
+    "complete": 3,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "\"we would like to shorten it without losing anything\"",
+      "\"we can keep doing this for as many rounds as we like\"",
+      "\"Everything we need to implement is contained in that loop of finding the most frequent pair, minting a token, and replacing it.\"",
+      "\"Round 2: the pair ab is now the most frequent\" (transcript says only that AB occurs most often, not that it is newly most frequent)"
+    ],
+    "worst_problem": "The chapter drops the speaker's opening discussion of tokenization-free modeling (the byte-level paper, the attention-cost reason, and the caveat that it is not yet proven at scale) and the closing handoff to implementation, and it adds a few confident generalizations (lossless, unlimited rounds, 'everything we need') that the transcript does not state."
+  },
+  {
+    "chapter": 4,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.000871,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "Here the byte-level view reflects the statistics of the English language itself.",
+      "The get_stats code listing (counts.get(pair, 0) + 1) and the sorted(((v, k) ...), reverse=True) line are reconstructions; the transcript describes the approach but shows no such code.",
+      "I like to double check results like this.",
+      "If you search the token list for 101 followed by 32, you find those same 20 occurrences."
+    ],
+    "worst_problem": "The closing paragraph adds an interpretive claim that the byte-level statistics reflect English itself, which the speaker never says, and the code listings are written out as if they were shown in the lecture when the transcript only describes the approach."
+  },
+  {
+    "chapter": 5,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.001409,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "print(pair) with output # (101, 32) is shown as code the speaker ran, but the transcript only says the max call returns (101, 32)",
+      "The merge function body is a reconstruction; the transcript describes the logic but never shows this exact code, including the while loop and the comments",
+      "print(merge([5, 6, 6, 7, 9, 1], (6, 7), 99)) with output # [5, 6, 99, 9, 1] is an invented test call and output; the speaker used 566 791 and 67 with 99",
+      "The training loop code, including the f-string print format f\"merging {pair} into a new token {idx}\" and the merges comments, is invented; the transcript only says the speaker will print the merge",
+      "\"By default max returns the largest key\" is general Python knowledge not stated in the transcript",
+      "\"The get_stats and merge functions are unchanged\" is a mild restatement of the speaker's remark that the two functions are identical to the earlier ones"
+    ],
+    "worst_problem": "The chapter presents reconstructed code (merge function, training loop, print format, and a test call with output) as if it were shown in the lecture, which invents code and outputs not in the transcript."
+  },
+  {
+    "chapter": 6,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.001233,
+    "faithful": 4,
+    "complete": 4,
+    "paper": 3,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "\"Before 3.7 the iteration could come out of order, and the vocabulary would have been built incorrectly\" goes beyond the speaker, who only said the code 'may not have worked'.",
+      "The code blocks (vocab construction loop and decode function with errors=\"replace\") are reconstructions the writer wrote; the transcript describes the approach but never shows this code.",
+      "\"The number 128 in binary is a one followed by seven zeros\" is a correct computation but not stated in the transcript, which only says 'one followed by all zeros'.",
+      "\"Python offers several other error-handling options\" is a light extension of the speaker's reference to a full list of error options."
+    ],
+    "worst_problem": "The chapter opens by saying 'a diagram would help here' and never supplies one, so the visual is replaced by nothing, and the code blocks are presented as the lecture's code when they are the writer's reconstruction."
+  },
+  {
+    "chapter": 7,
+    "judge": "claude-haiku-5-5",
+    "usd": 0.002144,
+    "faithful": 3,
+    "complete": 4,
+    "paper": 4,
+    "voice": 3,
+    "density": 4,
+    "unsupported_claims": [
+      "The apostrophe group is described as matching \"'s\", \"'t\", \"'re\", \"'ve\", \"'m\", \"'ll\", and \"'d\"; the transcript only says it matches common apostrophe contractions and never lists them.",
+      "The encode() Python block (with a merge() helper, merges.get(p, float(\"inf\")), and the while len(tokens) >= 2 loop) is presented as the lecture's code, but the lecture only describes this logic in prose and never shows this function.",
+      "The heading \"Chapter 7: Encoding Text and Splitting with Regex\" and the section titles are not in the transcript.",
+      "The claim that the round trip holds 'in general' is stated more firmly than the speaker's hedged 'I think in general this is probably the case'.",
+      "The statement that the GPT-2 pattern's case-insensitivity note means 'house' and 'HOUSE' 'can be split differently' is an expansion of the speaker's example, which only showed the apostrophe becoming separate when uppercase."
+    ],
+    "worst_problem": "The chapter adds unsupported specifics, most notably the full list of GPT-2 contraction suffixes and a polished encode() code block presented as the lecture's own code, which the transcript never shows."
+  }
+]

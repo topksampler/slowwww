@@ -1,0 +1,178 @@
+[
+ {
+  "episode": "v2",
+  "legacy": true,
+  "music": {
+   "family": "lofi_ep",
+   "key": "D",
+   "mode": "major",
+   "bpm": 76
+  },
+  "sfx": {
+   "texture": "pencil",
+   "note_timbre": "sine-tap"
+  }
+ },
+ {
+  "episode": "ep01-gated-deltanet",
+  "legacy": true,
+  "music": {
+   "family": "lofi_ep",
+   "key": "D",
+   "mode": "major",
+   "bpm": 76
+  },
+  "sfx": {
+   "texture": "pencil",
+   "note_timbre": "sine-tap"
+  }
+ },
+ {
+  "episode": "ep01-pilot-c4",
+  "legacy": true,
+  "music": {
+   "family": "lofi_ep",
+   "key": "D",
+   "mode": "major",
+   "bpm": 72
+  },
+  "sfx": {
+   "texture": "pencil",
+   "note_timbre": "sine-tap"
+  }
+ },
+ {
+  "episode": "ep01-pilot-c4-v2",
+  "legacy": true,
+  "music": {
+   "family": "lofi_ep",
+   "key": "D",
+   "mode": "major",
+   "bpm": 72
+  },
+  "sfx": {
+   "texture": "pencil",
+   "note_timbre": "sine-tap"
+  }
+ },
+ {
+  "episode": "ep01-pilot-c4-v2-g1",
+  "seed": 17,
+  "music": {
+   "family": "synth_arp",
+   "key": "Bb",
+   "mode": "dorian",
+   "bpm": 90,
+   "progression": "i-ii-IV-i",
+   "payoff_shape": "full"
+  },
+  "sfx": {
+   "texture": "brush",
+   "note_timbre": "wood",
+   "transition_family": "paper"
+  },
+  "visual": {
+   "palette": "classic",
+   "camera_rhythm": "slow push-ins"
+  },
+  "structure": {
+   "intro_shape": "cold-open story"
+  }
+ },
+ {
+  "episode": "ep01-pilot-c4-v2-g2",
+  "seed": 34,
+  "music": {
+   "family": "felt_piano",
+   "key": "C",
+   "mode": "minor",
+   "bpm": 62,
+   "progression": "i-VI-III-VII",
+   "payoff_shape": "strip"
+  },
+  "sfx": {
+   "texture": "chalk",
+   "note_timbre": "kalimba",
+   "transition_family": "none"
+  },
+  "visual": {
+   "palette": "dusk",
+   "camera_rhythm": "snappy cuts"
+  },
+  "structure": {
+   "intro_shape": "a challenge"
+  }
+ },
+ {
+  "episode": "ep01-pilot-c4-v2-g3",
+  "seed": 51,
+  "music": {
+   "family": "warm_pads",
+   "key": "B",
+   "mode": "major",
+   "bpm": 75,
+   "progression": "I-IV-vi-V",
+   "payoff_shape": "full"
+  },
+  "sfx": {
+   "texture": "marker",
+   "note_timbre": "glass",
+   "transition_family": "page-turn"
+  },
+  "visual": {
+   "palette": "citrus",
+   "camera_rhythm": "calm drifts"
+  },
+  "structure": {
+   "intro_shape": "a wrong answer"
+  }
+ },
+ {
+  "episode": "cpp-ep00-machine-model",
+  "seed": 16686837,
+  "music": {
+   "family": "kalimba_bass",
+   "key": "F#",
+   "mode": "dorian",
+   "bpm": 70,
+   "progression": "i-IV-i-IV",
+   "payoff_shape": "step-up"
+  },
+  "sfx": {
+   "texture": "pencil",
+   "note_timbre": "bell",
+   "transition_family": "paper"
+  },
+  "visual": {
+   "palette": "garden",
+   "camera_rhythm": "slow push-ins"
+  },
+  "structure": {
+   "intro_shape": "a challenge"
+  }
+ },
+ {
+  "episode": "cpp-ep01-ownership-move",
+  "seed": 14360949,
+  "music": {
+   "family": "marimba_pluck",
+   "key": "Eb",
+   "mode": "major",
+   "bpm": 95,
+   "progression": "I-IV-vi-V",
+   "payoff_shape": "full"
+  },
+  "sfx": {
+   "texture": "brush",
+   "note_timbre": "wood",
+   "transition_family": "page-turn"
+  },
+  "visual": {
+   "palette": "harbour",
+   "camera_rhythm": "calm drifts"
+  },
+  "structure": {
+   "intro_shape": "a wrong answer"
+  }
+ }
+]

@@ -1,0 +1,86 @@
+{
+ "note": "pilot c4 camera: explicit x/y/z per shot; scale varies (1.07 recap, 0.98 page, 2.0 single symbol, 1.35 plot close, 0.88 equation build, 0.64 dense full page, 1.6 margin close, 0.25 whole map).",
+ "keys": [
+  {
+   "beat": "p-recap",
+   "frac": 0,
+   "x": 600,
+   "y": 330,
+   "z": 1.07,
+   "move": 0,
+   "shot": "recap"
+  },
+  {
+   "beat": "p-predict",
+   "frac": 0,
+   "x": 650,
+   "y": 1120,
+   "z": 0.98,
+   "move": 1.5,
+   "shot": "pcc page"
+  },
+  {
+   "beat": "p-beta-big",
+   "frac": 0,
+   "x": 1820,
+   "y": 1030,
+   "z": 2.0,
+   "move": 1.4,
+   "shot": "one huge beta"
+  },
+  {
+   "beat": "p-answer",
+   "frac": 0,
+   "x": 900,
+   "y": 1210,
+   "z": 1.35,
+   "move": 1.4,
+   "shot": "plot close"
+  },
+  {
+   "beat": "p-eq-intro",
+   "frac": 0,
+   "x": 680,
+   "y": 1965,
+   "z": 1.0,
+   "move": 1.6,
+   "shot": "equation build"
+  },
+  {
+   "beat": "p-eq-write",
+   "frac": 0.889,
+   "x": 1000,
+   "y": 2262,
+   "z": 0.64,
+   "move": 1.1,
+   "shot": "full page"
+  },
+  {
+   "beat": "p-twist",
+   "frac": 0,
+   "x": 1780,
+   "y": 2170,
+   "z": 1.6,
+   "move": 1.4,
+   "shot": "margin close"
+  },
+  {
+   "beat": "p-payoff",
+   "frac": 0,
+   "x": 1000,
+   "y": 2262,
+   "z": 0.64,
+   "move": 1.3,
+   "shot": "full page"
+  },
+  {
+   "beat": "p-payoff",
+   "frac": 0.618,
+   "x": 1150,
+   "y": 1412,
+   "z": 0.25,
+   "move": 1.8,
+   "shot": "whole map"
+  }
+ ]
+}

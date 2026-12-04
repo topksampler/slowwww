@@ -1,0 +1,13 @@
+{"name":"Notebook","background":"#F4F1EA","grid":{"size":24,"color":"#ddd6c6"},"titleFont":"NewsreaderI",
+ "roles":{"ink":"#1C1B19","quiet":"#857f73","key":"#2F4C9C","value":"#2E7D4F","beta":"#B5832A","error":"#C2412D","gate":"#7A4FA0","accent":"#2F4C9C","good":"#2E7D4F","warn":"#C2412D","note":"#2F4C9C","arrow":"#B5832A","edge":"#a39c8e"},
+ "dim":0.3,"spotlight":[
+  {"beat":"c2-erase-softmax","frac":0,"focus":["c1-remind","c2-erase-softmax","c2-regroup","c2-fold","c2-fold-stack","c2-name","c1-hook","c1-cache"],"fade":0.8},
+  {"beat":"c2-name","frac":0.854,"focus":[],"fade":0.8},
+  {"beat":"c4-gd","frac":0,"focus":["c4-eq-erase","c4-eq-write","c4-gd","c4-gd-parts","c4-error","c4-beta"],"fade":0.8},
+  {"beat":"c4-gd-frozen","frac":0,"focus":[],"fade":0.8},
+  {"beat":"c5-payoff","frac":0,"focus":["c5-payoff","c5-eq10"],"fade":0.8},
+  {"beat":"c5-payoff","frac":0.812,"focus":[],"fade":0.8},
+  {"beat":"c6-recap","frac":0,"focus":[],"fade":0.6},
+  {"beat":"c6-payoff","frac":0,"focus":[],"fade":0.6}
+ ],
+ "notation":"each symbol keeps one colour in equations and pictures: k = key (blue pencil), v = value (green ink), beta = how much (ochre), error = red pencil, alpha/gate = violet, S and everything else = ink"}

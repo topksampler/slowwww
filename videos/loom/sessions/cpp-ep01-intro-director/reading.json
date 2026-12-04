@@ -1,0 +1,3251 @@
+{
+ "i-cold-open": {
+  "id": "i-cold-open",
+  "emotion": "unease",
+  "toward": "dread",
+  "valence": -0.6,
+  "arousal": 0.5,
+  "tension": 0.7,
+  "function": "hook",
+  "feel": "The listener feels a growing sense of danger as two pointers are created and then both deleted, leading to a crash.",
+  "hits": [
+   {
+    "quote": "Then I delete q",
+    "kind": "sting",
+    "strength": 0.8,
+    "why": "the fatal second delete",
+    "word": 46
+   },
+   {
+    "quote": "the program dies",
+    "kind": "drop",
+    "strength": 0.9,
+    "why": "the crash lands",
+    "word": 50
+   }
+  ],
+  "voice": {
+   "note": "Telling a cautionary tale to a peer, calm but with a hint of foreboding, leading the listener to the inevitable crash.",
+   "pace": "slow",
+   "energy": 0.4,
+   "lines": [
+    {
+     "say": "I make a pointer p to a new int on the heap, holding five.",
+     "how": "measured, setting the scene"
+    },
+    {
+     "say": "Then a second pointer q, and I set q equal to p.",
+     "how": "slightly quicker, building"
+    },
+    {
+     "say": "Now two pointers hold the same address.",
+     "how": "leaning in, emphasizing the danger"
+    },
+    {
+     "say": "Then I delete p. The int goes back.",
+     "how": "matter-of-fact"
+    },
+    {
+     "say": "Then I delete q.",
+     "how": "pausing before the last word"
+    },
+    {
+     "say": "And the program dies.",
+     "how": "flat and final"
+    }
+   ],
+   "lost_words": [],
+   "spoken": "Four lines. So I make a pointer p to a new int on the heap, holding five. Then a second pointer q, and I set q equal to p, so now two pointers hold the same address. Then I delete p, and the int goes back. Then I delete q... and the program dies.",
+   "spoken_why": ""
+  },
+  "music": {
+   "theme": "the_two_arrows",
+   "use": "state",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "pulse",
+   "harmony": "clouded",
+   "note": "Solo cello plays a low, repeating figure that grows slightly louder with each line, ending abruptly on the crash."
+  },
+  "effects": [
+   {
+    "quote": "the program dies",
+    "sound": "a sharp, sudden silence",
+    "why": "the crash",
+    "word": 48
+   }
+  ],
+  "air": "a quiet room with a faint hum of a computer",
+  "chapter": "intro",
+  "text": "Four lines. I make a pointer p to a new int on the heap, holding five. Then a second pointer q, and I set q equal to p. Now two pointers hold the same address. Then I delete p. The int goes back. Then I delete q. ... And the program dies."
+ },
+ "i-cold-open-unique": {
+  "id": "i-cold-open-unique",
+  "emotion": "relief",
+  "toward": "relief",
+  "valence": 0.4,
+  "arousal": 0.3,
+  "tension": 0.2,
+  "function": "reveal",
+  "feel": "The listener feels relief and safety as the compiler prevents the double deletion, turning a crash into a protected error.",
+  "hits": [
+   {
+    "quote": "it doesn't even compile",
+    "kind": "lift",
+    "strength": 0.7,
+    "why": "the compiler saves the day",
+    "word": 24
+   }
+  ],
+  "voice": {
+   "note": "Reassuring, like a guide showing a safer path, with a touch of satisfaction.",
+   "pace": "easy",
+   "energy": 0.5,
+   "lines": [
+    {
+     "say": "Now the same idea, with a unique pointer.",
+     "how": "brightening"
+    },
+    {
+     "say": "I try to copy it into a second unique pointer q.",
+     "how": "expecting the error"
+    },
+    {
+     "say": "This time it doesn't even compile.",
+     "how": "with a smile"
+    },
+    {
+     "say": "The compiler refuses to let two owners exist.",
+     "how": "emphasizing 'refuses'"
+    },
+    {
+     "say": "That's not C++ being difficult. That's C++ saving you.",
+     "how": "warm and reassuring"
+    }
+   ],
+   "lost_words": [],
+   "spoken": "Now the same idea, but with a unique pointer. I try to copy it into a second unique pointer q... and this time it doesn't even compile. The compiler refuses to let two owners exist. That's not C++ being difficult, that's C++ saving you.",
+   "spoken_why": ""
+  },
+  "music": {
+   "theme": "the_owner",
+   "use": "hint",
+   "texture": "solo",
+   "dynamic": "mp",
+   "motion": "flowing",
+   "harmony": "resolving",
+   "note": "Solo piano plays a single low note that rings out, then a gentle rising phrase as the compiler refuses."
+  },
+  "effects": [],
+  "air": "same quiet room, but the hum seems softer",
+  "chapter": "intro",
+  "text": "Now the same idea, with a unique pointer. I try to copy it into a second unique pointer q. ... This time it doesn't even compile. The compiler refuses to let two owners exist. That's not C++ being difficult. That's C++ saving you."
+ },
+ "i-name-it": {
+  "id": "i-name-it",
+  "emotion": "curiosity",
+  "toward": "anticipation",
+  "valence": 0.2,
+  "arousal": 0.4,
+  "tension": 0.3,
+  "function": "question",
+  "feel": "The listener feels curious and challenged to consider ownership as the next big question.",
+  "hits": [
+   {
+    "quote": "Who owns them",
+    "kind": "lift",
+    "strength": 0.6,
+    "why": "the central question",
+    "word": 26
+   }
+  ],
+  "voice": {
+   "note": "Direct, engaging the listener as a student, posing a question that matters.",
+   "pace": "easy",
+   "energy": 0.5,
+   "lines": [
+    {
+     "say": "Last time we answered three questions about bytes.",
+     "how": "recalling"
+    },
+    {
+     "say": "Where are they, how many, and how long do they live.",
+     "how": "listing with rhythm"
+    },
+    {
+     "say": "Today is the fourth one.",
+     "how": "leaning in"
+    },
+    {
+     "say": "Who owns them.",
+     "how": "slow and deliberate"
+    }
+   ],
+   "lost_words": [],
+   "spoken": "Last time we answered three questions about bytes. Where are they, how many, and how long do they live. Today is the fourth one... who owns them.",
+   "spoken_why": ""
+  },
+  "music": {
+   "theme": "the_question",
+   "use": "hint",
+   "texture": "strings",
+   "dynamic": "mp",
+   "motion": "still",
+   "harmony": "open",
+   "note": "Strings sustain a soft, open chord that invites the question, with a solo horn hinting at the theme."
+  },
+  "effects": [],
+  "air": "the room feels a bit larger, expectant",
+  "chapter": "intro",
+  "text": "Last time we answered three questions about bytes. Where are they, how many, and how long do they live. Today is the fourth one. ... Who owns them."
+ },
+ "i-promise": {
+  "id": "i-promise",
+  "emotion": "anticipation",
+  "toward": "resolve",
+  "valence": 0.5,
+  "arousal": 0.5,
+  "tension": 0.2,
+  "function": "setup",
+  "feel": "The listener feels promised a valuable skill: to identify the responsible object and understand move vs copy.",
+  "hits": [
+   {
+    "quote": "moving is cheap",
+    "kind": "lift",
+    "strength": 0.6,
+    "why": "key takeaway",
+    "word": 28
+   }
+  ],
+  "voice": {
+   "note": "Confident, promising a concrete outcome, speaking to the listener's benefit.",
+   "pace": "brisk",
+   "energy": 0.6,
+   "lines": [
+    {
+     "say": "By the end, you'll look at any line of C++ and point at the one object responsible for giving those bytes back.",
+     "how": "assured, painting a picture"
+    },
+    {
+     "say": "And you'll know why moving is cheap, and copying isn't.",
+     "how": "with emphasis on 'cheap' and 'isn't'"
+    }
+   ],
+   "lost_words": [],
+   "spoken": "By the end, you'll look at any line of C++ and point at the one object responsible for giving those bytes back. And you'll know why moving is cheap, and copying isn't.",
+   "spoken_why": ""
+  },
+  "music": {
+   "theme": "the_handover",
+   "use": "hint",
+   "texture": "chamber",
+   "dynamic": "mf",
+   "motion": "flowing",
+   "harmony": "bright",
+   "note": "A quick, rising arpeggio in the strings suggests the promise of efficiency."
+  },
+  "effects": [],
+  "air": "room brightens slightly",
+  "chapter": "intro",
+  "text": "By the end, you'll look at any line of C++ and point at the one object responsible for giving those bytes back. And you'll know why moving is cheap, and copying isn't."
+ },
+ "i-map": {
+  "id": "i-map",
+  "emotion": "focus",
+  "toward": "focus",
+  "valence": 0.3,
+  "arousal": 0.4,
+  "tension": 0.2,
+  "function": "setup",
+  "feel": "The listener feels focused and oriented, ready to follow the roadmap.",
+  "hits": [],
+  "voice": {
+   "note": "Organized, laying out the plan clearly, like a teacher outlining a lesson.",
+   "pace": "easy",
+   "energy": 0.5,
+   "lines": [
+    {
+     "say": "Here's the road.",
+     "how": "brisk"
+    },
+    {
+     "say": "Raw new and delete, and the three bugs they cause.",
+     "how": "listing"
+    },
+    {
+     "say": "Then destructors, which clean up for you.",
+     "how": "slightly warmer"
+    },
+    {
+     "say": "Then unique pointer, then move, then the rule of zero, and a sneaky one about vector that interviewers love.",
+     "how": "with a hint of mischief on 'sneaky'"
+    }
+   ],
+   "lost_words": [],
+   "spoken": "Here's the road. Raw new and delete, and the three bugs they cause. Then destructors, which clean up for you. Then unique pointer, then move, then the rule of zero, and a sneaky one about vector that interviewers love.",
+   "spoken_why": ""
+  },
+  "music": {
+   "theme": null,
+   "use": "absent",
+   "texture": "silence",
+   "dynamic": "pp",
+   "motion": "still",
+   "harmony": "stable",
+   "note": "Music drops out to give the roadmap full attention."
+  },
+  "effects": [],
+  "air": "quiet, focused room",
+  "chapter": "intro",
+  "text": "Here's the road. Raw new and delete, and the three bugs they cause. Then destructors, which clean up for you. Then unique pointer, then move, then the rule of zero, and a sneaky one about vector that interviewers love."
+ },
+ "c1-owner": {
+  "id": "c1-owner",
+  "emotion": "focus",
+  "toward": "focus",
+  "valence": 0.0,
+  "arousal": 0.3,
+  "tension": 0.2,
+  "function": "setup",
+  "feel": "The listener feels the weight of a simple rule: ownership is a responsibility with exact terms.",
+  "hits": [
+   {
+    "quote": "Exactly once",
+    "kind": "land",
+    "strength": 0.6,
+    "why": "the rule lands",
+    "word": 26
+   },
+   {
+    "quote": "Not twice. Not zero times. Once.",
+    "kind": "land",
+    "strength": 0.8,
+    "why": "finality",
+    "word": 37
+   }
+  ],
+  "voice": {
+   "note": "Teacher is calm and precise, speaking to a student who needs to understand the stakes. Wants the listener to internalize the rule.",
+   "pace": "slow",
+   "energy": 0.4,
+   "lines": [
+    {
+     "say": "First, what owning means.",
+     "how": "leaning in, deliberate"
+    },
+    {
+     "say": "When you write a new int holding five, four bytes appear on the heap.",
+     "how": "clear, explanatory"
+    },
+    {
+     "say": "Somebody must give them back with delete. Exactly once.",
+     "how": "emphasizing 'exactly once'"
+    },
+    {
+     "say": "That somebody is the owner.",
+     "how": "defining, final"
+    },
+    {
+     "say": "Not twice. Not zero times. Once.",
+     "how": "slow, each word separate"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_owner",
+   "use": "hint",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "still",
+   "harmony": "stable",
+   "note": "A single low piano note, warm and inevitable, under the rule."
+  },
+  "effects": [],
+  "air": "quiet room, faint hum",
+  "chapter": "c1",
+  "text": "First, what owning means. When you write a new int holding five, four bytes appear on the heap. Somebody must give them back with delete. Exactly once. That somebody is the owner. Not twice. Not zero times. Once."
+ },
+ "c1-three-bugs": {
+  "id": "c1-three-bugs",
+  "emotion": "unease",
+  "toward": "dread",
+  "valence": -0.3,
+  "arousal": 0.4,
+  "tension": 0.5,
+  "function": "question",
+  "feel": "The listener feels a chill as the three failure modes are named, each a potential disaster.",
+  "hits": [
+   {
+    "quote": "exactly three ways",
+    "kind": "sting",
+    "strength": 0.7,
+    "why": "ominous count",
+    "word": 5
+   },
+   {
+    "quote": "on real runs",
+    "kind": "drop",
+    "strength": 0.6,
+    "why": "promise of evidence",
+    "word": 30
+   }
+  ],
+  "voice": {
+   "note": "Teacher is serious, almost warning, making eye contact. Wants the listener to feel the danger.",
+   "pace": "easy",
+   "energy": 0.5,
+   "lines": [
+    {
+     "say": "So there are exactly three ways to get this wrong.",
+     "how": "leaning in, counting on fingers"
+    },
+    {
+     "say": "Delete it zero times. Delete it twice. Or use it after you deleted it.",
+     "how": "listing, each with weight"
+    },
+    {
+     "say": "Let's watch all three, on real runs.",
+     "how": "inviting, slightly ominous"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_two_arrows",
+   "use": "hint",
+   "texture": "solo",
+   "dynamic": "mp",
+   "motion": "pulse",
+   "harmony": "clouded",
+   "note": "Low cello starts a slow, repeating figure, like a ticking clock."
+  },
+  "effects": [],
+  "air": "room tone, slight tension",
+  "chapter": "c1",
+  "text": "So there are exactly three ways to get this wrong. Delete it zero times. Delete it twice. Or use it after you deleted it. Let's watch all three, on real runs."
+ },
+ "c1-leak-code": {
+  "id": "c1-leak-code",
+  "emotion": "curiosity",
+  "toward": "curiosity",
+  "valence": 0.0,
+  "arousal": 0.3,
+  "tension": 0.3,
+  "function": "build",
+  "feel": "The listener follows the code step by step, sensing something is being lost.",
+  "hits": [],
+  "voice": {
+   "note": "Teacher is methodical, walking through code as if pointing at a whiteboard. Wants the listener to track the pointer.",
+   "pace": "easy",
+   "energy": 0.4,
+   "lines": [
+    {
+     "say": "Zero times first.",
+     "how": "brisk, starting"
+    },
+    {
+     "say": "A function called make returns a new int holding forty two.",
+     "how": "clear, explanatory"
+    },
+    {
+     "say": "In main, I make a pointer a and set it to what make returns.",
+     "how": "step by step"
+    },
+    {
+     "say": "We print it.",
+     "how": "simple"
+    },
+    {
+     "say": "Then I call make again and overwrite pointer a.",
+     "how": "slight emphasis on 'overwrite'"
+    },
+    {
+     "say": "Now pointer a points at the second int.",
+     "how": "matter-of-fact"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_two_arrows",
+   "use": "develop",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "pulse",
+   "harmony": "open",
+   "note": "Cello continues its figure, slightly more insistent."
+  },
+  "effects": [],
+  "air": "quiet, focused",
+  "chapter": "c1",
+  "text": "Zero times first. A function called make returns a new int holding forty two. In main, I make a pointer a and set it to what make returns. We print it. Then I call make again and overwrite pointer a. Now pointer a points at the second int."
+ },
+ "c1-leak-run": {
+  "id": "c1-leak-run",
+  "emotion": "unease",
+  "toward": "dread",
+  "valence": -0.5,
+  "arousal": 0.5,
+  "tension": 0.6,
+  "function": "reveal",
+  "feel": "The listener feels the silent leak, a bug that hides until the sanitizer speaks.",
+  "hits": [
+   {
+    "quote": "detected memory leaks",
+    "kind": "sting",
+    "strength": 0.8,
+    "why": "the reveal",
+    "word": 24
+   },
+   {
+    "quote": "Nobody can ever give it back",
+    "kind": "land",
+    "strength": 0.7,
+    "why": "finality",
+    "word": 42
+   }
+  ],
+  "voice": {
+   "note": "Teacher is almost surprised, then firm, showing the sanitizer's verdict. Wants the listener to feel the permanence of the loss.",
+   "pace": "easy",
+   "energy": 0.5,
+   "lines": [
+    {
+     "say": "The program prints got forty two, twice, and exits happily.",
+     "how": "light, almost cheerful"
+    },
+    {
+     "say": "Nothing crashes.",
+     "how": "flat"
+    },
+    {
+     "say": "But run it with the address sanitizer, and it says: detected memory leaks.",
+     "how": "leaning in, serious"
+    },
+    {
+     "say": "Four bytes, in one allocation.",
+     "how": "precise"
+    },
+    {
+     "say": "Nothing points at the first int anymore.",
+     "how": "slow, final"
+    },
+    {
+     "say": "Nobody can ever give it back.",
+     "how": "almost a whisper"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_two_arrows",
+   "use": "develop",
+   "texture": "solo",
+   "dynamic": "mp",
+   "motion": "pulse",
+   "harmony": "clouded",
+   "note": "Cello figure grows slightly louder, more dissonant."
+  },
+  "effects": [
+   {
+    "quote": "detected memory leaks",
+    "sound": "a soft, low beep from a machine",
+    "why": "sanitizer alert",
+    "word": 22
+   }
+  ],
+  "air": "sterile, clinical",
+  "chapter": "c1",
+  "text": "The program prints got forty two, twice, and exits happily. Nothing crashes. But run it with the address sanitizer, and it says: detected memory leaks. Four bytes, in one allocation. Nothing points at the first int anymore. Nobody can ever give it back."
+ },
+ "c1-uaf-code": {
+  "id": "c1-uaf-code",
+  "emotion": "tension",
+  "toward": "tension",
+  "valence": -0.4,
+  "arousal": 0.4,
+  "tension": 0.7,
+  "function": "build",
+  "feel": "The listener feels the danger of reading memory that's been given back, a violation.",
+  "hits": [],
+  "voice": {
+   "note": "Teacher is deliberate, almost cautious, walking through dangerous code. Wants the listener to anticipate the crash.",
+   "pace": "slow",
+   "energy": 0.4,
+   "lines": [
+    {
+     "say": "Use after free.",
+     "how": "flat, naming the bug"
+    },
+    {
+     "say": "I make a pointer p to a new int holding seven.",
+     "how": "clear"
+    },
+    {
+     "say": "Then I delete p.",
+     "how": "slight pause before 'delete'"
+    },
+    {
+     "say": "Then we print what p points at.",
+     "how": "leaning in"
+    },
+    {
+     "say": "We read memory we already gave back.",
+     "how": "slow, ominous"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_two_arrows",
+   "use": "develop",
+   "texture": "solo",
+   "dynamic": "mf",
+   "motion": "pulse",
+   "harmony": "suspended",
+   "note": "Cello figure becomes more agitated, higher register."
+  },
+  "effects": [],
+  "air": "quiet, tense",
+  "chapter": "c1",
+  "text": "Use after free. I make a pointer p to a new int holding seven. Then I delete p. Then we print what p points at. We read memory we already gave back."
+ },
+ "c1-uaf-run": {
+  "id": "c1-uaf-run",
+  "emotion": "dread",
+  "toward": "dread",
+  "valence": -0.6,
+  "arousal": 0.6,
+  "tension": 0.8,
+  "function": "reveal",
+  "feel": "The listener feels the horror of a bug that runs silently, unpredictable.",
+  "hits": [
+   {
+    "quote": "heap use after free",
+    "kind": "sting",
+    "strength": 0.9,
+    "why": "the diagnosis",
+    "word": 21
+   },
+   {
+    "quote": "The scariest bug is the one that runs",
+    "kind": "land",
+    "strength": 0.8,
+    "why": "the lesson",
+    "word": 35
+   }
+  ],
+  "voice": {
+   "note": "Teacher is grim, recalling a previous warning. Wants the listener to feel the unpredictability.",
+   "pace": "easy",
+   "energy": 0.6,
+   "lines": [
+    {
+     "say": "G plus plus prints a big random number.",
+     "how": "matter-of-fact"
+    },
+    {
+     "say": "Clang prints a different one.",
+     "how": "slight shrug"
+    },
+    {
+     "say": "Neither crashes.",
+     "how": "flat"
+    },
+    {
+     "say": "The sanitizer says: heap use after free, at line five.",
+     "how": "serious, precise"
+    },
+    {
+     "say": "Remember last episode?",
+     "how": "leaning in, conspiratorial"
+    },
+    {
+     "say": "The scariest bug is the one that runs.",
+     "how": "slow, emphatic"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_two_arrows",
+   "use": "develop",
+   "texture": "solo",
+   "dynamic": "f",
+   "motion": "pulse",
+   "harmony": "clouded",
+   "note": "Cello reaches a peak of dissonance, then holds."
+  },
+  "effects": [
+   {
+    "quote": "heap use after free",
+    "sound": "a short, sharp beep",
+    "why": "sanitizer alert",
+    "word": 18
+   }
+  ],
+  "air": "sterile, tense",
+  "chapter": "c1",
+  "text": "G plus plus prints a big random number. Clang prints a different one. Neither crashes. The sanitizer says: heap use after free, at line five. Remember last episode? The scariest bug is the one that runs."
+ },
+ "c1-double-free": {
+  "id": "c1-double-free",
+  "emotion": "shock",
+  "toward": "shock",
+  "valence": -0.7,
+  "arousal": 0.7,
+  "tension": 0.9,
+  "function": "turn",
+  "feel": "The listener feels the abrupt crash of a double free, the cold open made real.",
+  "hits": [
+   {
+    "quote": "double free detected",
+    "kind": "sting",
+    "strength": 1.0,
+    "why": "the crash",
+    "word": 20
+   },
+   {
+    "quote": "Aborted",
+    "kind": "drop",
+    "strength": 0.9,
+    "why": "finality",
+    "word": 21
+   }
+  ],
+  "voice": {
+   "note": "Teacher is stark, delivering the verdict. Wants the listener to feel the abrupt end.",
+   "pace": "slow",
+   "energy": 0.7,
+   "lines": [
+    {
+     "say": "And twice is our cold open.",
+     "how": "reminding, serious"
+    },
+    {
+     "say": "Two pointers, one int, two deletes.",
+     "how": "counting, each word separate"
+    },
+    {
+     "say": "The C library catches it: free, double free detected.",
+     "how": "flat, then emphatic"
+    },
+    {
+     "say": "Aborted.",
+     "how": "final, almost a whisper"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_two_arrows",
+   "use": "twist",
+   "texture": "full",
+   "dynamic": "ff",
+   "motion": "driving",
+   "harmony": "suspended",
+   "note": "Full orchestra hits a dissonant chord on 'double free detected', then cuts to silence on 'Aborted'."
+  },
+  "effects": [
+   {
+    "quote": "Aborted",
+    "sound": "a sharp, mechanical click",
+    "why": "program termination",
+    "word": 21
+   }
+  ],
+  "air": "sudden silence",
+  "chapter": "c1",
+  "text": "And twice is our cold open. Two pointers, one int, two deletes. The C library catches it: free, double free detected. Aborted."
+ },
+ "c1-the-question": {
+  "id": "c1-the-question",
+  "emotion": "focus",
+  "toward": "resolve",
+  "valence": 0.0,
+  "arousal": 0.4,
+  "tension": 0.3,
+  "function": "reflect",
+  "feel": "The listener feels the pattern click: all three bugs share one root, and a solution is coming.",
+  "hits": [
+   {
+    "quote": "Nobody wrote down who owns the memory",
+    "kind": "land",
+    "strength": 0.7,
+    "why": "the insight",
+    "word": 13
+   },
+   {
+    "quote": "objects whose whole job is to own",
+    "kind": "lift",
+    "strength": 0.6,
+    "why": "hope",
+    "word": 35
+   }
+  ],
+  "voice": {
+   "note": "Teacher is reflective, then hopeful, leading to the next chapter. Wants the listener to see the common thread.",
+   "pace": "easy",
+   "energy": 0.5,
+   "lines": [
+    {
+     "say": "Notice all three are the same mistake.",
+     "how": "leaning in, confiding"
+    },
+    {
+     "say": "Nobody wrote down who owns the memory.",
+     "how": "slow, emphatic"
+    },
+    {
+     "say": "A raw pointer doesn't say.",
+     "how": "flat"
+    },
+    {
+     "say": "The pointer is just a number.",
+     "how": "dismissive"
+    },
+    {
+     "say": "So C++ gives us objects whose whole job is to own.",
+     "how": "brightening, promising"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_owner",
+   "use": "hint",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "still",
+   "harmony": "resolving",
+   "note": "A single low piano note returns, warm and stable, hinting at the solution."
+  },
+  "effects": [],
+  "air": "quiet, contemplative",
+  "chapter": "c1",
+  "text": "Notice all three are the same mistake. Nobody wrote down who owns the memory. A raw pointer doesn't say. The pointer is just a number. So C++ gives us objects whose whole job is to own."
+ },
+ "c2-destructor": {
+  "id": "c2-destructor",
+  "emotion": "curiosity",
+  "toward": "relief",
+  "valence": 0.2,
+  "arousal": 0.3,
+  "tension": 0.2,
+  "function": "setup",
+  "feel": "The listener leans in, intrigued by a hidden mechanism that cleans up automatically.",
+  "hits": [
+   {
+    "quote": "the destructor",
+    "kind": "land",
+    "strength": 0.6,
+    "why": "names the key idea",
+    "word": 4
+   }
+  ],
+  "voice": {
+   "note": "Explaining a secret trick to a peer, confident and a little conspiratorial.",
+   "pace": "easy",
+   "energy": 0.4,
+   "lines": [
+    {
+     "say": "The trick is the destructor.",
+     "how": "leaning in, like sharing a secret"
+    },
+    {
+     "say": "Any type can have a function with a tilde in front of its name.",
+     "how": "clear, instructional"
+    },
+    {
+     "say": "C++ calls it automatically, the moment the object's life ends.",
+     "how": "emphasizing 'automatically'"
+    },
+    {
+     "say": "You never call it yourself.",
+     "how": "flat and final"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_owner",
+   "use": "hint",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "still",
+   "harmony": "stable",
+   "note": "A single low piano note, warm and inevitable, as if something is quietly waiting."
+  },
+  "effects": [],
+  "air": "quiet room, faint hum",
+  "chapter": "c2",
+  "text": "The trick is the destructor. Any type can have a function with a tilde in front of its name. C++ calls it automatically, the moment the object's life ends. You never call it yourself."
+ },
+ "c2-widget-code": {
+  "id": "c2-widget-code",
+  "emotion": "focus",
+  "toward": "anticipation",
+  "valence": 0.1,
+  "arousal": 0.4,
+  "tension": 0.3,
+  "function": "build",
+  "feel": "The listener follows the code example, mentally tracking the objects and their prints.",
+  "hits": [],
+  "voice": {
+   "note": "Walking through code step by step, patient and precise, as if pointing at a whiteboard.",
+   "pace": "easy",
+   "energy": 0.5,
+   "lines": [
+    {
+     "say": "A struct called Widget, with an id.",
+     "how": "matter-of-fact"
+    },
+    {
+     "say": "The constructor prints born.",
+     "how": "slight emphasis on 'born'"
+    },
+    {
+     "say": "The destructor prints dies.",
+     "how": "slight emphasis on 'dies'"
+    },
+    {
+     "say": "In main, Widget one.",
+     "how": "steady"
+    },
+    {
+     "say": "Then a block, with Widget two and Widget three inside.",
+     "how": "listing, building"
+    },
+    {
+     "say": "Then end of main.",
+     "how": "final, setting up the question"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_owner",
+   "use": "develop",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "pulse",
+   "harmony": "open",
+   "note": "Piano notes become a gentle, expectant pulse, like a countdown."
+  },
+  "effects": [],
+  "air": "same quiet room",
+  "chapter": "c2",
+  "text": "A struct called Widget, with an id. The constructor prints born. The destructor prints dies. In main, Widget one. Then a block, with Widget two and Widget three inside. Then end of main."
+ },
+ "c2-predict": {
+  "id": "c2-predict",
+  "emotion": "anticipation",
+  "toward": "curiosity",
+  "valence": 0.3,
+  "arousal": 0.2,
+  "tension": 0.4,
+  "function": "question",
+  "feel": "The listener is invited to guess, a playful pause before the answer.",
+  "hits": [
+   {
+    "quote": "which one dies first",
+    "kind": "hush",
+    "strength": 0.7,
+    "why": "creates suspense",
+    "word": 12
+   }
+  ],
+  "voice": {
+   "note": "Directly asking the listener, playful and challenging, like a quizmaster.",
+   "pace": "slow",
+   "energy": 0.3,
+   "lines": [
+    {
+     "say": "Before I run it.",
+     "how": "conspiratorial"
+    },
+    {
+     "say": "When the inner block closes, which one dies first?",
+     "how": "leaning in, expectant"
+    },
+    {
+     "say": "Two, or three?",
+     "how": "almost a whisper, letting the question hang"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_owner",
+   "use": "hint",
+   "texture": "silence",
+   "dynamic": "pp",
+   "motion": "still",
+   "harmony": "suspended",
+   "note": "Hold everything; let the question sit in silence."
+  },
+  "effects": [],
+  "air": "room tone, very quiet",
+  "chapter": "c2",
+  "text": "Before I run it. When the inner block closes, which one dies first? Two, or three? ..."
+ },
+ "c2-run": {
+  "id": "c2-run",
+  "emotion": "relief",
+  "toward": "delight",
+  "valence": 0.6,
+  "arousal": 0.5,
+  "tension": 0.1,
+  "function": "reveal",
+  "feel": "The listener sees the output and feels a satisfying click as the order is revealed.",
+  "hits": [
+   {
+    "quote": "Reverse order",
+    "kind": "land",
+    "strength": 0.8,
+    "why": "the answer lands",
+    "word": 20
+   }
+  ],
+  "voice": {
+   "note": "Reading the output with growing satisfaction, like revealing a magic trick.",
+   "pace": "brisk",
+   "energy": 0.6,
+   "lines": [
+    {
+     "say": "Here's the terminal.",
+     "how": "brisk, moving on"
+    },
+    {
+     "say": "One born, two born, three born, end of inner block.",
+     "how": "reading output, rhythmic"
+    },
+    {
+     "say": "Then three dies.",
+     "how": "slight pause before 'three'"
+    },
+    {
+     "say": "Then two dies.",
+     "how": "slight pause before 'two'"
+    },
+    {
+     "say": "Reverse order. Last in, first out.",
+     "how": "emphasizing the pattern"
+    },
+    {
+     "say": "Then end of main, and one dies last.",
+     "how": "concluding, satisfied"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_owner",
+   "use": "state",
+   "texture": "solo",
+   "dynamic": "mp",
+   "motion": "flowing",
+   "harmony": "resolving",
+   "note": "Piano plays a gentle descending line, mirroring the reverse order, warm and reassuring."
+  },
+  "effects": [
+   {
+    "quote": "Here's the terminal",
+    "sound": "soft keyboard click",
+    "why": "grounds the reveal",
+    "word": 0
+   }
+  ],
+  "air": "same room, maybe a faint computer hum",
+  "chapter": "c2",
+  "text": "Here's the terminal. One born, two born, three born, end of inner block. Then three dies. Then two dies. Reverse order. Last in, first out. Then end of main, and one dies last."
+ },
+ "c2-frame": {
+  "id": "c2-frame",
+  "emotion": "warmth",
+  "toward": "resolve",
+  "valence": 0.7,
+  "arousal": 0.4,
+  "tension": 0.2,
+  "function": "payoff",
+  "feel": "The listener feels the reliability of the mechanism, a warm blanket of guaranteed cleanup.",
+  "hits": [
+   {
+    "quote": "Guaranteed",
+    "kind": "land",
+    "strength": 0.7,
+    "why": "emphasis on certainty",
+    "word": 26
+   }
+  ],
+  "voice": {
+   "note": "Explaining the underlying principle with quiet confidence, like a mentor.",
+   "pace": "easy",
+   "energy": 0.5,
+   "lines": [
+    {
+     "say": "That's the stack frame from episode zero, doing the cleaning.",
+     "how": "connecting back, warm"
+    },
+    {
+     "say": "When a block's frame goes away, every object in it gets its destructor called, newest first.",
+     "how": "clear, steady"
+    },
+    {
+     "say": "Guaranteed.",
+     "how": "flat and final, with weight"
+    },
+    {
+     "say": "Even if an exception flies through.",
+     "how": "slightly raised eyebrows, impressed"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_owner",
+   "use": "develop",
+   "texture": "chamber",
+   "dynamic": "mp",
+   "motion": "flowing",
+   "harmony": "stable",
+   "note": "Piano joined by soft strings, a warm, settled chord that feels like a safety net."
+  },
+  "effects": [],
+  "air": "room tone, calm",
+  "chapter": "c2",
+  "text": "That's the stack frame from episode zero, doing the cleaning. When a block's frame goes away, every object in it gets its destructor called, newest first. Guaranteed. Even if an exception flies through."
+ },
+ "c2-raii": {
+  "id": "c2-raii",
+  "emotion": "resolve",
+  "toward": "calm",
+  "valence": 0.8,
+  "arousal": 0.3,
+  "tension": 0.1,
+  "function": "reflect",
+  "feel": "The listener grasps the big idea and feels a sense of mastery and calm.",
+  "hits": [
+   {
+    "quote": "tie every resource to an object",
+    "kind": "lift",
+    "strength": 0.6,
+    "why": "the principle lands",
+    "word": 26
+   }
+  ],
+  "voice": {
+   "note": "Summing up with the authority of someone who has seen the pattern everywhere.",
+   "pace": "easy",
+   "energy": 0.4,
+   "lines": [
+    {
+     "say": "So here's the big idea, and it has an ugly name.",
+     "how": "slightly amused"
+    },
+    {
+     "say": "R A I I. Resource acquisition is initialization.",
+     "how": "spelling it out, deliberate"
+    },
+    {
+     "say": "Said simply: tie every resource to an object.",
+     "how": "emphasizing 'tie'"
+    },
+    {
+     "say": "When the object dies, the resource goes back.",
+     "how": "matter-of-fact"
+    },
+    {
+     "say": "Memory, files, locks, all of it.",
+     "how": "listing, with finality"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_owner",
+   "use": "state",
+   "texture": "chamber",
+   "dynamic": "p",
+   "motion": "still",
+   "harmony": "resolving",
+   "note": "A single sustained piano note with soft string pad, fading to silence, leaving a calm."
+  },
+  "effects": [],
+  "air": "room tone, very quiet, maybe a distant clock tick",
+  "chapter": "c2",
+  "text": "So here's the big idea, and it has an ugly name. R A I I. Resource acquisition is initialization. Said simply: tie every resource to an object. When the object dies, the resource goes back. Memory, files, locks, all of it."
+ },
+ "c3-unique-intro": {
+  "id": "c3-unique-intro",
+  "emotion": "relief",
+  "toward": "focus",
+  "valence": 0.6,
+  "arousal": 0.35,
+  "tension": 0.2,
+  "function": "setup",
+  "feel": "The listener hears that something else will do the cleanup, and the weight of the cold open starts to lift.",
+  "hits": [
+   {
+    "quote": "Exactly once. Automatically.",
+    "kind": "land",
+    "strength": 0.6,
+    "why": "the promise lands",
+    "word": 33
+   }
+  ],
+  "voice": {
+   "note": "Talking to a room of people who have been burned by manual delete; wants them to trust the object, not the programmer.",
+   "pace": "easy",
+   "energy": 0.45,
+   "lines": [
+    {
+     "say": "A unique pointer is R A I I for one heap allocation.",
+     "how": "plain, setting the term down"
+    },
+    {
+     "say": "It holds the pointer, and its destructor calls delete.",
+     "how": "measured, one hand on each half"
+    },
+    {
+     "say": "So when the unique pointer dies, the memory goes back.",
+     "how": "leaning in slightly"
+    },
+    {
+     "say": "Exactly once.",
+     "how": "flat and final"
+    },
+    {
+     "say": "Automatically.",
+     "how": "almost a whisper, satisfied"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_owner",
+   "use": "state",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "flowing",
+   "harmony": "stable",
+   "note": "Single low piano notes, one per clause, settling like a hand closing a lid."
+  },
+  "effects": [],
+  "air": "quiet room, faint whiteboard marker squeak",
+  "chapter": "c3",
+  "text": "A unique pointer is R A I I for one heap allocation. It holds the pointer, and its destructor calls delete. So when the unique pointer dies, the memory goes back. Exactly once. Automatically."
+ },
+ "c3-sizeof-predict": {
+  "id": "c3-sizeof-predict",
+  "emotion": "curiosity",
+  "toward": "anticipation",
+  "valence": 0.3,
+  "arousal": 0.4,
+  "tension": 0.25,
+  "function": "question",
+  "feel": "The listener is invited to guess and feels the small suspense of being wrong or right.",
+  "hits": [],
+  "voice": {
+   "note": "Turning to the listener directly, conspiratorial, giving them a beat to answer.",
+   "pace": "easy",
+   "energy": 0.4,
+   "lines": [
+    {
+     "say": "Quick guess.",
+     "how": "offhand, eyebrows up"
+    },
+    {
+     "say": "A unique pointer to an int.",
+     "how": "clear"
+    },
+    {
+     "say": "How many bytes is it, sitting on the stack?",
+     "how": "leaning in, waiting"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_owner",
+   "use": "hint",
+   "texture": "silence",
+   "dynamic": "pp",
+   "motion": "still",
+   "harmony": "suspended",
+   "note": "Let the question hang in silence; one piano note only after the pause."
+  },
+  "effects": [],
+  "air": "the room holds its breath",
+  "chapter": "c3",
+  "text": "Quick guess. A unique pointer to an int. How many bytes is it, sitting on the stack? ..."
+ },
+ "c3-sizeof-run": {
+  "id": "c3-sizeof-run",
+  "emotion": "delight",
+  "toward": "wonder",
+  "valence": 0.75,
+  "arousal": 0.55,
+  "tension": 0.1,
+  "function": "reveal",
+  "feel": "The listener feels the pleasant shock that safety is free, that the rule costs nothing.",
+  "hits": [
+   {
+    "quote": "All that safety costs zero bytes.",
+    "kind": "lift",
+    "strength": 0.7,
+    "why": "the punchline of the guess",
+    "word": 24
+   }
+  ],
+  "voice": {
+   "note": "Delivering the answer like a small gift, savoring the number.",
+   "pace": "brisk",
+   "energy": 0.6,
+   "lines": [
+    {
+     "say": "Eight.",
+     "how": "crisp, dropping it"
+    },
+    {
+     "say": "Exactly the same as a raw pointer.",
+     "how": "matter of fact"
+    },
+    {
+     "say": "The run prints: unique pointer, eight bytes. Raw pointer, eight bytes.",
+     "how": "reading off, even"
+    },
+    {
+     "say": "All that safety costs zero bytes.",
+     "how": "smiling, leaning back"
+    },
+    {
+     "say": "It's the same pointer, with a rule attached.",
+     "how": "warm, closing"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_owner",
+   "use": "develop",
+   "texture": "solo",
+   "dynamic": "mp",
+   "motion": "flowing",
+   "harmony": "bright",
+   "note": "Piano opens into a small bright figure, still solo, no orchestra yet."
+  },
+  "effects": [],
+  "air": "quiet room",
+  "chapter": "c3",
+  "text": "Eight. Exactly the same as a raw pointer. The run prints: unique pointer, eight bytes. Raw pointer, eight bytes. All that safety costs zero bytes. It's the same pointer, with a rule attached."
+ },
+ "c3-no-copy": {
+  "id": "c3-no-copy",
+  "emotion": "tension",
+  "toward": "unease",
+  "valence": -0.2,
+  "arousal": 0.5,
+  "tension": 0.55,
+  "function": "turn",
+  "feel": "The listener feels the door close: the compiler refuses, and the refusal is deliberate.",
+  "hits": [
+   {
+    "quote": "It was deleted on purpose.",
+    "kind": "sting",
+    "strength": 0.65,
+    "why": "the refusal is intentional",
+    "word": 47
+   }
+  ],
+  "voice": {
+   "note": "Now the teacher is the compiler's ally, explaining a rule that protects the listener.",
+   "pace": "easy",
+   "energy": 0.5,
+   "lines": [
+    {
+     "say": "The rule is: one owner.",
+     "how": "flat, firm"
+    },
+    {
+     "say": "So a copy is forbidden.",
+     "how": "matter of fact"
+    },
+    {
+     "say": "Back to the cold open.",
+     "how": "pointing back"
+    },
+    {
+     "say": "We try to build unique pointer q from pointer p.",
+     "how": "slow, walking through it"
+    },
+    {
+     "say": "And G plus plus says: use of deleted function, and then the name of unique pointer's copy constructor.",
+     "how": "reading the error, level"
+    },
+    {
+     "say": "It was deleted on purpose.",
+     "how": "quiet, almost a warning"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_two_arrows",
+   "use": "hint",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "pulse",
+   "harmony": "clouded",
+   "note": "Low cello creeps back under the error message, a slow tick."
+  },
+  "effects": [
+   {
+    "quote": "use of deleted function",
+    "sound": "a dry keyboard clack, one key",
+    "why": "the compiler's refusal",
+    "word": 30
+   }
+  ],
+  "air": "quiet room, a chair shifting",
+  "chapter": "c3",
+  "text": "The rule is: one owner. So a copy is forbidden. Back to the cold open. We try to build unique pointer q from pointer p. And G plus plus says: use of deleted function, and then the name of unique pointer's copy constructor. It was deleted on purpose."
+ },
+ "c3-read-error": {
+  "id": "c3-read-error",
+  "emotion": "focus",
+  "toward": "resolve",
+  "valence": 0.3,
+  "arousal": 0.4,
+  "tension": 0.3,
+  "function": "reflect",
+  "feel": "The listener feels the error become readable, a scary wall turned into a sentence.",
+  "hits": [
+   {
+    "quote": "read it slowly",
+    "kind": "hush",
+    "strength": 0.5,
+    "why": "the pace drops",
+    "word": 7
+   }
+  ],
+  "voice": {
+   "note": "Coaching the listener through an interview moment, calm and practical.",
+   "pace": "slow",
+   "energy": 0.4,
+   "lines": [
+    {
+     "say": "That error looks scary, but read it slowly.",
+     "how": "steady, slowing down"
+    },
+    {
+     "say": "Use of deleted function, then a copy constructor.",
+     "how": "even, parsing it"
+    },
+    {
+     "say": "Whenever you see that in your interview, think: I tried to copy something that's only allowed to move.",
+     "how": "leaning in, confidential"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_owner",
+   "use": "hint",
+   "texture": "solo",
+   "dynamic": "pp",
+   "motion": "still",
+   "harmony": "open",
+   "note": "One piano note under the word slowly, then space."
+  },
+  "effects": [],
+  "air": "quiet room",
+  "chapter": "c3",
+  "text": "That error looks scary, but read it slowly. Use of deleted function, then a copy constructor. Whenever you see that in your interview, think: I tried to copy something that's only allowed to move."
+ },
+ "c3-move-code": {
+  "id": "c3-move-code",
+  "emotion": "anticipation",
+  "toward": "mischief",
+  "valence": 0.5,
+  "arousal": 0.6,
+  "tension": 0.35,
+  "function": "build",
+  "feel": "The listener feels the sly turn coming, the handover about to happen.",
+  "hits": [],
+  "voice": {
+   "note": "Now the teacher is showing a trick, enjoying it, inviting the listener to watch closely.",
+   "pace": "brisk",
+   "energy": 0.6,
+   "lines": [
+    {
+     "say": "So how do you hand ownership to someone else?",
+     "how": "leaning in, a question"
+    },
+    {
+     "say": "I write auto q, and I initialize it with standard move of p.",
+     "how": "quick, writing"
+    },
+    {
+     "say": "Then we print where p and q point, and whether p is null.",
+     "how": "matter of fact, listing"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_handover",
+   "use": "state",
+   "texture": "solo",
+   "dynamic": "mp",
+   "motion": "driving",
+   "harmony": "open",
+   "note": "Solo violin enters with fast rising arpeggios, eager."
+  },
+  "effects": [],
+  "air": "quiet room, marker on board",
+  "chapter": "c3",
+  "text": "So how do you hand ownership to someone else? I write auto q, and I initialize it with standard move of p. Then we print where p and q point, and whether p is null."
+ },
+ "c3-move-run": {
+  "id": "c3-move-run",
+  "emotion": "triumph",
+  "toward": "delight",
+  "valence": 0.8,
+  "arousal": 0.7,
+  "tension": 0.2,
+  "function": "payoff",
+  "feel": "The listener feels the theft succeed: same address, one owner, no copy.",
+  "hits": [
+   {
+    "quote": "The pointer was handed over, not copied.",
+    "kind": "land",
+    "strength": 0.7,
+    "why": "the thesis lands",
+    "word": 34
+   },
+   {
+    "quote": "Still one owner.",
+    "kind": "lift",
+    "strength": 0.5,
+    "why": "the rule holds",
+    "word": 37
+   }
+  ],
+  "voice": {
+   "note": "Reading the run like a score, savoring each line, letting the listener see the two addresses match.",
+   "pace": "brisk",
+   "energy": 0.7,
+   "lines": [
+    {
+     "say": "First, pointer p holds an address ending in two b zero.",
+     "how": "reading off, even"
+    },
+    {
+     "say": "Then pointer q holds, ending in two b zero.",
+     "how": "pointing at the match"
+    },
+    {
+     "say": "The same int.",
+     "how": "flat, letting it land"
+    },
+    {
+     "say": "And p is now null.",
+     "how": "quick, satisfied"
+    },
+    {
+     "say": "The pointer was handed over, not copied.",
+     "how": "leaning in, emphatic"
+    },
+    {
+     "say": "Still one owner. Still one delete.",
+     "how": "flat and final"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_handover",
+   "use": "develop",
+   "texture": "strings",
+   "dynamic": "mf",
+   "motion": "driving",
+   "harmony": "bright",
+   "note": "Violin arpeggios climb and the strings join underneath, quick and clean."
+  },
+  "effects": [],
+  "air": "quiet room",
+  "chapter": "c3",
+  "text": "First, pointer p holds an address ending in two b zero. Then pointer q holds, ending in two b zero. The same int. And p is now null. The pointer was handed over, not copied. Still one owner. Still one delete."
+ },
+ "c3-who-deletes": {
+  "id": "c3-who-deletes",
+  "emotion": "calm",
+  "toward": "resolve",
+  "valence": 0.7,
+  "arousal": 0.35,
+  "tension": 0.1,
+  "function": "release",
+  "feel": "The listener feels the loop close: the double free is now unwritable, and that is a quiet comfort.",
+  "hits": [
+   {
+    "quote": "impossible to write",
+    "kind": "land",
+    "strength": 0.6,
+    "why": "the cold open is answered",
+    "word": 37
+   }
+  ],
+  "voice": {
+   "note": "Answering the cold open directly, calm and final, giving the listener the closing sentence.",
+   "pace": "easy",
+   "energy": 0.4,
+   "lines": [
+    {
+     "say": "So who owns the int now?",
+     "how": "a real question, quiet"
+    },
+    {
+     "say": "Pointer q does.",
+     "how": "flat, sure"
+    },
+    {
+     "say": "When q's frame ends, q's destructor deletes it.",
+     "how": "measured"
+    },
+    {
+     "say": "And p is empty, so its destructor does nothing.",
+     "how": "matter of fact"
+    },
+    {
+     "say": "The double free from the cold open is now impossible to write.",
+     "how": "slow, settling"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_owner",
+   "use": "state",
+   "texture": "chamber",
+   "dynamic": "p",
+   "motion": "flowing",
+   "harmony": "resolving",
+   "note": "Piano returns with the strings soft under it, a falling cadence that closes the chapter."
+  },
+  "effects": [],
+  "air": "quiet room, a breath out",
+  "chapter": "c3",
+  "text": "So who owns the int now? Pointer q does. When q's frame ends, q's destructor deletes it. And p is empty, so its destructor does nothing. The double free from the cold open is now impossible to write."
+ },
+ "c4-what-move": {
+  "id": "c4-what-move",
+  "emotion": "curiosity",
+  "toward": "playfulness",
+  "valence": 0.2,
+  "arousal": 0.4,
+  "tension": 0.3,
+  "function": "question",
+  "feel": "The listener is drawn in by the promise of a surprising answer to a simple question.",
+  "hits": [
+   {
+    "quote": "Nothing. Really.",
+    "kind": "drop",
+    "strength": 0.7,
+    "why": "sets up the twist",
+    "word": 11
+   }
+  ],
+  "voice": {
+   "note": "Like a magician about to reveal a trick, leaning in confidentially to the listener.",
+   "pace": "easy",
+   "energy": 0.5,
+   "lines": [
+    {
+     "say": "Now the confusing part.",
+     "how": "leaning in"
+    },
+    {
+     "say": "What does standard move actually do?",
+     "how": "genuine question"
+    },
+    {
+     "say": "Nothing.",
+     "how": "flat, with a pause"
+    },
+    {
+     "say": "Really. It moves nothing.",
+     "how": "almost a whisper"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_handover",
+   "use": "hint",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "still",
+   "harmony": "suspended",
+   "note": "A single violin note hangs in the air, waiting."
+  },
+  "effects": [],
+  "air": "quiet room, faint hum",
+  "chapter": "c4",
+  "text": "Now the confusing part. What does standard move actually do? ... Nothing. Really. It moves nothing."
+ },
+ "c4-cast-code": {
+  "id": "c4-cast-code",
+  "emotion": "focus",
+  "toward": "anticipation",
+  "valence": 0.1,
+  "arousal": 0.3,
+  "tension": 0.2,
+  "function": "setup",
+  "feel": "The listener follows the code step by step, waiting to see what happens.",
+  "hits": [],
+  "voice": {
+   "note": "Patient and clear, like a guide walking through a demonstration.",
+   "pace": "easy",
+   "energy": 0.4,
+   "lines": [
+    {
+     "say": "Watch.",
+     "how": "direct"
+    },
+    {
+     "say": "A string called a, holding a hundred x characters, so its bytes live on the heap.",
+     "how": "steady"
+    },
+    {
+     "say": "We print where they are.",
+     "how": "matter-of-fact"
+    },
+    {
+     "say": "Then a string reference called r, set to standard move of string a.",
+     "how": "slight emphasis on 'move'"
+    },
+    {
+     "say": "Then we print the size of string a.",
+     "how": "matter-of-fact"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_handover",
+   "use": "absent",
+   "texture": "silence",
+   "dynamic": "pp",
+   "motion": "still",
+   "harmony": "stable",
+   "note": "Let the voice carry this; no music."
+  },
+  "effects": [],
+  "air": "soft keyboard clicks",
+  "chapter": "c4",
+  "text": "Watch. A string called a, holding a hundred x characters, so its bytes live on the heap. We print where they are. Then a string reference called r, set to standard move of string a. Then we print the size of string a."
+ },
+ "c4-cast-run": {
+  "id": "c4-cast-run",
+  "emotion": "shock",
+  "toward": "curiosity",
+  "valence": 0.0,
+  "arousal": 0.6,
+  "tension": 0.5,
+  "function": "reveal",
+  "feel": "The listener is startled that nothing happened, then intrigued by the explanation.",
+  "hits": [
+   {
+    "quote": "Nothing happened.",
+    "kind": "sting",
+    "strength": 0.8,
+    "why": "surprising result",
+    "word": 13
+   }
+  ],
+  "voice": {
+   "note": "Surprised but composed, as if revealing a counterintuitive fact.",
+   "pace": "brisk",
+   "energy": 0.6,
+   "lines": [
+    {
+     "say": "After standard move, the size of string a is still one hundred.",
+     "how": "emphatic"
+    },
+    {
+     "say": "Nothing happened.",
+     "how": "with a shrug"
+    },
+    {
+     "say": "Because standard move is a cast.",
+     "how": "leaning in"
+    },
+    {
+     "say": "It just stamps a label on string a that says: I'm done with this.",
+     "how": "conspiratorial"
+    },
+    {
+     "say": "You may take its guts.",
+     "how": "almost a whisper"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_handover",
+   "use": "twist",
+   "texture": "solo",
+   "dynamic": "mp",
+   "motion": "pulse",
+   "harmony": "open",
+   "note": "A quick violin pizzicato under 'Nothing happened', then a held note."
+  },
+  "effects": [
+   {
+    "quote": "stamps a label",
+    "sound": "a soft thud of a stamp on paper",
+    "why": "marks the cast",
+    "word": 22
+   }
+  ],
+  "air": "room tone",
+  "chapter": "c4",
+  "text": "After standard move, the size of string a is still one hundred. Nothing happened. Because standard move is a cast. It just stamps a label on string a that says: I'm done with this. You may take its guts."
+ },
+ "c4-steal": {
+  "id": "c4-steal",
+  "emotion": "anticipation",
+  "toward": "delight",
+  "valence": 0.3,
+  "arousal": 0.7,
+  "tension": 0.4,
+  "function": "build",
+  "feel": "The listener senses the theft about to happen and leans forward.",
+  "hits": [
+   {
+    "quote": "Now the string's move constructor runs.",
+    "kind": "lift",
+    "strength": 0.6,
+    "why": "action begins",
+    "word": 23
+   }
+  ],
+  "voice": {
+   "note": "Eager, like narrating a heist in progress.",
+   "pace": "brisk",
+   "energy": 0.7,
+   "lines": [
+    {
+     "say": "The taking happens on the next line.",
+     "how": "leaning in"
+    },
+    {
+     "say": "A string named b, initialized with standard move of string a.",
+     "how": "quick"
+    },
+    {
+     "say": "Now the string's move constructor runs.",
+     "how": "with emphasis"
+    },
+    {
+     "say": "Now b's data ends in two b zero.",
+     "how": "pointing"
+    },
+    {
+     "say": "The same address string a had.",
+     "how": "slower"
+    },
+    {
+     "say": "And string a now has size zero.",
+     "how": "flat"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_handover",
+   "use": "develop",
+   "texture": "solo",
+   "dynamic": "mf",
+   "motion": "driving",
+   "harmony": "open",
+   "note": "Fast violin arpeggios, rising in pitch."
+  },
+  "effects": [],
+  "air": "subtle ticking clock",
+  "chapter": "c4",
+  "text": "The taking happens on the next line. A string named b, initialized with standard move of string a. Now the string's move constructor runs. Now b's data ends in two b zero. The same address string a had. And string a now has size zero."
+ },
+ "c4-steal-why": {
+  "id": "c4-steal-why",
+  "emotion": "delight",
+  "toward": "triumph",
+  "valence": 0.6,
+  "arousal": 0.8,
+  "tension": 0.3,
+  "function": "payoff",
+  "feel": "The listener enjoys the cleverness of the theft and the efficiency it brings.",
+  "hits": [
+   {
+    "quote": "a move is a theft",
+    "kind": "land",
+    "strength": 0.9,
+    "why": "core idea",
+    "word": 5
+   }
+  ],
+  "voice": {
+   "note": "Triumphant and sly, savoring the metaphor.",
+   "pace": "brisk",
+   "energy": 0.8,
+   "lines": [
+    {
+     "say": "So a move is a theft.",
+     "how": "with a grin"
+    },
+    {
+     "say": "String b takes the heap pointer out of string a, and leaves string a empty, but still valid.",
+     "how": "matter-of-fact"
+    },
+    {
+     "say": "No characters copied.",
+     "how": "emphatic"
+    },
+    {
+     "say": "Just the few slots of the handle, like the vector's twenty four bytes from last time.",
+     "how": "connecting back"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_handover",
+   "use": "develop",
+   "texture": "chamber",
+   "dynamic": "f",
+   "motion": "driving",
+   "harmony": "bright",
+   "note": "Violin and cello trade quick motifs, building excitement."
+  },
+  "effects": [],
+  "air": "none",
+  "chapter": "c4",
+  "text": "So a move is a theft. String b takes the heap pointer out of string a, and leaves string a empty, but still valid. No characters copied. Just the few slots of the handle, like the vector's twenty four bytes from last time."
+ },
+ "c4-copy-vs-move-code": {
+  "id": "c4-copy-vs-move-code",
+  "emotion": "focus",
+  "toward": "anticipation",
+  "valence": 0.2,
+  "arousal": 0.5,
+  "tension": 0.3,
+  "function": "setup",
+  "feel": "The listener prepares for a comparison, curious about the cost difference.",
+  "hits": [],
+  "voice": {
+   "note": "Clear and methodical, setting up the demonstration.",
+   "pace": "easy",
+   "energy": 0.5,
+   "lines": [
+    {
+     "say": "Same idea with a vector of a million ints.",
+     "how": "matter-of-fact"
+    },
+    {
+     "say": "Vector c is a copy of vector a.",
+     "how": "steady"
+    },
+    {
+     "say": "Vector m is a move of vector a.",
+     "how": "steady"
+    },
+    {
+     "say": "We print all three buffer addresses.",
+     "how": "matter-of-fact"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_handover",
+   "use": "absent",
+   "texture": "silence",
+   "dynamic": "pp",
+   "motion": "still",
+   "harmony": "stable",
+   "note": "Silence to focus on the code."
+  },
+  "effects": [],
+  "air": "soft keyboard clicks",
+  "chapter": "c4",
+  "text": "Same idea with a vector of a million ints. Vector c is a copy of vector a. Vector m is a move of vector a. We print all three buffer addresses."
+ },
+ "c4-copy-vs-move-run": {
+  "id": "c4-copy-vs-move-run",
+  "emotion": "triumph",
+  "toward": "delight",
+  "valence": 0.7,
+  "arousal": 0.9,
+  "tension": 0.2,
+  "function": "payoff",
+  "feel": "The listener exults in the stark contrast: copying is expensive, moving is free.",
+  "hits": [
+   {
+    "quote": "Zero bytes copied.",
+    "kind": "land",
+    "strength": 0.9,
+    "why": "key benefit",
+    "word": 38
+   },
+   {
+    "quote": "Four megabytes copied.",
+    "kind": "sting",
+    "strength": 0.7,
+    "why": "contrast",
+    "word": 24
+   }
+  ],
+  "voice": {
+   "note": "Energetic and triumphant, highlighting the contrast.",
+   "pace": "brisk",
+   "energy": 0.9,
+   "lines": [
+    {
+     "say": "Vector a's buffer ends in zero one zero.",
+     "how": "pointing"
+    },
+    {
+     "say": "The copy, vector c, got a brand new buffer, somewhere else on the heap.",
+     "how": "slower"
+    },
+    {
+     "say": "Four megabytes copied.",
+     "how": "emphatic"
+    },
+    {
+     "say": "The move, vector m, has the exact buffer vector a had.",
+     "how": "quickening"
+    },
+    {
+     "say": "Zero bytes copied.",
+     "how": "with a grin"
+    },
+    {
+     "say": "And vector a now has size zero.",
+     "how": "flat"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_handover",
+   "use": "develop",
+   "texture": "strings",
+   "dynamic": "ff",
+   "motion": "driving",
+   "harmony": "bright",
+   "note": "Full strings swell on 'Zero bytes copied', then cut off."
+  },
+  "effects": [],
+  "air": "none",
+  "chapter": "c4",
+  "text": "Vector a's buffer ends in zero one zero. The copy, vector c, got a brand new buffer, somewhere else on the heap. Four megabytes copied. The move, vector m, has the exact buffer vector a had. Zero bytes copied. And vector a now has size zero."
+ },
+ "c4-moved-from": {
+  "id": "c4-moved-from",
+  "emotion": "unease",
+  "toward": "focus",
+  "valence": -0.2,
+  "arousal": 0.4,
+  "tension": 0.6,
+  "function": "turn",
+  "feel": "The listener feels a chill of caution: the moved-from state is dangerous.",
+  "hits": [
+   {
+    "quote": "valid, but unspecified",
+    "kind": "sting",
+    "strength": 0.7,
+    "why": "warning",
+    "word": 11
+   }
+  ],
+  "voice": {
+   "note": "Serious and cautionary, like a warning.",
+   "pace": "easy",
+   "energy": 0.5,
+   "lines": [
+    {
+     "say": "One warning.",
+     "how": "serious"
+    },
+    {
+     "say": "After you move from vector a, it's valid, but unspecified.",
+     "how": "emphatic"
+    },
+    {
+     "say": "You can assign to it, or just let it die.",
+     "how": "matter-of-fact"
+    },
+    {
+     "say": "Don't read from it and expect your old data.",
+     "how": "warning"
+    },
+    {
+     "say": "In an interview bug hunt, a read after a move is a classic.",
+     "how": "leaning in"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_two_arrows",
+   "use": "hint",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "pulse",
+   "harmony": "clouded",
+   "note": "Low cello pulse, uneasy."
+  },
+  "effects": [],
+  "air": "distant clock ticking",
+  "chapter": "c4",
+  "text": "One warning. After you move from vector a, it's valid, but unspecified. You can assign to it, or just let it die. Don't read from it and expect your old data. In an interview bug hunt, a read after a move is a classic."
+ },
+ "c4-return": {
+  "id": "c4-return",
+  "emotion": "relief",
+  "toward": "calm",
+  "valence": 0.5,
+  "arousal": 0.3,
+  "tension": 0.1,
+  "function": "release",
+  "feel": "The listener feels a weight lifted: returning by value is cheap and safe.",
+  "hits": [
+   {
+    "quote": "No copy.",
+    "kind": "land",
+    "strength": 0.8,
+    "why": "reassurance",
+    "word": 30
+   }
+  ],
+  "voice": {
+   "note": "Warm and reassuring, like sharing a gift.",
+   "pace": "easy",
+   "energy": 0.4,
+   "lines": [
+    {
+     "say": "And here's a gift.",
+     "how": "warm"
+    },
+    {
+     "say": "Returning a big vector by value.",
+     "how": "matter-of-fact"
+    },
+    {
+     "say": "Inside make, the buffer ends in zero one zero.",
+     "how": "pointing"
+    },
+    {
+     "say": "In main, it ends in zero one zero.",
+     "how": "pointing"
+    },
+    {
+     "say": "Same buffer. No copy.",
+     "how": "emphatic"
+    },
+    {
+     "say": "Returning by value is cheap, so stop returning pointers just to avoid copies.",
+     "how": "advice"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_owner",
+   "use": "state",
+   "texture": "solo",
+   "dynamic": "mp",
+   "motion": "flowing",
+   "harmony": "resolving",
+   "note": "Solo piano plays a warm, resolving phrase."
+  },
+  "effects": [],
+  "air": "soft room tone",
+  "chapter": "c4",
+  "text": "And here's a gift. Returning a big vector by value. Inside make, the buffer ends in zero one zero. In main, it ends in zero one zero. Same buffer. No copy. Returning by value is cheap, so stop returning pointers just to avoid copies."
+ },
+ "c5-buffer-code": {
+  "id": "c5-buffer-code",
+  "emotion": "curiosity",
+  "toward": "unease",
+  "valence": -0.2,
+  "arousal": 0.4,
+  "tension": 0.3,
+  "function": "setup",
+  "feel": "The listener leans in, intrigued by a familiar bug that interviewers love, sensing trouble ahead.",
+  "hits": [
+   {
+    "quote": "Looks responsible, right?",
+    "kind": "sting",
+    "strength": 0.6,
+    "why": "ironic setup",
+    "word": 25
+   }
+  ],
+  "voice": {
+   "note": "Talking to a peer, sharing a war story. Slightly conspiratorial, inviting the listener to spot the flaw.",
+   "pace": "easy",
+   "energy": 0.5,
+   "lines": [
+    {
+     "say": "Now here's a bug interviewers love.",
+     "how": "leaning in, almost a smile"
+    },
+    {
+     "say": "A struct called Buffer, holding a raw char pointer.",
+     "how": "clear, deliberate"
+    },
+    {
+     "say": "The constructor calls new. The destructor calls delete.",
+     "how": "matter-of-fact"
+    },
+    {
+     "say": "Looks responsible, right?",
+     "how": "raising an eyebrow"
+    },
+    {
+     "say": "Then, Buffer b, set equal to a.",
+     "how": "dropping the bait"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_two_arrows",
+   "use": "hint",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "pulse",
+   "harmony": "open",
+   "note": "A low cello pulse starts, hinting at the ticking bug, but stays soft under the voice."
+  },
+  "effects": [
+   {
+    "quote": "calls new",
+    "sound": "soft click of a keyboard key",
+    "why": "marks allocation",
+    "word": 17
+   }
+  ],
+  "air": "quiet room, faint hum of a computer",
+  "chapter": "c5",
+  "text": "Now here's a bug interviewers love. A struct called Buffer, holding a raw char pointer. The constructor calls new. The destructor calls delete. Looks responsible, right? Then, Buffer b, set equal to a."
+ },
+ "c5-predict": {
+  "id": "c5-predict",
+  "emotion": "anticipation",
+  "toward": "tension",
+  "valence": 0.0,
+  "arousal": 0.3,
+  "tension": 0.4,
+  "function": "question",
+  "feel": "The listener pauses, invited to predict the outcome, a slight tension builds as they realize the missing piece.",
+  "hits": [],
+  "voice": {
+   "note": "Directly asking the listener, giving them space to think. Curious, not rushed.",
+   "pace": "slow",
+   "energy": 0.3,
+   "lines": [
+    {
+     "say": "So what does that copy do?",
+     "how": "genuine question, leaning back"
+    },
+    {
+     "say": "We never wrote a copy constructor.",
+     "how": "pointing out the gap"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_two_arrows",
+   "use": "state",
+   "texture": "solo",
+   "dynamic": "pp",
+   "motion": "still",
+   "harmony": "suspended",
+   "note": "Cello holds a single note, suspended, waiting for the answer."
+  },
+  "effects": [],
+  "air": "room tone, very quiet",
+  "chapter": "c5",
+  "text": "So what does that copy do? We never wrote a copy constructor. ..."
+ },
+ "c5-run": {
+  "id": "c5-run",
+  "emotion": "dread",
+  "toward": "shock",
+  "valence": -0.8,
+  "arousal": 0.7,
+  "tension": 0.9,
+  "function": "reveal",
+  "feel": "The listener feels the ground give way as the double free is exposed, a jolt of shock at the crash.",
+  "hits": [
+   {
+    "quote": "Double free. Aborted.",
+    "kind": "drop",
+    "strength": 0.9,
+    "why": "the fatal outcome",
+    "word": 50
+   }
+  ],
+  "voice": {
+   "note": "Building from explanation to grim inevitability, then landing hard on the crash. Speaking to someone who needs to see the danger.",
+   "pace": "brisk",
+   "energy": 0.8,
+   "lines": [
+    {
+     "say": "The compiler wrote one for us.",
+     "how": "flat, revealing"
+    },
+    {
+     "say": "It copies each member.",
+     "how": "steady"
+    },
+    {
+     "say": "And the member is a raw pointer, so it copies the pointer.",
+     "how": "emphasizing 'pointer'"
+    },
+    {
+     "say": "Now a's data ends in two b zero, and b's data ends in two b zero.",
+     "how": "pointing to the same spot"
+    },
+    {
+     "say": "Two owners, one buffer.",
+     "how": "grim"
+    },
+    {
+     "say": "Then main ends, both destructors run.",
+     "how": "inevitable"
+    },
+    {
+     "say": "Double free. Aborted.",
+     "how": "flat and final"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_two_arrows",
+   "use": "develop",
+   "texture": "strings",
+   "dynamic": "f",
+   "motion": "driving",
+   "harmony": "clouded",
+   "note": "Cello theme accelerates, joined by low strings, building to a sharp dissonant chord on 'Aborted'."
+  },
+  "effects": [
+   {
+    "quote": "Double free",
+    "sound": "a sharp, mechanical thud",
+    "why": "the crash",
+    "word": 48
+   }
+  ],
+  "air": "sudden silence after the crash",
+  "chapter": "c5",
+  "text": "The compiler wrote one for us. It copies each member. And the member is a raw pointer, so it copies the pointer. Now a's data ends in two b zero, and b's data ends in two b zero. Two owners, one buffer. Then main ends, both destructors run. Double free. Aborted."
+ },
+ "c5-rule-three": {
+  "id": "c5-rule-three",
+  "emotion": "focus",
+  "toward": "resolve",
+  "valence": 0.2,
+  "arousal": 0.5,
+  "tension": 0.4,
+  "function": "build",
+  "feel": "The listener straightens up, given a clear rule to follow, a sense of order emerging from the chaos.",
+  "hits": [],
+  "voice": {
+   "note": "Teacher mode, laying down the law. Confident, clear, helping the listener build a mental checklist.",
+   "pace": "easy",
+   "energy": 0.6,
+   "lines": [
+    {
+     "say": "That's the rule of three.",
+     "how": "firm"
+    },
+    {
+     "say": "If your class needs a destructor, it almost surely needs a copy constructor, and a copy assignment too.",
+     "how": "listing, deliberate"
+    },
+    {
+     "say": "Add the two move operations, and now it's the rule of five.",
+     "how": "expanding, slightly quicker"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_owner",
+   "use": "hint",
+   "texture": "solo",
+   "dynamic": "mp",
+   "motion": "flowing",
+   "harmony": "stable",
+   "note": "Piano plays a single low note, then a simple rising line, suggesting order."
+  },
+  "effects": [],
+  "air": "calm room",
+  "chapter": "c5",
+  "text": "That's the rule of three. If your class needs a destructor, it almost surely needs a copy constructor, and a copy assignment too. Add the two move operations, and now it's the rule of five."
+ },
+ "c5-rule-zero": {
+  "id": "c5-rule-zero",
+  "emotion": "relief",
+  "toward": "calm",
+  "valence": 0.7,
+  "arousal": 0.4,
+  "tension": 0.2,
+  "function": "release",
+  "feel": "The listener exhales as the simple solution appears, a weight lifted by the rule of zero.",
+  "hits": [
+   {
+    "quote": "exits clean",
+    "kind": "land",
+    "strength": 0.7,
+    "why": "resolution",
+    "word": 43
+   }
+  ],
+  "voice": {
+   "note": "Warm, reassuring, like sharing a secret that makes life easier. Speaking to a friend who's been struggling.",
+   "pace": "easy",
+   "energy": 0.5,
+   "lines": [
+    {
+     "say": "But the best answer writes none of them.",
+     "how": "leaning in, conspiratorial"
+    },
+    {
+     "say": "The rule of zero.",
+     "how": "emphasizing each word"
+    },
+    {
+     "say": "Make the member a standard string.",
+     "how": "simple, clear"
+    },
+    {
+     "say": "The string owns its bytes, and knows how to copy and move itself.",
+     "how": "explaining, confident"
+    },
+    {
+     "say": "Our run: a and b have different data addresses, and it exits clean.",
+     "how": "satisfied, final"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_owner",
+   "use": "state",
+   "texture": "chamber",
+   "dynamic": "mp",
+   "motion": "flowing",
+   "harmony": "bright",
+   "note": "Piano theme becomes warmer, joined by soft strings, resolving to a major chord on 'exits clean'."
+  },
+  "effects": [],
+  "air": "bright, open room",
+  "chapter": "c5",
+  "text": "But the best answer writes none of them. The rule of zero. Make the member a standard string. The string owns its bytes, and knows how to copy and move itself. Our run: a and b have different data addresses, and it exits clean."
+ },
+ "c5-takeaway": {
+  "id": "c5-takeaway",
+  "emotion": "resolve",
+  "toward": "warmth",
+  "valence": 0.8,
+  "arousal": 0.6,
+  "tension": 0.1,
+  "function": "payoff",
+  "feel": "The listener feels empowered, ready to adopt the habit, a warm confidence in the simple rule.",
+  "hits": [
+   {
+    "quote": "for free",
+    "kind": "lift",
+    "strength": 0.8,
+    "why": "the benefit",
+    "word": 35
+   }
+  ],
+  "voice": {
+   "note": "Encouraging, like a coach sending you off with a winning strategy. Direct, motivating.",
+   "pace": "brisk",
+   "energy": 0.7,
+   "lines": [
+    {
+     "say": "So the habit is: never own with a raw pointer.",
+     "how": "firm, instructive"
+    },
+    {
+     "say": "Own with a member that already knows how.",
+     "how": "emphasizing 'knows how'"
+    },
+    {
+     "say": "A vector, a string, a unique pointer.",
+     "how": "listing, upbeat"
+    },
+    {
+     "say": "Then your class gets correct copies, moves, and cleanup for free.",
+     "how": "triumphant, smiling"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_question",
+   "use": "hint",
+   "texture": "strings",
+   "dynamic": "mf",
+   "motion": "flowing",
+   "harmony": "resolving",
+   "note": "Strings swell with a hint of the main theme, resolving to a warm, open chord."
+  },
+  "effects": [],
+  "air": "room with a slight reverb, like a lecture hall",
+  "chapter": "c5",
+  "text": "So the habit is: never own with a raw pointer. Own with a member that already knows how. A vector, a string, a unique pointer. Then your class gets correct copies, moves, and cleanup for free."
+ },
+ "c6-setup": {
+  "id": "c6-setup",
+  "emotion": "curiosity",
+  "toward": "anticipation",
+  "valence": 0.2,
+  "arousal": 0.4,
+  "tension": 0.3,
+  "function": "setup",
+  "feel": "The listener is drawn back to a familiar problem and wonders what vector really does when it grows.",
+  "hits": [
+   {
+    "quote": "Does it copy them, or move them?",
+    "kind": "land",
+    "strength": 0.6,
+    "why": "the question lands",
+    "word": 33
+   }
+  ],
+  "voice": {
+   "note": "Talking to a curious student, reminding them of last time, setting a small trap.",
+   "pace": "easy",
+   "energy": 0.5,
+   "lines": [
+    {
+     "say": "Last one, and it's sneaky.",
+     "how": "leaning in, almost a whisper"
+    },
+    {
+     "say": "Remember vector doubling its buffer last episode?",
+     "how": "conversational"
+    },
+    {
+     "say": "When it moves to the bigger buffer, it has to bring the old elements along.",
+     "how": "clear, explanatory"
+    },
+    {
+     "say": "Does it copy them, or move them?",
+     "how": "pausing, letting the question hang"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_question",
+   "use": "hint",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "pulse",
+   "harmony": "open",
+   "note": "A single piano note repeats softly, like a question waiting for an answer."
+  },
+  "effects": [],
+  "air": "quiet room, faint hum",
+  "chapter": "c6",
+  "text": "Last one, and it's sneaky. Remember vector doubling its buffer last episode? When it moves to the bigger buffer, it has to bring the old elements along. Does it copy them, or move them?"
+ },
+ "c6-code": {
+  "id": "c6-code",
+  "emotion": "focus",
+  "toward": "anticipation",
+  "valence": 0.1,
+  "arousal": 0.5,
+  "tension": 0.4,
+  "function": "build",
+  "feel": "The listener concentrates as the two types are laid out, sensing that the difference matters.",
+  "hits": [
+   {
+    "quote": "marked no except",
+    "kind": "sting",
+    "strength": 0.5,
+    "why": "the key detail",
+    "word": 19
+   }
+  ],
+  "voice": {
+   "note": "Precise and clear, like writing code on a whiteboard, making sure every term is heard.",
+   "pace": "brisk",
+   "energy": 0.6,
+   "lines": [
+    {
+     "say": "Two types, Slow and Fast.",
+     "how": "flat, listing"
+    },
+    {
+     "say": "Both print copy or move.",
+     "how": "matter-of-fact"
+    },
+    {
+     "say": "The only difference: Fast's move constructor is marked no except. Slow's isn't.",
+     "how": "emphasizing 'no except'"
+    },
+    {
+     "say": "We fill each vector to two, then add a third, which forces a grow.",
+     "how": "building momentum"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_two_arrows",
+   "use": "develop",
+   "texture": "chamber",
+   "dynamic": "mp",
+   "motion": "pulse",
+   "harmony": "clouded",
+   "note": "Cellos and violas pulse quietly, a ticking under the explanation."
+  },
+  "effects": [],
+  "air": "whiteboard marker squeak, faint",
+  "chapter": "c6",
+  "text": "Two types, Slow and Fast. Both print copy or move. The only difference: Fast's move constructor is marked no except. Slow's isn't. We fill each vector to two, then add a third, which forces a grow."
+ },
+ "c6-run": {
+  "id": "c6-run",
+  "emotion": "focus",
+  "toward": "delight",
+  "valence": 0.6,
+  "arousal": 0.7,
+  "tension": 0.2,
+  "function": "reveal",
+  "feel": "The listener is surprised and delighted that one word changed the behavior completely.",
+  "hits": [
+   {
+    "quote": "One word changed what vector did",
+    "kind": "drop",
+    "strength": 0.8,
+    "why": "the punchline",
+    "word": 13
+   }
+  ],
+  "voice": {
+   "note": "Excited, like revealing a magic trick, sharing the surprise.",
+   "pace": "brisk",
+   "energy": 0.8,
+   "lines": [
+    {
+     "say": "Slow: copy, copy.",
+     "how": "flat, then pause"
+    },
+    {
+     "say": "Fast: move, move.",
+     "how": "with a smile"
+    },
+    {
+     "say": "Same code.",
+     "how": "leaning in"
+    },
+    {
+     "say": "One word changed what vector did.",
+     "how": "triumphant, almost a whisper"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_handover",
+   "use": "state",
+   "texture": "strings",
+   "dynamic": "f",
+   "motion": "driving",
+   "harmony": "bright",
+   "note": "Fast arpeggios in violins, a quick lift as the result lands."
+  },
+  "effects": [
+   {
+    "quote": "copy, copy",
+    "sound": "two soft clicks",
+    "why": "copying sound",
+    "word": 1
+   }
+  ],
+  "air": "room tone, slightly brighter",
+  "chapter": "c6",
+  "text": "Slow: copy, copy. Fast: move, move. Same code. One word changed what vector did.",
+  "dropped": [
+   [
+    "emotion",
+    "surprise"
+   ]
+  ]
+ },
+ "c6-why": {
+  "id": "c6-why",
+  "emotion": "resolve",
+  "toward": "calm",
+  "valence": 0.4,
+  "arousal": 0.4,
+  "tension": 0.3,
+  "function": "payoff",
+  "feel": "The listener understands the reason and feels resolved to mark move constructors no except.",
+  "hits": [
+   {
+    "quote": "Mark your move constructors no except",
+    "kind": "land",
+    "strength": 0.7,
+    "why": "the takeaway",
+    "word": 41
+   }
+  ],
+  "voice": {
+   "note": "Explaining calmly, like a teacher making sure the lesson sticks, then a firm instruction.",
+   "pace": "easy",
+   "energy": 0.5,
+   "lines": [
+    {
+     "say": "Here's why.",
+     "how": "leaning in"
+    },
+    {
+     "say": "If a move threw halfway through a grow, vector would be left with broken elements in both buffers.",
+     "how": "measured, painting the problem"
+    },
+    {
+     "say": "A copy can be undone.",
+     "how": "simple, clear"
+    },
+    {
+     "say": "So vector only moves when you promise the move can't throw.",
+     "how": "emphasizing 'promise'"
+    },
+    {
+     "say": "Mark your move constructors no except.",
+     "how": "flat and final"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_owner",
+   "use": "state",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "flowing",
+   "harmony": "resolving",
+   "note": "Solo piano plays a gentle, resolving phrase, bringing calm."
+  },
+  "effects": [],
+  "air": "quiet, settled",
+  "chapter": "c6",
+  "text": "Here's why. If a move threw halfway through a grow, vector would be left with broken elements in both buffers. A copy can be undone. So vector only moves when you promise the move can't throw. Mark your move constructors no except."
+ },
+ "c7-shared": {
+  "id": "c7-shared",
+  "emotion": "curiosity",
+  "toward": "focus",
+  "valence": 0.3,
+  "arousal": 0.4,
+  "tension": 0.3,
+  "function": "setup",
+  "feel": "The listener meets a new tool for a real need, and leans in to see how it works.",
+  "hits": [
+   {
+    "quote": "many owners",
+    "kind": "lift",
+    "strength": 0.4,
+    "why": "names the need",
+    "word": 5
+   }
+  ],
+  "voice": {
+   "note": "The teacher is pragmatic, talking to someone who has felt the pain of shared ownership. They want the listener to see this as a legitimate tool, not a toy.",
+   "pace": "easy",
+   "energy": 0.5,
+   "lines": [
+    {
+     "say": "Sometimes you genuinely need many owners.",
+     "how": "leaning in, as if confiding a real case"
+    },
+    {
+     "say": "That's shared pointer.",
+     "how": "naming it plainly, with a small nod"
+    },
+    {
+     "say": "It keeps a count.",
+     "how": "slow, emphasizing each word"
+    },
+    {
+     "say": "Make shared, count one.",
+     "how": "brisk, like a demonstration"
+    },
+    {
+     "say": "Copy it inside a block, count two.",
+     "how": "slightly faster, building the example"
+    },
+    {
+     "say": "The block ends, count one.",
+     "how": "matter-of-fact, closing the loop"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_owner",
+   "use": "hint",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "pulse",
+   "harmony": "stable",
+   "note": "A single low piano note repeats softly, like a counter ticking, to introduce the idea of a count."
+  },
+  "effects": [],
+  "air": "quiet room, faint hum of a projector",
+  "chapter": "c7",
+  "text": "Sometimes you genuinely need many owners. That's shared pointer. It keeps a count. Make shared, count one. Copy it inside a block, count two. The block ends, count one."
+ },
+ "c7-run": {
+  "id": "c7-run",
+  "emotion": "focus",
+  "toward": "relief",
+  "valence": 0.5,
+  "arousal": 0.5,
+  "tension": 0.4,
+  "function": "build",
+  "feel": "The listener follows the count down to zero and sees the cleanup happen, feeling the satisfaction of a mechanism working.",
+  "hits": [
+   {
+    "quote": "count hits zero",
+    "kind": "drop",
+    "strength": 0.6,
+    "why": "the moment of release",
+    "word": 7
+   },
+   {
+    "quote": "last owner turns off the lights",
+    "kind": "land",
+    "strength": 0.7,
+    "why": "poetic closure",
+    "word": 22
+   }
+  ],
+  "voice": {
+   "note": "The teacher is narrating a process, with a touch of drama at the death of the object. They want the listener to feel the inevitability and the neatness of it.",
+   "pace": "brisk",
+   "energy": 0.6,
+   "lines": [
+    {
+     "say": "Then we reset a.",
+     "how": "matter-of-fact, starting the action"
+    },
+    {
+     "say": "The count hits zero, and Widget dies prints, before end of main.",
+     "how": "with a slight pause before 'Widget dies', then matter-of-fact"
+    },
+    {
+     "say": "The last owner turns off the lights.",
+     "how": "slower, with a hint of finality"
+    },
+    {
+     "say": "And a shared pointer is sixteen bytes.",
+     "how": "brisk, shifting to technical fact"
+    },
+    {
+     "say": "One pointer to the object, one pointer to the count.",
+     "how": "clear, like listing items"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_owner",
+   "use": "develop",
+   "texture": "chamber",
+   "dynamic": "mp",
+   "motion": "flowing",
+   "harmony": "resolving",
+   "note": "The piano note is joined by a soft string pad that swells slightly at 'count hits zero' and then fades, mirroring the cleanup."
+  },
+  "effects": [
+   {
+    "quote": "Widget dies prints",
+    "sound": "soft click of a switch",
+    "why": "marks the moment of destruction",
+    "word": 9
+   }
+  ],
+  "air": "same quiet room, but with a faint echo as the object dies",
+  "chapter": "c7",
+  "text": "Then we reset a. The count hits zero, and Widget dies prints, before end of main. The last owner turns off the lights. And a shared pointer is sixteen bytes. One pointer to the object, one pointer to the count."
+ },
+ "c7-default": {
+  "id": "c7-default",
+  "emotion": "resolve",
+  "toward": "calm",
+  "valence": 0.6,
+  "arousal": 0.3,
+  "tension": 0.2,
+  "function": "reflect",
+  "feel": "The listener absorbs the lesson: shared ownership has a cost, and the default should be unique. A calm, measured conclusion.",
+  "hits": [
+   {
+    "quote": "That count isn't free",
+    "kind": "sting",
+    "strength": 0.5,
+    "why": "warns of hidden cost",
+    "word": 21
+   }
+  ],
+  "voice": {
+   "note": "The teacher is giving a rule of thumb, speaking from experience. They want the listener to remember this as a guideline, not a strict law.",
+   "pace": "easy",
+   "energy": 0.4,
+   "lines": [
+    {
+     "say": "So the default is the unique pointer.",
+     "how": "with a slight emphasis on 'default'"
+    },
+    {
+     "say": "Reach for a shared pointer only when ownership really is shared.",
+     "how": "leaning in, as if giving advice"
+    },
+    {
+     "say": "That count isn't free.",
+     "how": "flat and final, a warning"
+    },
+    {
+     "say": "It costs extra bytes, and every single copy updates it.",
+     "how": "matter-of-fact, listing the costs"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_question",
+   "use": "hint",
+   "texture": "strings",
+   "dynamic": "p",
+   "motion": "still",
+   "harmony": "open",
+   "note": "A soft, sustained string chord under the voice, with a solo horn hinting at the theme, to give a sense of closure and forward-looking calm."
+  },
+  "effects": [],
+  "air": "room tone settles, a sense of quiet after the lesson",
+  "chapter": "c7",
+  "text": "So the default is the unique pointer. Reach for a shared pointer only when ownership really is shared. That count isn't free. It costs extra bytes, and every single copy updates it."
+ },
+ "p-four": {
+  "id": "p-four",
+  "emotion": "focus",
+  "toward": "resolve",
+  "valence": 0.2,
+  "arousal": 0.4,
+  "tension": 0.3,
+  "function": "setup",
+  "feel": "The listener feels a shift to serious inquiry, as the fourth question is posed and ownership becomes the lens for every bug.",
+  "hits": [
+   {
+    "quote": "Who owns these bytes",
+    "kind": "land",
+    "strength": 0.7,
+    "why": "the question lands",
+    "word": 7
+   }
+  ],
+  "voice": {
+   "note": "The teacher is calm and direct, speaking to a student who is ready for the final principle. They want the listener to see ownership as the key.",
+   "pace": "easy",
+   "energy": 0.5,
+   "lines": [
+    {
+     "say": "So, the fourth question.",
+     "how": "leaning in, as if starting something important"
+    },
+    {
+     "say": "Who owns these bytes?",
+     "how": "slow and clear, letting each word land"
+    },
+    {
+     "say": "Point at any line.",
+     "how": "inviting, with a small gesture"
+    },
+    {
+     "say": "If the answer is a raw pointer, that's your bug.",
+     "how": "flat and final, like a diagnosis"
+    },
+    {
+     "say": "If it's an object, its destructor is your cleanup.",
+     "how": "steady, reassuring"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_question",
+   "use": "state",
+   "texture": "solo",
+   "dynamic": "mp",
+   "motion": "flowing",
+   "harmony": "open",
+   "note": "Solo horn states the question theme, clear and unadorned, with space around it."
+  },
+  "effects": [],
+  "air": "quiet room, faint hum of a projector",
+  "chapter": "payoff",
+  "text": "So, the fourth question. Who owns these bytes? Point at any line. If the answer is a raw pointer, that's your bug. If it's an object, its destructor is your cleanup."
+ },
+ "p-replay": {
+  "id": "p-replay",
+  "emotion": "relief",
+  "toward": "resolve",
+  "valence": 0.6,
+  "arousal": 0.5,
+  "tension": 0.2,
+  "function": "payoff",
+  "feel": "The listener feels relief and clarity as the earlier bug is replayed and solved, the danger now safely contained.",
+  "hits": [
+   {
+    "quote": "the copy doesn't compile",
+    "kind": "lift",
+    "strength": 0.6,
+    "why": "safety clicks in",
+    "word": 20
+   },
+   {
+    "quote": "exactly one destructor",
+    "kind": "land",
+    "strength": 0.7,
+    "why": "the fix lands",
+    "word": 31
+   }
+  ],
+  "voice": {
+   "note": "The teacher is recounting a story they know well, with a hint of satisfaction. They want the listener to feel the contrast between the old bug and the new safety.",
+   "pace": "brisk",
+   "energy": 0.6,
+   "lines": [
+    {
+     "say": "Back to the cold open.",
+     "how": "with a slight smile, as if returning to a familiar place"
+    },
+    {
+     "say": "Two raw pointers to one int, two deletes.",
+     "how": "matter-of-fact, ticking off the old bug"
+    },
+    {
+     "say": "With a unique pointer, the copy doesn't compile.",
+     "how": "slightly triumphant, emphasizing 'doesn't'"
+    },
+    {
+     "say": "With move, the pointer is handed over, and exactly one destructor gives the int back.",
+     "how": "warm and final, like closing a loop"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_owner",
+   "use": "develop",
+   "texture": "chamber",
+   "dynamic": "mp",
+   "motion": "flowing",
+   "harmony": "resolving",
+   "note": "Piano theme returns, now with cello support, resolving the earlier tension."
+  },
+  "effects": [],
+  "air": "same room, but warmer",
+  "chapter": "payoff",
+  "text": "Back to the cold open. Two raw pointers to one int, two deletes. With a unique pointer, the copy doesn't compile. With move, the pointer is handed over, and exactly one destructor gives the int back."
+ },
+ "p-checklist": {
+  "id": "p-checklist",
+  "emotion": "focus",
+  "toward": "resolve",
+  "valence": 0.3,
+  "arousal": 0.4,
+  "tension": 0.2,
+  "function": "reflect",
+  "feel": "The listener feels focused and equipped, as the four checks are laid out like tools for the interview.",
+  "hits": [
+   {
+    "quote": "four checks on any code",
+    "kind": "land",
+    "strength": 0.6,
+    "why": "the checklist lands",
+    "word": 7
+   }
+  ],
+  "voice": {
+   "note": "The teacher is practical and encouraging, like a coach giving a pre-game checklist. They want the listener to feel prepared.",
+   "pace": "easy",
+   "energy": 0.5,
+   "lines": [
+    {
+     "say": "For your interview, four checks on any code.",
+     "how": "direct, as if handing over a tool"
+    },
+    {
+     "say": "Who owns each heap object?",
+     "how": "counting off, clear"
+    },
+    {
+     "say": "Is anything read after a move?",
+     "how": "slightly quicker, moving through the list"
+    },
+    {
+     "say": "Does a class with a destructor also handle copies?",
+     "how": "emphasizing 'also'"
+    },
+    {
+     "say": "And are the move constructors marked no except?",
+     "how": "with a lift at the end, as if adding a final important point"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_question",
+   "use": "hint",
+   "texture": "strings",
+   "dynamic": "p",
+   "motion": "pulse",
+   "harmony": "stable",
+   "note": "Strings play a soft, rhythmic pulse under the checklist, like ticking off items."
+  },
+  "effects": [],
+  "air": "quiet, focused",
+  "chapter": "payoff",
+  "text": "For your interview, four checks on any code. Who owns each heap object? Is anything read after a move? Does a class with a destructor also handle copies? And are the move constructors marked no except?"
+ },
+ "p-answer": {
+  "id": "p-answer",
+  "emotion": "resolve",
+  "toward": "calm",
+  "valence": 0.7,
+  "arousal": 0.5,
+  "tension": 0.1,
+  "function": "payoff",
+  "feel": "The listener feels a calm mastery, as the four questions are summarized and the machine model is declared complete.",
+  "hits": [
+   {
+    "quote": "All four questions",
+    "kind": "land",
+    "strength": 0.8,
+    "why": "the summary lands",
+    "word": 10
+   },
+   {
+    "quote": "every bug today",
+    "kind": "lift",
+    "strength": 0.7,
+    "why": "ties back to the journey",
+    "word": 19
+   }
+  ],
+  "voice": {
+   "note": "The teacher is summing up with quiet confidence, speaking to a student who now sees the whole picture. They want the listener to feel the closure.",
+   "pace": "easy",
+   "energy": 0.6,
+   "lines": [
+    {
+     "say": "Where, how many, how long, and who owns.",
+     "how": "slow and deliberate, listing each with weight"
+    },
+    {
+     "say": "All four questions.",
+     "how": "with a small nod, final"
+    },
+    {
+     "say": "That's the whole machine model, and every bug today was an answer to one of them.",
+     "how": "warm and expansive, like opening a door to a larger view"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_question",
+   "use": "develop",
+   "texture": "full",
+   "dynamic": "mf",
+   "motion": "flowing",
+   "harmony": "bright",
+   "note": "Full orchestra swells gently, the question theme now in major, resolving."
+  },
+  "effects": [],
+  "air": "room opens up, a sense of space",
+  "chapter": "payoff",
+  "text": "Where, how many, how long, and who owns. All four questions. That's the whole machine model, and every bug today was an answer to one of them."
+ },
+ "p-teaser": {
+  "id": "p-teaser",
+  "emotion": "anticipation",
+  "toward": "curiosity",
+  "valence": 0.5,
+  "arousal": 0.6,
+  "tension": 0.2,
+  "function": "tease",
+  "feel": "The listener feels a spark of curiosity and anticipation for the next topic, as the speed mystery is dangled.",
+  "hits": [
+   {
+    "quote": "change the speed by ten times",
+    "kind": "sting",
+    "strength": 0.7,
+    "why": "the hook for next time",
+    "word": 19
+   }
+  ],
+  "voice": {
+   "note": "The teacher is playful and enticing, like a host hinting at a surprise. They want the listener to come back for more.",
+   "pace": "brisk",
+   "energy": 0.7,
+   "lines": [
+    {
+     "say": "Next time, we make it fast.",
+     "how": "with a grin, leaning forward"
+    },
+    {
+     "say": "Why can the order you walk an array change the speed by ten times?",
+     "how": "quick and conspiratorial, as if sharing a secret"
+    },
+    {
+     "say": "See you there.",
+     "how": "warm and inviting, a clear sign-off"
+    }
+   ],
+   "lost_words": []
+  },
+  "music": {
+   "theme": "the_handover",
+   "use": "hint",
+   "texture": "solo",
+   "dynamic": "p",
+   "motion": "pulse",
+   "harmony": "open",
+   "note": "Solo violin plays a quick, rising arpeggio hinting at the speed to come, then fades."
+  },
+  "effects": [],
+  "air": "room fades slightly, as if a door is left open",
+  "chapter": "payoff",
+  "text": "Next time, we make it fast. Why can the order you walk an array change the speed by ten times? See you there."
+ }
+}

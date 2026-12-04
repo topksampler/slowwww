@@ -1,0 +1,552 @@
+{
+ "beat_s": 0.417,
+ "flute_speaks_after_s": 0.172,
+ "beats": [
+  6.667,
+  7.208,
+  7.75,
+  8.125,
+  8.75,
+  9.167,
+  9.833,
+  11.417,
+  11.667,
+  11.958,
+  12.25,
+  19.417,
+  20.0,
+  20.875,
+  21.583,
+  21.917,
+  22.625,
+  23.042,
+  23.375,
+  24.042,
+  24.375,
+  49.167,
+  49.667,
+  53.042,
+  107.125,
+  107.667,
+  108.042,
+  108.375,
+  108.708,
+  109.042
+ ],
+ "footfalls": [
+  6.667,
+  7.208,
+  7.292,
+  7.75,
+  8.125,
+  8.25,
+  8.75,
+  9.167,
+  9.292,
+  9.833,
+  9.958,
+  11.417,
+  11.667,
+  11.958,
+  12.25,
+  19.417,
+  19.542,
+  19.583,
+  19.708,
+  19.792,
+  20.0,
+  20.875,
+  21.583,
+  21.917,
+  22.625,
+  22.667,
+  23.042,
+  23.167,
+  23.375,
+  23.5,
+  23.667,
+  23.833,
+  24.042,
+  24.125,
+  24.375,
+  24.458,
+  49.167,
+  49.292,
+  49.667,
+  49.667,
+  53.042,
+  53.208,
+  53.25,
+  53.417,
+  53.5,
+  107.125,
+  107.167,
+  107.25,
+  107.333,
+  107.667,
+  107.708,
+  108.042,
+  108.083,
+  108.375,
+  108.375,
+  108.708,
+  109.042,
+  109.042
+ ],
+ "spans": [
+  {
+   "from": 6.42,
+   "to": 10.26,
+   "footfalls": [
+    6.667,
+    7.208,
+    7.292,
+    7.75,
+    8.125,
+    8.25,
+    8.75,
+    9.167,
+    9.292,
+    9.833,
+    9.958
+   ],
+   "file": "feet-a.json"
+  },
+  {
+   "from": 11.17,
+   "to": 12.54,
+   "footfalls": [
+    11.417,
+    11.667,
+    11.958,
+    12.25
+   ],
+   "file": "feet-a.json"
+  },
+  {
+   "from": 19.17,
+   "to": 24.76,
+   "footfalls": [
+    19.417,
+    19.542,
+    19.583,
+    19.708,
+    19.792,
+    20.0,
+    20.875,
+    21.583,
+    21.917,
+    22.625,
+    22.667,
+    23.042,
+    23.167,
+    23.375,
+    23.5,
+    23.667,
+    23.833,
+    24.042,
+    24.125,
+    24.375,
+    24.458
+   ],
+   "file": "feet-c.json"
+  },
+  {
+   "from": 48.92,
+   "to": 49.97,
+   "footfalls": [
+    49.167,
+    49.292,
+    49.667,
+    49.667
+   ],
+   "file": "feet-d.json"
+  },
+  {
+   "from": 52.79,
+   "to": 53.79,
+   "footfalls": [
+    53.042,
+    53.208,
+    53.25,
+    53.417,
+    53.5
+   ],
+   "file": "feet-d.json"
+  },
+  {
+   "from": 106.88,
+   "to": 109.34,
+   "footfalls": [
+    107.125,
+    107.167,
+    107.25,
+    107.333,
+    107.667,
+    107.708,
+    108.042,
+    108.083,
+    108.375,
+    108.375,
+    108.708,
+    109.042,
+    109.042
+   ],
+   "file": "feet-g.json"
+  }
+ ],
+ "statements": [
+  {
+   "notes": "11111",
+   "why": "arrival: the tune, whole",
+   "how": "on the feet",
+   "onsets": [
+    6.667,
+    7.208,
+    7.75,
+    8.75,
+    9.833
+   ]
+  },
+  {
+   "notes": "11111",
+   "why": "along the fence, not yet a problem",
+   "how": "on the feet",
+   "onsets": [
+    19.417,
+    20.0,
+    20.583,
+    21.583,
+    22.625
+   ]
+  },
+  {
+   "notes": "11111",
+   "why": "the bush: this is what the tune is for",
+   "how": "at the pace of its walk",
+   "onsets": [
+    34.2,
+    34.617,
+    35.034,
+    35.868,
+    36.702
+   ]
+  },
+  {
+   "notes": "11011",
+   "why": "after the first shock: one note gone",
+   "how": "at the pace of its walk",
+   "onsets": [
+    52.6,
+    53.017,
+    53.434,
+    54.268,
+    55.102
+   ]
+  },
+  {
+   "notes": "10010",
+   "why": "on its back after the third: three gone",
+   "how": "at the pace of its walk",
+   "onsets": [
+    67.6,
+    68.017,
+    68.434,
+    69.268,
+    70.102
+   ]
+  },
+  {
+   "notes": "10010",
+   "why": "again, quieter",
+   "how": "at the pace of its walk",
+   "onsets": [
+    71.4,
+    71.817,
+    72.234,
+    73.068,
+    73.902
+   ]
+  },
+  {
+   "notes": "00010",
+   "why": "charred: one note left, the one that wants to fall home",
+   "how": "at the pace of its walk",
+   "onsets": [
+    104.6,
+    105.017,
+    105.434,
+    106.268,
+    107.102
+   ]
+  },
+  {
+   "notes": "11110",
+   "why": "at the bush it remembers all of it; the fire takes the last note",
+   "how": "on the feet",
+   "onsets": [
+    107.667,
+    108.042,
+    108.375,
+    109.042,
+    109.71
+   ]
+  }
+ ],
+ "played": [
+  {
+   "statement": 0,
+   "note": 0,
+   "asked": 6.571,
+   "t": 6.667,
+   "dur": 0.367,
+   "vel": 70,
+   "how": "on the feet"
+  },
+  {
+   "statement": 0,
+   "note": 1,
+   "asked": 7.109,
+   "t": 7.208,
+   "dur": 0.384,
+   "vel": 88,
+   "how": "on the feet"
+  },
+  {
+   "statement": 0,
+   "note": 2,
+   "asked": 7.57,
+   "t": 7.75,
+   "dur": 0.707,
+   "vel": 69,
+   "how": "on the feet"
+  },
+  {
+   "statement": 0,
+   "note": 3,
+   "asked": 8.565,
+   "t": 8.75,
+   "dur": 0.73,
+   "vel": 70,
+   "how": "on the feet"
+  },
+  {
+   "statement": 0,
+   "note": 4,
+   "asked": 9.542,
+   "t": 9.833,
+   "dur": 1.158,
+   "vel": 75,
+   "how": "on the feet"
+  },
+  {
+   "statement": 1,
+   "note": 0,
+   "asked": 19.319,
+   "t": 19.417,
+   "dur": 0.382,
+   "vel": 73,
+   "how": "on the feet"
+  },
+  {
+   "statement": 1,
+   "note": 1,
+   "asked": 19.9,
+   "t": 20.0,
+   "dur": 0.388,
+   "vel": 82,
+   "how": "on the feet"
+  },
+  {
+   "statement": 1,
+   "note": 2,
+   "asked": 20.405,
+   "t": 20.583,
+   "dur": 0.703,
+   "vel": 66,
+   "how": "on the feet"
+  },
+  {
+   "statement": 1,
+   "note": 3,
+   "asked": 21.405,
+   "t": 21.583,
+   "dur": 0.705,
+   "vel": 70,
+   "how": "on the feet"
+  },
+  {
+   "statement": 1,
+   "note": 4,
+   "asked": 22.3,
+   "t": 22.625,
+   "dur": 1.284,
+   "vel": 73,
+   "how": "on the feet"
+  },
+  {
+   "statement": 2,
+   "note": 0,
+   "asked": 34.096,
+   "t": 34.194,
+   "dur": 0.389,
+   "vel": 61,
+   "how": "at the pace of its walk"
+  },
+  {
+   "statement": 2,
+   "note": 1,
+   "asked": 34.5,
+   "t": 34.594,
+   "dur": 0.372,
+   "vel": 75,
+   "how": "at the pace of its walk"
+  },
+  {
+   "statement": 2,
+   "note": 2,
+   "asked": 35.037,
+   "t": 35.037,
+   "dur": 0.688,
+   "vel": 56,
+   "how": "at the pace of its walk"
+  },
+  {
+   "statement": 2,
+   "note": 3,
+   "asked": 35.691,
+   "t": 35.873,
+   "dur": 0.72,
+   "vel": 61,
+   "how": "at the pace of its walk"
+  },
+  {
+   "statement": 2,
+   "note": 4,
+   "asked": 36.399,
+   "t": 36.723,
+   "dur": 1.286,
+   "vel": 69,
+   "how": "at the pace of its walk"
+  },
+  {
+   "statement": 3,
+   "note": 0,
+   "asked": 52.505,
+   "t": 52.598,
+   "dur": 0.363,
+   "vel": 67,
+   "how": "at the pace of its walk"
+  },
+  {
+   "statement": 3,
+   "note": 1,
+   "asked": 52.919,
+   "t": 53.009,
+   "dur": 0.349,
+   "vel": 80,
+   "how": "at the pace of its walk"
+  },
+  {
+   "statement": 3,
+   "note": 3,
+   "asked": 54.097,
+   "t": 54.277,
+   "dur": 0.712,
+   "vel": 64,
+   "how": "at the pace of its walk"
+  },
+  {
+   "statement": 3,
+   "note": 4,
+   "asked": 54.809,
+   "t": 55.13,
+   "dur": 1.276,
+   "vel": 69,
+   "how": "at the pace of its walk"
+  },
+  {
+   "statement": 4,
+   "note": 0,
+   "asked": 67.498,
+   "t": 67.595,
+   "dur": 0.381,
+   "vel": 66,
+   "how": "at the pace of its walk"
+  },
+  {
+   "statement": 4,
+   "note": 3,
+   "asked": 69.104,
+   "t": 69.282,
+   "dur": 0.702,
+   "vel": 67,
+   "how": "at the pace of its walk"
+  },
+  {
+   "statement": 5,
+   "note": 0,
+   "asked": 71.307,
+   "t": 71.405,
+   "dur": 0.384,
+   "vel": 59,
+   "how": "at the pace of its walk"
+  },
+  {
+   "statement": 5,
+   "note": 3,
+   "asked": 72.902,
+   "t": 73.08,
+   "dur": 0.704,
+   "vel": 58,
+   "how": "at the pace of its walk"
+  },
+  {
+   "statement": 6,
+   "note": 3,
+   "asked": 106.082,
+   "t": 106.267,
+   "dur": 0.725,
+   "vel": 66,
+   "how": "at the pace of its walk"
+  },
+  {
+   "statement": 7,
+   "note": 0,
+   "asked": 107.585,
+   "t": 107.667,
+   "dur": 0.337,
+   "vel": 72,
+   "how": "on the feet"
+  },
+  {
+   "statement": 7,
+   "note": 1,
+   "asked": 107.972,
+   "t": 108.042,
+   "dur": 0.283,
+   "vel": 77,
+   "how": "on the feet"
+  },
+  {
+   "statement": 7,
+   "note": 2,
+   "asked": 108.208,
+   "t": 108.375,
+   "dur": 0.658,
+   "vel": 63,
+   "how": "on the feet"
+  },
+  {
+   "statement": 7,
+   "note": 3,
+   "asked": 108.866,
+   "t": 109.042,
+   "dur": 0.693,
+   "vel": 66,
+   "how": "on the feet"
+  }
+ ],
+ "lufs": -18.07,
+ "peak_db": -1.2
+}

@@ -1,0 +1,420 @@
+{
+ "facts": [
+  {
+   "id": "F01",
+   "claim": "Paper: 'Gated Delta Networks: Improving Mamba2 with Delta Rule', arXiv 2412.06464 (v3, 6 Mar 2025), published as a conference paper at ICLR 2025.",
+   "source": "source/paper.txt: 'Published as a conference paper at ICLR 2025' ... 'arXiv:2412.06464v3 [cs.CL] 6 Mar 2025'; source/nvlabs-README.md: 'booktitle={The Thirteenth International Conference on Learning Representations}, year={2025}'",
+   "check": "quoted",
+   "use": "On-screen credit and description."
+  },
+  {
+   "id": "F02",
+   "claim": "Authors and affiliations exactly: Songlin Yang (MIT CSAIL), Jan Kautz (NVIDIA), Ali Hatamizadeh (NVIDIA). Footnote: work done during Songlin Yang's internship at NVIDIA.",
+   "source": "source/paper.txt: 'Songlin Yang ∗ MIT CSAIL ... Jan Kautz NVIDIA ... Ali Hatamizadeh ⋆ NVIDIA' and footnote 'Work done during SY’s internship at NVIDIA.'",
+   "check": "quoted (header also confirmed in a fresh pdftotext of paper.pdf). Note: the asterisk footnote literally reads 'Equation contribution.' (probably a typo for 'Equal contribution'); the meaning of the ⋆ mark is not given in the text: NOT VERIFIED, do not put either mark's meaning on screen.",
+   "use": "Credits; required by the brief."
+  },
+  {
+   "id": "F03",
+   "claim": "Official code is NVlabs/GatedDeltaNet; the README recommends the flash-linear-attention (FLA) kernels as faster. No pretrained weights are released.",
+   "source": "source/nvlabs-README.md: 'FLA kernels are **faster** and also support **variable-length (varlen) training**. We **strongly recommend** using FLA' and 'Will you release the pretrained model weights? No, we only provide code implementations.'",
+   "check": "quoted",
+   "use": "Description links; avoids promising viewers downloadable models."
+  },
+  {
+   "id": "F04",
+   "claim": "The DeltaNet Explained blog series (Songlin Yang) accompanies the NeurIPS '24 paper 'Parallelizing Linear Transformers with the Delta Rule over Sequence Length' (with Bailin Wang, Yu Zhang, Yikang Shen, Yoon Kim).",
+   "source": "source/blog1.txt: 'This blog post series accompanies our NeurIPS ‘24 paper - Parallelizing Linear Transformers with the Delta Rule over Sequence Length (w/ Bailin Wang , Yu Zhang , Yikang Shen and Yoon Kim )'",
+   "check": "quoted",
+   "use": "Credit for the blog-derived intuitions (erase/write, gradient-step view)."
+  },
+  {
+   "id": "F05",
+   "claim": "Softmax attention (single head, as written in the blog): o_t = sum_{j=1..t} [exp(q_t^T k_j) / sum_{l=1..t} exp(q_t^T k_l)] v_j ; parallel form O = softmax(QK^T ⊙ M)V. Every new token must compare against all previous keys.",
+   "source": "source/blog1.txt: '\\mathbf{o_t} = \\sum_{j=1}^t \\frac{\\exp(\\mathbf{q}_t^\\top \\mathbf{k}_j)}{\\sum_{l=1}^t\\exp(\\mathbf{q}^\\top_t \\mathbf{k}_l)}\\mathbf{v}_j' and 'O = softmax(QK^T ⊙ M)V'",
+   "check": "quoted from blog1 (LaTeX). The paper itself does not write the softmax equation; it only says attention 'scales quadratically with sequence length'. The usual 1/sqrt(d) scaling is omitted in the blog formula (simplification).",
+   "use": "Chapter 1: why attention gets slower with every word."
+  },
+  {
+   "id": "F06",
+   "claim": "Self-attention scales quadratically with sequence length.",
+   "source": "source/paper.txt: 'the self-attention component scales quadratically with sequence length, leading to substantial computational demands that pose challenges for both training and inference.'",
+   "check": "quoted",
+   "use": "The opening puzzle; pair with example E07."
+  },
+  {
+   "id": "F07",
+   "claim": "Removing the KV cache: for autoregressive inference, linear attention reduces time from O(L^2 d) to O(L d^2) and space from O(L d) to O(d^2).",
+   "source": "source/blog1.txt: 'the time complexity for autoregressive inference reduces from \\(\\mathcal{O}(L^2d)\\) to \\(\\mathcal{O}(Ld^2)\\), while the space complexity improves from \\(\\mathcal{O}(Ld)\\) to \\(\\mathcal{O}(d^2)\\).'",
+   "check": "quoted (blog1); concrete numbers computed in E06",
+   "use": "The fixed-size memory payoff; d^2 vs L d is the picture."
+  },
+  {
+   "id": "F08",
+   "claim": "Linear attention update (paper notation, no normalization or feature maps): S_t = S_{t-1} + v_t k_t^T ∈ R^{d_v×d_k}, o_t = S_t q_t ∈ R^{d_v}. Write = add an outer product; read = multiply by the query.",
+   "source": "source/paper.txt §2.1: 'St = St−1 + vt kt⊺ ∈ Rdv ×dk , o t = S t qt ∈ R d v' ('when excluding normalization and query/key activations')",
+   "check": "quoted; PDF-to-text extraction mangles sub/superscripts and the transpose symbol; equation reconstructed by reading paper.txt and a fresh pdftotext extraction of paper.pdf, notation kept as in the paper; cross-checked numerically: E09 with alpha=1, beta absent reduces to this sum.",
+   "use": "Core picture: memory is a d_v×d_k matrix. Note the paper's orientation: S is values-by-keys."
+  },
+  {
+   "id": "F09",
+   "claim": "Unrolled, linear attention is attention without softmax: o_t = sum_i v_i (k_i^T q_t); matrix form O = (QK^T ⊙ M)V with causal mask M.",
+   "source": "source/paper.txt: 'ot = sum_{i=1}^t (vi ki⊺)qt = sum vi (ki⊺ qt) ∈ Rdv , O = (QK⊺ ⊙ M)V ∈ RL×dv'",
+   "check": "quoted; PDF-to-text extraction mangles sub/superscripts and the transpose symbol; equation reconstructed by reading paper.txt and a fresh pdftotext extraction of paper.pdf, notation kept as in the paper",
+   "use": "Bridge from familiar attention to the matrix memory (associativity trick, blog1 'By associativity')."
+  },
+  {
+   "id": "F10",
+   "claim": "Linear transformers act as an outer-product key-value memory whose number of storable orthogonal pairs is bounded by the dimension; beyond that 'memory collisions' are inevitable.",
+   "source": "source/paper.txt: 'the number of orthogonal key-value pairs they can store is bounded by the model’s dimensionality. When the sequence length exceeds this dimension, “memory collisions“ become inevitable, hindering exact retrieval (Schlag et al., 2021a).'",
+   "check": "quoted; illustrated in E01 and E08",
+   "use": "Chapter on why pure adding blurs memories."
+  },
+  {
+   "id": "F11",
+   "claim": "Retrieval error formula: with unit-norm keys, S k_j = v_j + sum_{i≠j} (k_i^T k_j) v_i; the second term is the retrieval error, zero only if keys are orthogonal, and d dimensions allow at most d orthogonal keys.",
+   "source": "source/blog1.txt: 'S k_j = v_j + \\underbrace{\\sum_{i\\neq j} (k_i^\\top k_j) v_i}_{retrieval error}' ... 'in a d-dimensional space, you can only have at most d orthogonal vectors.'",
+   "check": "quoted; computed in E01: error on k1 = [0.6, 2.4] = (k2·k1)·v2",
+   "use": "Exact on-screen formula for interference."
+  },
+  {
+   "id": "F12",
+   "claim": "Pull quote used by Songlin Yang: 'The enemy of memory is not time; it’s other memories.' (David Eagleman, Livewired).",
+   "source": "source/blog1.txt: 'as noted by David Eagleman in his book “Livewired: The Inside Story of the Ever-Changing Brain”, “The enemy of memory is not time; it’s other memories.”'",
+   "check": "quoted second-hand from blog1; the book itself was not checked: NOT VERIFIED against the original book",
+   "use": "Possible chapter-2 hook; attribute to Eagleman via the blog."
+  },
+  {
+   "id": "F13",
+   "claim": "Mamba2-style gated update (paper's simplified form): S_t = α_t S_{t-1} + v_t k_t^T, o_t = S_t q_t, with α_t ∈ (0,1) a data-dependent scalar decay.",
+   "source": "source/paper.txt §2.1: 'St = αt St−1 + vt kt⊺ , o t = S t qt where αt ∈ (0, 1) is a data-dependent scalar-valued decay term that varies with t' ('up to specific parameterization')",
+   "check": "quoted; PDF-to-text extraction mangles sub/superscripts and the transpose symbol; equation reconstructed by reading paper.txt and a fresh pdftotext extraction of paper.pdf, notation kept as in the paper; the paper says this is Mamba2 'up to specific parameterization'. Unrolled form o_t = sum_i (γ_t/γ_i) v_i k_i^T q_t, γ_j = prod α_i checked numerically in E09.",
+   "use": "The forgetting gate chapter."
+  },
+  {
+   "id": "F14",
+   "claim": "Mamba2's gate decays ALL key-value associations uniformly; to forget one association it must forget all equally.",
+   "source": "source/paper.txt: 'which uniformly decays all key-value associations at each time step by a dynamic ratio' and 'If the model needs to forget a specific key-value association, all key-value associations are equally forgotten, making the process less targeted and efficient.'",
+   "check": "quoted; shown in E04 (both stored reads halve)",
+   "use": "Why the gate alone is not enough."
+  },
+  {
+   "id": "F15",
+   "claim": "In the code, α is parameterized like Mamba2 and passed as a log-decay g: the state is multiplied by exp(g) each step (α_t = exp(g_t)); the layer computes it with A_log and dt_bias (softplus-style init) inside the kernel.",
+   "source": "source/naive.py: 'h = h.clone() * g[:, :, i].exp()[..., None, None]'; source/gated_deltanet.py: 'g=self.a_proj(hidden_states), ... use_gate_in_kernel=True, A_log=self.A_log, dt_bias=self.dt_bias'; source/paper.txt footnote 4: 'We use Mamba2’s parameterization for α but omit it for brevity.'",
+   "check": "quoted; exact formula inside the fused kernel (fla.ops) is not in the provided sources: NOT VERIFIED beyond 'exp(g)' in naive.py",
+   "use": "Lets the video say 'alpha is learned from the input', without inventing the exact formula."
+  },
+  {
+   "id": "F16",
+   "claim": "DeltaNet / delta rule, paper's equation: S_t = S_{t-1} − (S_{t-1}k_t) k_t^T + (β_t v_t + (1−β_t) S_{t-1}k_t) k_t^T = S_{t-1}(I − β_t k_t k_t^T) + β_t v_t k_t^T, where S_{t-1}k_t is v_t^old and the bracket is v_t^new, β_t ∈ (0,1) the 'writing strength'.",
+   "source": "source/paper.txt §2.2: 'St = St−1 − (St−1 kt ) kt⊺ + (βt vt + (1 − βt )St−1 kt )) kt⊺ = St−1 (I − βt kt kt⊺ ) + βt vt kt⊺' with underbraces 'vtold' and 'vtnew'",
+   "check": "quoted; PDF-to-text extraction mangles sub/superscripts and the transpose symbol; equation reconstructed by reading paper.txt and a fresh pdftotext extraction of paper.pdf, notation kept as in the paper; the extracted line contains an unmatched extra ')' after 'St−1 kt' which I dropped. Both sides checked equal numerically (E02/E03).",
+   "use": "Erase-then-write picture: subtract v_old k^T, add v_new k^T."
+  },
+  {
+   "id": "F17",
+   "claim": "The delta rule 'dynamically erases the value (v_t^old) associated with the current input key (k_t) and writes a new value (v_t^new), which is a linear combination of the current input value and the old value based on the “writing strength” β_t'.",
+   "source": "source/paper.txt §2.2 (same words)",
+   "check": "quoted",
+   "use": "Voice-over sentence for the delta rule."
+  },
+  {
+   "id": "F18",
+   "claim": "β_t = 0 leaves memory intact; β_t = 1 completely replaces the old associated value with the new one.",
+   "source": "source/blog1.txt: 'when \\(\\beta_t=0\\), the memory content remains intact, and when \\(\\beta_t=1\\), we completely replace the old associated value with the new one.'",
+   "check": "quoted; E02 shows beta=1 -> [0,2], beta=0.5 -> [1.5,1.5]",
+   "use": "The beta dial."
+  },
+  {
+   "id": "F19",
+   "claim": "Delta rule = predict, compare, correct: S_{t-1}k_t is the current prediction, v_t is the target, β_t is the learning rate, k_t the input.",
+   "source": "source/blog1.txt: 'β_t ∈ R acts as the learning rate, k_t ∈ R^d is the input data, v_t ∈ R^d is the target, S_{t-1} k_t ∈ R^d is our current prediction'",
+   "check": "quoted",
+   "use": "The 'predict, compare, correct' beat of the brief."
+  },
+  {
+   "id": "F20",
+   "claim": "Online-regression / one-gradient-step view: the delta rule is one step of test-time SGD on L(S_t) = ½‖S_t k_t − v_t‖²: S_{t+1} = S_t − β_t ∇L(S_t) = S_t − β_t (S_t k_t − v_t) k_t^T = S_t (I − β_t k_t k_t^T) + β_t v_t k_t^T, with β_t the (adaptive) learning rate.",
+   "source": "source/paper.txt §3.1: 'the delta rule optimizing the online regression objective L(St ) = 12 kSt kt − vt k2 via test-time stochastic gradient descent (SGD): St+1 = St − βt ∇L(St ) = St − βt (St kt − vt )kt⊺ = St (I − βt kt kt⊺ ) + βt vt kt⊺ where βt represents the (adaptive) learning rate.' Also source/blog1.txt: 'DeltaNet’s update rule can be derived by sequentially minimizing the mean squared error (MSE) ... using gradient descent'",
+   "check": "quoted; PDF-to-text extraction mangles sub/superscripts and the transpose symbol; equation reconstructed by reading paper.txt and a fresh pdftotext extraction of paper.pdf, notation kept as in the paper ('12 k...k2' is the extraction of ½‖…‖²). Verified numerically in E03 (GD step == delta rule: True; loss 6.1 -> 0 at beta=1).",
+   "use": "The 'one step of online regression' explanation; note the paper indexes this as S_t -> S_{t+1}."
+  },
+  {
+   "id": "F21",
+   "claim": "By contrast, linear attention is one gradient step on a linear (negative inner product) loss L'(S) = −⟨S k_t, v_t⟩ with learning rate 1, which just adds v_t k_t^T.",
+   "source": "source/blog1.txt: 'vanilla linear attention employs a linear loss function: L'_t(S) = -⟨S k_t, v_t⟩ ... = S_{t-1} + η_t v_t k_t^T. By setting η_t = 1, the standard linear attention update is recovered.' Also source/paper.txt Table 1 row 'LA kSt − St−1 k2F − 2hSt kt , vt i'",
+   "check": "quoted",
+   "use": "Shows the only change from linear attention to DeltaNet is the loss: 'add' vs 'correct the error'."
+  },
+  {
+   "id": "F22",
+   "claim": "With β_t=1 and ‖k_t‖₂=1, I − k_t k_t^T is a projection that erases information in the direction of k_t and preserves all other directions; eigenvalue along k_t is 1 − β_t‖k_t‖², all perpendicular directions have eigenvalue 1.",
+   "source": "source/blog3.txt: 'The eigenvalue in the direction of k_t is 1 - β_t‖k_t‖^2. All directions perpendicular to k_t have eigenvalue 1' and 'the matrix I - k_t k_t^T becomes a projection matrix that selectively erases information in the direction of k_t while preserving all other directions.'",
+   "check": "quoted; computed eigenvalues [0, 1] for k=[0.6,0.8] in E03",
+   "use": "Geometric animation: squash one direction to zero, leave the other alone."
+  },
+  {
+   "id": "F23",
+   "claim": "Keys (and queries) are L2-normalized in Gated DeltaNet for training stability; in the FLA layer this is done in the kernel.",
+   "source": "source/paper.txt §3.4: 'with L2 normalization applied to q, k for training stability'; source/gated_deltanet.py: 'use_qk_l2norm_in_kernel=True'",
+   "check": "quoted",
+   "use": "Justifies drawing keys as unit vectors in the toys."
+  },
+  {
+   "id": "F24",
+   "claim": "The delta rule is old: it goes back to Widrow et al., 1960; DeltaNet as a linear transformer comes from Schlag et al. 2021 and was made hardware-efficient by Yang et al. 2024.",
+   "source": "source/paper.txt: 'the linear Transformer with the delta rule (Widrow et al., 1960), known as DeltaNet (Schlag et al., 2021a; Yang et al., 2024b)' and 'DeltaNet received limited attention due to computational inefficiency until Yang et al. (2024b) introduced a hardware-efficient chunkwise training algorithm'",
+   "check": "quoted",
+   "use": "Historical beat; corrects 'brand-new idea' misconception."
+  },
+  {
+   "id": "F25",
+   "claim": "DeltaNet's weakness: it modifies one key-value pair at a time, so it cannot rapidly clear outdated information (e.g. context switches), and performs only moderately on real-world tasks.",
+   "source": "source/paper.txt: 'since this process only modifies a single key-value pair at a time, the model lacks the ability to rapidly clear outdated or irrelevant information, especially during context switches ... DeltaNet has been found to perform moderately on real-world tasks (Yang et al., 2024b), likely due to the absence of a robust memory-clearing mechanism.'",
+   "check": "quoted",
+   "use": "Motivates adding the gate."
+  },
+  {
+   "id": "F26",
+   "claim": "Gated delta rule, paper Eq. (10): S_t = S_{t-1}(α_t(I − β_t k_t k_t^T)) + β_t v_t k_t^T, with data-dependent α_t ∈ (0,1) controlling state decay.",
+   "source": "source/paper.txt §3.1: 'St = St−1 (αt (I − βt kt kt⊺ )) + βt vt kt⊺ (10) where the data-dependent gating term αt ∈ (0, 1) controls state decay.'",
+   "check": "quoted; PDF-to-text extraction mangles sub/superscripts and the transpose symbol; equation reconstructed by reading paper.txt and a fresh pdftotext extraction of paper.pdf, notation kept as in the paper. Cross-checked: numpy port of naive.py naive_recurrent_gated_delta_rule matches Eq. (10) to 2.2e-16 on random data (E09); the code's state h is S^T (shape [K,V]).",
+   "use": "THE equation of the episode."
+  },
+  {
+   "id": "F27",
+   "claim": "Both knobs in one rule: α_t → 0 clears memory; α_t → 1 gives the pure delta rule (targeted edits without affecting other information).",
+   "source": "source/paper.txt: 'it can promptly clear memory by setting αt → 0, while selectively updating specific content without affecting other information by setting αt → 1 (effectively switching to the pure delta rule).'",
+   "check": "quoted; demonstrated in E05",
+   "use": "Payoff line: erase-then-write plus forgetting."
+  },
+  {
+   "id": "F28",
+   "claim": "The paper's abstract framing: gating and the delta rule are complementary—gating enables rapid memory erasure, the delta rule targeted updates.",
+   "source": "source/paper.txt Abstract: 'We observe that these mechanisms are complementary—gating enables rapid memory erasure while the delta rule facilitates targeted updates.'",
+   "check": "quoted",
+   "use": "Thesis sentence."
+  },
+  {
+   "id": "F29",
+   "claim": "Gated delta rule as SGD with weight decay: the paper says α_t acts like an adaptive weight-decay term added to the test-time SGD update. Table 1 objective: ‖S_t − α_t S_{t-1}‖²_F − 2⟨S_t k_t, β_t(v_t − α_t S_{t-1} k_t)⟩.",
+   "source": "source/paper.txt: 'the gated delta rule can be viewed as incorporating an adaptive weight decay term αt into the SGD update' and Table 1 row 'Gated DeltaNet kSt − αt St−1 k2F − 2hSt kt , βt (vt − αt St−1 kt )i'",
+   "check": "quoted; PDF-to-text extraction mangles sub/superscripts and the transpose symbol; equation reconstructed by reading paper.txt and a fresh pdftotext extraction of paper.pdf, notation kept as in the paper; E09 checks S_{t-1}α(I−βkk^T)+βvk^T == αS − β(αS k − v)k^T (True). Matches naive.py order: decay first, then predict with the decayed state.",
+   "use": "Optional one-liner: 'shrink the memory a bit, then take one correction step'."
+  },
+  {
+   "id": "F30",
+   "claim": "Reference code order of operations per token (naive.py): decay state by exp(g); predict old value h^T k; v' = β(v − prediction); add k v'^T; output = q·h with q pre-scaled by 1/sqrt(d_k).",
+   "source": "source/naive.py: 'h = h.clone() * g[:, :, i].exp()[..., None, None]' / 'b_v = b_v - (h.clone() * b_k[..., None]).sum(-2)' / 'b_v = b_v * b_beta[..., None]' / 'h = h.clone() + b_k.unsqueeze(-1) * b_v.unsqueeze(-2)' / 'scale = 1 / (q.shape[-1] ** 0.5)'",
+   "check": "quoted; ported to numpy and checked against Eq. (10) (E09)",
+   "use": "Animation storyboard order: forget, predict, compare, correct, read. The 1/sqrt(d_k) scale is not in the paper equations (simplification)."
+  },
+  {
+   "id": "F31",
+   "claim": "Training uses a chunkwise parallel algorithm (WY representation + UT transform) extended to include the gates; Gated DeltaNet trains at essentially DeltaNet's throughput, slightly slower than Mamba2.",
+   "source": "source/paper.txt: 'we carefully extend their approach to incorporate the gating terms. Our extension preserves the benefits of chunkwise parallelism' and 'Gated DeltaNet achieving essentially the same throughput as DeltaNet. Both are slightly slower than Mamba2 (2-3K tokens/sec) due to their more expressive transition matrices.'",
+   "check": "quoted",
+   "use": "One sentence for 'and it trains fast on GPUs'; skip the algebra."
+  },
+  {
+   "id": "F32",
+   "claim": "Block design: Llama-style stack (token mixer + SwiGLU MLP); q,k,v via linear projection, short convolution and SiLU, L2 norm on q,k; α and β from linear projections only; output passes through normalization and gating before the output projection.",
+   "source": "source/paper.txt §3.4: 'queries, keys and values {q, k, v} are generated through linear projection, short convolution and SiLU, with L2 normalization applied to q, k for training stability. α, β use linear projection only.' and Fig. 1 caption",
+   "check": "quoted; consistent with source/gated_deltanet.py (q_conv1d/k_conv1d/v_conv1d, a_proj, b_proj, g_proj, o_norm)",
+   "use": "Optional architecture glimpse."
+  },
+  {
+   "id": "F33",
+   "claim": "FLA layer defaults: hidden_size 2048, head_dim 256, num_heads 6, expand_v 2 (value head dim 512), short conv kernel 4; about 6·hidden_size² parameters per layer. β goes through a sigmoid in the kernel; allow_neg_eigval doubles β (range (0,2)).",
+   "source": "source/gated_deltanet.py: 'hidden_size: int = 2048, expand_v: float = 2, head_dim: int = 256, num_heads: int = 6' / 'conv_size ... Default: 4' / 'each layer contains around 6*hidden_size*hidden_size parameters' / 'use_beta_sigmoid_in_kernel=True' / 'If set to `True`, the beta will be multiplied by 2.'",
+   "check": "quoted; these are library defaults, NOT the paper's experimental configuration (the paper does not list layer count/width for its 1.3B models)",
+   "use": "Used for the state size in E06."
+  },
+  {
+   "id": "F34",
+   "claim": "Hybrids: GatedDeltaNet-H1 = Gated DeltaNet + sliding window attention (SWA); GatedDeltaNet-H2 = Mamba2 + Gated DeltaNet + SWA. Sliding window size 2K, training length 4K.",
+   "source": "source/paper.txt §3.4: 'we combine linear recurrent layers with sliding window attention (SWA), resulting in GatedDeltaNet-H1. We also stack Mamba2, GatedDeltaNet and SWA, resulting in GatedDeltaNet-H2.' and §4: 'we set the training length to 4K tokens, with Samba and our hybrid models using a sliding window size of 2K.'",
+   "check": "quoted",
+   "use": "Honest note on hybrids."
+  },
+  {
+   "id": "F35",
+   "claim": "Experimental setup: baselines RetNet, HGRN2, Mamba, Mamba2, Samba, DeltaNet (plus Transformer++ in tables); all at 1.3B parameters trained on 100B tokens of FineWeb-Edu, Llama2 tokenizer (vocab 32,000).",
+   "source": "source/paper.txt §4: 'We evaluate against the following baselines: RetNet ..., HGRN2 ..., Mamba ..., Mamba2 ..., Samba ..., and DeltaNet ... all models are trained under identical conditions with 1.3B parameters on 100B tokens sampled from the FineWeb-Edu dataset' and 'All models employ the Llama2 tokenizer with a vocabulary size of 32,000.'",
+   "check": "quoted. Caveat: the text around Table 3 says 'for models with 400M and 1.3B parameters' but Table 3 as extracted shows a single set of rows; treat Table 3 as 1.3B (NOT VERIFIED which scale each row is).",
+   "use": "Context label for any result on screen: '1.3B params, 100B tokens, same data'."
+  },
+  {
+   "id": "F36",
+   "claim": "Table 3 (language modeling + zero-shot commonsense, avg accuracy / Wiki ppl): Gated DeltaNet 55.32 / 16.42; Mamba2 54.89 / 16.56; DeltaNet 52.14 / 17.71; Transformer++ 52.25 / 18.53; Samba 54.00 / 16.13; Gated DeltaNet-H1 56.40 / 16.07; Gated DeltaNet-H2 56.18 / 15.91.",
+   "source": "source/paper.txt Table 3 rows: 'Mamba2 16.56 ... 54.89', 'DeltaNet 17.71 ... 52.14', 'Gated DeltaNet 16.42 12.17 46.65 ... 55.32', 'Transformer++ 18.53 ... 52.25', 'Gated DeltaNet-H1 16.07 ... 56.40', 'Gated DeltaNet-H2 15.91 ... 56.18'",
+   "check": "quoted (numbers copied from paper.txt Table 3)",
+   "use": "Safe headline: best pure-recurrent average; hybrids higher still. Gains over Mamba2 are small (55.32 vs 54.89)."
+  },
+  {
+   "id": "F37",
+   "claim": "Table 2 (S-NIAH, 1.3B): on S-NIAH-1 at 8K, DeltaNet 98.8, Mamba2 30.4, Gated DeltaNet 91.8; on S-NIAH-2 at 4K, DeltaNet 18.6, Mamba2 56.2, Gated DeltaNet 92.2. Paper's reading: 'Decay hurts memory retention', 'Gating facilitates filtering', 'Delta rule helps memorization'.",
+   "source": "source/paper.txt Table 2 rows: 'DeltaNet 97.4 96.8 99.0 98.8 98.4 45.6 18.6 14.4 85.2 47.0 22.4', 'Mamba2 99.2 98.8 65.4 30.4 99.4 98.8 56.2 17.0 64.4 47.6 4.6', 'Gated DeltaNet 98.4 88.4 91.4 91.8 100.0 99.8 92.2 29.6 86.6 84.2 27.6'; headings 'Decay hurts memory retention.' 'Gating facilitates filtering.' 'Delta rule helps memorization.'",
+   "check": "quoted; column mapping (S-NIAH-1: 1K,2K,4K,8K; S-NIAH-2: 1K,2K,4K,8K; S-NIAH-3: 1K,2K,4K) read from the table header. Note Gated DeltaNet is not best in every cell (e.g. S-NIAH-1 2K: 88.4 vs DeltaNet 96.8; all models low at S-NIAH-2 8K, GDN 29.6).",
+   "use": "Best 'both beat either alone' evidence; a two-bar chart per setting."
+  },
+  {
+   "id": "F38",
+   "claim": "Table 4 (real-world recall tasks, input truncated to 2K, avg): Gated DeltaNet 30.6 vs Mamba2 29.8 vs DeltaNet 26.2; Transformer++ 37.0; hybrids H1 39.0 and H2 40.1 exceed Transformer++.",
+   "source": "source/paper.txt Table 4 rows: 'Mamba2 19.1 33.6 25.3 61.0 20.8 19.2 29.8', 'DeltaNet ... 26.2', 'Gated DeltaNet 25.4 34.8 23.7 60.0 20.0 19.8 30.6', 'Transformer++ ... 37.0', 'Gated DeltaNet-H1 ... 39.0', 'Gated DeltaNet-H2 ... 40.1'; text: 'linear recurrent models show a significant performance gap compared to Transformers, while hybrid models combining linear recurrence and attention outperform pure attention models in retrieval tasks.'",
+   "check": "quoted",
+   "use": "The honest note: fixed memory still loses to attention on recall; hybrids fix it."
+  },
+  {
+   "id": "F39",
+   "claim": "Table 5 (LongBench, 14 tasks, avg): Gated DeltaNet 16.6 (best recurrent; Mamba2 13.5, DeltaNet 13.6), Transformer++ 11.0, Samba 15.9, H1 17.8, H2 18.4.",
+   "source": "source/paper.txt Table 5 'Avg' column: 'Gated DeltaNet ... 16.6', 'Mamba2 ... 13.5', 'DeltaNet ... 13.6', 'Transformer++ ... 11.0', 'Samba ... 15.9', 'Gated DeltaNet-H1 ... 17.8', 'Gated DeltaNet-H2 ... 18.4'",
+   "check": "quoted",
+   "use": "Optional long-context result; absolute scores are low for all small models."
+  },
+  {
+   "id": "F40",
+   "claim": "Length extrapolation up to 20K tokens on six long benchmarks: Gated DeltaNet has the lowest overall perplexity among RNN models, though results are 'mixed'.",
+   "source": "source/paper.txt: 'we evaluate the models’ capacity to extrapolate to sequences of up to 20K tokens across six long-context benchmarks. Gated DeltaNet achieves the lowest overall perplexity across tasks among RNN models. While we observe mixed results in length extrapolation'",
+   "check": "quoted (Fig. 2 values are a plot, not extractable: individual numbers NOT VERIFIED)",
+   "use": "Hedge wording if used."
+  },
+  {
+   "id": "F41",
+   "claim": "Hybrid order matters (500M/15B ablation): Mamba2 + Gated DeltaNet + SWA gives the best average 48.73 among four orderings.",
+   "source": "source/paper.txt Table S.2: 'Mamba2 + Gated DeltaNet + SWA 23.54 24.11 ... 48.73' and 'the combination of Mamba2, Gated DeltaNet, and SWA in this specific order produces superior results.'",
+   "check": "quoted",
+   "use": "Optional detail for the hybrid note."
+  },
+  {
+   "id": "F42",
+   "claim": "Ablation (400M/15B): head dim 128 chosen as the trade-off (Avg-PPL 27.35); removing short conv (28.95) or output gate (29.12) hurts; L2-norm is essential.",
+   "source": "source/paper.txt Table S.1: 'Gated DeltaNet w Head Dim 128, 27.35 47.26', 'w/o. Short Conv 28.95 46.16', 'w/o. Output Gate 29.12 45.46' and 'we found L2 normalization to be essential for optimal performance' / 'a head dimension of 128 provides an optimal trade-off'",
+   "check": "quoted. Note: this paper ablation uses head dim 128 while FLA layer default is 256 (F33); which head dim the 1.3B main models used is NOT VERIFIED.",
+   "use": "Background; supports 'normalised keys' drawing."
+  },
+  {
+   "id": "F43",
+   "claim": "Adoption (per the NVlabs README only): Gated DeltaNet is integrated in Qwen3-Next (09/10/2025), powers Qwen3.5 (02/17/2026), and is incorporated in Olmo Hybrid (03/12/2026).",
+   "source": "source/nvlabs-README.md: '`09/10/2025`: ... integrated into the great [Qwen3-Next]' / '`02/17/2026`: ... powering the incredible [Qwen3.5]' / '`03/12/2026`: ... incorporated in the amazing [Olmo Hybrid]'",
+   "check": "quoted from the authors' README; NOT VERIFIED against Qwen or Ai2 documentation (not in sources). Use only with a hedge, e.g. 'according to the authors' repository'.",
+   "use": "Optional 'why should I care' closer."
+  }
+ ],
+ "examples": [
+  {
+   "id": "E01",
+   "what": "Linear attention as a 2x2 matrix memory: write two (key,value) pairs by adding v k^T, read back with S q. Orthogonal keys -> perfect recall; non-orthogonal keys (k1.k2 = 0.6) -> each read is contaminated by the other value. TOY numbers.",
+   "data": "Convention as in the paper: S is d_v x d_k, write S += v k^T, read o = S q. Retrieval error term = sum_{i!=j}(k_i^T k_j) v_i (blog1).\nOUTPUT:\northogonal: S= [[3.0, 1.0], [1.0, 4.0]]  S@k1= [3. 1.]  S@k2= [1. 4.]\nnon-orthogonal: S= [[3.6, 0.8], [3.4, 3.2]]\nS@k1= [3.6 3.4] want [3. 1.]  | S@k2= [2.8 4.6] want [1. 4.]\nerror on k1 = [0.6 2.4]  = (k2.k1)*v2 = [0.6 2.4]",
+   "code": "import numpy as np\nnp.set_printoptions(precision=4, suppress=True)\nk1=np.array([1.,0.]); v1=np.array([3.,1.])\nv2=np.array([1.,4.])\nk2o=np.array([0.,1.])           # orthogonal to k1\nk2=np.array([0.6,0.8])          # unit length, k1.k2 = 0.6\nS=np.outer(v1,k1)+np.outer(v2,k2o)\nprint('orthogonal: S=',S.tolist(),' S@k1=',S@k1,' S@k2=',S@k2o)\nS=np.outer(v1,k1)+np.outer(v2,k2)\nprint('non-orthogonal: S=',S.tolist())\nprint('S@k1=',S@k1,'want',v1,' | S@k2=',S@k2,'want',v2)\nprint('error on k1 =',S@k1-v1,' = (k2.k1)*v2 =',(k2@k1)*v2)"
+  },
+  {
+   "id": "E02",
+   "what": "Delta rule overwrites: key k1 first stores v1=[3,1], then the same key gets a new value [0,2]. Plain adding gives the blurred sum [3,3]; delta rule (beta=1) gives exactly [0,2]; beta=0.5 gives the halfway blend [1.5,1.5]. TOY numbers.",
+   "data": "Delta rule: S_t = S_{t-1}(I - beta_t k_t k_t^T) + beta_t v_t k_t^T. Erase old value along k, write blend beta*v_new + (1-beta)*v_old.\nOUTPUT:\nafter writing (k1,v1): S@k1 = [3. 1.]\nold value predicted S@k1 = [3. 1.]  error v1new - S@k1 = [-3.  1.]\nlinear attention (just add): S@k1 = [3. 3.]\ndelta beta=1  : S@k1 = [0. 2.]\ndelta beta=0.5: S@k1 = [1.5 1.5]",
+   "code": "import numpy as np\nnp.set_printoptions(precision=4, suppress=True)\ndef delta(S,k,v,b): return S@(np.eye(len(k))-b*np.outer(k,k))+b*np.outer(v,k)\nk1=np.array([1.,0.]); v1=np.array([3.,1.]); v1new=np.array([0.,2.])\nS=delta(np.zeros((2,2)),k1,v1,1.0)\nprint('after writing (k1,v1): S@k1 =',S@k1)\nprint('old value predicted S@k1 =',S@k1,' error v1new - S@k1 =',v1new-S@k1)\nSLA=np.outer(v1,k1)+np.outer(v1new,k1)\nprint('linear attention (just add): S@k1 =',SLA@k1)\nprint('delta beta=1  : S@k1 =',delta(S,k1,v1new,1.0)@k1)\nprint('delta beta=0.5: S@k1 =',delta(S,k1,v1new,0.5)@k1)"
+  },
+  {
+   "id": "E03",
+   "what": "Delta rule as one gradient step: with S0 storing (k1,v1), the step for (k2,v2) equals S0 - beta * grad of 0.5||S k2 - v2||^2. beta=1 drives that loss from 6.1 to 0. But the non-orthogonal k1 read is still disturbed (honest caveat: delta rule fixes the key being written, not past collisions).",
+   "data": "Eigenvalues [0,1]: with beta=1 and unit k, (I - k k^T) is a projection that wipes the k-direction and keeps the orthogonal direction (blog3).\nOUTPUT:\nbeta 0.5  GD step == delta rule: True\nbeta 1.0  GD step == delta rule: True\nloss before 6.1  after beta=1: 0.0\nS1@k2 = [1. 4.]  S1@k1 = [2.52 3.04] (was [3. 1.] )\neigenvalues of I - k2 k2^T: [-0.  1.]",
+   "code": "import numpy as np\nnp.set_printoptions(precision=4, suppress=True)\ndef delta(S,k,v,b): return S@(np.eye(len(k))-b*np.outer(k,k))+b*np.outer(v,k)\nk1=np.array([1.,0.]); v1=np.array([3.,1.]); k2=np.array([0.6,0.8]); v2=np.array([1.,4.])\nS0=np.outer(v1,k1)\nfor b in [0.5,1.0]:\n    grad=np.outer(S0@k2-v2,k2)\n    print('beta',b,' GD step == delta rule:',np.allclose(S0-b*grad,delta(S0,k2,v2,b)))\nloss=lambda S:0.5*np.sum((S@k2-v2)**2)\nS1=delta(S0,k2,v2,1.0)\nprint('loss before',round(loss(S0),4),' after beta=1:',round(loss(S1),4))\nprint('S1@k2 =',S1@k2,' S1@k1 =',S1@k1,'(was',v1,')')\nprint('eigenvalues of I - k2 k2^T:',np.round(np.linalg.eigvalsh(np.eye(2)-np.outer(k2,k2)),6))"
+  },
+  {
+   "id": "E04",
+   "what": "Decay gate alpha (Mamba2-style) forgetting over steps: a stored value [3,1] read with its key, multiplied by alpha each step. alpha=0.5 halves every step; alpha=0.9 keeps ~35% after 10 steps. And alpha shrinks EVERY stored pair equally.",
+   "data": "Mamba2 recurrence S_t = alpha_t S_{t-1} + v_t k_t^T. No new writes in this toy so only the decay is visible.\nOUTPUT:\nalpha 0.5  first entry of S@k1, steps 0..10: [3.0, 1.5, 0.75, 0.375, 0.1875, 0.0938, 0.0469, 0.0234, 0.0117, 0.0059, 0.0029]\nalpha 0.9  first entry of S@k1, steps 0..10: [3.0, 2.7, 2.43, 2.187, 1.9683, 1.7715, 1.5943, 1.4349, 1.2914, 1.1623, 1.046]\n0.9**10 = 0.3487   0.99**100 = 0.366   half-life at alpha=0.9 = 6.58 steps\none step alpha=0.5 on two stored pairs: S@k1 = [1.5 0.5]  S@k2 = [0.5 2. ]",
+   "code": "import numpy as np\nnp.set_printoptions(precision=4, suppress=True)\nk1=np.array([1.,0.]); v1=np.array([3.,1.]); k2=np.array([0.,1.]); v2=np.array([1.,4.])\nfor a in [0.5,0.9]:\n    S=np.outer(v1,k1); row=[]\n    for t in range(11):\n        row.append(round(float((S@k1)[0]),4)); S=a*S\n    print('alpha',a,' first entry of S@k1, steps 0..10:',row)\nprint('0.9**10 =',round(0.9**10,4),'  0.99**100 =',round(0.99**100,4),'  half-life at alpha=0.9 =',round(np.log(.5)/np.log(.9),2),'steps')\nS=np.outer(v1,k1)+np.outer(v2,k2)\nprint('one step alpha=0.5 on two stored pairs: S@k1 =',(0.5*S)@k1,' S@k2 =',(0.5*S)@k2)"
+  },
+  {
+   "id": "E05",
+   "what": "Gated delta rule: memory holds k1->[3,1] and k2->[1,4] (orthogonal keys). New fact for k1: [0,2]. alpha=1 (pure delta) edits k1 only, k2 untouched; alpha=0 wipes everything then writes; alpha=0.5 writes k1 exactly and halves k2. TOY numbers.",
+   "data": "Paper eq. (10): S_t = S_{t-1}(alpha_t(I - beta_t k_t k_t^T)) + beta_t v_t k_t^T. Paper: 'clear memory by setting alpha_t -> 0 ... alpha_t -> 1 (effectively switching to the pure delta rule)'.\nOUTPUT:\nstart S = [[3.0, 1.0], [1.0, 4.0]]  S@k1 = [3. 1.]  S@k2 = [1. 4.]\nalpha 1.0 beta 1: S = [[0.0, 1.0], [2.0, 4.0]]  S@k1 = [0. 2.]  S@k2 = [1. 4.]\nalpha 0.5 beta 1: S = [[0.0, 0.5], [2.0, 2.0]]  S@k1 = [0. 2.]  S@k2 = [0.5 2. ]\nalpha 0.0 beta 1: S = [[0.0, 0.0], [2.0, 0.0]]  S@k1 = [0. 2.]  S@k2 = [0. 0.]",
+   "code": "import numpy as np\nnp.set_printoptions(precision=4, suppress=True)\ndef gdelta(S,k,v,a,b): return S@(a*(np.eye(len(k))-b*np.outer(k,k)))+b*np.outer(v,k)\nk1=np.array([1.,0.]); k2=np.array([0.,1.]); v1=np.array([3.,1.]); v2=np.array([1.,4.]); v1new=np.array([0.,2.])\nS=gdelta(gdelta(np.zeros((2,2)),k1,v1,1.,1.),k2,v2,1.,1.)\nprint('start S =',S.tolist(),' S@k1 =',S@k1,' S@k2 =',S@k2)\nfor a in [1.0,0.5,0.0]:\n    St=gdelta(S,k1,v1new,a,1.0)\n    print('alpha',a,'beta 1: S =',St.tolist(),' S@k1 =',St@k1,' S@k2 =',St@k2)"
+  },
+  {
+   "id": "E06",
+   "what": "Memory size: attention KV cache vs a fixed Gated DeltaNet state, for a HYPOTHETICAL model (assumptions labelled). KV cache grows linearly with context; the state does not.",
+   "data": "Labels for screen: 'hypothetical 24-layer model, fp16'. Note the FLA naive reference keeps the state in float32 (naive.py casts to torch.float32); at 4 bytes the state would be 72 MiB.\nOUTPUT:\nKV numbers/token/layer: 4096   GDN state numbers/layer: 786432   crossover at 192 tokens\ncontext     1024: KV cache       192 MiB | GDN state   36 MiB | ratio     5.3x\ncontext     4096: KV cache       768 MiB | GDN state   36 MiB | ratio    21.3x\ncontext    32768: KV cache      6144 MiB | GDN state   36 MiB | ratio   170.7x\ncontext   131072: KV cache     24576 MiB | GDN state   36 MiB | ratio   682.7x\ncontext  1048576: KV cache    196608 MiB | GDN state   36 MiB | ratio  5461.3x\nsingle head d=128: KV grows 256 numbers/token; state fixed at 16384 numbers; equal at 64 tokens",
+   "code": "import numpy as np\nnp.set_printoptions(precision=4, suppress=True)\n# ASSUMPTIONS (hypothetical round-number model, NOT the paper's 1.3B config, which the paper does not give):\n# 24 layers, width 2048, 2 bytes per number (fp16/bf16).\n# Attention: 16 heads x head dim 128 -> stores K and V: 2*16*128 = 4096 numbers per token per layer.\n# Gated DeltaNet: FLA layer defaults in gated_deltanet.py: num_heads=6, head_dim(d_k)=256, expand_v=2 -> d_v=512;\n#   state per layer = 6*256*512 numbers, independent of context length. Short-conv cache ignored (tiny).\nL=24; B=2; kv=2*16*128; st=6*256*512\nprint('KV numbers/token/layer:',kv,'  GDN state numbers/layer:',st,'  crossover at',st//kv,'tokens')\nfor T in [1024,4096,32768,131072,1048576]:\n    print(f'context {T:>8}: KV cache {kv*T*L*B/2**20:9.0f} MiB | GDN state {st*L*B/2**20:4.0f} MiB | ratio {kv*T/st:7.1f}x')\nd=128\nprint('single head d=128: KV grows',2*d,'numbers/token; state fixed at',d*d,'numbers; equal at',d*d//(2*d),'tokens')"
+  },
+  {
+   "id": "E07",
+   "what": "Why softmax attention cost grows: with causal attention, token t compares its query with t keys, so L tokens need L(L+1)/2 query-key scores. Doubling the length roughly quadruples the work.",
+   "data": "Simplified count of score computations only (ignores the d factor and softmax). Blog1: inference time O(L^2 d) for softmax vs O(L d^2) for linear attention.\nOUTPUT:\n1000 tokens -> 500500 query-key scores\n2000 tokens -> 2001000 query-key scores\n4000 tokens -> 8002000 query-key scores\n8000 tokens -> 32004000 query-key scores",
+   "code": "import numpy as np\nnp.set_printoptions(precision=4, suppress=True)\nfor L in [1000,2000,4000,8000]:\n    print(L,'tokens ->',L*(L+1)//2,'query-key scores')"
+  },
+  {
+   "id": "E08",
+   "what": "Capacity limit: three keys in a 2-D key space (0, 60, 120 degrees) cannot be orthogonal. With one-hot values, every read returns a mix: each read is the column of K K^T. TOY.",
+   "data": "Paper intro: 'the number of orthogonal key-value pairs they can store is bounded by the model's dimensionality'.\nOUTPUT:\nK K^T = [[1.0, 0.5, -0.5], [0.5, 1.0, 0.5], [-0.5, 0.5, 1.0]]\nread key 0 -> [ 1.   0.5 -0.5]  want [1. 0. 0.]\nread key 1 -> [0.5 1.  0.5]  want [0. 1. 0.]\nread key 2 -> [-0.5  0.5  1. ]  want [0. 0. 1.]",
+   "code": "import numpy as np\nnp.set_printoptions(precision=4, suppress=True)\nang=np.deg2rad([0,60,120]); K=np.stack([np.cos(ang),np.sin(ang)],1); V=np.eye(3)\nS=sum(np.outer(V[i],K[i]) for i in range(3))\nprint('K K^T =',np.round(K@K.T,3).tolist())\nfor i in range(3): print('read key',i,'->',np.round(S@K[i],3),' want',V[i])"
+  },
+  {
+   "id": "E09",
+   "what": "Cross-check: numpy port of FLA naive_recurrent_gated_delta_rule (naive.py) vs paper eq. (10) on random data (T=12, d_k=4, d_v=3, unit-norm keys). Also checks Mamba2 recurrence == its unrolled gamma_t/gamma_i form, and gated delta == one SGD step started from alpha*S_{t-1}.",
+   "data": "naive.py stores the state as h[K,V] = S^T, uses g = log(alpha) (h * g.exp()), and scales q by 1/sqrt(d_k).\nOUTPUT:\noutputs match: True  state h == S^T: True  max abs diff: 2.220446049250313e-16\nMamba2 recurrence == unrolled gamma form: True\ngated delta == one SGD step on 0.5||S k - v||^2 from alpha*S_{t-1}: True",
+   "code": "import numpy as np\nnp.set_printoptions(precision=4, suppress=True)\nrng=np.random.default_rng(0)\nT,K,V=12,4,3\nq=rng.normal(size=(T,K)); k=rng.normal(size=(T,K)); k/=np.linalg.norm(k,axis=1,keepdims=True)\nv=rng.normal(size=(T,V)); beta=rng.uniform(0,1,T); alpha=rng.uniform(0.5,1,T); g=np.log(alpha)\n# numpy port of fla naive_recurrent_gated_delta_rule (single batch/head); h is [K,V]\ndef naive(q,k,v,beta,g,scale):\n    h=np.zeros((K,V)); o=np.zeros((T,V)); q=q*scale\n    for i in range(T):\n        h=h*np.exp(g[i])\n        bv=v[i]-(h*k[i][:,None]).sum(-2)\n        bv=bv*beta[i]\n        h=h+np.outer(k[i],bv)\n        o[i]=q[i]@h\n    return o,h\n# paper eq.10: S_t = S_{t-1}(alpha_t(I - beta_t k k^T)) + beta_t v k^T, S in R^{dv x dk}, o_t = S_t q_t\ndef paper(q,k,v,beta,alpha,scale):\n    S=np.zeros((V,K)); o=np.zeros((T,V))\n    for t in range(T):\n        S=S@(alpha[t]*(np.eye(K)-beta[t]*np.outer(k[t],k[t])))+beta[t]*np.outer(v[t],k[t])\n        o[t]=S@(q[t]*scale)\n    return o,S\no1,h=naive(q,k,v,beta,g,K**-0.5); o2,S=paper(q,k,v,beta,alpha,K**-0.5)\nprint(\"outputs match:\",np.allclose(o1,o2),\" state h == S^T:\",np.allclose(h,S.T),\" max abs diff:\",np.abs(o1-o2).max())\n# special cases\no3,_=paper(q,k,v,np.ones(T),np.ones(T),1.0)\n# beta=1 alpha=1 -> pure delta; alpha only (Mamba2) can't come from eq10 directly; check linear attn = alpha=1, and \"beta\" absent\ndef la(q,k,v,alpha):\n    S=np.zeros((V,K)); o=np.zeros((T,V))\n    for t in range(T):\n        S=alpha[t]*S+np.outer(v[t],k[t]); o[t]=S@q[t]\n    return o\n# unrolled Mamba2 form o_t = sum_i (gamma_t/gamma_i) v_i k_i^T q_t\ngam=np.cumprod(alpha); o_un=np.array([sum((gam[t]/gam[i])*v[i]*(k[i]@q[t]) for i in range(t+1)) for t in range(T)])\nprint(\"Mamba2 recurrence == unrolled gamma form:\",np.allclose(la(q,k,v,alpha),o_un))\n# GD view check with alpha: S_t = alpha S - beta (alpha S k - v) k^T\nSp=rng.normal(size=(V,K)); a,b=0.8,0.6; kk=k[0]; vv=v[0]\nlhs=Sp@(a*(np.eye(K)-b*np.outer(kk,kk)))+b*np.outer(vv,kk)\nrhs=a*Sp-b*np.outer(a*Sp@kk-vv,kk)\nprint(\"gated delta == one SGD step on 0.5||S k - v||^2 from alpha*S_{t-1}:\",np.allclose(lhs,rhs))\n"
+  }
+ ],
+ "open_questions": [
+  "Which model scale(s) Table 3 rows are: the text says 'models with 400M and 1.3B parameters' but the extracted table shows one block; setup says 1.3B. Treat as 1.3B; NOT VERIFIED.",
+  "The paper does not give the 1.3B models' layer count, width, number of heads or head dims, so any concrete state-size number for the paper's own models is NOT VERIFIED; E06 uses a labelled hypothetical config plus FLA layer defaults.",
+  "Exact alpha parameterization inside the FLA kernel (A_log, dt_bias, softplus) is not in the provided sources (paper footnote 4: 'We use Mamba2’s parameterization for α but omit it for brevity'); only alpha_t = exp(g_t) from naive.py is verified.",
+  "What 'w. naive Delta Rule' means in Table S.1 (Avg-PPL 30.87 vs 27.35) is not explained in the text: NOT VERIFIED; do not use.",
+  "Footnote marks: the '∗' footnote reads 'Equation contribution.' (likely a typo for 'Equal contribution') and the '⋆' mark is unexplained in the text: NOT VERIFIED.",
+  "Adoption claims (Qwen3-Next, Qwen3.5, Olmo Hybrid) come only from the authors' README: NOT VERIFIED against those models' own documentation.",
+  "Fig. 2 (length extrapolation) and Fig. 3 (throughput) values are plots; only the text claims are usable. The '2-3K tokens/sec' gap vs Mamba2 is quoted text, the absolute Kt/s values are NOT VERIFIED.",
+  "Softmax-attention equation is from blog1, not from the paper; the paper only states quadratic scaling. The usual 1/sqrt(d) factor is omitted there (the FLA code scales q by 1/sqrt(d_k))."
+ ],
+ "misconceptions": [
+  {
+   "id": "M1",
+   "wrong": "A fixed-size memory (linear attention / RNN state) just stores a compressed copy of everything it has seen.",
+   "right": "It is a d_v x d_k matrix; it holds at most about d_k orthogonal keys cleanly, and beyond that writes collide and blur (E01, E08).",
+   "source": "source/paper.txt: 'the number of orthogonal key-value pairs they can store is bounded by the model’s dimensionality'; source/blog1.txt: 'The fixed-size state matrix in linear attention means it cannot perfectly preserve all historical information'"
+  },
+  {
+   "id": "M2",
+   "wrong": "The forget gate alpha lets Mamba2 forget specific, irrelevant memories.",
+   "right": "Mamba2's alpha_t is one scalar that shrinks every association by the same factor; targeted editing is what the delta rule adds (E04 vs E05).",
+   "source": "source/paper.txt: 'uniformly decays all key-value associations' ... 'all key-value associations are equally forgotten'"
+  },
+  {
+   "id": "M3",
+   "wrong": "The delta rule rewrites the whole memory at every step (or is just a stronger write).",
+   "right": "It changes the memory only along the current key direction k_t: (I - beta k k^T) leaves every direction perpendicular to k_t untouched (eigenvalue 1), and it writes the error-corrected value, not the raw value.",
+   "source": "source/blog3.txt: 'All directions perpendicular to k_t have eigenvalue 1' ... 'selectively erases information in the direction of k_t while preserving all other directions'"
+  },
+  {
+   "id": "M4",
+   "wrong": "'Gradient descent' in the delta rule means the model is being trained/fine-tuned while you use it.",
+   "right": "The 'learning' happens to the state S (fast weights) inside the forward pass, one SGD step per token on 0.5||S k - v||^2 with learning rate beta_t; the model's parameters are not updated at inference.",
+   "source": "source/paper.txt: 'the hidden state S can be interpreted as a (fast) weight matrix, with the delta rule optimizing the online regression objective ... via test-time stochastic gradient descent (SGD)'"
+  },
+  {
+   "id": "M5",
+   "wrong": "Gated DeltaNet makes attention obsolete / beats Transformers at everything.",
+   "right": "In the paper's 1.3B tests pure Gated DeltaNet still trails Transformer++ on real-world recall (Table 4 avg 30.6 vs 37.0); the best results come from hybrids with sliding-window attention (H1 39.0, H2 40.1). It does beat Transformer++ on Table 3 commonsense avg (55.32 vs 52.25) in that setup.",
+   "source": "source/paper.txt Table 4 and Table 3; 'linear recurrent models show a significant performance gap compared to Transformers, while hybrid models ... outperform pure attention models in retrieval tasks.'"
+  }
+ ],
+ "not_verified": [
+  "Which model scale(s) Table 3 rows are: the text says 'models with 400M and 1.3B parameters' but the extracted table shows one block; setup says 1.3B. Treat as 1.3B; NOT VERIFIED.",
+  "The paper does not give the 1.3B models' layer count, width, number of heads or head dims, so any concrete state-size number for the paper's own models is NOT VERIFIED; E06 uses a labelled hypothetical config plus FLA layer defaults.",
+  "What 'w. naive Delta Rule' means in Table S.1 (Avg-PPL 30.87 vs 27.35) is not explained in the text: NOT VERIFIED; do not use.",
+  "Footnote marks: the '∗' footnote reads 'Equation contribution.' (likely a typo for 'Equal contribution') and the '⋆' mark is unexplained in the text: NOT VERIFIED.",
+  "Adoption claims (Qwen3-Next, Qwen3.5, Olmo Hybrid) come only from the authors' README: NOT VERIFIED against those models' own documentation.",
+  "Fig. 2 (length extrapolation) and Fig. 3 (throughput) values are plots; only the text claims are usable. The '2-3K tokens/sec' gap vs Mamba2 is quoted text, the absolute Kt/s values are NOT VERIFIED."
+ ],
+ "notation_notes": "Paper convention: S_t in R^{d_v x d_k}, write v_t k_t^T, read o_t = S_t q_t. FLA naive.py stores h = S^T with shape [K,V] and reads o = q^T h; it also scales q by 1/sqrt(d_k) and passes alpha as g = log(alpha). Paper equations extracted from PDF text where subscripts/transposes are flattened (e.g. 'St−1 (I − βt kt kt⊺ )'); all equations in this file are reconstructed and checked numerically (E09).",
+ "equations_final": {
+  "softmax_attention (blog1, simplified, no 1/sqrt(d))": "o_t = sum_{j<=t} exp(q_t^T k_j) / sum_{l<=t} exp(q_t^T k_l) * v_j ;  O = softmax(QK^T ⊙ M) V",
+  "linear_attention (paper §2.1)": "S_t = S_{t-1} + v_t k_t^T ∈ R^{d_v×d_k},  o_t = S_t q_t",
+  "mamba2_gated (paper §2.1, 'up to specific parameterization')": "S_t = α_t S_{t-1} + v_t k_t^T,  o_t = S_t q_t,  α_t ∈ (0,1)",
+  "deltanet (paper §2.2)": "S_t = S_{t-1} − (S_{t-1}k_t) k_t^T + (β_t v_t + (1−β_t) S_{t-1}k_t) k_t^T = S_{t-1}(I − β_t k_t k_t^T) + β_t v_t k_t^T,  β_t ∈ (0,1)",
+  "gated_deltanet (paper Eq. 10)": "S_t = S_{t-1}(α_t(I − β_t k_t k_t^T)) + β_t v_t k_t^T",
+  "online_regression_view (paper §3.1)": "L(S_t) = ½‖S_t k_t − v_t‖²;  S_{t+1} = S_t − β_t ∇L(S_t) = S_t − β_t(S_t k_t − v_t)k_t^T = S_t(I − β_t k_t k_t^T) + β_t v_t k_t^T"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "director": "2026-11-04 review",
+ "fixes": [
+  {
+   "beat": "c6-child",
+   "was": "Gated DeltaNet does well on both, above ninety each time.",
+   "why": "Table 2: Gated DeltaNet is 88.4 at S-NIAH-1 2K and 29.6 at S-NIAH-2 8K, so above ninety each time was false; now cites 91.8 (S-NIAH-1, 8K) and 92.2 (S-NIAH-2, 4K)"
+  },
+  {
+   "beat": "c6-test2",
+   "why": "name the length the comparison uses (4K)"
+  }
+ ],
+ "open_answers": {
+  "megabytes": "fine in voice; screen keeps MiB",
+  "S-NIAH": "paper lines 1423-1424: S-NIAH-1 passkey, -2 number in haystack, -3 uuid",
+  "table3": "Avg 55.32 vs Mamba2 54.89; only just ahead is fair"
+ }
+}

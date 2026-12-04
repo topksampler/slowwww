@@ -1,0 +1,1 @@
+Last time you saw that many odd model behaviours trace back to how text is cut into tokens. Today you learned byte pair encoding: repeatedly merging the most frequent pair of tokens into a new one. You counted pairs, ran 20 merges on a blog post, and reached a vocabulary of 276. Next, decoding turns tokens back into text.

@@ -1,0 +1,580 @@
+{
+ "stage": "research",
+ "sources": 4,
+ "sections": 49,
+ "sections_covered": 9,
+ "sections_pct": 18.4,
+ "concepts": 21,
+ "concepts_by_status": {
+  "taught": 18,
+  "reminded": 1,
+  "assumed-known": 1,
+  "out-of-scope": 1
+ },
+ "in_scope_concepts": 20,
+ "in_scope_covered": 20,
+ "in_scope_pct": 100.0,
+ "source_chars_out_of_scope_pct": 5.9,
+ "errors": [
+  "40 section(s) not in coverage.json: S1.s3, S1.s4, S1.s7, S1.s9, S1.s10, S1.s11, S1.s12, S1.s13, S1.s14.2, S1.s14.3, S1.s14.4, S1.s15, S1.s16, S1.s17, S2.s1, S2.s4, S2.s5, S2.s6, S2.s7, S3.s1, S3.s2, S3.s3, S3.s4, S3.s5, S3.s6, S3.s7, S3.s8, S3.s10, S3.s11, S3.s12, S4.s1, S4.s2, S4.s3, S4.s4, S4.s5, S4.s6, S4.s7, S4.s8, S4.s9, S4.s10"
+ ],
+ "warnings": [],
+ "section_rows": [
+  {
+   "id": "S1.s1",
+   "heading": "Front matter (title, authors)",
+   "chars": 278,
+   "state": "mapped",
+   "concepts": [
+    "credits"
+   ],
+   "covered": true
+  },
+  {
+   "id": "S1.s2",
+   "heading": "Abstract",
+   "chars": 1163,
+   "state": "mapped",
+   "concepts": [
+    "quadratic-cost",
+    "linear-attn",
+    "decay-gate",
+    "delta-rule",
+    "gated-delta",
+    "complementarity",
+    "results",
+    "hybrids"
+   ],
+   "covered": true
+  },
+  {
+   "id": "S1.s3",
+   "heading": "Introduction",
+   "chars": 4766,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S1.s4",
+   "heading": "Preliminary / Mamba2: Linear Attention with decay",
+   "chars": 4644,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S1.s5",
+   "heading": "Delta Networks: Linear Attention with Delta Rule",
+   "chars": 2634,
+   "state": "mapped",
+   "concepts": [
+    "delta-rule",
+    "beta",
+    "online-regression",
+    "only-along-k"
+   ],
+   "covered": true
+  },
+  {
+   "id": "S1.s6",
+   "heading": "Gated Delta Networks / Formulation: Gated Delta Rule",
+   "chars": 4020,
+   "state": "mapped",
+   "concepts": [
+    "gated-delta",
+    "decay-gate",
+    "complementarity"
+   ],
+   "covered": true
+  },
+  {
+   "id": "S1.s7",
+   "heading": "Case study: Single Needle in a Haystack (S-NIAH)",
+   "chars": 1977,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S1.s8",
+   "heading": "Algorithm: Hardware-efficient Chunkwise training",
+   "chars": 1297,
+   "state": "mapped",
+   "concepts": [
+    "chunkwise-training",
+    "wy-repr"
+   ],
+   "covered": true
+  },
+  {
+   "id": "S1.s9",
+   "heading": "Gated Delta Networks and Hybrid Models",
+   "chars": 1097,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S1.s10",
+   "heading": "Experiments",
+   "chars": 9111,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S1.s11",
+   "heading": "Related Work",
+   "chars": 4804,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S1.s12",
+   "heading": "Conclusion",
+   "chars": 513,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S1.s13",
+   "heading": "Acknowledgment",
+   "chars": 568,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S1.s14.1",
+   "heading": "References (part 1 of 4)",
+   "chars": 7823,
+   "state": "out-of-scope",
+   "concepts": [],
+   "reason": "reference list",
+   "covered": true
+  },
+  {
+   "id": "S1.s14.2",
+   "heading": "References (part 2 of 4)",
+   "chars": 12384,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S1.s14.3",
+   "heading": "References (part 3 of 4)",
+   "chars": 8697,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S1.s14.4",
+   "heading": "References (part 4 of 4)",
+   "chars": 8554,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S1.s15",
+   "heading": "Extended WY representation for gated delta rule",
+   "chars": 638,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S1.s16",
+   "heading": "Experiment Contunued / Evaluation",
+   "chars": 2954,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S1.s17",
+   "heading": "Ablation Study",
+   "chars": 1703,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S2.s1",
+   "heading": "Opening (before the first heading)",
+   "chars": 350,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S2.s2",
+   "heading": "Linear attention as RNN / What is linear attention?",
+   "chars": 4768,
+   "state": "mapped",
+   "concepts": [
+    "softmax-attn",
+    "kv-cache",
+    "linear-attn",
+    "matrix-memory",
+    "read-sq"
+   ],
+   "covered": true
+  },
+  {
+   "id": "S2.s3",
+   "heading": "No Free Lunch: Key Limitations of Linear Attention",
+   "chars": 3414,
+   "state": "mapped",
+   "concepts": [
+    "collision",
+    "capacity",
+    "orthogonal-recall"
+   ],
+   "covered": true
+  },
+  {
+   "id": "S2.s4",
+   "heading": "DeltaNet: Linear Attention with Delta Rule / What is Delta Rule?",
+   "chars": 1535,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S2.s5",
+   "heading": "What is DeltaNet?",
+   "chars": 1842,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S2.s6",
+   "heading": "DeltaNet as a Strong In-context Learning RNN",
+   "chars": 2889,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S2.s7",
+   "heading": "Why is DeltaNet Superior at In-context Retrieval Compared to Linear Attention?",
+   "chars": 1750,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S3.s1",
+   "heading": "Opening (before the first heading)",
+   "chars": 350,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S3.s2",
+   "heading": "Parallel Scan for DeltaNet: A Failed Attempt",
+   "chars": 770,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S3.s3",
+   "heading": "From Delta Updates to Matrix Multiplication Form",
+   "chars": 1037,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S3.s4",
+   "heading": "Defining the Associative Operator",
+   "chars": 1121,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S3.s5",
+   "heading": "Parallel Scan for DeltaNet / Sweep-Down Phase",
+   "chars": 732,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S3.s6",
+   "heading": "Sweep-Up Phase",
+   "chars": 438,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S3.s7",
+   "heading": "What’s Wrong with Parallel Scan for DeltaNet?",
+   "chars": 4694,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S3.s8",
+   "heading": "A Chunkwise Algorithm for DeltaNet / Chunkwise Parallel Form for Linear Attention",
+   "chars": 2280,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S3.s9",
+   "heading": "WY representation for DeltaNet",
+   "chars": 3034,
+   "state": "mapped",
+   "concepts": [
+    "wy-repr"
+   ],
+   "covered": true
+  },
+  {
+   "id": "S3.s10",
+   "heading": "Chunkwise Parallel Form for DeltaNet",
+   "chars": 2834,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S3.s11",
+   "heading": "UT Transform Through the Lens of Graph Theory",
+   "chars": 2611,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S3.s12",
+   "heading": "Speed comparison",
+   "chars": 3398,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S4.s1",
+   "heading": "Opening (before the first heading)",
+   "chars": 350,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S4.s2",
+   "heading": "DeltaNet architecture design",
+   "chars": 1221,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S4.s3",
+   "heading": "Normalization on Queries and Keys",
+   "chars": 3025,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S4.s4",
+   "heading": "Normalization on Outputs",
+   "chars": 763,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S4.s5",
+   "heading": "Activation Function Choice",
+   "chars": 660,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S4.s6",
+   "heading": "Short Convolution",
+   "chars": 651,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S4.s7",
+   "heading": "Experimental Results",
+   "chars": 1065,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S4.s8",
+   "heading": "Main Results (340M+15B token)",
+   "chars": 620,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S4.s9",
+   "heading": "Ablation Study (340M+15B token)",
+   "chars": 1053,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  },
+  {
+   "id": "S4.s10",
+   "heading": "Hybrid Models: Combining DeltaNet with Attention",
+   "chars": 3486,
+   "state": "unmapped",
+   "concepts": [],
+   "covered": false
+  }
+ ],
+ "concept_rows": [
+  {
+   "id": "credits",
+   "status": "out-of-scope",
+   "covered": null,
+   "how": ""
+  },
+  {
+   "id": "softmax-attn",
+   "status": "reminded",
+   "covered": true,
+   "how": "pending design"
+  },
+  {
+   "id": "kv-cache",
+   "status": "taught",
+   "covered": true,
+   "how": "pending design"
+  },
+  {
+   "id": "quadratic-cost",
+   "status": "taught",
+   "covered": true,
+   "how": "pending design"
+  },
+  {
+   "id": "linear-attn",
+   "status": "taught",
+   "covered": true,
+   "how": "pending design"
+  },
+  {
+   "id": "matrix-memory",
+   "status": "taught",
+   "covered": true,
+   "how": "pending design"
+  },
+  {
+   "id": "read-sq",
+   "status": "taught",
+   "covered": true,
+   "how": "pending design"
+  },
+  {
+   "id": "orthogonal-recall",
+   "status": "taught",
+   "covered": true,
+   "how": "pending design"
+  },
+  {
+   "id": "collision",
+   "status": "taught",
+   "covered": true,
+   "how": "pending design"
+  },
+  {
+   "id": "capacity",
+   "status": "taught",
+   "covered": true,
+   "how": "pending design"
+  },
+  {
+   "id": "delta-rule",
+   "status": "taught",
+   "covered": true,
+   "how": "pending design"
+  },
+  {
+   "id": "beta",
+   "status": "taught",
+   "covered": true,
+   "how": "pending design"
+  },
+  {
+   "id": "only-along-k",
+   "status": "taught",
+   "covered": true,
+   "how": "pending design"
+  },
+  {
+   "id": "online-regression",
+   "status": "taught",
+   "covered": true,
+   "how": "pending design"
+  },
+  {
+   "id": "decay-gate",
+   "status": "taught",
+   "covered": true,
+   "how": "pending design"
+  },
+  {
+   "id": "gated-delta",
+   "status": "taught",
+   "covered": true,
+   "how": "pending design"
+  },
+  {
+   "id": "complementarity",
+   "status": "taught",
+   "covered": true,
+   "how": "pending design"
+  },
+  {
+   "id": "results",
+   "status": "taught",
+   "covered": true,
+   "how": "pending design"
+  },
+  {
+   "id": "hybrids",
+   "status": "taught",
+   "covered": true,
+   "how": "pending design"
+  },
+  {
+   "id": "chunkwise-training",
+   "status": "taught",
+   "covered": true,
+   "how": "pending design"
+  },
+  {
+   "id": "wy-repr",
+   "status": "assumed-known",
+   "covered": true,
+   "how": "assumed: EXAMPLE ONLY: a real run would teach it in a later 'how it t"
+  }
+ ]
+}

@@ -1,0 +1,340 @@
+{
+ "stats": {
+  "effects_share_above_8k_pct": 8.9,
+  "effects_lr_corr": 0.93,
+  "lufs": -18.79,
+  "true_peak": -1.3,
+  "placed_by_eye": {
+   "seen": 147,
+   "unseen": 9
+  },
+  "revoiced": 52,
+  "no_take_passed": [],
+  "kept_stand_in": [
+   "breath",
+   "eager_mouth",
+   "ear_flutter",
+   "grumble",
+   "head_lift",
+   "hop",
+   "sigh",
+   "swallow",
+   "ting",
+   "wobble"
+  ]
+ },
+ "clips": [
+  {
+   "event": "e05",
+   "class": "hoof_steps",
+   "voiced": "step",
+   "events": 18,
+   "seen": 15
+  },
+  {
+   "event": "e39",
+   "class": "foot_shuffle",
+   "voiced": "step",
+   "events": 1
+  },
+  {
+   "event": "e39",
+   "class": "foot_shuffle",
+   "voiced": "step",
+   "events": 1
+  },
+  {
+   "event": "e06",
+   "class": "graze",
+   "voiced": "chew",
+   "events": 5
+  },
+  {
+   "event": "e39",
+   "class": "foot_shuffle",
+   "voiced": "step",
+   "events": 1
+  },
+  {
+   "event": "e39",
+   "class": "foot_shuffle",
+   "voiced": "step",
+   "events": 1
+  },
+  {
+   "event": "e06",
+   "class": "tear",
+   "voiced": "tear",
+   "peak": 0.225
+  },
+  {
+   "event": "e07",
+   "class": "chew_close",
+   "voiced": "chew",
+   "events": 7
+  },
+  {
+   "event": "e07",
+   "class": "head_whip",
+   "voiced": "shake",
+   "peak": 0.117
+  },
+  {
+   "event": "e08",
+   "class": "hoof_steps",
+   "voiced": "step",
+   "events": 10,
+   "seen": 8
+  },
+  {
+   "event": "e10",
+   "class": "land_thud",
+   "voiced": "thud",
+   "peak": 0.227
+  },
+  {
+   "event": "e40",
+   "class": "hoof_steps",
+   "voiced": "step",
+   "events": 13,
+   "seen": 12
+  },
+  {
+   "event": "e11",
+   "class": "head_shake",
+   "voiced": "shake",
+   "peak": 0.426
+  },
+  {
+   "event": "e12",
+   "class": "lip_smack",
+   "voiced": "chew",
+   "events": 1
+  },
+  {
+   "event": "e12",
+   "class": "lip_smack",
+   "voiced": "chew",
+   "events": 1
+  },
+  {
+   "event": "e12",
+   "class": "lip_smack",
+   "voiced": "chew",
+   "events": 1
+  },
+  {
+   "event": "e13",
+   "class": "fence_hum",
+   "voiced": "hum"
+  },
+  {
+   "event": "e14",
+   "class": "head_shake",
+   "voiced": "shake",
+   "peak": 0.394
+  },
+  {
+   "event": "e41",
+   "class": "snort",
+   "voiced": "snort",
+   "peak": 0.194
+  },
+  {
+   "event": "e14",
+   "class": "stamp",
+   "voiced": "step",
+   "events": 1
+  },
+  {
+   "event": "e15",
+   "class": "gallop",
+   "voiced": "gallop",
+   "events": 12,
+   "seen": 0
+  },
+  {
+   "event": "e16",
+   "class": "gallop",
+   "voiced": "gallop",
+   "events": 16,
+   "seen": 4
+  },
+  {
+   "event": "e17",
+   "class": "shock",
+   "voiced": "zap",
+   "peak": 0.831
+  },
+  {
+   "event": "e18",
+   "class": "body_thud",
+   "voiced": "thud",
+   "peak": 0.859
+  },
+  {
+   "event": "e18",
+   "class": "dust",
+   "voiced": "dust"
+  },
+  {
+   "event": "e42",
+   "class": "hoof_steps",
+   "voiced": "step",
+   "events": 6,
+   "seen": 5
+  },
+  {
+   "event": "e19",
+   "class": "spark",
+   "voiced": "zap",
+   "peak": 0.859
+  },
+  {
+   "event": "e21",
+   "class": "gallop",
+   "voiced": "gallop",
+   "events": 6,
+   "seen": 0
+  },
+  {
+   "event": "e22",
+   "class": "shock",
+   "voiced": "zap",
+   "peak": 0.849
+  },
+  {
+   "event": "e23",
+   "class": "body_thud",
+   "voiced": "thud",
+   "peak": 0.848
+  },
+  {
+   "event": "e24",
+   "class": "shock",
+   "voiced": "zap",
+   "peak": 0.834
+  },
+  {
+   "event": "e24",
+   "class": "arcing",
+   "voiced": "arc"
+  },
+  {
+   "event": "e25",
+   "class": "body_thud",
+   "voiced": "thud",
+   "peak": 0.797
+  },
+  {
+   "event": "e25",
+   "class": "dust",
+   "voiced": "dust"
+  },
+  {
+   "event": "e26",
+   "class": "drag_scrape",
+   "voiced": "drag"
+  },
+  {
+   "event": "e43",
+   "class": "scrabble",
+   "voiced": "scrabble",
+   "events": 1
+  },
+  {
+   "event": "e43",
+   "class": "scrabble",
+   "voiced": "scrabble",
+   "events": 1
+  },
+  {
+   "event": "e43",
+   "class": "scrabble",
+   "voiced": "scrabble",
+   "events": 1
+  },
+  {
+   "event": "e43",
+   "class": "scrabble",
+   "voiced": "scrabble",
+   "events": 1
+  },
+  {
+   "event": "e27",
+   "class": "shock",
+   "voiced": "zap",
+   "peak": 0.86
+  },
+  {
+   "event": "e27",
+   "class": "arcing",
+   "voiced": "arc"
+  },
+  {
+   "event": "e28",
+   "class": "arcing",
+   "voiced": "arc"
+  },
+  {
+   "event": "e29",
+   "class": "launch",
+   "voiced": "whoosh",
+   "peak": 0.858
+  },
+  {
+   "event": "e32",
+   "class": "crash",
+   "voiced": "crash",
+   "peak": 0.861
+  },
+  {
+   "event": "e32",
+   "class": "dust",
+   "voiced": "dust"
+  },
+  {
+   "event": "e34",
+   "class": "scramble",
+   "voiced": "scrabble",
+   "events": 10,
+   "seen": 5
+  },
+  {
+   "event": "e35",
+   "class": "wobble_steps",
+   "voiced": "step",
+   "events": 12,
+   "seen": 11
+  },
+  {
+   "event": "e36",
+   "class": "chomp",
+   "voiced": "chew",
+   "events": 1
+  },
+  {
+   "event": "e36",
+   "class": "flame_burst",
+   "voiced": "flame",
+   "peak": 0.878
+  },
+  {
+   "event": "e37",
+   "class": "crumble_ash",
+   "voiced": "dust"
+  },
+  {
+   "event": "e48",
+   "class": "sit_thump",
+   "voiced": "thud",
+   "peak": 0.127
+  },
+  {
+   "event": "e38",
+   "class": "spark",
+   "voiced": "zap",
+   "peak": 0.247
+  }
+ ]
+}

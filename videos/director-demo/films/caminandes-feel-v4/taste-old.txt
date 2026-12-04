@@ -1,0 +1,50 @@
+TASTE  old
+  effects /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/session/out/fx.wav
+  music   /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/session/out/music.wav
+  eye /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/feel/eye_v4.json  names /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/feel/names.json
+
+overpowering  (2026-11-11: "orchestra is too overpowering")  -> FAIL
+    music audible 76.7% of the film (< 35%); carried stretches 3 (<= 3): 9.9-12.7, 14.4-93.8, 102.2-114.5
+    loudest music around the 8 strong, confident big-class eye hits (50.04 shock, 54.67 shock, 62.17 shock, 64.29 shock, 64.75 shock, 92.21 shock, 101.62 thud, 110.54 flame): -26.9 dBFS (at the hit 92.21) (< -60)
+
+rocket  ("there was a rocket ... and nothing happened")  0/14 strong sounding eye hits have an onset within 100 ms on their own layer  -> FAIL
+     18.167 burst  head_shake str  2.27  MISSING (on bus 800-6000 Hz)
+     33.125 impact head_shake str  5.51  MISSING (on bus 800-6000 Hz)
+     50.042 flash  shock      str  2.50  MISSING (on bus 1500-12000 Hz)
+     54.667 flash  shock      str  1.55  MISSING (on bus 1500-12000 Hz)
+     61.667 burst  launch     str  4.33  MISSING (on bus 60-1200 Hz)
+     62.167 flash  shock      str  2.45  MISSING (on bus 1500-12000 Hz)
+     64.292 burst  shock      str  2.25  MISSING (on bus 1500-12000 Hz)
+     64.750 flash  shock      str  2.89  MISSING (on bus 1500-12000 Hz)
+     87.375 flash  hum        str  3.73  MISSING (on bus 60-600 Hz)
+     88.125 flash  launch     str  4.30  MISSING (on bus 60-1200 Hz)
+     90.958 impact flame      str  3.65  MISSING (on bus 300-4000 Hz)
+     92.208 flash  shock      str  9.16  MISSING (on bus 1500-12000 Hz)
+    101.625 impact thud       str  6.92  MISSING (on bus 40-300 Hz)
+    110.542 flash  flame      str  2.39  MISSING (on bus 300-4000 Hz)
+
+eating  ("the eating bit wasn't covered properly")  6 cyclic eating mouth spans (named chew/graze/lick)  -> FAIL
+    s002   11.25-  12.62 wide  chew   0/3 cycles with an onset (0%, on the bus) FAIL
+    s009   14.75-  18.42 close chew   0/10 cycles with an onset (0%, on the bus) FAIL
+    s010   18.50-  20.29 wide  chew   0/4 cycles with an onset (0%, on the bus) FAIL
+    s013   25.71-  27.21 wide  chew   0/3 cycles with an onset (0%, on the bus) FAIL
+    s021   28.04-  32.17 close chew   0/11 cycles with an onset (0%, on the bus) FAIL
+    s036   54.75-  56.88 close chew   0/3 cycles with an onset (0%, on the bus) FAIL
+    level measured on: effects bus
+    chew: close -140.7 vs wide -140.7 LUFS-ish, +0.0 dB FAIL (>= +6)
+
+multiple_actions  ("wherever there are multiple actions, like walking and eating, it picked one")  9 overlaps of two parts with different classes  -> FAIL
+      11.25-  12.62  mouth/chew 0% of 3 (bus) FAIL;  feet/steps 0% of 4 (bus) FAIL;
+      11.83-  12.58  mouth/chew 0% of 2 (bus) FAIL;  body/steps 0% of 1 (bus) FAIL;
+      19.50-  20.29  mouth/chew 0% of 2 (bus) FAIL;  feet/steps 0% of 3 (bus) FAIL;
+      18.75-  19.54  mouth/chew 0% of 1 (bus) FAIL;  body/steps 0% of 2 (bus) FAIL;
+      25.79-  26.29  mouth/chew 0% of 1 (bus) FAIL;  feet/graze 0% of 1 (bus) FAIL;
+      23.04-  23.79  feet/steps 0% of 2 (bus) FAIL;  body/launch 0% of 2 (bus) FAIL;
+      45.00-  47.33  mouth/head_shake 0% of 4 (bus) FAIL;  feet/steps 0% of 6 (bus) FAIL;
+      46.00-  47.33  feet/steps 0% of 4 (bus) FAIL;  body/head_shake 0% of 3 (bus) FAIL;
+     110.33- 110.83  mouth/flame 0% of 1 (bus) FAIL;  feet/steps 0% of 1 (bus) FAIL;
+
+nothing_dropped  ("between 0:30-0:37 eating isn't covered")  uncovered 49.8 s of 49.8 s of sounding eye activity = 100.0% (< 5%)  -> FAIL
+    uncovered: 9.9-12.9, 13.5-14.3, 14.8-18.4, 18.5-21.8, 22.8-24.0, 24.2-24.8, 25.7-27.4, 28.0-32.2, 32.9-33.4, 43.9-44.4, 44.8-47.3, 48.0-50.5, 52.2-53.5, 54.8-56.9, 61.8-63.2, 73.5-74.0, 78.2-79.2, 80.2-80.8, 81.6-85.9, 90.8-91.6, 92.7-97.9, 101.8-102.2, 102.9-103.4, 104.7-105.3, 105.7-111.5, 111.9-112.4, 116.6-117.1
+
+VERDICT overpowering FAIL, rocket FAIL, eating FAIL, multiple_actions FAIL, nothing_dropped FAIL

@@ -1,0 +1,11 @@
+$ g++ -std=c++20 -O0 01_unique_copy.cpp -o 01_unique_copy && ./01_unique_copy
+01_unique_copy.cpp: In function 'int main()':
+01_unique_copy.cpp:4:30: error: use of deleted function 'std::unique_ptr<_Tp, _Dp>::unique_ptr(const std::unique_ptr<_Tp, _Dp>&) [with _Tp = int; _Dp = std::default_delete<int>]'
+    4 |     std::unique_ptr<int> q = p;   // try to copy the owner
+      |                              ^
+In file included from /usr/include/c++/13/memory:78,
+                 from 01_unique_copy.cpp:1:
+/usr/include/c++/13/bits/unique_ptr.h:522:7: note: declared here
+  522 |       unique_ptr(const unique_ptr&) = delete;
+      |       ^~~~~~~~~~
+[exit 1]

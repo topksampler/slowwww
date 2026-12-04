@@ -1,0 +1,211 @@
+1
+00:00:00,100 --> 00:00:03,024
+Layout one the hero symbol One giant
+
+2
+00:00:02,887 --> 00:00:05,262
+glyph pushed off centre and a short
+
+3
+00:00:05,125 --> 00:00:06,137
+tag beside it
+
+4
+00:00:07,059 --> 00:00:10,097
+Layout two the equation banner The rule
+
+5
+00:00:09,960 --> 00:00:12,509
+across the top a worked example below
+
+6
+00:00:12,772 --> 00:00:13,734
+notes in the margin
+
+7
+00:00:14,667 --> 00:00:18,005
+Layout three two columns Two ideas side
+
+8
+00:00:17,867 --> 00:00:20,055
+by side and a verdict underneath
+
+9
+00:00:20,980 --> 00:00:24,929
+Layout four before arrow after What changed
+
+10
+00:00:25,004 --> 00:00:26,442
+and the one thing that changed it
+
+11
+00:00:27,364 --> 00:00:30,064
+Layout five the timeline A strip of
+
+12
+00:00:29,926 --> 00:00:32,526
+tokens read left to right with the
+
+13
+00:00:32,388 --> 00:00:33,988
+moment that matters marked
+
+14
+00:00:34,899 --> 00:00:38,349
+Layout six the cascade A derivation stepping
+
+15
+00:00:38,212 --> 00:00:40,362
+down the page one move per line
+
+16
+00:00:41,283 --> 00:00:44,234
+Layout seven the detail inset The whole
+
+17
+00:00:44,096 --> 00:00:46,496
+picture on the left a magnified piece
+
+18
+00:00:46,358 --> 00:00:47,021
+on the right
+
+19
+00:00:47,931 --> 00:00:50,844
+Layout eight the ring One central object
+
+20
+00:00:50,969 --> 00:00:52,719
+and everything that touches it around the
+
+21
+00:00:52,581 --> 00:00:53,244
+edge
+
+22
+00:00:54,171 --> 00:00:57,234
+Layout nine small multiples The same little
+
+23
+00:00:57,096 --> 00:00:59,759
+picture six times so the change jumps
+
+24
+00:00:59,621 --> 00:01:00,021
+out
+
+25
+00:01:00,939 --> 00:01:04,477
+Layout ten the annotated diagram One object
+
+26
+00:01:04,340 --> 00:01:06,652
+in the middle callouts all around it
+
+27
+00:01:07,563 --> 00:01:11,676
+Layout eleven sticky notes Loose ideas scattered
+
+28
+00:01:11,776 --> 00:01:13,851
+a little crooked before we put them
+
+29
+00:01:13,713 --> 00:01:14,388
+in order
+
+30
+00:01:15,315 --> 00:01:18,240
+Layout twelve the question card A question
+
+31
+00:01:18,403 --> 00:01:19,816
+and a big empty space for your
+
+32
+00:01:19,678 --> 00:01:20,228
+answer
+
+33
+00:01:21,147 --> 00:01:24,247
+Layout thirteen split screen The picture on
+
+34
+00:01:24,110 --> 00:01:26,172
+one side the numbers on the other
+
+35
+00:01:27,099 --> 00:01:30,062
+Layout fourteen the map The whole lesson
+
+36
+00:01:29,924 --> 00:01:31,899
+as islands and a pin that says
+
+37
+00:01:31,762 --> 00:01:32,524
+you are here
+
+38
+00:01:33,435 --> 00:01:36,473
+Layout fifteen the diagonal A flow that
+
+39
+00:01:36,335 --> 00:01:38,435
+falls from top left to bottom right
+
+40
+00:01:39,363 --> 00:01:42,401
+Layout sixteen the L shape A tall
+
+41
+00:01:42,263 --> 00:01:44,538
+list down the side a row along
+
+42
+00:01:44,401 --> 00:01:46,251
+the bottom air in the corner
+
+43
+00:01:47,163 --> 00:01:50,551
+Layout seventeen rule of thirds The subject
+
+44
+00:01:50,413 --> 00:01:52,588
+sits on a power point the support
+
+45
+00:01:52,451 --> 00:01:53,701
+on the opposite third
+
+46
+00:01:54,627 --> 00:01:58,002
+Layout eighteen the margin conversation The lesson
+
+47
+00:01:57,865 --> 00:02:00,190
+on the page the teacher talking back
+
+48
+00:02:00,052 --> 00:02:00,777
+in the margin
+
+49
+00:02:01,707 --> 00:02:05,432
+Layout nineteen negative space One small thing
+
+50
+00:02:05,595 --> 00:02:07,407
+and a lot of nothing waiting for
+
+51
+00:02:07,270 --> 00:02:07,970
+the reveal
+
+52
+00:02:08,896 --> 00:02:11,321
+That's the catalogue Nineteen ways to fill
+
+53
+00:02:11,183 --> 00:02:13,208
+the page all on one map

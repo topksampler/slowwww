@@ -1,0 +1,6 @@
+$ clang++ -std=c++20 -O0 07_copy_vs_move.cpp -o 07_copy_vs_move && ./07_copy_vs_move
+a buffer 0x7f9f4522f010
+c buffer 0x7f9f44e5e010 (copy)
+m buffer 0x7f9f4522f010 (move)
+a.size() = 0 after the move
+[exit 0]

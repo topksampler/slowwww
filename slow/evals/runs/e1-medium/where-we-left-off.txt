@@ -1,0 +1,1 @@
+Earlier you saw how a tokenizer splits spaces, numbers and other languages. Today you learn how such splits are made. Starting from the toy string aaabdaaabac, you repeatedly merge the most frequent pair into a new token. Then you apply the same loop to the bytes of a blog paragraph, measuring the compression it achieves.

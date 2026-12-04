@@ -1,0 +1,16 @@
+# Lalith's reader file. Claude updates this from feedback (the card on the back page of each issue).
+name: "Lalith"
+city: "Bangalore"
+minutes:          # one issue = one sitting; a one-shot edition can run longer (a weekend morning)
+  min: 20
+  target: 30
+  max: 40
+book_format: one-shot  # one-shot (whole book in one edition) or split (feature parts); trial started 2026-10-17, read the cards' FORMAT row
+short_minutes: 8  # held back from each book part for one short piece, when shorts are waiting
+wpm: 150          # prose words per minute, read slowly with a pen (calibrate from the cards)
+code_lines_per_min: 8
+send_to: "Claude in the slowwww project"
+delivery: "No fixed days: an issue prints only when there is enough for a sitting. PDF in the slowwww project the evening before; printed A5 booklet."
+likes: []         # filled in from feedback
+dislikes: []
+notes: []

@@ -1,0 +1,56 @@
+{
+ "about": "Calm plan: continuous pencil bed, camera air off, automatic reveal taps muted; four soft hand-placed notes on the real reveals (title card, beta = 0 answer, the delta rule named, the exact read-back, only the mistake) and one chime on the payoff. No booms.",
+ "levels": {
+  "pencil": 1.0,
+  "camera": 0.0,
+  "notes": 0.0,
+  "music": 0.75
+ },
+ "music": {
+  "on": true,
+  "bpm": 72
+ },
+ "cues": [
+  {
+   "beat": "i-name",
+   "frac": 0.05,
+   "cue": "note",
+   "idx": 1,
+   "gain": 0.5
+  },
+  {
+   "beat": "b-answer",
+   "frac": 0.0,
+   "cue": "note",
+   "idx": 2,
+   "gain": 0.45
+  },
+  {
+   "beat": "e-name",
+   "frac": 0.6,
+   "cue": "note",
+   "idx": 4,
+   "gain": 0.6
+  },
+  {
+   "beat": "n-read",
+   "frac": 0.35,
+   "cue": "note",
+   "idx": 3,
+   "gain": 0.6
+  },
+  {
+   "beat": "w-spot",
+   "frac": 0.55,
+   "cue": "note",
+   "idx": 5,
+   "gain": 0.5
+  },
+  {
+   "beat": "t-payoff",
+   "frac": 0.5,
+   "cue": "chime",
+   "gain": 0.42
+  }
+ ]
+}

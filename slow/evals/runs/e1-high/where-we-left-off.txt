@@ -1,0 +1,1 @@
+Last time you saw why tokenization matters: the character-level tokenizer of the earlier lecture, the GPT-2 and GPT-4 tokenizers, and the odd model behaviours that trace back to them. Today you build the algorithm behind those tokenizers. You will run byte pair encoding on a toy sequence, then on a real paragraph, until the vocabulary reaches 276.

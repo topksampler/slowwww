@@ -1,0 +1,1 @@
+{"name":"cast-remotion","private":true,"version":"1.0.0","scripts":{},"dependencies":{"@remotion/cli":"^4.0.543","@remotion/fonts":"^4.0.543","@remotion/paths":"^4.0.543","@types/react":"^19.3.0","react":"^19.3.1","react-dom":"^19.3.1","remotion":"^4.0.543","typescript":"^7.0.2"}}

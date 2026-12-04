@@ -1,0 +1,21 @@
+{
+ "title": "t",
+ "voice": {
+  "engine": "higgs",
+  "name": "en_man",
+  "ref_audio": "/mnt/project-files/videos/studio/voices/en_man.wav",
+  "ref_text": "Maintaining your ability to learn translates into increased marketability, improved career options and higher salaries."
+ },
+ "beats": [
+  {
+   "id": "a",
+   "text": "This is Gated DeltaNet. By the end, you'll see how a model can forget on purpose.",
+   "tone": "excited"
+  },
+  {
+   "id": "b",
+   "text": "So what does it do? It fixes the mistake. Only the mistake.",
+   "tone": "careful"
+  }
+ ]
+}

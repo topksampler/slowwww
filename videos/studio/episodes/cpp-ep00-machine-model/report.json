@@ -1,0 +1,40 @@
+{
+ "total": 913.6000000000001,
+ "beats": 62,
+ "issues": 5,
+ "minutes": 15.23,
+ "wpm": 128,
+ "sfx_low_pct": 0.0,
+ "sfx_high_pct": 0.12,
+ "sfx_peak_db": -38.4,
+ "sudden_rises": 0,
+ "genome": "kalimba and bass, F# dorian, 70 bpm, pencil + bell",
+ "checks": [
+  {
+   "beat": 6,
+   "kind": "text-overlap",
+   "text": "035b | 35b"
+  },
+  {
+   "beat": 47,
+   "kind": "text-overlap",
+   "text": "warning: reference to local | warning: reference to local"
+  },
+  {
+   "beat": 47,
+   "kind": "text-overlap",
+   "text": "warning: reference to stack me | warning: reference to stack me"
+  },
+  {
+   "beat": 61,
+   "kind": "text-overlap",
+   "text": "WHO OWNS? | WHO OWNS?"
+  },
+  {
+   "beat": 61,
+   "kind": "text-overlap",
+   "text": "an owner | an owner"
+  }
+ ],
+ "voice_flags": []
+}

@@ -1,0 +1,46 @@
+{
+ "run": {
+  "i": 5,
+  "clap": 0.3679,
+  "prompt": "quiet typing on a keyboard, short, close up",
+  "gs": 4.5,
+  "score": 0.3718,
+  "low": 0.07,
+  "hiss": 0.001,
+  "flat": 0.001,
+  "file": "candidates/run-5.wav"
+ },
+ "place": {
+  "i": 3,
+  "clap": 0.4129,
+  "prompt": "a single soft tap of a small wooden block placed on a wooden desk, dry, close microphone",
+  "gs": 4.5,
+  "score": 0.4048,
+  "low": 0.035,
+  "hiss": 0.0,
+  "flat": 0.0,
+  "file": "candidates/place-3.wav"
+ },
+ "turn": {
+  "i": 2,
+  "clap": 0.1951,
+  "prompt": "turning a page of a notebook, gentle",
+  "gs": 3.5,
+  "score": 0.2043,
+  "low": 0.042,
+  "hiss": 0.0,
+  "flat": 0.0,
+  "file": "candidates/turn-2.wav"
+ },
+ "fault": {
+  "i": 5,
+  "clap": 0.1916,
+  "prompt": "a soft heavy knock on a wooden door, one hit",
+  "gs": 4.5,
+  "score": 0.1705,
+  "low": 0.242,
+  "hiss": 0.0,
+  "flat": 0.0,
+  "file": "candidates/fault-5.wav"
+ }
+}

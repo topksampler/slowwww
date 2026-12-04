@@ -1,0 +1,7 @@
+[
+ "Ask a language model how many r's are in strawberry, and it can get it wrong.",
+ "That's because the model never reads letters. It reads tokens.",
+ "A tokenizer chops the text into chunks, and each chunk becomes a number.",
+ "Those chunks come from byte pair encoding. Start with single bytes, then keep merging the most frequent pair.",
+ "So to the model, strawberry is just three numbers, and the r's are hidden inside them."
+]

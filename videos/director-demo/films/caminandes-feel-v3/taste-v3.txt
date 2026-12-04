@@ -1,0 +1,76 @@
+TASTE  v3
+  effects /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/feel/out_v3/stems/effects.wav
+  music   /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/feel/out_v3/stems/music.wav
+  eye /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/feel/eye.json  names /tmp/claude-0/-home-user/55af800e-5797-5f83-bc2b-c2bd8b74b883/scratchpad/films/cam/feel/names.json
+
+overpowering  (2026-11-11: "orchestra is too overpowering")  -> FAIL
+    music audible 13.9% of the film (< 35%); carried stretches 3 (<= 3): 2.3-10.0, 33.9-36.3, 66.3-73.6
+    loudest music around the 17 strong big-class eye hits: -42.7 dBFS (at the hit 33.12) (< -60)
+
+rocket  ("there was a rocket ... and nothing happened")  17/20 strong sounding eye hits have an effects onset within 100 ms  -> FAIL
+     18.167 burst  shock      str  2.27  ok
+     33.125 impact shock      str  5.51  ok
+     40.917 flash  hum        str  2.49  ok
+     48.083 burst  thud       str  3.70  ok
+     50.042 flash  thud       str  2.50  MISSING
+     52.625 burst  shock      str  2.40  ok
+     54.667 flash  unknown    str  1.55  ok
+     57.708 burst  shock      str  5.38  ok
+     58.000 impact shock      str  7.34  MISSING
+     61.667 burst  arcing     str  4.33  ok
+     62.167 flash  launch     str  2.45  ok
+     64.292 burst  shock      str  2.25  ok
+     64.750 flash  shock      str  2.89  ok
+     88.125 flash  shock      str  4.30  MISSING
+     90.958 impact thud       str  3.65  ok
+     91.375 impact thud       str  3.10  ok
+     92.208 flash  arcing     str  9.16  ok
+    101.625 impact thud       str  6.92  ok
+    102.125 flash  thud       str  2.17  ok
+    110.542 flash  unknown    str  2.39  ok
+
+eating  ("the eating bit wasn't covered properly")  4 cyclic eating mouth spans  -> FAIL
+    s000    1.92-   4.58 wide  lick   4/5 cycles with an onset (80%, on the part stem) ok
+    s014   14.67-  17.33 close chew   7/7 cycles with an onset (100%, on the part stem) ok
+    s087   95.83-  97.96 close lick   2/3 cycles with an onset (67%, on the part stem) FAIL
+    s091  110.12- 112.00 wide  chew   4/4 cycles with an onset (100%, on the part stem) ok
+    level measured on: per-class stems
+    chew: close -34.6 vs wide -43.4 LUFS-ish, +8.8 dB ok (>= +6)
+    lick: close -33.7 vs wide -42.6 LUFS-ish, +8.9 dB ok (>= +6)
+
+multiple_actions  ("wherever there are multiple actions, like walking and eating, it picked one")  30 overlaps of two parts with different classes  -> FAIL
+       1.92-   4.04  mouth/lick 75% of 4 (part stem) ok;  feet/steps 100% of 4 (part stem) ok;
+       2.92-   3.67  mouth/lick 100% of 2 (part stem) ok;  body/steps 100% of 2 (part stem) ok;
+       6.67-   7.38  mouth/chew 100% of 1 (part stem) ok;  feet/steps 100% of 2 (part stem) ok;
+       8.12-   8.92  mouth/chew 100% of 2 (part stem) ok;  feet/steps 100% of 2 (part stem) ok;
+      10.75-  12.21  mouth/grumble 50% of 2 (part stem) ok;  feet/steps 100% of 4 (part stem) ok;
+      11.42-  12.21  mouth/grumble 50% of 2 (part stem) ok;  body/steps: no cycles inside, not judged;
+      24.21-  24.83  mouth/grumble 0% of 1 (part stem) FAIL;  feet/steps 100% of 1 (part stem) ok;
+      23.83-  24.29  mouth/grumble 50% of 2 (part stem) ok;  body/launch 50% of 2 (part stem) ok;
+      25.79-  26.29  mouth/grumble 100% of 1 (part stem) ok;  feet/steps 100% of 2 (part stem) ok;
+      26.92-  27.42  mouth/grumble: no cycles inside, not judged;  feet/steps 100% of 1 (part stem) ok;
+      20.21-  21.75  feet/steps 100% of 2 (part stem) ok;  body/launch 33% of 3 (part stem) FAIL;
+      22.21-  23.79  feet/gallop 100% of 4 (part stem) ok;  body/launch 0% of 3 (part stem) FAIL;
+      45.54-  47.33  mouth/head_shake 100% of 4 (part stem) ok;  body/gallop 100% of 3 (part stem) ok;
+      48.12-  48.58  mouth/grumble: no cycles inside, not judged;  feet/launch 50% of 2 (part stem) ok;
+      47.96-  48.58  mouth/grumble 100% of 1 (part stem) ok;  body/launch 50% of 2 (part stem) ok;
+      52.46-  53.46  feet/steps 100% of 4 (part stem) ok;  body/gallop 100% of 2 (part stem) ok;
+      73.50-  73.92  mouth/grumble 100% of 1 (part stem) ok;  feet/gallop 100% of 1 (part stem) ok;
+      72.71-  73.21  feet/gallop 100% of 1 (part stem) ok;  body/thud 100% of 1 (part stem) ok;
+      80.21-  80.62  mouth/lick 100% of 2 (part stem) ok;  feet/drag 100% of 1 (part stem) ok;
+      81.62-  82.12  feet/steps 100% of 2 (part stem) ok;  body/lick 100% of 1 (part stem) ok;
+      82.50-  83.21  feet/steps 100% of 2 (part stem) ok;  body/arcing 100% of 2 (part stem) ok;
+      83.62-  84.38  feet/sniff 100% of 2 (part stem) ok;  body/arcing 100% of 2 (part stem) ok;
+      85.50-  85.92  feet/steps 100% of 1 (part stem) ok;  body/arcing 100% of 1 (part stem) ok;
+      87.92-  88.42  mouth/breath: no cycles inside, not judged;  body/steps: no cycles inside, not judged;
+      92.75-  93.17  mouth/shock 100% of 1 (part stem) ok;  feet/gallop 0% of 1 (part stem) FAIL;
+     105.08- 105.67  mouth/breath: no cycles inside, not judged;  feet/steps 100% of 1 (part stem) ok;
+     106.25- 107.17  mouth/breath 0% of 3 (part stem) FAIL;  feet/launch 67% of 3 (part stem) ok;
+     104.71- 105.29  mouth/breath 100% of 1 (part stem) ok;  body/head_shake 100% of 2 (part stem) ok;
+     110.12- 110.83  mouth/chew 100% of 2 (part stem) ok;  feet/gallop 100% of 1 (part stem) ok;
+     110.46- 111.25  mouth/chew 100% of 3 (part stem) ok;  body/thud 50% of 2 (part stem) ok;
+
+nothing_dropped  ("between 0:30-0:37 eating isn't covered")  uncovered 1.4 s of 67.6 s of sounding eye activity = 2.1% (< 5%)  -> PASS
+    uncovered: 26.3-26.7, 74.0-74.2, 106.0-106.2
+
+VERDICT overpowering FAIL, rocket FAIL, eating FAIL, multiple_actions FAIL, nothing_dropped PASS
